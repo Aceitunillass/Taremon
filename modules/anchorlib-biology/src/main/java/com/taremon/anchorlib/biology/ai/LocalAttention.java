@@ -19,17 +19,15 @@ public final class LocalAttention {
       ranked.add(new Sensed<>(value, priority.applyAsInt(value), distance.applyAsDouble(value)));
     ranked.sort(
         Comparator.comparingInt((Sensed<T> v) -> v.priority).thenComparingDouble(v -> v.distance));
-    var candidates = new ArrayList<T>(ranked.size());
-    for (var value : ranked) candidates.add(value.value);
     int budget = DecisionBudget.MAX_SENSOR_ENTITIES,
-        focus = Math.min(candidates.size(), budget / 2),
-        remaining = candidates.size() - focus;
+        focus = Math.min(ranked.size(), budget / 2),
+        remaining = ranked.size() - focus;
     var result = new ArrayList<T>();
     for (int i = 0; i < focus; i++)
-      if (detectable.test(candidates.get(i))) result.add(candidates.get(i));
+      if (detectable.test(ranked.get(i).value())) result.add(ranked.get(i).value());
     int offset = remaining == 0 ? 0 : Math.floorMod(id.hashCode() + (int) (now / 40), remaining);
     for (int i = 0; i < Math.min(budget - focus, remaining); i++) {
-      T candidate = candidates.get(focus + (offset + i) % remaining);
+      T candidate = ranked.get(focus + (offset + i) % remaining).value();
       if (detectable.test(candidate)) result.add(candidate);
     }
     return List.copyOf(result);

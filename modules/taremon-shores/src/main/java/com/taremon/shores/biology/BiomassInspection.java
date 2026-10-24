@@ -163,10 +163,7 @@ public final class BiomassInspection {
     var c = a.biology.cached(menu.cell);
     if (c != null)
       for (boolean zoo : new boolean[] {false, true})
-        if (aggregateSummary(a.id, menu.cell, c, zoo)
-            .get("uuid")
-            .getAsString()
-            .equals(selected.toString())) {
+        if (aggregateId(a.id, menu.cell, zoo).equals(selected)) {
           InspectorNetwork.openBiologySheet(p, a.id, selected, menu.cell, zoo ? 1 : 0, false);
           menus.remove(p.getUUID());
           return true;

@@ -248,7 +248,8 @@ public final class ConductLearning {
 
   private void weaken(List<String> steps, long now, String reason) {
     failureAt = now;
-    for (var entry : List.copyOf(conducts.entrySet()))
+    // Only replace existing values; iteration order and map membership remain unchanged.
+    for (var entry : conducts.entrySet())
       if (entry.getValue().steps().equals(steps)) {
         var v = entry.getValue();
         if (v.updated() == now && v.failures() > 0) continue;
@@ -263,7 +264,7 @@ public final class ConductLearning {
                 Math.min(v.confidence(), (v.evidence() + 1.) / (v.evidence() + fails + 2.)),
                 fails,
                 now);
-        conducts.put(entry.getKey(), next);
+        entry.setValue(next);
         changed(next, reason);
       }
   }

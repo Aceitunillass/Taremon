@@ -158,7 +158,7 @@ public final class SubjectRegistry {
                 0);
         subjects.put(value.id(), value);
         index(value.id(), value.alive());
-      } catch (RuntimeException ignored) {
+      } catch (IllegalArgumentException ignored) {
       }
     }
     trim();

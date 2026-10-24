@@ -1,0 +1,2045 @@
+[
+  {
+    "id": "TAR-AUD-001",
+    "priority": "P1",
+    "evidence": "B",
+    "title": "Captura amplia de excepciones",
+    "source": "anchorlib/src/main/java/com/taremon/anchorlib/environment/GridWorkConfig.java:71",
+    "signal": "} catch (RuntimeException ex) {",
+    "proposal": "Reducir el conjunto de excepciones capturadas; definir contratos de error y añadir tests negativos."
+  },
+  {
+    "id": "TAR-AUD-002",
+    "priority": "P1",
+    "evidence": "B",
+    "title": "Captura amplia de excepciones",
+    "source": "anchorlib/src/main/java/com/taremon/anchorlib/inspection/client/InspectorWorkspaceScreen.java:626",
+    "signal": "} catch (RuntimeException e) {",
+    "proposal": "Reducir el conjunto de excepciones capturadas; definir contratos de error y añadir tests negativos."
+  },
+  {
+    "id": "TAR-AUD-003",
+    "priority": "P1",
+    "evidence": "B",
+    "title": "Captura amplia de excepciones",
+    "source": "anchorlib/src/main/java/com/taremon/anchorlib/inspection/protocol/InspectorPayloadGuard.java:18",
+    "signal": "} catch (RuntimeException e) {",
+    "proposal": "Reducir el conjunto de excepciones capturadas; definir contratos de error y añadir tests negativos."
+  },
+  {
+    "id": "TAR-AUD-004",
+    "priority": "P1",
+    "evidence": "B",
+    "title": "Captura amplia de excepciones",
+    "source": "anchorlib/src/main/java/com/taremon/anchorlib/inspection/protocol/InspectorProtocol.java:289",
+    "signal": "} catch (RuntimeException ex) {",
+    "proposal": "Reducir el conjunto de excepciones capturadas; definir contratos de error y añadir tests negativos."
+  },
+  {
+    "id": "TAR-AUD-005",
+    "priority": "P1",
+    "evidence": "B",
+    "title": "Excepción aparentemente ignorada",
+    "source": "anchorlib/src/main/java/com/taremon/anchorlib/inspection/workspace/EventAggregator.java:84",
+    "signal": "} catch (RuntimeException ignored) {",
+    "proposal": "Verificar qué excepción se silencia; introducir diagnóstico y recuperación explícita o propagarla al llamador."
+  },
+  {
+    "id": "TAR-AUD-006",
+    "priority": "P1",
+    "evidence": "B",
+    "title": "Excepción aparentemente ignorada",
+    "source": "anchorlib/src/main/java/com/taremon/anchorlib/inspection/workspace/SubjectRegistry.java:161",
+    "signal": "} catch (RuntimeException ignored) {",
+    "proposal": "Verificar qué excepción se silencia; introducir diagnóstico y recuperación explícita o propagarla al llamador."
+  },
+  {
+    "id": "TAR-AUD-007",
+    "priority": "P1",
+    "evidence": "B",
+    "title": "Captura amplia de excepciones",
+    "source": "anchorlib/src/main/java/com/taremon/anchorlib/overlay/client/OverlayClientOptions.java:36",
+    "signal": "} catch (Exception e) {",
+    "proposal": "Reducir el conjunto de excepciones capturadas; definir contratos de error y añadir tests negativos."
+  },
+  {
+    "id": "TAR-AUD-008",
+    "priority": "P1",
+    "evidence": "B",
+    "title": "Captura amplia de excepciones",
+    "source": "anchorlib/src/main/java/com/taremon/anchorlib/overlay/client/OverlayClientOptions.java:69",
+    "signal": "} catch (Exception e) {",
+    "proposal": "Reducir el conjunto de excepciones capturadas; definir contratos de error y añadir tests negativos."
+  },
+  {
+    "id": "TAR-AUD-009",
+    "priority": "P1",
+    "evidence": "B",
+    "title": "Captura amplia de excepciones",
+    "source": "anchorlib/src/main/java/com/taremon/anchorlib/overlay/client/OverlayRenderStats.java:86",
+    "signal": "} catch (Exception e) {",
+    "proposal": "Reducir el conjunto de excepciones capturadas; definir contratos de error y añadir tests negativos."
+  },
+  {
+    "id": "TAR-AUD-010",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Recorrido Stream potencialmente repetitivo",
+    "source": "anchorlib/src/main/java/com/taremon/anchorlib/ai/SpatialIndex.java:103",
+    "signal": "return found.stream().map(Point::value).toList();",
+    "proposal": "Perfilar frecuencia y asignaciones; sustituir por índice o iterador si el camino es crítico."
+  },
+  {
+    "id": "TAR-AUD-011",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Recorrido Stream potencialmente repetitivo",
+    "source": "anchorlib/src/main/java/com/taremon/anchorlib/ai/UtilityEngine.java:108",
+    "signal": "source.stream().sorted(Comparator.comparingDouble(Scored::score).reversed()).toList();",
+    "proposal": "Perfilar frecuencia y asignaciones; sustituir por índice o iterador si el camino es crítico."
+  },
+  {
+    "id": "TAR-AUD-012",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Colección global con ciclo de vida por verificar",
+    "source": "anchorlib/src/main/java/com/taremon/anchorlib/environment/AnchorTopology.java:5",
+    "signal": "private static final java.util.Map<AnchorGeometry, AnchorTopology> SHARED =",
+    "proposal": "Definir propiedad y eviction/clear al descargar dimensión, recargar assets y cerrar cliente."
+  },
+  {
+    "id": "TAR-AUD-013",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Estado estático mutable que requiere aislamiento",
+    "source": "anchorlib/src/main/java/com/taremon/anchorlib/environment/GridWorkConfig.java:9",
+    "signal": "private static boolean loaded;",
+    "proposal": "Comprobar ámbito mundo/dimensión y entre pruebas; sustituir por estado por contexto o reset verificable."
+  },
+  {
+    "id": "TAR-AUD-014",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Sincronización explícita potencialmente bloqueante",
+    "source": "anchorlib/src/main/java/com/taremon/anchorlib/environment/GridWorkConfig.java:17",
+    "signal": "public static synchronized void load(Path file) {",
+    "proposal": "Perfilar contención y revisar alcance del bloqueo; considerar snapshots inmutables o colas de un solo propietario."
+  },
+  {
+    "id": "TAR-AUD-015",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Sincronización explícita potencialmente bloqueante",
+    "source": "anchorlib/src/main/java/com/taremon/anchorlib/identity/EcologicalCapability.java:26",
+    "signal": "public static synchronized EcologicalCapability register(String id) {",
+    "proposal": "Perfilar contención y revisar alcance del bloqueo; considerar snapshots inmutables o colas de un solo propietario."
+  },
+  {
+    "id": "TAR-AUD-016",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Estado estático mutable que requiere aislamiento",
+    "source": "anchorlib/src/main/java/com/taremon/anchorlib/inspection/client/GuideAccess.java:10",
+    "signal": "public static boolean available;",
+    "proposal": "Comprobar ámbito mundo/dimensión y entre pruebas; sustituir por estado por contexto o reset verificable."
+  },
+  {
+    "id": "TAR-AUD-017",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Copia defensiva de colección potencialmente repetida",
+    "source": "anchorlib/src/main/java/com/taremon/anchorlib/inspection/client/InspectorDashboardView.java:79",
+    "signal": "charts.add(new Chart(row.get(\"title\").getAsString(), List.copyOf(slices), total));",
+    "proposal": "Medir asignación y frecuencia; reutilizar snapshot versionado sin exponer mutabilidad."
+  },
+  {
+    "id": "TAR-AUD-018",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Recorrido Stream potencialmente repetitivo",
+    "source": "anchorlib/src/main/java/com/taremon/anchorlib/inspection/client/LinkedTooltips.java:104",
+    "signal": "return chain.cards().stream().anyMatch(c -> c.rect.contains(x, y));",
+    "proposal": "Perfilar frecuencia y asignaciones; sustituir por índice o iterador si el camino es crítico."
+  },
+  {
+    "id": "TAR-AUD-019",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Copia defensiva de colección potencialmente repetida",
+    "source": "anchorlib/src/main/java/com/taremon/anchorlib/inspection/protocol/InspectorProtocol.java:77",
+    "signal": "revisions = Map.copyOf(revisions);",
+    "proposal": "Medir asignación y frecuencia; reutilizar snapshot versionado sin exponer mutabilidad."
+  },
+  {
+    "id": "TAR-AUD-020",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Recorrido Stream potencialmente repetitivo",
+    "source": "anchorlib/src/main/java/com/taremon/anchorlib/inspection/workspace/EventAggregator.java:28",
+    "signal": "groups.stream()",
+    "proposal": "Perfilar frecuencia y asignaciones; sustituir por índice o iterador si el camino es crítico."
+  },
+  {
+    "id": "TAR-AUD-021",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Recorrido Stream potencialmente repetitivo",
+    "source": "anchorlib/src/main/java/com/taremon/anchorlib/inspection/workspace/SubjectRegistry.java:82",
+    "signal": "return subjects.values().stream()",
+    "proposal": "Perfilar frecuencia y asignaciones; sustituir por índice o iterador si el camino es crítico."
+  },
+  {
+    "id": "TAR-AUD-022",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Recorrido Stream potencialmente repetitivo",
+    "source": "anchorlib/src/main/java/com/taremon/anchorlib/inspection/workspace/TrendStore.java:96",
+    "signal": "double min = values.stream().mapToDouble(Double::doubleValue).min().orElse(0),",
+    "proposal": "Perfilar frecuencia y asignaciones; sustituir por índice o iterador si el camino es crítico."
+  },
+  {
+    "id": "TAR-AUD-023",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Copia defensiva de colección potencialmente repetida",
+    "source": "anchorlib/src/main/java/com/taremon/anchorlib/overlay/OverlayFragments.java:40",
+    "signal": "return List.copyOf(out);",
+    "proposal": "Medir asignación y frecuencia; reutilizar snapshot versionado sin exponer mutabilidad."
+  },
+  {
+    "id": "TAR-AUD-024",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Colección global con ciclo de vida por verificar",
+    "source": "anchorlib/src/main/java/com/taremon/anchorlib/overlay/OverlayNetwork.java:16",
+    "signal": "private static final Map<String, BiConsumer<ServerPlayer, OverlaySelection>> SELECT =",
+    "proposal": "Definir propiedad y eviction/clear al descargar dimensión, recargar assets y cerrar cliente."
+  },
+  {
+    "id": "TAR-AUD-025",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Estado estático mutable que requiere aislamiento",
+    "source": "anchorlib/src/main/java/com/taremon/anchorlib/overlay/OverlayNetwork.java:219",
+    "signal": "public static long bytesSent, packetsSent;",
+    "proposal": "Comprobar ámbito mundo/dimensión y entre pruebas; sustituir por estado por contexto o reset verificable."
+  },
+  {
+    "id": "TAR-AUD-026",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Copia defensiva de colección potencialmente repetida",
+    "source": "anchorlib/src/main/java/com/taremon/anchorlib/overlay/OverlayRegistry.java:91",
+    "signal": "return Set.copyOf(caches.keySet());",
+    "proposal": "Medir asignación y frecuencia; reutilizar snapshot versionado sin exponer mutabilidad."
+  },
+  {
+    "id": "TAR-AUD-027",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Estado estático mutable que requiere aislamiento",
+    "source": "anchorlib/src/main/java/com/taremon/anchorlib/overlay/client/OverlayClientOptions.java:10",
+    "signal": "private static boolean loaded;",
+    "proposal": "Comprobar ámbito mundo/dimensión y entre pruebas; sustituir por estado por contexto o reset verificable. 4.2. AnchorLib Environment | Entorno y oleaje 30 observaciones. Todas son candidatas a verificación, no cambios aprobados."
+  },
+  {
+    "id": "TAR-AUD-028",
+    "priority": "P1",
+    "evidence": "A",
+    "title": "Destrucción de fence durante actualización",
+    "source": "anchorlib-environment/src/main/java/com/taremon/anchorlib/environmentmodule/client/StreamedWaveMesh.java:58",
+    "signal": "StreamedWaveMesh.java:58 (lectura directa en GitHub)",
+    "proposal": "Auditar ciclo de vida de fences y asegurar señalización/reutilización correctas."
+  },
+  {
+    "id": "TAR-AUD-029",
+    "priority": "P1",
+    "evidence": "A",
+    "title": "Cierre sincronizado con cola gráfica",
+    "source": "anchorlib-environment/src/main/java/com/taremon/anchorlib/environmentmodule/client/StreamedWaveMesh.java:189",
+    "signal": "StreamedWaveMesh.java:189 (lectura directa en GitHub)",
+    "proposal": "Verificar idempotencia bajo cierre concurrente y descarga de mundos."
+  },
+  {
+    "id": "TAR-AUD-030",
+    "priority": "P1",
+    "evidence": "A",
+    "title": "Liberación diferida en RenderResources",
+    "source": "anchorlib-environment/src/main/java/com/taremon/anchorlib/environmentmodule/client/StreamedWaveMesh.java:202",
+    "signal": "StreamedWaveMesh.java:202 (lectura directa en GitHub)",
+    "proposal": "Probar caso de cierre del cliente sin siguiente fotograma y recursos retenidos."
+  },
+  {
+    "id": "TAR-AUD-031",
+    "priority": "P1",
+    "evidence": "B",
+    "title": "Captura amplia de excepciones",
+    "source": "anchorlib-environment/src/main/java/com/taremon/anchorlib/environmentmodule/client/WaveGeometryCache.java:154",
+    "signal": "} catch (Throwable error) {",
+    "proposal": "Reducir el conjunto de excepciones capturadas; definir contratos de error y añadir tests negativos."
+  },
+  {
+    "id": "TAR-AUD-032",
+    "priority": "P1",
+    "evidence": "A",
+    "title": "Cierre encadenado de varias superficies",
+    "source": "anchorlib-environment/src/main/java/com/taremon/anchorlib/environmentmodule/client/WaveRenderer.java:95",
+    "signal": "WaveRenderer.java:95 (lectura directa en GitHub)",
+    "proposal": "Verificar orden de cierre, carreras y que una excepción no impida otras liberaciones."
+  },
+  {
+    "id": "TAR-AUD-033",
+    "priority": "P1",
+    "evidence": "B",
+    "title": "Lectura o parseo de recurso en código de ejecución",
+    "source": "anchorlib-environment/src/main/java/com/taremon/anchorlib/environmentmodule/field/SourceIntensities.java:26",
+    "signal": "var data = JsonParser.parseReader(reader).getAsJsonObject();",
+    "proposal": "Validar manifiesto de recursos al iniciar, cachear resultados y separar error de ausencia legítima."
+  },
+  {
+    "id": "TAR-AUD-034",
+    "priority": "P1",
+    "evidence": "B",
+    "title": "Excepción aparentemente ignorada",
+    "source": "anchorlib-environment/src/main/java/com/taremon/anchorlib/environmentmodule/sky/LocalSunBlockEntity.java:150",
+    "signal": "} catch (IllegalArgumentException ignored) {",
+    "proposal": "Verificar qué excepción se silencia; introducir diagnóstico y recuperación explícita o propagarla al llamador."
+  },
+  {
+    "id": "TAR-AUD-035",
+    "priority": "P1",
+    "evidence": "B",
+    "title": "Excepción aparentemente ignorada",
+    "source": "anchorlib-environment/src/main/java/com/taremon/anchorlib/environmentmodule/sky/LocalSunData.java:182",
+    "signal": "} catch (IllegalArgumentException ignored) {",
+    "proposal": "Verificar qué excepción se silencia; introducir diagnóstico y recuperación explícita o propagarla al llamador."
+  },
+  {
+    "id": "TAR-AUD-036",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Estado estático mutable que requiere aislamiento",
+    "source": "anchorlib-environment/src/main/java/com/taremon/anchorlib/environmentmodule/client/LocalSkyController.java:20",
+    "signal": "private static List<LocalSkyProfile> cachedProfiles;",
+    "proposal": "Comprobar ámbito mundo/dimensión y entre pruebas; sustituir por estado por contexto o reset verificable."
+  },
+  {
+    "id": "TAR-AUD-037",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Estado estático mutable que requiere aislamiento",
+    "source": "anchorlib-environment/src/main/java/com/taremon/anchorlib/environmentmodule/client/LocalSkyController.java:22",
+    "signal": "private static long cachedTime;",
+    "proposal": "Comprobar ámbito mundo/dimensión y entre pruebas; sustituir por estado por contexto o reset verificable."
+  },
+  {
+    "id": "TAR-AUD-038",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Estado estático mutable que requiere aislamiento",
+    "source": "anchorlib-environment/src/main/java/com/taremon/anchorlib/environmentmodule/client/LocalSkyController.java:23",
+    "signal": "private static float cachedPartial;",
+    "proposal": "Comprobar ámbito mundo/dimensión y entre pruebas; sustituir por estado por contexto o reset verificable."
+  },
+  {
+    "id": "TAR-AUD-039",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Estado estático mutable que requiere aislamiento",
+    "source": "anchorlib-environment/src/main/java/com/taremon/anchorlib/environmentmodule/client/SimulationVisuals.java:22",
+    "signal": "private static float darkness, previousDarkness, far = 1024, previousFar = 1024;",
+    "proposal": "Comprobar ámbito mundo/dimensión y entre pruebas; sustituir por estado por contexto o reset verificable."
+  },
+  {
+    "id": "TAR-AUD-040",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Estado estático mutable que requiere aislamiento",
+    "source": "anchorlib-environment/src/main/java/com/taremon/anchorlib/environmentmodule/client/SimulationVisuals.java:23",
+    "signal": "private static long uiStart;",
+    "proposal": "Comprobar ámbito mundo/dimensión y entre pruebas; sustituir por estado por contexto o reset verificable."
+  },
+  {
+    "id": "TAR-AUD-041",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Estado estático mutable que requiere aislamiento",
+    "source": "anchorlib-environment/src/main/java/com/taremon/anchorlib/environmentmodule/client/SimulationVisuals.java:34",
+    "signal": "private static int tipIndex = -1, tipWidth = -1;",
+    "proposal": "Comprobar ámbito mundo/dimensión y entre pruebas; sustituir por estado por contexto o reset verificable."
+  },
+  {
+    "id": "TAR-AUD-042",
+    "priority": "P2",
+    "evidence": "A",
+    "title": "Sincronización de update con operaciones GL",
+    "source": "anchorlib-environment/src/main/java/com/taremon/anchorlib/environmentmodule/client/StreamedWaveMesh.java:33",
+    "signal": "StreamedWaveMesh.java:33 (lectura directa en GitHub)",
+    "proposal": "Medir contención de monitor y evitar mezclar estado CPU y comandos de contexto gráfico."
+  },
+  {
+    "id": "TAR-AUD-043",
+    "priority": "P2",
+    "evidence": "A",
+    "title": "Destrucción y recreación de buffer ante fallo",
+    "source": "anchorlib-environment/src/main/java/com/taremon/anchorlib/environmentmodule/client/StreamedWaveMesh.java:78",
+    "signal": "StreamedWaveMesh.java:78 (lectura directa en GitHub)",
+    "proposal": "Telemetría y límites de retry; asegurar que no provoque microparones."
+  },
+  {
+    "id": "TAR-AUD-044",
+    "priority": "P2",
+    "evidence": "A",
+    "title": "Mapeo de rango de buffer GPU",
+    "source": "anchorlib-environment/src/main/java/com/taremon/anchorlib/environmentmodule/client/StreamedWaveMesh.java:89",
+    "signal": "StreamedWaveMesh.java:89 (lectura directa en GitHub)",
+    "proposal": "Perfilar mapa/no mapa y alternativas de subida para GTX 1050."
+  },
+  {
+    "id": "TAR-AUD-045",
+    "priority": "P2",
+    "evidence": "A",
+    "title": "Fences recicladas durante cada dibujo",
+    "source": "anchorlib-environment/src/main/java/com/taremon/anchorlib/environmentmodule/client/StreamedWaveMesh.java:170",
+    "signal": "StreamedWaveMesh.java:170 (lectura directa en GitHub)",
+    "proposal": "Medir si fuerza sincronizaciones con driver y garantizar que no quedan pendientes."
+  },
+  {
+    "id": "TAR-AUD-046",
+    "priority": "P2",
+    "evidence": "A",
+    "title": "Mapa estático de superficies",
+    "source": "anchorlib-environment/src/main/java/com/taremon/anchorlib/environmentmodule/client/WaveRenderer.java:105",
+    "signal": "WaveRenderer.java:105 (lectura directa en GitHub)",
+    "proposal": "Comprobar por mundo/dimensión y su limpieza en recarga y menú principal."
+  },
+  {
+    "id": "TAR-AUD-047",
+    "priority": "P2",
+    "evidence": "A",
+    "title": "Registro de volúmenes asociado al render",
+    "source": "anchorlib-environment/src/main/java/com/taremon/anchorlib/environmentmodule/client/WaveRenderer.java:148",
+    "signal": "WaveRenderer.java:148 (lectura directa en GitHub)",
+    "proposal": "Medir crecimiento y validar transición de niveles sin referencias obsoletas."
+  },
+  {
+    "id": "TAR-AUD-048",
+    "priority": "P2",
+    "evidence": "A",
+    "title": "Alternancia add/remove para detectar cambios",
+    "source": "anchorlib-environment/src/main/java/com/taremon/anchorlib/environmentmodule/client/WaveRenderer.java:728",
+    "signal": "WaveRenderer.java:728 (lectura directa en GitHub)",
+    "proposal": "Demostrar que eventos duplicados se compensan correctamente y no pierden actualizaciones."
+  },
+  {
+    "id": "TAR-AUD-049",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Copia defensiva de colección potencialmente repetida",
+    "source": "anchorlib-environment/src/main/java/com/taremon/anchorlib/environmentmodule/field/SourceIntensities.java:48",
+    "signal": "values = Map.copyOf(next);",
+    "proposal": "Medir asignación y frecuencia; reutilizar snapshot versionado sin exponer mutabilidad."
+  },
+  {
+    "id": "TAR-AUD-050",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Colección global con ciclo de vida por verificar",
+    "source": "anchorlib-environment/src/main/java/com/taremon/anchorlib/environmentmodule/field/SubstrateLookup.java:11",
+    "signal": "private static final java.util.List<TagKey<Block>> TAGS =",
+    "proposal": "Definir propiedad y eviction/clear al descargar dimensión, recargar assets y cerrar cliente."
+  },
+  {
+    "id": "TAR-AUD-051",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Colección global con ciclo de vida por verificar",
+    "source": "anchorlib-environment/src/main/java/com/taremon/anchorlib/environmentmodule/ocean/RectangularPressure.java:11",
+    "signal": "private static final java.util.Map<Integer, Basis> BASES =",
+    "proposal": "Definir propiedad y eviction/clear al descargar dimensión, recargar assets y cerrar cliente."
+  },
+  {
+    "id": "TAR-AUD-052",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Colección global con ciclo de vida por verificar",
+    "source": "anchorlib-environment/src/main/java/com/taremon/anchorlib/environmentmodule/sky/AnchorSkyBoundary.java:9",
+    "signal": "private static final List<double[]> EDGES;",
+    "proposal": "Definir propiedad y eviction/clear al descargar dimensión, recargar assets y cerrar cliente."
+  },
+  {
+    "id": "TAR-AUD-053",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Colección global con ciclo de vida por verificar",
+    "source": "anchorlib-environment/src/main/java/com/taremon/anchorlib/environmentmodule/sky/LocalSunConfig.java:16",
+    "signal": "private static final java.util.Map<SolarClimate.Season, java.util.List<ModConfigSpec.DoubleValue>>",
+    "proposal": "Definir propiedad y eviction/clear al descargar dimensión, recargar assets y cerrar cliente."
+  },
+  {
+    "id": "TAR-AUD-054",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Colección global con ciclo de vida por verificar",
+    "source": "anchorlib-environment/src/main/java/com/taremon/anchorlib/environmentmodule/sky/LocalSunCube.java:8",
+    "signal": "public static final List<float[]> FACES =",
+    "proposal": "Definir propiedad y eviction/clear al descargar dimensión, recargar assets y cerrar cliente."
+  },
+  {
+    "id": "TAR-AUD-055",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Copia defensiva de colección potencialmente repetida",
+    "source": "anchorlib-environment/src/main/java/com/taremon/anchorlib/environmentmodule/sky/LocalSunNetwork.java:38",
+    "signal": "climates = List.copyOf(climates);",
+    "proposal": "Medir asignación y frecuencia; reutilizar snapshot versionado sin exponer mutabilidad."
+  },
+  {
+    "id": "TAR-AUD-056",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Copia defensiva de colección potencialmente repetida",
+    "source": "anchorlib-environment/src/main/java/com/taremon/anchorlib/environmentmodule/sky/LocalSunNetwork.java:39",
+    "signal": "environment = List.copyOf(environment);",
+    "proposal": "Medir asignación y frecuencia; reutilizar snapshot versionado sin exponer mutabilidad."
+  },
+  {
+    "id": "TAR-AUD-057",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Colección global con ciclo de vida por verificar",
+    "source": "anchorlib-environment/src/main/java/com/taremon/anchorlib/environmentmodule/sky/PlanetoidModel.java:10",
+    "signal": "private static final List<Voxel> LARGE =",
+    "proposal": "Definir propiedad y eviction/clear al descargar dimensión, recargar assets y cerrar cliente. 4.3. AnchorLib Biology | Sistemas biológicos 23 observaciones. Todas son candidatas a verificación, no cambios aprobados."
+  },
+  {
+    "id": "TAR-AUD-058",
+    "priority": "P1",
+    "evidence": "B",
+    "title": "Excepción aparentemente ignorada",
+    "source": "anchorlib-biology/src/main/java/com/taremon/anchorlib/biology/ai/AdaptiveExperience.java:265",
+    "signal": "} catch (IllegalArgumentException ignored) {",
+    "proposal": "Verificar qué excepción se silencia; introducir diagnóstico y recuperación explícita o propagarla al llamador."
+  },
+  {
+    "id": "TAR-AUD-059",
+    "priority": "P1",
+    "evidence": "B",
+    "title": "Excepción aparentemente ignorada",
+    "source": "anchorlib-biology/src/main/java/com/taremon/anchorlib/biology/ai/IntentRegistry.java:50",
+    "signal": "} catch (IllegalArgumentException ignored) {",
+    "proposal": "Verificar qué excepción se silencia; introducir diagnóstico y recuperación explícita o propagarla al llamador."
+  },
+  {
+    "id": "TAR-AUD-060",
+    "priority": "P1",
+    "evidence": "B",
+    "title": "Excepción aparentemente ignorada",
+    "source": "anchorlib-biology/src/main/java/com/taremon/anchorlib/biology/ai/LifeGoalRisk.java:199",
+    "signal": "} catch (RuntimeException ignored) {",
+    "proposal": "Verificar qué excepción se silencia; introducir diagnóstico y recuperación explícita o propagarla al llamador."
+  },
+  {
+    "id": "TAR-AUD-061",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Recorrido Stream potencialmente repetitivo",
+    "source": "anchorlib-biology/src/main/java/com/taremon/anchorlib/biology/ai/IntentRegistry.java:180",
+    "signal": "decision.evaluations().stream()",
+    "proposal": "Perfilar frecuencia y asignaciones; sustituir por índice o iterador si el camino es crítico."
+  },
+  {
+    "id": "TAR-AUD-062",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Colección global con ciclo de vida por verificar",
+    "source": "anchorlib-biology/src/main/java/com/taremon/anchorlib/biology/ai/LifeGoalRisk.java:8",
+    "signal": "private static final java.util.Set<String> FOOD_ACTIONS =",
+    "proposal": "Definir propiedad y eviction/clear al descargar dimensión, recargar assets y cerrar cliente."
+  },
+  {
+    "id": "TAR-AUD-063",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Recorrido Stream potencialmente repetitivo",
+    "source": "anchorlib-biology/src/main/java/com/taremon/anchorlib/biology/ai/LifeGoalRisk.java:128",
+    "signal": "return candidates.stream()",
+    "proposal": "Perfilar frecuencia y asignaciones; sustituir por índice o iterador si el camino es crítico."
+  },
+  {
+    "id": "TAR-AUD-064",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Asignación de contenedor temporal",
+    "source": "anchorlib-biology/src/main/java/com/taremon/anchorlib/biology/ai/LocalAttention.java:22",
+    "signal": "var candidates = new ArrayList<T>(ranked.size());",
+    "proposal": "Comprobar frecuencia y presión de GC; preasignar, reutilizar por tick o evitar crear si vacío."
+  },
+  {
+    "id": "TAR-AUD-065",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Copia defensiva de colección potencialmente repetida",
+    "source": "anchorlib-biology/src/main/java/com/taremon/anchorlib/biology/ai/LocalAttention.java:35",
+    "signal": "return List.copyOf(result);",
+    "proposal": "Medir asignación y frecuencia; reutilizar snapshot versionado sin exponer mutabilidad."
+  },
+  {
+    "id": "TAR-AUD-066",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Recorrido Stream potencialmente repetitivo",
+    "source": "anchorlib-biology/src/main/java/com/taremon/anchorlib/biology/ai/NormalizedUtility.java:608",
+    "signal": "cs.stream()",
+    "proposal": "Perfilar frecuencia y asignaciones; sustituir por índice o iterador si el camino es crítico."
+  },
+  {
+    "id": "TAR-AUD-067",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Recorrido Stream potencialmente repetitivo",
+    "source": "anchorlib-biology/src/main/java/com/taremon/anchorlib/biology/ai/NormalizedUtility.java:699",
+    "signal": "evaluated.stream()",
+    "proposal": "Perfilar frecuencia y asignaciones; sustituir por índice o iterador si el camino es crítico."
+  },
+  {
+    "id": "TAR-AUD-068",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Copia defensiva de colección potencialmente repetida",
+    "source": "anchorlib-biology/src/main/java/com/taremon/anchorlib/biology/ai/NormalizedUtility.java:730",
+    "signal": "return new Decision(chosen, List.copyOf(evaluated));",
+    "proposal": "Medir asignación y frecuencia; reutilizar snapshot versionado sin exponer mutabilidad."
+  },
+  {
+    "id": "TAR-AUD-069",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Copia defensiva de colección potencialmente repetida",
+    "source": "anchorlib-biology/src/main/java/com/taremon/anchorlib/biology/extension/BiologyExtensions.java:101",
+    "signal": "steps = List.copyOf(steps);",
+    "proposal": "Medir asignación y frecuencia; reutilizar snapshot versionado sin exponer mutabilidad."
+  },
+  {
+    "id": "TAR-AUD-070",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Sincronización explícita potencialmente bloqueante",
+    "source": "anchorlib-biology/src/main/java/com/taremon/anchorlib/biology/extension/BiologyExtensions.java:190",
+    "signal": "public static synchronized void register(Extension extension) {",
+    "proposal": "Perfilar contención y revisar alcance del bloqueo; considerar snapshots inmutables o colas de un solo propietario."
+  },
+  {
+    "id": "TAR-AUD-071",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Recorrido Stream potencialmente repetitivo",
+    "source": "anchorlib-biology/src/main/java/com/taremon/anchorlib/biology/extension/BiologyExtensions.java:191",
+    "signal": "if (EXTENSIONS.stream().anyMatch(e -> e.id().equals(extension.id())))",
+    "proposal": "Perfilar frecuencia y asignaciones; sustituir por índice o iterador si el camino es crítico."
+  },
+  {
+    "id": "TAR-AUD-072",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Asignación de contenedor temporal",
+    "source": "anchorlib-biology/src/main/java/com/taremon/anchorlib/biology/genetics/GenomeSchema.java:8",
+    "signal": "var ids = new HashSet<String>();",
+    "proposal": "Comprobar frecuencia y presión de GC; preasignar, reutilizar por tick o evitar crear si vacío."
+  },
+  {
+    "id": "TAR-AUD-073",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Asignación de contenedor temporal",
+    "source": "anchorlib-biology/src/main/java/com/taremon/anchorlib/biology/inspection/BiologicalInspectorProvider.java:148",
+    "signal": "new ArrayList<>(b.decisionState().failures.entries().entrySet()), page, 16);",
+    "proposal": "Comprobar frecuencia y presión de GC; preasignar, reutilizar por tick o evitar crear si vacío."
+  },
+  {
+    "id": "TAR-AUD-074",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Asignación de contenedor temporal",
+    "source": "anchorlib-biology/src/main/java/com/taremon/anchorlib/biology/inspection/BiologicalInspectorProvider.java:187",
+    "signal": "var data = new LinkedHashMap<>(doc.data().values());",
+    "proposal": "Comprobar frecuencia y presión de GC; preasignar, reutilizar por tick o evitar crear si vacío."
+  },
+  {
+    "id": "TAR-AUD-075",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Recorrido Stream potencialmente repetitivo",
+    "source": "anchorlib-biology/src/main/java/com/taremon/anchorlib/biology/inspection/MindProvider.java:46",
+    "signal": "d.evaluations().stream()",
+    "proposal": "Perfilar frecuencia y asignaciones; sustituir por índice o iterador si el camino es crítico."
+  },
+  {
+    "id": "TAR-AUD-076",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Asignación de contenedor temporal",
+    "source": "anchorlib-biology/src/main/java/com/taremon/anchorlib/biology/inspection/PopulationGeneticsInspectorProvider.java:45",
+    "signal": "var fields = new LinkedHashMap<>(InspectorProtocol.fields(json).values());",
+    "proposal": "Comprobar frecuencia y presión de GC; preasignar, reutilizar por tick o evitar crear si vacío."
+  },
+  {
+    "id": "TAR-AUD-077",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Asignación de contenedor temporal",
+    "source": "anchorlib-biology/src/main/java/com/taremon/anchorlib/biology/locomotion/LocomotionPlanner.java:24",
+    "signal": "var trace = new ArrayList<Evaluation>();",
+    "proposal": "Comprobar frecuencia y presión de GC; preasignar, reutilizar por tick o evitar crear si vacío."
+  },
+  {
+    "id": "TAR-AUD-078",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Recorrido Stream potencialmente repetitivo",
+    "source": "anchorlib-biology/src/main/java/com/taremon/anchorlib/biology/suitability/SuitabilityEngine.java:69",
+    "signal": "var limiting = values.entrySet().stream().min(Map.Entry.comparingByValue());",
+    "proposal": "Perfilar frecuencia y asignaciones; sustituir por índice o iterador si el camino es crítico."
+  },
+  {
+    "id": "TAR-AUD-079",
+    "priority": "P3",
+    "evidence": "B",
+    "title": "Límite numérico que puede codificar política oculta",
+    "source": "anchorlib-biology/src/main/java/com/taremon/anchorlib/biology/ai/TargetHabituation.java:41",
+    "signal": "for (int i = Math.max(0, list.size() - 32); i < list.size(); i++) {",
+    "proposal": "Explicitar dominio físico, unidad e invariante; probar fronteras y evitar clamps que oculten errores."
+  },
+  {
+    "id": "TAR-AUD-080",
+    "priority": "P3",
+    "evidence": "B",
+    "title": "Límite numérico que puede codificar política oculta",
+    "source": "anchorlib-biology/src/main/java/com/taremon/anchorlib/biology/organism/WellbeingProgress.java:62",
+    "signal": "+ Math.max(0, ne - energy) * 10",
+    "proposal": "Explicitar dominio físico, unidad e invariante; probar fronteras y evitar clamps que oculten errores. 4.4. AnchorLib Psychology | Cognición y aprendizaje 15 observaciones. Todas son candidatas a verificación, no cambios aprobados."
+  },
+  {
+    "id": "TAR-AUD-081",
+    "priority": "P1",
+    "evidence": "B",
+    "title": "Excepción aparentemente ignorada",
+    "source": "anchorlib-psychology/src/main/java/com/taremon/anchorlib/psychology/LearningPolicy.java:36",
+    "signal": "} catch (java.io.IOException | RuntimeException ignored) {",
+    "proposal": "Verificar qué excepción se silencia; introducir diagnóstico y recuperación explícita o propagarla al llamador."
+  },
+  {
+    "id": "TAR-AUD-082",
+    "priority": "P1",
+    "evidence": "B",
+    "title": "Captura amplia de excepciones",
+    "source": "anchorlib-psychology/src/main/java/com/taremon/anchorlib/psychology/LearningPolicy.java:44",
+    "signal": "} catch (RuntimeException x) {",
+    "proposal": "Reducir el conjunto de excepciones capturadas; definir contratos de error y añadir tests negativos."
+  },
+  {
+    "id": "TAR-AUD-083",
+    "priority": "P1",
+    "evidence": "B",
+    "title": "Excepción aparentemente ignorada",
+    "source": "anchorlib-psychology/src/main/java/com/taremon/anchorlib/psychology/PlaceAffinities.java:141",
+    "signal": "} catch (IllegalArgumentException ignored) {",
+    "proposal": "Verificar qué excepción se silencia; introducir diagnóstico y recuperación explícita o propagarla al llamador."
+  },
+  {
+    "id": "TAR-AUD-084",
+    "priority": "P1",
+    "evidence": "B",
+    "title": "Excepción aparentemente ignorada",
+    "source": "anchorlib-psychology/src/main/java/com/taremon/anchorlib/psychology/PsychologyExtension.java:524",
+    "signal": "} catch (RuntimeException ignored) {",
+    "proposal": "Verificar qué excepción se silencia; introducir diagnóstico y recuperación explícita o propagarla al llamador."
+  },
+  {
+    "id": "TAR-AUD-085",
+    "priority": "P1",
+    "evidence": "B",
+    "title": "Excepción aparentemente ignorada",
+    "source": "anchorlib-psychology/src/main/java/com/taremon/anchorlib/psychology/PsychologyExtension.java:721",
+    "signal": "} catch (IllegalArgumentException ignored) {",
+    "proposal": "Verificar qué excepción se silencia; introducir diagnóstico y recuperación explícita o propagarla al llamador."
+  },
+  {
+    "id": "TAR-AUD-086",
+    "priority": "P1",
+    "evidence": "B",
+    "title": "Excepción aparentemente ignorada",
+    "source": "anchorlib-psychology/src/main/java/com/taremon/anchorlib/psychology/PsychologyExtension.java:780",
+    "signal": "} catch (IllegalArgumentException ignored) {",
+    "proposal": "Verificar qué excepción se silencia; introducir diagnóstico y recuperación explícita o propagarla al llamador."
+  },
+  {
+    "id": "TAR-AUD-087",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Copia defensiva de colección potencialmente repetida",
+    "source": "anchorlib-psychology/src/main/java/com/taremon/anchorlib/psychology/ConductLearning.java:29",
+    "signal": "steps = List.copyOf(steps);",
+    "proposal": "Medir asignación y frecuencia; reutilizar snapshot versionado sin exponer mutabilidad."
+  },
+  {
+    "id": "TAR-AUD-088",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Colección global con ciclo de vida por verificar",
+    "source": "anchorlib-psychology/src/main/java/com/taremon/anchorlib/psychology/ConductLearning.java:57",
+    "signal": "private static final Set<String> CUES =",
+    "proposal": "Definir propiedad y eviction/clear al descargar dimensión, recargar assets y cerrar cliente."
+  },
+  {
+    "id": "TAR-AUD-089",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Copia defensiva de colección potencialmente repetida",
+    "source": "anchorlib-psychology/src/main/java/com/taremon/anchorlib/psychology/ConductLearning.java:251",
+    "signal": "for (var entry : List.copyOf(conducts.entrySet()))",
+    "proposal": "Medir asignación y frecuencia; reutilizar snapshot versionado sin exponer mutabilidad."
+  },
+  {
+    "id": "TAR-AUD-090",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Asignación de contenedor temporal",
+    "source": "anchorlib-psychology/src/main/java/com/taremon/anchorlib/psychology/ExperienceMemory.java:21",
+    "signal": "new java.util.LinkedHashMap<>();",
+    "proposal": "Comprobar frecuencia y presión de GC; preasignar, reutilizar por tick o evitar crear si vacío."
+  },
+  {
+    "id": "TAR-AUD-091",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Recorrido Stream potencialmente repetitivo",
+    "source": "anchorlib-psychology/src/main/java/com/taremon/anchorlib/psychology/ExperienceMemory.java:50",
+    "signal": "memories.values().stream()",
+    "proposal": "Perfilar frecuencia y asignaciones; sustituir por índice o iterador si el camino es crítico."
+  },
+  {
+    "id": "TAR-AUD-092",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Copia defensiva de colección potencialmente repetida",
+    "source": "anchorlib-psychology/src/main/java/com/taremon/anchorlib/psychology/ExperienceMemory.java:112",
+    "signal": "return java.util.List.copyOf(memories.values());",
+    "proposal": "Medir asignación y frecuencia; reutilizar snapshot versionado sin exponer mutabilidad."
+  },
+  {
+    "id": "TAR-AUD-093",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Estado estático mutable que requiere aislamiento",
+    "source": "anchorlib-psychology/src/main/java/com/taremon/anchorlib/psychology/LearningPolicy.java:10",
+    "signal": "public static double influence = .32, socialConfidence = .65, careConfidence = .85;",
+    "proposal": "Comprobar ámbito mundo/dimensión y entre pruebas; sustituir por estado por contexto o reset verificable."
+  },
+  {
+    "id": "TAR-AUD-094",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Recorrido Stream potencialmente repetitivo",
+    "source": "anchorlib-psychology/src/main/java/com/taremon/anchorlib/psychology/PlaceAffinities.java:44",
+    "signal": "entries.entrySet().stream()",
+    "proposal": "Perfilar frecuencia y asignaciones; sustituir por índice o iterador si el camino es crítico."
+  },
+  {
+    "id": "TAR-AUD-095",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Copia defensiva de colección potencialmente repetida",
+    "source": "anchorlib-psychology/src/main/java/com/taremon/anchorlib/psychology/PlaceAffinities.java:88",
+    "signal": "return List.copyOf(entries.values());",
+    "proposal": "Medir asignación y frecuencia; reutilizar snapshot versionado sin exponer mutabilidad. 4.5. Taremon Shores | Fauna, ecología y renderizado 132 observaciones. Todas son candidatas a verificación, no cambios aprobados."
+  },
+  {
+    "id": "TAR-AUD-096",
+    "priority": "P1",
+    "evidence": "B",
+    "title": "Lectura o parseo de recurso en código de ejecución",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/audio/whale/WhaleLanguage.java:168",
+    "signal": "WhaleLanguage.class.getResourceAsStream(\"/assets/taremon_shores/whale_language/\" + name)) {",
+    "proposal": "Validar manifiesto de recursos al iniciar, cachear resultados y separar error de ausencia legítima."
+  },
+  {
+    "id": "TAR-AUD-097",
+    "priority": "P1",
+    "evidence": "B",
+    "title": "Lectura o parseo de recurso en código de ejecución",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/audio/whale/WhaleLanguage.java:170",
+    "signal": "return JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8))",
+    "proposal": "Validar manifiesto de recursos al iniciar, cachear resultados y separar error de ausencia legítima."
+  },
+  {
+    "id": "TAR-AUD-098",
+    "priority": "P1",
+    "evidence": "B",
+    "title": "Lectura o parseo de recurso en código de ejecución",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/biology/CnidarianColonyShape.java:58",
+    "signal": "CnidarianColonyShape.class.getResourceAsStream(",
+    "proposal": "Validar manifiesto de recursos al iniciar, cachear resultados y separar error de ausencia legítima."
+  },
+  {
+    "id": "TAR-AUD-099",
+    "priority": "P1",
+    "evidence": "B",
+    "title": "Lectura o parseo de recurso en código de ejecución",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/biology/CnidarianColonyShape.java:61",
+    "signal": "for (var e : JsonParser.parseReader(r).getAsJsonArray()) {",
+    "proposal": "Validar manifiesto de recursos al iniciar, cachear resultados y separar error de ausencia legítima."
+  },
+  {
+    "id": "TAR-AUD-100",
+    "priority": "P1",
+    "evidence": "B",
+    "title": "Captura amplia de excepciones",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/biology/CnidarianColonyShape.java:66",
+    "signal": "} catch (Exception e) {",
+    "proposal": "Reducir el conjunto de excepciones capturadas; definir contratos de error y añadir tests negativos."
+  },
+  {
+    "id": "TAR-AUD-101",
+    "priority": "P1",
+    "evidence": "B",
+    "title": "Lectura o parseo de recurso en código de ejecución",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/biology/NativeFaunaAnatomy.java:30",
+    "signal": "NativeFaunaAnatomy.class.getResourceAsStream(",
+    "proposal": "Validar manifiesto de recursos al iniciar, cachear resultados y separar error de ausencia legítima."
+  },
+  {
+    "id": "TAR-AUD-102",
+    "priority": "P1",
+    "evidence": "B",
+    "title": "Lectura o parseo de recurso en código de ejecución",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/biology/NativeFaunaAnatomy.java:33",
+    "signal": "for (var v : com.google.gson.JsonParser.parseReader(in).getAsJsonArray())",
+    "proposal": "Validar manifiesto de recursos al iniciar, cachear resultados y separar error de ausencia legítima."
+  },
+  {
+    "id": "TAR-AUD-103",
+    "priority": "P1",
+    "evidence": "B",
+    "title": "Captura amplia de excepciones",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/biology/NativeFaunaAnatomy.java:36",
+    "signal": "} catch (Exception ex) {",
+    "proposal": "Reducir el conjunto de excepciones capturadas; definir contratos de error y añadir tests negativos."
+  },
+  {
+    "id": "TAR-AUD-104",
+    "priority": "P1",
+    "evidence": "B",
+    "title": "Excepción aparentemente ignorada",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/biology/PlanktonBehavior.java:207",
+    "signal": "} catch (IllegalArgumentException ignored) {",
+    "proposal": "Verificar qué excepción se silencia; introducir diagnóstico y recuperación explícita o propagarla al llamador."
+  },
+  {
+    "id": "TAR-AUD-105",
+    "priority": "P1",
+    "evidence": "B",
+    "title": "Lectura o parseo de recurso en código de ejecución",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/biology/RemainsGeometry.java:100",
+    "signal": "RemainsGeometry.class.getResourceAsStream(",
+    "proposal": "Validar manifiesto de recursos al iniciar, cachear resultados y separar error de ausencia legítima."
+  },
+  {
+    "id": "TAR-AUD-106",
+    "priority": "P1",
+    "evidence": "B",
+    "title": "Lectura o parseo de recurso en código de ejecución",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/biology/RemainsGeometry.java:102",
+    "signal": "return JsonParser.parseReader(r).getAsJsonObject();",
+    "proposal": "Validar manifiesto de recursos al iniciar, cachear resultados y separar error de ausencia legítima."
+  },
+  {
+    "id": "TAR-AUD-107",
+    "priority": "P1",
+    "evidence": "B",
+    "title": "Captura amplia de excepciones",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/biology/RemainsGeometry.java:103",
+    "signal": "} catch (Exception e) {",
+    "proposal": "Reducir el conjunto de excepciones capturadas; definir contratos de error y añadir tests negativos."
+  },
+  {
+    "id": "TAR-AUD-108",
+    "priority": "P1",
+    "evidence": "B",
+    "title": "Lectura o parseo de recurso en código de ejecución",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/biology/ShellCnidarianSurface.java:50",
+    "signal": "ShellCnidarianSurface.class.getResourceAsStream(",
+    "proposal": "Validar manifiesto de recursos al iniciar, cachear resultados y separar error de ausencia legítima."
+  },
+  {
+    "id": "TAR-AUD-109",
+    "priority": "P1",
+    "evidence": "B",
+    "title": "Lectura o parseo de recurso en código de ejecución",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/biology/ShellCnidarianSurface.java:53",
+    "signal": "JsonParser.parseReader(new InputStreamReader(Objects.requireNonNull(in)))",
+    "proposal": "Validar manifiesto de recursos al iniciar, cachear resultados y separar error de ausencia legítima."
+  },
+  {
+    "id": "TAR-AUD-110",
+    "priority": "P1",
+    "evidence": "B",
+    "title": "Lectura o parseo de recurso en código de ejecución",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/biology/ShellCnidarianSurface.java:198",
+    "signal": "ShellCnidarianSurface.class.getResourceAsStream(",
+    "proposal": "Validar manifiesto de recursos al iniciar, cachear resultados y separar error de ausencia legítima."
+  },
+  {
+    "id": "TAR-AUD-111",
+    "priority": "P1",
+    "evidence": "B",
+    "title": "Lectura o parseo de recurso en código de ejecución",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/biology/ShrimpBodyBounds.java:16",
+    "signal": "ShrimpBodyBounds.class.getResourceAsStream(",
+    "proposal": "Validar manifiesto de recursos al iniciar, cachear resultados y separar error de ausencia legítima."
+  },
+  {
+    "id": "TAR-AUD-112",
+    "priority": "P1",
+    "evidence": "B",
+    "title": "Lectura o parseo de recurso en código de ejecución",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/biology/ShrimpBodyBounds.java:19",
+    "signal": "JsonParser.parseReader(r)",
+    "proposal": "Validar manifiesto de recursos al iniciar, cachear resultados y separar error de ausencia legítima."
+  },
+  {
+    "id": "TAR-AUD-113",
+    "priority": "P1",
+    "evidence": "B",
+    "title": "Captura amplia de excepciones",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/biology/ShrimpBodyBounds.java:30",
+    "signal": "} catch (Exception e) {",
+    "proposal": "Reducir el conjunto de excepciones capturadas; definir contratos de error y añadir tests negativos."
+  },
+  {
+    "id": "TAR-AUD-114",
+    "priority": "P1",
+    "evidence": "A",
+    "title": "Posibilidad de update por cada fotograma animado",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/client/BiologyRenderer.java:452",
+    "signal": "BiologyRenderer.java:452 (lectura directa en GitHub)",
+    "proposal": "Separar estado temporal del movimiento de geometría residente estática."
+  },
+  {
+    "id": "TAR-AUD-115",
+    "priority": "P1",
+    "evidence": "B",
+    "title": "Lectura o parseo de recurso en código de ejecución",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/client/BivalveAssemblyMotion.java:33",
+    "signal": "BivalveAssemblyMotion.class.getResourceAsStream(\"/assets/taremon_shores/\" + path)),",
+    "proposal": "Validar manifiesto de recursos al iniciar, cachear resultados y separar error de ausencia legítima."
+  },
+  {
+    "id": "TAR-AUD-116",
+    "priority": "P1",
+    "evidence": "B",
+    "title": "Lectura o parseo de recurso en código de ejecución",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/client/BivalveAssemblyMotion.java:43",
+    "signal": "var data = JsonParser.parseReader(reader).getAsJsonObject();",
+    "proposal": "Validar manifiesto de recursos al iniciar, cachear resultados y separar error de ausencia legítima."
+  },
+  {
+    "id": "TAR-AUD-117",
+    "priority": "P1",
+    "evidence": "B",
+    "title": "Lectura o parseo de recurso en código de ejecución",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/client/BivalveAssemblyMotion.java:117",
+    "signal": "var data = JsonParser.parseReader(reader).getAsJsonObject().getAsJsonObject(\"animations\");",
+    "proposal": "Validar manifiesto de recursos al iniciar, cachear resultados y separar error de ausencia legítima."
+  },
+  {
+    "id": "TAR-AUD-118",
+    "priority": "P1",
+    "evidence": "A",
+    "title": "GeckoLib por cada unidad de arrecife",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/client/ReefRenderer.java:65",
+    "signal": "ReefRenderer.java:65 (lectura directa en GitHub)",
+    "proposal": "Precombinar geometría de unidades estáticas y mantener transformaciones individuales."
+  },
+  {
+    "id": "TAR-AUD-119",
+    "priority": "P1",
+    "evidence": "A",
+    "title": "super.render dentro del bucle de ramas",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/client/ReefRenderer.java:83",
+    "signal": "ReefRenderer.java:83 (lectura directa en GitHub)",
+    "proposal": "Reducir llamadas completas a GeckoLib por entidad sin alterar las poses."
+  },
+  {
+    "id": "TAR-AUD-120",
+    "priority": "P1",
+    "evidence": "B",
+    "title": "Excepción aparentemente ignorada",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/ecology/EcosystemData.java:568",
+    "signal": "} catch (IllegalArgumentException ignored) {",
+    "proposal": "Verificar qué excepción se silencia; introducir diagnóstico y recuperación explícita o propagarla al llamador."
+  },
+  {
+    "id": "TAR-AUD-121",
+    "priority": "P1",
+    "evidence": "B",
+    "title": "Lectura o parseo de recurso en código de ejecución",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/ecology/ShellBodyBounds.java:27",
+    "signal": "ShellBodyBounds.class.getResourceAsStream(",
+    "proposal": "Validar manifiesto de recursos al iniciar, cachear resultados y separar error de ausencia legítima."
+  },
+  {
+    "id": "TAR-AUD-122",
+    "priority": "P1",
+    "evidence": "B",
+    "title": "Lectura o parseo de recurso en código de ejecución",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/ecology/ShellBodyBounds.java:33",
+    "signal": "for (var raw : JsonParser.parseReader(reader).getAsJsonObject().getAsJsonArray(\"voxels\")) {",
+    "proposal": "Validar manifiesto de recursos al iniciar, cachear resultados y separar error de ausencia legítima."
+  },
+  {
+    "id": "TAR-AUD-123",
+    "priority": "P1",
+    "evidence": "A",
+    "title": "Ausencia de especie de concha equivale a geometría vacía",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/ecology/ShellGeometry.java:16",
+    "signal": "ShellGeometry.java:16 (lectura directa en GitHub)",
+    "proposal": "Distinguir especie inexistente, recurso omitido y geometría realmente vacía; tests de datos corruptos."
+  },
+  {
+    "id": "TAR-AUD-124",
+    "priority": "P1",
+    "evidence": "A",
+    "title": "Nombre de recurso construido dinámicamente",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/ecology/ShellGeometry.java:21",
+    "signal": "ShellGeometry.java:21 (lectura directa en GitHub)",
+    "proposal": "Validar en arranque todas las rutas consumibles por especies y morfos."
+  },
+  {
+    "id": "TAR-AUD-125",
+    "priority": "P1",
+    "evidence": "A",
+    "title": "Fallo de recurso devuelve lista vacía",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/ecology/ShellGeometry.java:23",
+    "signal": "ShellGeometry.java:23 (lectura directa en GitHub)",
+    "proposal": "Dejar explícito si una entidad puede usar una geometría vacía sin consecuencias de gameplay."
+  },
+  {
+    "id": "TAR-AUD-126",
+    "priority": "P1",
+    "evidence": "A",
+    "title": "Suposición de campo JSON voxels presente",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/ecology/ShellGeometry.java:32",
+    "signal": "ShellGeometry.java:32 (lectura directa en GitHub)",
+    "proposal": "Añadir validación de esquema con ruta/campo e informe de recursos previo a carga."
+  },
+  {
+    "id": "TAR-AUD-127",
+    "priority": "P1",
+    "evidence": "A",
+    "title": "Excepciones de parseo absorbidas con valor vacío",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/ecology/ShellGeometry.java:60",
+    "signal": "ShellGeometry.java:60 (lectura directa en GitHub)",
+    "proposal": "Separar error irrecuperable del recurso opcional y probar regresión de enterramiento."
+  },
+  {
+    "id": "TAR-AUD-128",
+    "priority": "P1",
+    "evidence": "B",
+    "title": "Lectura o parseo de recurso en código de ejecución",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/ecology/ShellGrowthMetadata.java:18",
+    "signal": "ShellGrowthMetadata.class.getResourceAsStream(",
+    "proposal": "Validar manifiesto de recursos al iniciar, cachear resultados y separar error de ausencia legítima."
+  },
+  {
+    "id": "TAR-AUD-129",
+    "priority": "P1",
+    "evidence": "B",
+    "title": "Lectura o parseo de recurso en código de ejecución",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/ecology/ShellGrowthMetadata.java:21",
+    "signal": "JsonParser.parseReader(",
+    "proposal": "Validar manifiesto de recursos al iniciar, cachear resultados y separar error de ausencia legítima."
+  },
+  {
+    "id": "TAR-AUD-130",
+    "priority": "P1",
+    "evidence": "B",
+    "title": "Captura amplia de excepciones",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/ecology/ShellGrowthMetadata.java:39",
+    "signal": "} catch (Exception ex) {",
+    "proposal": "Reducir el conjunto de excepciones capturadas; definir contratos de error y añadir tests negativos."
+  },
+  {
+    "id": "TAR-AUD-131",
+    "priority": "P1",
+    "evidence": "B",
+    "title": "Lectura o parseo de recurso en código de ejecución",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/ecology/ShellSupports.java:31",
+    "signal": "ShellSupports.class.getResourceAsStream(",
+    "proposal": "Validar manifiesto de recursos al iniciar, cachear resultados y separar error de ausencia legítima."
+  },
+  {
+    "id": "TAR-AUD-132",
+    "priority": "P1",
+    "evidence": "B",
+    "title": "Lectura o parseo de recurso en código de ejecución",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/ecology/ShellSupports.java:34",
+    "signal": "JsonParser.parseReader(new InputStreamReader(Objects.requireNonNull(in)))",
+    "proposal": "Validar manifiesto de recursos al iniciar, cachear resultados y separar error de ausencia legítima."
+  },
+  {
+    "id": "TAR-AUD-133",
+    "priority": "P1",
+    "evidence": "B",
+    "title": "Lectura o parseo de recurso en código de ejecución",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/entity/ShellEntity.java:76",
+    "signal": "ShellEntity.class.getResourceAsStream(",
+    "proposal": "Validar manifiesto de recursos al iniciar, cachear resultados y separar error de ausencia legítima."
+  },
+  {
+    "id": "TAR-AUD-134",
+    "priority": "P1",
+    "evidence": "B",
+    "title": "Captura amplia de excepciones",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/entity/ShellEntity.java:85",
+    "signal": "} catch (Exception e) {",
+    "proposal": "Reducir el conjunto de excepciones capturadas; definir contratos de error y añadir tests negativos."
+  },
+  {
+    "id": "TAR-AUD-135",
+    "priority": "P1",
+    "evidence": "B",
+    "title": "Lectura o parseo de recurso en código de ejecución",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/entity/ShellEntity.java:352",
+    "signal": "ShellEntity.class.getResourceAsStream(",
+    "proposal": "Validar manifiesto de recursos al iniciar, cachear resultados y separar error de ausencia legítima."
+  },
+  {
+    "id": "TAR-AUD-136",
+    "priority": "P1",
+    "evidence": "B",
+    "title": "Lectura o parseo de recurso en código de ejecución",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/guide/GuideCatalog.java:39",
+    "signal": "GuideCatalog.class.getResourceAsStream(\"/assets/taremon_shores/guide/sprites.json\")) {",
+    "proposal": "Validar manifiesto de recursos al iniciar, cachear resultados y separar error de ausencia legítima."
+  },
+  {
+    "id": "TAR-AUD-137",
+    "priority": "P1",
+    "evidence": "B",
+    "title": "Lectura o parseo de recurso en código de ejecución",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/guide/GuideCatalog.java:42",
+    "signal": "JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8))",
+    "proposal": "Validar manifiesto de recursos al iniciar, cachear resultados y separar error de ausencia legítima."
+  },
+  {
+    "id": "TAR-AUD-138",
+    "priority": "P1",
+    "evidence": "B",
+    "title": "Excepción aparentemente ignorada",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/guide/GuideCatalog.java:672",
+    "signal": "} catch (IllegalArgumentException | IndexOutOfBoundsException ignored) {",
+    "proposal": "Verificar qué excepción se silencia; introducir diagnóstico y recuperación explícita o propagarla al llamador."
+  },
+  {
+    "id": "TAR-AUD-139",
+    "priority": "P1",
+    "evidence": "B",
+    "title": "Excepción aparentemente ignorada",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/guide/GuideNetwork.java:63",
+    "signal": "} catch (JsonParseException ignored) {",
+    "proposal": "Verificar qué excepción se silencia; introducir diagnóstico y recuperación explícita o propagarla al llamador."
+  },
+  {
+    "id": "TAR-AUD-140",
+    "priority": "P1",
+    "evidence": "B",
+    "title": "Captura amplia de excepciones",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/inspection/ShoreDebug.java:278",
+    "signal": "} catch (RuntimeException error) {",
+    "proposal": "Reducir el conjunto de excepciones capturadas; definir contratos de error y añadir tests negativos."
+  },
+  {
+    "id": "TAR-AUD-141",
+    "priority": "P1",
+    "evidence": "B",
+    "title": "Excepción aparentemente ignorada",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/network/InspectorNetwork.java:1106",
+    "signal": "} catch (RuntimeException ignored) {",
+    "proposal": "Verificar qué excepción se silencia; introducir diagnóstico y recuperación explícita o propagarla al llamador."
+  },
+  {
+    "id": "TAR-AUD-142",
+    "priority": "P1",
+    "evidence": "B",
+    "title": "Excepción aparentemente ignorada",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/network/InspectorNetwork.java:1124",
+    "signal": "} catch (RuntimeException ignored) {",
+    "proposal": "Verificar qué excepción se silencia; introducir diagnóstico y recuperación explícita o propagarla al llamador."
+  },
+  {
+    "id": "TAR-AUD-143",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Colección global con ciclo de vida por verificar",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/GeologicalReskins.java:9",
+    "signal": "public static final List<Skin> SKINS =",
+    "proposal": "Definir propiedad y eviction/clear al descargar dimensión, recargar assets y cerrar cliente."
+  },
+  {
+    "id": "TAR-AUD-144",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Colección global con ciclo de vida por verificar",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/ShoreContent.java:230",
+    "signal": "public static final Map<",
+    "proposal": "Definir propiedad y eviction/clear al descargar dimensión, recargar assets y cerrar cliente."
+  },
+  {
+    "id": "TAR-AUD-145",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Colección global con ciclo de vida por verificar",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/audio/ShoreSounds.java:32",
+    "signal": "public static final List<String> AMBIENCE =",
+    "proposal": "Definir propiedad y eviction/clear al descargar dimensión, recargar assets y cerrar cliente."
+  },
+  {
+    "id": "TAR-AUD-146",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Colección global con ciclo de vida por verificar",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/audio/ShoreSounds.java:48",
+    "signal": "public static final List<String> MUSIC =",
+    "proposal": "Definir propiedad y eviction/clear al descargar dimensión, recargar assets y cerrar cliente."
+  },
+  {
+    "id": "TAR-AUD-147",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Consulta espacial de entidades potencialmente frecuente",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/audio/whale/WhaleCoordinator.java:327",
+    "signal": "l.getEntitiesOfClass(",
+    "proposal": "Medir llamadas por tick; usar índice espacial, radio preciso o caché invalidable cuando se preserve la semántica."
+  },
+  {
+    "id": "TAR-AUD-148",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Consulta espacial de entidades potencialmente frecuente",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/biology/CnidarianShellGrowth.java:26",
+    "signal": "for (var e : l.getEntitiesOfClass(ModularBody.class, s.getBoundingBox().inflate(2)))",
+    "proposal": "Medir llamadas por tick; usar índice espacial, radio preciso o caché invalidable cuando se preserve la semántica."
+  },
+  {
+    "id": "TAR-AUD-149",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Consulta espacial de entidades potencialmente frecuente",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/biology/CnidarianShellGrowth.java:155",
+    "signal": "for (var other : l.getEntitiesOfClass(ModularBody.class, box.inflate(.5)))",
+    "proposal": "Medir llamadas por tick; usar índice espacial, radio preciso o caché invalidable cuando se preserve la semántica."
+  },
+  {
+    "id": "TAR-AUD-150",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Consulta espacial de entidades potencialmente frecuente",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/biology/CnidarianSpace.java:49",
+    "signal": "for (var other : l.getEntitiesOfClass(ModularBody.class, box.inflate(2))) {",
+    "proposal": "Medir llamadas por tick; usar índice espacial, radio preciso o caché invalidable cuando se preserve la semántica."
+  },
+  {
+    "id": "TAR-AUD-151",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Consulta espacial de entidades potencialmente frecuente",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/biology/ModularFeeding.java:719",
+    "signal": "|| !l.getEntitiesOfClass(ModularBody.class, box, x -> x != e && !x.mobile()).isEmpty())",
+    "proposal": "Medir llamadas por tick; usar índice espacial, radio preciso o caché invalidable cuando se preserve la semántica."
+  },
+  {
+    "id": "TAR-AUD-152",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Consulta espacial de entidades potencialmente frecuente",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/biology/ModularFeeding.java:872",
+    "signal": "for (var shell : l.getEntitiesOfClass(ShellEntity.class, e.getBoundingBox().inflate(2))) {",
+    "proposal": "Medir llamadas por tick; usar índice espacial, radio preciso o caché invalidable cuando se preserve la semántica."
+  },
+  {
+    "id": "TAR-AUD-153",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Consulta espacial de entidades potencialmente frecuente",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/biology/ModularFeeding.java:1101",
+    "signal": "l.getEntitiesOfClass(ModularBody.class, e.getBoundingBox().inflate(8), other -> other != e);",
+    "proposal": "Medir llamadas por tick; usar índice espacial, radio preciso o caché invalidable cuando se preserve la semántica."
+  },
+  {
+    "id": "TAR-AUD-154",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Consulta espacial de entidades potencialmente frecuente",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/biology/SettlementFilterFeeding.java:369",
+    "signal": "return l.getEntitiesOfClass(ModularBody.class, host.getBoundingBox().inflate(1)).stream()",
+    "proposal": "Medir llamadas por tick; usar índice espacial, radio preciso o caché invalidable cuando se preserve la semántica."
+  },
+  {
+    "id": "TAR-AUD-155",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Consulta espacial de entidades potencialmente frecuente",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/biology/SettlementFilterFeeding.java:408",
+    "signal": "for (var shell : l.getEntitiesOfClass(ShellEntity.class, e.getBoundingBox().inflate(2))) {",
+    "proposal": "Medir llamadas por tick; usar índice espacial, radio preciso o caché invalidable cuando se preserve la semántica."
+  },
+  {
+    "id": "TAR-AUD-156",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Consulta espacial de entidades potencialmente frecuente",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/biology/SettlementFilterFeeding.java:510",
+    "signal": "return l.getEntitiesOfClass(ModularBody.class, e.getBoundingBox().inflate(1.5)).stream()",
+    "proposal": "Medir llamadas por tick; usar índice espacial, radio preciso o caché invalidable cuando se preserve la semántica."
+  },
+  {
+    "id": "TAR-AUD-157",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Estado estático mutable que requiere aislamiento",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/client/AttachedColonyRenderIndex.java:9",
+    "signal": "private static ClientLevel level;",
+    "proposal": "Comprobar ámbito mundo/dimensión y entre pruebas; sustituir por estado por contexto o reset verificable."
+  },
+  {
+    "id": "TAR-AUD-158",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Estado estático mutable que requiere aislamiento",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/client/AttachedColonyRenderIndex.java:10",
+    "signal": "private static long tick = Long.MIN_VALUE, revision = Long.MIN_VALUE;",
+    "proposal": "Comprobar ámbito mundo/dimensión y entre pruebas; sustituir por estado por contexto o reset verificable."
+  },
+  {
+    "id": "TAR-AUD-159",
+    "priority": "P2",
+    "evidence": "A",
+    "title": "Barrido preventivo del índice cada 200 ticks",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/client/AttachedColonyRenderIndex.java:35",
+    "signal": "AttachedColonyRenderIndex.java:35 (lectura directa en GitHub)",
+    "proposal": "Instrumentar falsos negativos de eventos; sustituir por verificaciones amortizadas."
+  },
+  {
+    "id": "TAR-AUD-160",
+    "priority": "P2",
+    "evidence": "A",
+    "title": "Escaneo global de entidades tras invalidación",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/client/AttachedColonyRenderIndex.java:41",
+    "signal": "AttachedColonyRenderIndex.java:41 (lectura directa en GitHub)",
+    "proposal": "Actualizar asociación hospedador→colonia incrementalmente con eventos."
+  },
+  {
+    "id": "TAR-AUD-161",
+    "priority": "P2",
+    "evidence": "A",
+    "title": "Copia de todas las listas de hospedadores",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/client/AttachedColonyRenderIndex.java:44",
+    "signal": "AttachedColonyRenderIndex.java:44 (lectura directa en GitHub)",
+    "proposal": "Congelar solo buckets modificados, no todo el índice."
+  },
+  {
+    "id": "TAR-AUD-162",
+    "priority": "P2",
+    "evidence": "A",
+    "title": "Construcción de lista de corredores en cada consulta",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/client/BiologyClient.java:64",
+    "signal": "BiologyClient.java:64 (lectura directa en GitHub)",
+    "proposal": "Exponer vista inmutable versionada y evitar asignaciones si no hay tránsitos."
+  },
+  {
+    "id": "TAR-AUD-163",
+    "priority": "P2",
+    "evidence": "A",
+    "title": "Predicado de sólidos anidado en removeIf",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/client/BiologyClient.java:96",
+    "signal": "BiologyClient.java:96 (lectura directa en GitHub)",
+    "proposal": "Crear estructura espacial de sólidos para evitar comparación cartesiana."
+  },
+  {
+    "id": "TAR-AUD-164",
+    "priority": "P2",
+    "evidence": "A",
+    "title": "Segundo camino de eliminación con predicado similar",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/client/BiologyClient.java:110",
+    "signal": "BiologyClient.java:110 (lectura directa en GitHub)",
+    "proposal": "Unificar el algoritmo con una única política de invalidación y pruebas."
+  },
+  {
+    "id": "TAR-AUD-165",
+    "priority": "P2",
+    "evidence": "A",
+    "title": "Mapa nuevo para casar individuos por ID",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/client/BiologyClient.java:209",
+    "signal": "BiologyClient.java:209 (lectura directa en GitHub)",
+    "proposal": "Conservar índice por ID en View e invalidarlo con snapshots entrantes."
+  },
+  {
+    "id": "TAR-AUD-166",
+    "priority": "P2",
+    "evidence": "A",
+    "title": "VIEWS global concurrente",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/client/BiologyClient.java:254",
+    "signal": "BiologyClient.java:254 (lectura directa en GitHub)",
+    "proposal": "Asegurar limpieza por dimensión y propiedad del hilo consumidor; medir coste del mapa concurrente."
+  },
+  {
+    "id": "TAR-AUD-167",
+    "priority": "P2",
+    "evidence": "A",
+    "title": "anyMatch sobre individuos para decidir candidato",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/client/BiologyClient.java:358",
+    "signal": "BiologyClient.java:358 (lectura directa en GitHub)",
+    "proposal": "Mantener banderas derivadas versionadas por celda al recibir cambios."
+  },
+  {
+    "id": "TAR-AUD-168",
+    "priority": "P2",
+    "evidence": "A",
+    "title": "Construcción de celdas visibles por barrido completo",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/client/BiologyClient.java:386",
+    "signal": "BiologyClient.java:386 (lectura directa en GitHub)",
+    "proposal": "Indexar la intersección entre celdas cargadas y frustum."
+  },
+  {
+    "id": "TAR-AUD-169",
+    "priority": "P2",
+    "evidence": "A",
+    "title": "Comparación lineal de todas las caras",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/client/BiologyRenderer.java:55",
+    "signal": "BiologyRenderer.java:55 (lectura directa en GitHub)",
+    "proposal": "Añadir firma/versionado de geometría y evitar recorrido cuando revisión no cambia."
+  },
+  {
+    "id": "TAR-AUD-170",
+    "priority": "P2",
+    "evidence": "A",
+    "title": "División repetida de caras por tipo",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/client/BiologyRenderer.java:69",
+    "signal": "BiologyRenderer.java:69 (lectura directa en GitHub)",
+    "proposal": "Preclasificar al construir la malla; no redistribuir caras inmóviles por fotograma."
+  },
+  {
+    "id": "TAR-AUD-171",
+    "priority": "P2",
+    "evidence": "A",
+    "title": "Nueva copia inmutable de vegetación",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/client/BiologyRenderer.java:71",
+    "signal": "BiologyRenderer.java:71 (lectura directa en GitHub)",
+    "proposal": "Medir frecuencia del snapshot y compartirlo si la entrada es idéntica."
+  },
+  {
+    "id": "TAR-AUD-172",
+    "priority": "P2",
+    "evidence": "A",
+    "title": "Concatenación completa de caras para páginas",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/client/BiologyRenderer.java:85",
+    "signal": "BiologyRenderer.java:85 (lectura directa en GitHub)",
+    "proposal": "Evitar reconstrucción total usando páginas invalidadas por región."
+  },
+  {
+    "id": "TAR-AUD-173",
+    "priority": "P2",
+    "evidence": "A",
+    "title": "Recreación de listas de páginas",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/client/BiologyRenderer.java:90",
+    "signal": "BiologyRenderer.java:90 (lectura directa en GitHub)",
+    "proposal": "Actualizar únicamente páginas afectadas en lugar de reconstrucción global."
+  },
+  {
+    "id": "TAR-AUD-174",
+    "priority": "P2",
+    "evidence": "A",
+    "title": "Copia de quads de modelo base",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/client/BiologyRenderer.java:170",
+    "signal": "BiologyRenderer.java:170 (lectura directa en GitHub)",
+    "proposal": "Cachear malla base por modelo y versión de resource pack."
+  },
+  {
+    "id": "TAR-AUD-175",
+    "priority": "P2",
+    "evidence": "A",
+    "title": "Prewarm filtra/ordena candidatos repetidamente",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/client/BiologyRenderer.java:207",
+    "signal": "BiologyRenderer.java:207 (lectura directa en GitHub)",
+    "proposal": "Conservar cola priorizada persistente con invalidación incremental."
+  },
+  {
+    "id": "TAR-AUD-176",
+    "priority": "P2",
+    "evidence": "A",
+    "title": "Prewarm reconstruye reservas",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/client/BiologyRenderer.java:218",
+    "signal": "BiologyRenderer.java:218 (lectura directa en GitHub)",
+    "proposal": "Cachear obstáculos/reservas por revision espacial de la celda."
+  },
+  {
+    "id": "TAR-AUD-177",
+    "priority": "P2",
+    "evidence": "A",
+    "title": "Prewarm recorre todas las celdas cargadas",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/client/BiologyRenderer.java:219",
+    "signal": "BiologyRenderer.java:219 (lectura directa en GitHub)",
+    "proposal": "Usar índice de celdas con sólidos o reservar solo alrededor de pendientes."
+  },
+  {
+    "id": "TAR-AUD-178",
+    "priority": "P2",
+    "evidence": "A",
+    "title": "Selección ordenada en actualización frecuente",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/client/BiologyRenderer.java:238",
+    "signal": "BiologyRenderer.java:238 (lectura directa en GitHub)",
+    "proposal": "Mantener conjunto ya ordenado o snapshot por actualización de red."
+  },
+  {
+    "id": "TAR-AUD-179",
+    "priority": "P2",
+    "evidence": "A",
+    "title": "Firma gráfica depende de recorridos de transits",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/client/BiologyRenderer.java:242",
+    "signal": "BiologyRenderer.java:242 (lectura directa en GitHub)",
+    "proposal": "Mantener versión monotónica ante cambios de tránsito, sin hash completo."
+  },
+  {
+    "id": "TAR-AUD-180",
+    "priority": "P2",
+    "evidence": "A",
+    "title": "Generación de reservas recorriendo todas las celdas",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/client/BiologyRenderer.java:261",
+    "signal": "BiologyRenderer.java:261 (lectura directa en GitHub)",
+    "proposal": "Crear caché regional/versionada de cuerpos sólidos."
+  },
+  {
+    "id": "TAR-AUD-181",
+    "priority": "P2",
+    "evidence": "A",
+    "title": "glIsEnabled y glGetBoolean por render",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/client/BiologyRenderer.java:460",
+    "signal": "BiologyRenderer.java:460 (lectura directa en GitHub)",
+    "proposal": "Evaluar coste síncrono y restauración de estado sin consultas al driver."
+  },
+  {
+    "id": "TAR-AUD-182",
+    "priority": "P2",
+    "evidence": "A",
+    "title": "Comprobación de página para cada malla",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/client/BiologyRenderer.java:478",
+    "signal": "BiologyRenderer.java:478 (lectura directa en GitHub)",
+    "proposal": "Indexar mallas por material y región; evitar recorrer las totalmente invisibles."
+  },
+  {
+    "id": "TAR-AUD-183",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Colección global con ciclo de vida por verificar",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/client/CreatureTranslucency.java:9",
+    "signal": "private static final java.util.Map<ResourceLocation, RenderType> TYPES =",
+    "proposal": "Definir propiedad y eviction/clear al descargar dimensión, recargar assets y cerrar cliente."
+  },
+  {
+    "id": "TAR-AUD-184",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Colección global con ciclo de vida por verificar",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/client/CreatureTranslucency.java:15",
+    "signal": "private static final java.util.Set<RenderType> SKINS =",
+    "proposal": "Definir propiedad y eviction/clear al descargar dimensión, recargar assets y cerrar cliente."
+  },
+  {
+    "id": "TAR-AUD-185",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Vaciado explícito de buffers gráficos",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/client/FaunaRenderer.java:71",
+    "signal": "if (buffers instanceof MultiBufferSource.BufferSource source) source.endBatch(opaque);",
+    "proposal": "Medir draw calls y cambios de estado; agrupar solo lotes cuyo orden y transparencia sean equivalentes."
+  },
+  {
+    "id": "TAR-AUD-186",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Estado estático mutable que requiere aislamiento",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/client/InspectorLocate.java:11",
+    "signal": "private static Vec3 point;",
+    "proposal": "Comprobar ámbito mundo/dimensión y entre pruebas; sustituir por estado por contexto o reset verificable."
+  },
+  {
+    "id": "TAR-AUD-187",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Estado estático mutable que requiere aislamiento",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/client/InspectorLocate.java:12",
+    "signal": "private static long expires;",
+    "proposal": "Comprobar ámbito mundo/dimensión y entre pruebas; sustituir por estado por contexto o reset verificable."
+  },
+  {
+    "id": "TAR-AUD-188",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Vaciado explícito de buffers gráficos",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/client/InspectorLocate.java:46",
+    "signal": "buffers.endBatch(RenderType.lines());",
+    "proposal": "Medir draw calls y cambios de estado; agrupar solo lotes cuyo orden y transparencia sean equivalentes."
+  },
+  {
+    "id": "TAR-AUD-189",
+    "priority": "P2",
+    "evidence": "A",
+    "title": "Frustum individual por cada módulo",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/client/ReefRenderer.java:67",
+    "signal": "ReefRenderer.java:67 (lectura directa en GitHub)",
+    "proposal": "Precomputar grupos conservadores y culling jerárquico."
+  },
+  {
+    "id": "TAR-AUD-190",
+    "priority": "P2",
+    "evidence": "A",
+    "title": "endBatch de opacos por módulo",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/client/ReefRenderer.java:137",
+    "signal": "ReefRenderer.java:137 (lectura directa en GitHub)",
+    "proposal": "Medir vaciados; acumular opacos compatibles antes de transparentes."
+  },
+  {
+    "id": "TAR-AUD-191",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Estado estático mutable que requiere aislamiento",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/client/ShoreAudioClient.java:32",
+    "signal": "private static long clock, nextMusic = 240, nextWhale = 3600, musicStarted;",
+    "proposal": "Comprobar ámbito mundo/dimensión y entre pruebas; sustituir por estado por contexto o reset verificable."
+  },
+  {
+    "id": "TAR-AUD-192",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Consulta espacial de entidades potencialmente frecuente",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/client/ShoreAudioClient.java:296",
+    "signal": ".getEntitiesOfClass(",
+    "proposal": "Medir llamadas por tick; usar índice espacial, radio preciso o caché invalidable cuando se preserve la semántica."
+  },
+  {
+    "id": "TAR-AUD-193",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Vaciado explícito de buffers gráficos",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/client/ShoreClient.java:334",
+    "signal": "buffers.endBatch(RenderType.lines());",
+    "proposal": "Medir draw calls y cambios de estado; agrupar solo lotes cuyo orden y transparencia sean equivalentes."
+  },
+  {
+    "id": "TAR-AUD-194",
+    "priority": "P2",
+    "evidence": "A",
+    "title": "Snapshot de PoseStack por dibujo aplazado",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/client/TranslucentCreaturePass.java:79",
+    "signal": "TranslucentCreaturePass.java:79 (lectura directa en GitHub)",
+    "proposal": "Medir presión de asignación y estudiar pool por fotograma sin compartir poses mutables."
+  },
+  {
+    "id": "TAR-AUD-195",
+    "priority": "P2",
+    "evidence": "A",
+    "title": "Finish global antes de dibujos diferidos",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/client/TranslucentCreaturePass.java:104",
+    "signal": "TranslucentCreaturePass.java:104 (lectura directa en GitHub)",
+    "proposal": "Medir lotes y acotar flush estrictamente a materiales dependientes."
+  },
+  {
+    "id": "TAR-AUD-196",
+    "priority": "P2",
+    "evidence": "A",
+    "title": "Pasada opaca adicional para anatomía",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/client/TranslucentCreaturePass.java:112",
+    "signal": "TranslucentCreaturePass.java:112 (lectura directa en GitHub)",
+    "proposal": "Verificar visualmente y medir doble recorrido por animal."
+  },
+  {
+    "id": "TAR-AUD-197",
+    "priority": "P2",
+    "evidence": "A",
+    "title": "Ordenación completa de lista translucida",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/client/TranslucentCreaturePass.java:125",
+    "signal": "TranslucentCreaturePass.java:125 (lectura directa en GitHub)",
+    "proposal": "Mantener comparador estable y evaluar bucket por capas sin romper orden de mezcla."
+  },
+  {
+    "id": "TAR-AUD-198",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Colección global con ciclo de vida por verificar",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/compat/RetiredContent.java:23",
+    "signal": "public static final List<String> DECORATIONS =",
+    "proposal": "Definir propiedad y eviction/clear al descargar dimensión, recargar assets y cerrar cliente."
+  },
+  {
+    "id": "TAR-AUD-199",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Consulta espacial de entidades potencialmente frecuente",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/ecology/PorousFilterFeeding.java:180",
+    "signal": "level.getEntitiesOfClass(",
+    "proposal": "Medir llamadas por tick; usar índice espacial, radio preciso o caché invalidable cuando se preserve la semántica."
+  },
+  {
+    "id": "TAR-AUD-200",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Consulta espacial de entidades potencialmente frecuente",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/ecology/PorousFilterFeeding.java:316",
+    "signal": "level.getEntitiesOfClass(ShellEntity.class, sponge.getBoundingBox().inflate(4))) {",
+    "proposal": "Medir llamadas por tick; usar índice espacial, radio preciso o caché invalidable cuando se preserve la semántica."
+  },
+  {
+    "id": "TAR-AUD-201",
+    "priority": "P2",
+    "evidence": "A",
+    "title": "Caché indefinida por nombre de concha",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/ecology/ShellGeometry.java:17",
+    "signal": "ShellGeometry.java:17 (lectura directa en GitHub)",
+    "proposal": "Acotar claves válidas, reinicialización y límites; no retener valores inválidos indefinidamente."
+  },
+  {
+    "id": "TAR-AUD-202",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Estado estático mutable que requiere aislamiento",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/ecology/ShoreGuilds.java:89",
+    "signal": "private static boolean bootstrapped;",
+    "proposal": "Comprobar ámbito mundo/dimensión y entre pruebas; sustituir por estado por contexto o reset verificable."
+  },
+  {
+    "id": "TAR-AUD-203",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Sincronización explícita potencialmente bloqueante",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/ecology/ShoreGuilds.java:91",
+    "signal": "public static synchronized void bootstrap() {",
+    "proposal": "Perfilar contención y revisar alcance del bloqueo; considerar snapshots inmutables o colas de un solo propietario."
+  },
+  {
+    "id": "TAR-AUD-204",
+    "priority": "P2",
+    "evidence": "A",
+    "title": "Búsqueda espacial de entidades en ArticulatedBody",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/entity/ArticulatedBody.java:2109",
+    "signal": "ArticulatedBody.java:2109 (lectura directa en GitHub)",
+    "proposal": "Medir número por animal por tick; extraer servicio de percepción indexado."
+  },
+  {
+    "id": "TAR-AUD-205",
+    "priority": "P2",
+    "evidence": "A",
+    "title": "Barrido espacial en radios crecientes",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/entity/ArticulatedBody.java:2288",
+    "signal": "ArticulatedBody.java:2288 (lectura directa en GitHub)",
+    "proposal": "Usar cola/caché de posiciones evaluadas y revisar presupuesto en ticks densos."
+  },
+  {
+    "id": "TAR-AUD-206",
+    "priority": "P2",
+    "evidence": "A",
+    "title": "Lectura de voxeles de concha durante acción",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/entity/ArticulatedBody.java:3070",
+    "signal": "ArticulatedBody.java:3070 (lectura directa en GitHub)",
+    "proposal": "Reutilizar referencia inmutable y precalcular acceso espacial del caparazón."
+  },
+  {
+    "id": "TAR-AUD-207",
+    "priority": "P2",
+    "evidence": "A",
+    "title": "Nueva consulta de entidades en clase muy amplia",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/entity/ArticulatedBody.java:3210",
+    "signal": "ArticulatedBody.java:3210 (lectura directa en GitHub)",
+    "proposal": "Unificar acceso sensorial de proximidad y evitar redundancia."
+  },
+  {
+    "id": "TAR-AUD-208",
+    "priority": "P2",
+    "evidence": "A",
+    "title": "Consulta de otras carcasas por esqueleto",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/entity/CarcassEntity.java:452",
+    "signal": "CarcassEntity.java:452 (lectura directa en GitHub)",
+    "proposal": "Añadir índice de proximidad y evitar búsquedas si posición ya estabilizada."
+  },
+  {
+    "id": "TAR-AUD-209",
+    "priority": "P2",
+    "evidence": "A",
+    "title": "Colisiones consultadas para cada par de esqueletos",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/entity/CarcassEntity.java:467",
+    "signal": "CarcassEntity.java:467 (lectura directa en GitHub)",
+    "proposal": "Cachear resultado de inmovilidad salvo cambios de entorno."
+  },
+  {
+    "id": "TAR-AUD-210",
+    "priority": "P2",
+    "evidence": "A",
+    "title": "setPos de esqueletos durante separación",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/entity/CarcassEntity.java:473",
+    "signal": "CarcassEntity.java:473 (lectura directa en GitHub)",
+    "proposal": "Introducir condición de convergencia geométrica probada, sin limitar desplazamiento válido."
+  },
+  {
+    "id": "TAR-AUD-211",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Consulta espacial de entidades potencialmente frecuente",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/entity/FlightBody.java:1602",
+    "signal": "level.getEntitiesOfClass(",
+    "proposal": "Medir llamadas por tick; usar índice espacial, radio preciso o caché invalidable cuando se preserve la semántica."
+  },
+  {
+    "id": "TAR-AUD-212",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Colección global con ciclo de vida por verificar",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/environment/PhysicalAffordances.java:18",
+    "signal": "private static final java.util.Set<ShoreMorph> INNATE_BURROW =",
+    "proposal": "Definir propiedad y eviction/clear al descargar dimensión, recargar assets y cerrar cliente."
+  },
+  {
+    "id": "TAR-AUD-213",
+    "priority": "P2",
+    "evidence": "A",
+    "title": "Percepción recorre sectores y radios",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/fauna/MetabolicBody.java:659",
+    "signal": "MetabolicBody.java:659 (lectura directa en GitHub)",
+    "proposal": "Medir tiempo por animal y cachear sectorización dependiente del entorno."
+  },
+  {
+    "id": "TAR-AUD-214",
+    "priority": "P2",
+    "evidence": "A",
+    "title": "Filtros Stream de sensed en decisiones",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/fauna/MetabolicBody.java:709",
+    "signal": "MetabolicBody.java:709 (lectura directa en GitHub)",
+    "proposal": "Comparar con índices prefiltrados por tipo y precondición."
+  },
+  {
+    "id": "TAR-AUD-215",
+    "priority": "P2",
+    "evidence": "A",
+    "title": "Conteo Stream repetido para observación",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/fauna/MetabolicBody.java:2057",
+    "signal": "MetabolicBody.java:2057 (lectura directa en GitHub)",
+    "proposal": "Guardar conteo actualizado al cambiar conjunto sensed."
+  },
+  {
+    "id": "TAR-AUD-216",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Colección global con ciclo de vida por verificar",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/genetics/PhenotypeCatalog.java:6",
+    "signal": "public static final List<String> MUREX =",
+    "proposal": "Definir propiedad y eviction/clear al descargar dimensión, recargar assets y cerrar cliente."
+  },
+  {
+    "id": "TAR-AUD-217",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Colección global con ciclo de vida por verificar",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/genetics/PhenotypeCatalog.java:13",
+    "signal": "public static final List<String> CORAL =",
+    "proposal": "Definir propiedad y eviction/clear al descargar dimensión, recargar assets y cerrar cliente."
+  },
+  {
+    "id": "TAR-AUD-218",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Colección global con ciclo de vida por verificar",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/inspection/ClimateObservatory.java:13",
+    "signal": "public static final Set<String> SERIES =",
+    "proposal": "Definir propiedad y eviction/clear al descargar dimensión, recargar assets y cerrar cliente."
+  },
+  {
+    "id": "TAR-AUD-219",
+    "priority": "P2",
+    "evidence": "A",
+    "title": "Búsqueda global de población por UUID",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/inspection/PlanktonColony.java:47",
+    "signal": "PlanktonColony.java:47 (lectura directa en GitHub)",
+    "proposal": "Indexar UUID→celda/gremio para consultas de inspector."
+  },
+  {
+    "id": "TAR-AUD-220",
+    "priority": "P2",
+    "evidence": "A",
+    "title": "Observación global de organismos vivos",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/inspection/PlanktonColony.java:55",
+    "signal": "PlanktonColony.java:55 (lectura directa en GitHub)",
+    "proposal": "Actualizar solo sujetos sucios y conservar verificación periódica."
+  },
+  {
+    "id": "TAR-AUD-221",
+    "priority": "P2",
+    "evidence": "A",
+    "title": "Recorrido global de celdas en observación",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/inspection/PlanktonColony.java:77",
+    "signal": "PlanktonColony.java:77 (lectura directa en GitHub)",
+    "proposal": "Iterar únicamente celdas con biomasa o cambios de estado."
+  },
+  {
+    "id": "TAR-AUD-222",
+    "priority": "P2",
+    "evidence": "A",
+    "title": "Recalcular ID agregado por celda",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/inspection/PlanktonColony.java:80",
+    "signal": "PlanktonColony.java:80 (lectura directa en GitHub)",
+    "proposal": "Cachear claves deterministas de IDs sin cambiar UUID persistentes."
+  },
+  {
+    "id": "TAR-AUD-223",
+    "priority": "P2",
+    "evidence": "A",
+    "title": "Suscripciones globales del inspector",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/network/InspectorNetwork.java:180",
+    "signal": "InspectorNetwork.java:180 (lectura directa en GitHub)",
+    "proposal": "Verificar eliminación al desconectar/recargar y caducidad de subscriptions."
+  },
+  {
+    "id": "TAR-AUD-224",
+    "priority": "P2",
+    "evidence": "A",
+    "title": "Inspector atraviesa todas las celdas de biología",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/network/InspectorNetwork.java:731",
+    "signal": "InspectorNetwork.java:731 (lectura directa en GitHub)",
+    "proposal": "Usar vista agregada incremental para consultas recurrentes."
+  },
+  {
+    "id": "TAR-AUD-225",
+    "priority": "P2",
+    "evidence": "A",
+    "title": "Captura ignorada en un camino de inspección",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/network/InspectorNetwork.java:792",
+    "signal": "InspectorNetwork.java:792 (lectura directa en GitHub)",
+    "proposal": "Registrar el dato inválido y evitar perder diagnósticos de solicitudes."
+  },
+  {
+    "id": "TAR-AUD-226",
+    "priority": "P2",
+    "evidence": "B",
+    "title": "Consulta espacial de entidades potencialmente frecuente",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/reef/ReefSymbiontEntity.java:285",
+    "signal": ".getEntitiesOfClass(ReefEchinodermEntity.class, getBoundingBox().inflate(.6))",
+    "proposal": "Medir llamadas por tick; usar índice espacial, radio preciso o caché invalidable cuando se preserve la semántica."
+  },
+  {
+    "id": "TAR-AUD-227",
+    "priority": "P3",
+    "evidence": "A",
+    "title": "Repetición fija de 24 puntos de movimiento",
+    "source": "taremon-shores/src/main/java/com/taremon/shores/fauna/MetabolicBody.java:1270",
+    "signal": "MetabolicBody.java:1270 (lectura directa en GitHub)",
+    "proposal": "Justificar presupuesto adaptativo sin cambiar resultados de pathfinding."
+  }
+]

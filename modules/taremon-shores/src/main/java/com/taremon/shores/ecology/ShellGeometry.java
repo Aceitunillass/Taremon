@@ -24,43 +24,51 @@ public final class ShellGeometry {
         com.mojang.logging.LogUtils.getLogger().error("Missing shell geometry resource: {}", path);
         return List.of();
       }
-      var root =
-          JsonParser.parseReader(new InputStreamReader(in, java.nio.charset.StandardCharsets.UTF_8))
-              .getAsJsonObject();
-      var out = new ArrayList<Voxel>();
-      int index = 0;
-      for (var value : root.getAsJsonArray("voxels")) {
-        var v = value.getAsJsonObject();
-        var a = vector(v, "from");
-        var b = vector(v, "to");
-        var pivot = vector(v, "pivot");
-        var rotation = vector(v, "rotation");
-        double[] c = new double[3];
-        for (int i = 0; i < 3; i++)
-          c[i] =
-              (a.get(i).getAsDouble() + b.get(i).getAsDouble()) * .5 - pivot.get(i).getAsDouble();
-        for (int axis = 0; axis < 3; axis++) {
-          int first = (axis + 1) % 3, second = (axis + 2) % 3;
-          double angle = Math.toRadians(rotation.get(axis).getAsDouble()),
-              x = c[first],
-              y = c[second];
-          c[first] = x * Math.cos(angle) - y * Math.sin(angle);
-          c[second] = x * Math.sin(angle) + y * Math.cos(angle);
-        }
-        for (int i = 0; i < 3; i++) c[i] = (c[i] + pivot.get(i).getAsDouble()) / 16.;
-        out.add(
-            new Voxel(
-                index++,
-                c[0] - .5,
-                c[1],
-                c[2] - .5,
-                v.has("pearl") && v.get("pearl").getAsBoolean()));
-      }
-      return List.copyOf(out);
+      return parse(new InputStreamReader(in, java.nio.charset.StandardCharsets.UTF_8));
     } catch (IOException | RuntimeException e) {
       com.mojang.logging.LogUtils.getLogger().error("Cannot load shell geometry resource: " + path, e);
       return List.of();
     }
+  }
+
+  /** Validate the document shape before accessing coordinates; report malformed resources explicitly. */
+  static List<Voxel> parse(Reader reader) {
+    var document = JsonParser.parseReader(reader);
+    if (!document.isJsonObject()) throw new IllegalArgumentException("Expected shell geometry object");
+    var root = document.getAsJsonObject();
+    var voxels = root.get("voxels");
+    if (voxels == null || !voxels.isJsonArray())
+      throw new IllegalArgumentException("Expected shell voxels array");
+    var out = new ArrayList<Voxel>();
+    int index = 0;
+    for (var value : voxels.getAsJsonArray()) {
+      var v = value.getAsJsonObject();
+      var a = vector(v, "from");
+      var b = vector(v, "to");
+      var pivot = vector(v, "pivot");
+      var rotation = vector(v, "rotation");
+      double[] c = new double[3];
+      for (int i = 0; i < 3; i++)
+        c[i] =
+            (a.get(i).getAsDouble() + b.get(i).getAsDouble()) * .5 - pivot.get(i).getAsDouble();
+      for (int axis = 0; axis < 3; axis++) {
+        int first = (axis + 1) % 3, second = (axis + 2) % 3;
+        double angle = Math.toRadians(rotation.get(axis).getAsDouble()),
+            x = c[first],
+            y = c[second];
+        c[first] = x * Math.cos(angle) - y * Math.sin(angle);
+        c[second] = x * Math.sin(angle) + y * Math.cos(angle);
+      }
+      for (int i = 0; i < 3; i++) c[i] = (c[i] + pivot.get(i).getAsDouble()) / 16.;
+      out.add(
+          new Voxel(
+              index++,
+              c[0] - .5,
+              c[1],
+              c[2] - .5,
+              v.has("pearl") && v.get("pearl").getAsBoolean()));
+    }
+    return List.copyOf(out);
   }
 
   /** Reject malformed/non-finite resources before they enter burial, collision or render transforms. */

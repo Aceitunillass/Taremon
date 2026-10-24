@@ -25,7 +25,7 @@ public final class TrendStore {
     var clean = new LinkedHashMap<String, Double>();
     values.forEach(
         (k, v) -> {
-          if (clean.size() < 32 && Double.isFinite(v)) clean.put(k, v);
+          if (clean.size() < 32 && k != null && v != null && Double.isFinite(v)) clean.put(k, v);
         });
     for (int i = 0; i < 3; i++) {
       var q = levels.get(i);
@@ -95,6 +95,13 @@ public final class TrendStore {
   public static List<Double> normalize(List<Double> values) {
     double min = values.stream().mapToDouble(Double::doubleValue).min().orElse(0),
         max = values.stream().mapToDouble(Double::doubleValue).max().orElse(0);
-    return values.stream().map(v -> max == min ? .5 : (v - min) / (max - min)).toList();
+    double range = max - min;
+    // Finite endpoints can still overflow their difference (e.g. -MAX_VALUE..MAX_VALUE).
+    // Keep the original arithmetic for ordinary metrics, preserving its rounding exactly.
+    boolean overflow = Double.isFinite(min) && Double.isFinite(max) && Double.isInfinite(range);
+    return values.stream()
+        .map(v -> max == min ? .5
+            : overflow ? (v / 2 - min / 2) / (max / 2 - min / 2) : (v - min) / range)
+        .toList();
   }
 }

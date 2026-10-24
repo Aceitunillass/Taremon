@@ -59,16 +59,18 @@ public final class GridWorkConfig {
               "New Anchor default: cube 75. Saved Anchor geometry and world-tick work budgets are unchanged.");
         }
       }
-    } catch (java.io.IOException | RuntimeException ex) {
+    } catch (java.io.IOException | IllegalArgumentException | SecurityException ex) {
       com.mojang.logging.LogUtils.getLogger()
           .warn("Invalid Anchor grid configuration; bounded defaults retained", ex);
     }
   }
 
   private static int number(Properties p, String k, int fallback, int min, int max) {
+    String raw = p.getProperty(k);
+    if (raw == null) return fallback;
     try {
-      return Math.max(min, Math.min(max, Integer.parseInt(p.getProperty(k))));
-    } catch (RuntimeException ex) {
+      return Math.max(min, Math.min(max, Integer.parseInt(raw)));
+    } catch (NumberFormatException ex) {
       return fallback;
     }
   }

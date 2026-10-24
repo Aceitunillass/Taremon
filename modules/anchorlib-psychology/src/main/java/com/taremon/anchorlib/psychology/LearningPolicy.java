@@ -18,7 +18,7 @@ public final class LearningPolicy {
           p.load(in);
         }
       } else {
-        Files.createDirectories(file.getParent());
+        Files.createDirectories(file.toAbsolutePath().getParent());
         p.setProperty("influence", "0.32");
         p.setProperty("socialConfidence", "0.65");
         p.setProperty("careConfidence", "0.85");
@@ -33,15 +33,18 @@ public final class LearningPolicy {
       careConfidence = number(p, "careConfidence", .85, Math.min(1, socialConfidence + .05), 1);
       placeMemoryTicks = (long) number(p, "placeMemoryTicks", 11200, 560, 112000);
       conductHalfLifeTicks = (long) number(p, "conductHalfLifeTicks", 44800, 5600, 560000);
-    } catch (java.io.IOException | RuntimeException ignored) {
+    } catch (java.io.IOException | IllegalArgumentException | SecurityException ex) {
+      com.mojang.logging.LogUtils.getLogger().warn("Cannot load learning policy: " + file, ex);
     }
   }
 
   private static double number(Properties p, String k, double f, double min, double max) {
+    String raw = p.getProperty(k);
+    if (raw == null) return f;
     try {
-      double v = Double.parseDouble(p.getProperty(k));
+      double v = Double.parseDouble(raw);
       return Double.isFinite(v) ? Math.max(min, Math.min(max, v)) : f;
-    } catch (RuntimeException x) {
+    } catch (NumberFormatException x) {
       return f;
     }
   }

@@ -81,7 +81,7 @@ public final class EventAggregator {
       for (var id : v.getList("Subjects", 8))
         try {
           g.subjects.add(UUID.fromString(id.getAsString()));
-        } catch (RuntimeException ignored) {
+        } catch (IllegalArgumentException ignored) {
         }
       var ds = v.getCompound("Details");
       ds.getAllKeys().forEach(k -> g.details.put(k, ds.getInt(k)));

@@ -730,11 +730,9 @@ public final class InspectorNetwork {
         }
         for (var entry : a.biology.cells().entrySet())
           for (boolean zoo : new boolean[] {false, true})
-            if (com.taremon.shores.biology.BiomassInspection.aggregateSummary(
-                    a.id, entry.getKey(), entry.getValue(), zoo)
-                .get("uuid")
-                .getAsString()
-                .equals(sub.selected.toString())) {
+            if (com.taremon.shores.biology.BiomassInspection.aggregateId(
+                    a.id, entry.getKey(), zoo)
+                .equals(sub.selected)) {
               openBiologySheet(p, a.id, sub.selected, entry.getKey(), zoo ? 1 : 0, true);
               return;
             }
