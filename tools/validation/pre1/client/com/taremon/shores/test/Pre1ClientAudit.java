@@ -117,7 +117,7 @@ public final class Pre1ClientAudit {
       }catch(ReflectiveOperationException failure){throw new IllegalStateException(failure);}
       shot("pre1_arena_before_reload");server(()->{var s=m.getSingleplayerServer();var p=s.getPlayerList().getPlayers().getFirst();InspectorNetwork.open(p,CENTER);});}
     if(stage==0&&ticks==160){if(!(m.screen instanceof InspectorWorkspaceScreen))throw new IllegalStateException("Inspector payload did not open workspace");shot("pre1_inspector");m.setScreen(null);}
-    if(stage==0&&ticks==180){server(()->{var l=m.getSingleplayerServer().overworld();var b=l.getEntity(babies.getFirst());if(b!=null)b.hurt(l.damageSources().generic(),.1f);});}
+    if(stage==0&&ticks==180){server(()->{var l=m.getSingleplayerServer().overworld();var b=l.getEntity(babies.getFirst());if(b!=null)b.hurt(l.damageSources().playerAttack(m.getSingleplayerServer().getPlayerList().getPlayers().getFirst()),.1f);});}
     if(stage==0&&ticks==200){shot("pre1_snail_after_attack");reload=m.reloadResourcePacks();stage=1;ticks=0;System.out.println("PRE1_RELOAD_STARTED");}
     if(stage==1&&reload.isDone()){reload.join();stage=2;ticks=0;System.out.println("PRE1_RELOAD_COMPLETED");}
     if(stage==2&&ticks==80){shot("pre1_after_reload");server(()->{var s=m.getSingleplayerServer();var p=s.getPlayerList().getPlayers().getFirst();p.changeDimension(new net.minecraft.world.level.portal.DimensionTransition(s.getLevel(Level.NETHER),new Vec3(0,90,0),Vec3.ZERO,0,0,net.minecraft.world.level.portal.DimensionTransition.DO_NOTHING));});stage=3;ticks=0;}
