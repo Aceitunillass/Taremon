@@ -1,0 +1,9 @@
+.gradle/
+**/build/
+**/run/
+**/runs/
+**/logs/
+**/crash-reports/
+RELEASE_REVISION
+*.hprof
+*.jfr

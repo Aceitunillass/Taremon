@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.guide.GuideCatalogTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-10-20T16:50:58" hostname="cb70a91ba574" time="0.097">
+  <properties/>
+  <testcase name="macroalgaeUsesUlvaWithoutDeletingOtherMorphs()" classname="com.taremon.shores.guide.GuideCatalogTest" time="0.005"/>
+  <testcase name="speciesPagesContainSpecificBiologyAndSectionNotes()" classname="com.taremon.shores.guide.GuideCatalogTest" time="0.049"/>
+  <testcase name="guildNamesAndRelativesUseConsistentGroups()" classname="com.taremon.shores.guide.GuideCatalogTest" time="0.0"/>
+  <testcase name="expandedArticlesHaveNoBrokenNestedLinksAndUseActualCapabilities()" classname="com.taremon.shores.guide.GuideCatalogTest" time="0.027"/>
+  <testcase name="resourceDietsFollowStageSpecificPlans()" classname="com.taremon.shores.guide.GuideCatalogTest" time="0.002"/>
+  <testcase name="toleranceUsesActualSolverProfile()" classname="com.taremon.shores.guide.GuideCatalogTest" time="0.002"/>
+  <testcase name="referencesResolve()" classname="com.taremon.shores.guide.GuideCatalogTest" time="0.001"/>
+  <testcase name="discoveriesArePerPlayerAndSurviveSave()" classname="com.taremon.shores.guide.GuideCatalogTest" time="0.005"/>
+  <testcase name="phenotypeArtworkIsSeparateFromBaseIconsAndDoesNotUnlock()" classname="com.taremon.shores.guide.GuideCatalogTest" time="0.001"/>
+  <testcase name="allGeneHelpAndLifeModeDefinitionsExist()" classname="com.taremon.shores.guide.GuideCatalogTest" time="0.001"/>
+  <testcase name="registryAndSpritesCoverEveryMorph()" classname="com.taremon.shores.guide.GuideCatalogTest" time="0.0"/>
+  <testcase name="readingDoesNotUnlockAndPhenotypesShareBaseSprite()" classname="com.taremon.shores.guide.GuideCatalogTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.biology.GuideGeometryExportTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-10-22T08:00:56" hostname="637b47e04505" time="0.895">
+  <properties/>
+  <testcase name="exportsProductionQuads()" classname="com.taremon.shores.biology.GuideGeometryExportTest" time="0.895"/>
+  <system-out><![CDATA[WARN StatusConsoleListener Advanced terminal features are not available in this environment
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

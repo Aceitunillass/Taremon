@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.fauna.RemainsDecayTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-10-20T13:46:26" hostname="cb70a91ba574" time="0.168">
+  <properties/>
+  <testcase name="flatFragmentsPreserveAThreeDimensionalGullRig()" classname="com.taremon.shores.fauna.RemainsDecayTest" time="0.004"/>
+  <testcase name="stopsAtQuarterEvenAtFastSimulationSpeeds()" classname="com.taremon.shores.fauna.RemainsDecayTest" time="0.004"/>
+  <testcase name="transferConservesMassAndUsesSixtyThirtyTen()" classname="com.taremon.shores.fauna.RemainsDecayTest" time="0.002"/>
+  <testcase name="remainsUseNativePixelPlatesOrVoxelsAndHaveProceduralMissingParts()" classname="com.taremon.shores.fauna.RemainsDecayTest" time="0.156"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

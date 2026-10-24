@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.biology.Wip131VisualTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-10-22T19:59:56" hostname="4a294ee7be38" time="0.053">
+  <properties/>
+  <testcase name="flightWingsExtendOutwardAfterGeckoXReflection()" classname="com.taremon.shores.biology.Wip131VisualTest" time="0.0"/>
+  <testcase name="cushionIsNativeAndEggsAreLargerSeparatedAndRestAboveIt()" classname="com.taremon.shores.biology.Wip131VisualTest" time="0.004"/>
+  <testcase name="inheritedPatternsRetainNativeClamAndMusselConstructionAndOriginalPalette()" classname="com.taremon.shores.biology.Wip131VisualTest" time="0.033"/>
+  <testcase name="hollowJuvenileValvesFitTheNativeBodyAndHaveNoDuplicatePlanes()" classname="com.taremon.shores.biology.Wip131VisualTest" time="0.013"/>
+  <testcase name="maturedJuvenileShellUsesTheOriginalWip12Asset()" classname="com.taremon.shores.biology.Wip131VisualTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,1 @@
+drawn=5269 culled=1654 pagesBeforeClear=65

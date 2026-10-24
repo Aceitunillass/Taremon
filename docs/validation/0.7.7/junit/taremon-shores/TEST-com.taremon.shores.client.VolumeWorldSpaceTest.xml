@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.client.VolumeWorldSpaceTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-10-20T13:46:18" hostname="cb70a91ba574" time="0.019">
+  <properties/>
+  <testcase name="adjacentVerticalVoxelsRemainThreeBlocksApartFromEveryCamera()" classname="com.taremon.shores.client.VolumeWorldSpaceTest" time="0.0"/>
+  <testcase name="rotatedCameraUsesTheRealViewMatrixAndDoesNotMutateIt()" classname="com.taremon.shores.client.VolumeWorldSpaceTest" time="0.0"/>
+  <testcase name="flyingFarAndChangingHeightStillPlacesTheSameWorldVoxel()" classname="com.taremon.shores.client.VolumeWorldSpaceTest" time="0.006"/>
+  <testcase name="worldBoundsContainEveryCompleteVoxelAtNegativeAndDistantAnchors()" classname="com.taremon.shores.client.VolumeWorldSpaceTest" time="0.009"/>
+  <testcase name="wholeVolumeFrustumBoundsRemainVisibleWhenFlyingAwayAndAround()" classname="com.taremon.shores.client.VolumeWorldSpaceTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

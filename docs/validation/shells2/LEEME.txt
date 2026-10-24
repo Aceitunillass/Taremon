@@ -1,0 +1,13 @@
+Taremon Shores prerelease 0.2.0 — 20261018-SHELLS2
+Minecraft 1.21.1 / NeoForge / Java 21
+Sustituye los JAR anteriores por los seis de mods/.
+
+Restaurados JSON, UV y textura originales de la clam base en todas sus edades.
+Se conservan las variantes de pigmento usando el UV original.
+Huevas: sombras direccionales y reflejos más contrastados; geometría conservada.
+Baby mantis y baby turban snail: no se han rediseñado ni eliminado; conservan
+modelos, texturas y transparencia. BABIES muestra los animales reales.
+
+Validación de esta corrección: compilación y tres clases de pruebas concretas,
+comprobación del original clam y babies, y auditoría source/JAR. No se ha repetido
+la suite completa ni iniciado Minecraft gráfico o benchmarks.

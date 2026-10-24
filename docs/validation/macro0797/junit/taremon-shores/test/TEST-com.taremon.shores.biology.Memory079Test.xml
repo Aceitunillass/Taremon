@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.biology.Memory079Test" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-10-22T19:59:54" hostname="4a294ee7be38" time="0.035">
+  <properties/>
+  <testcase name="invalidHabitatNumbersCannotPoisonFoodOrNavigation()" classname="com.taremon.shores.biology.Memory079Test" time="0.001"/>
+  <testcase name="invalidRouteCoordinatesAreNotSavedOrRecalled()" classname="com.taremon.shores.biology.Memory079Test" time="0.005"/>
+  <testcase name="futureRoutePenaltyDoesNotTrapAnAnimalAfterClockReset()" classname="com.taremon.shores.biology.Memory079Test" time="0.003"/>
+  <testcase name="sweepMatchesIndependentLegacySlabReference()" classname="com.taremon.shores.biology.Memory079Test" time="0.025"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

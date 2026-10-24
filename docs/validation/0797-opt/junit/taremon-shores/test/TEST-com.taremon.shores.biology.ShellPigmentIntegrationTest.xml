@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.biology.ShellPigmentIntegrationTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-10-22T18:57:58" hostname="4a294ee7be38" time="0.935">
+  <properties/>
+  <testcase name="everyInheritedBivalveAlleleResolvesAtEveryGrowthStage()" classname="com.taremon.shores.biology.ShellPigmentIntegrationTest" time="0.271"/>
+  <testcase name="grownOysterUsesTheCorrectHingeWithoutLosingConstructionHistory()" classname="com.taremon.shores.biology.ShellPigmentIntegrationTest" time="0.03"/>
+  <testcase name="phenotypeGeometryKeepsIndicesAndHasNativePixels()" classname="com.taremon.shores.biology.ShellPigmentIntegrationTest" time="0.634"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

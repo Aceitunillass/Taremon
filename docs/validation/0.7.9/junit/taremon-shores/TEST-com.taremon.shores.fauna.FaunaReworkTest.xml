@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.fauna.FaunaReworkTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-10-20T17:27:05" hostname="cb70a91ba574" time="0.437">
+  <properties/>
+  <testcase name="failedDestinationIsLocalFiniteAndReloadable()" classname="com.taremon.shores.fauna.FaunaReworkTest" time="0.0"/>
+  <testcase name="cnidarianCorpseTextureAndModelExist()" classname="com.taremon.shores.fauna.FaunaReworkTest" time="0.002"/>
+  <testcase name="crabLegsAreFlatAndNativePixelSized()" classname="com.taremon.shores.fauna.FaunaReworkTest" time="0.0"/>
+  <testcase name="nativeCorpsesAndActionClipsForEveryAge()" classname="com.taremon.shores.fauna.FaunaReworkTest" time="0.423"/>
+  <testcase name="individualTentaclePhaseTracks()" classname="com.taremon.shores.fauna.FaunaReworkTest" time="0.006"/>
+  <testcase name="jellyCollarDoesNotOverlapBellVolume()" classname="com.taremon.shores.fauna.FaunaReworkTest" time="0.001"/>
+  <testcase name="boundedPersonalMemory()" classname="com.taremon.shores.fauna.FaunaReworkTest" time="0.001"/>
+  <testcase name="rememberedRouteAvoidsImmediateBacktracking()" classname="com.taremon.shores.fauna.FaunaReworkTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

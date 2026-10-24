@@ -1,0 +1,20 @@
+# Release metadata: Core 1.2.4, producer Inspector formatting.
+modLoader="javafml"
+loaderVersion="[1,)"
+license="MIT"
+[[mods]]
+modId="anchorlib"
+version="2.0.11"
+displayName="AnchorLib"
+authors="Oliver"
+description="Generic ecosystem simulation infrastructure."
+[[dependencies.anchorlib]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.249,)"
+side="BOTH"
+[[dependencies.anchorlib]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1]"
+side="BOTH"

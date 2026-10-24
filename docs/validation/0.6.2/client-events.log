@@ -1,0 +1,14 @@
+INSPECTOR_QA tick=950 screen=InspectorScreen width=640 height=400 glError=0 fps=27
+INSPECTOR_QA mode=bars
+INSPECTOR_QA tick=1030 screen=InspectorScreen width=640 height=400 glError=0 fps=25
+INSPECTOR_QA drilldown=true
+INSPECTOR_QA tick=1080 screen=InspectorScreen width=640 height=400 glError=0 fps=27
+INSPECTOR_QA tick=1160 screen=CreatureInspectorScreen width=640 height=400 glError=0 fps=25
+INSPECTOR_QA tick=1230 screen=CreatureInspectorScreen width=427 height=267 glError=0 fps=29
+INSPECTOR_QA clockLeftCancelled=true
+INSPECTOR_QA tick=1340 screen=InspectorScreen width=640 height=400 glError=0 fps=30
+INSPECTOR_QA weatherHistory=true
+INSPECTOR_QA tick=1410 screen=InspectorScreen width=640 height=400 glError=0 fps=29
+INSPECTOR_QA tick=1480 screen=InspectorScreen width=640 height=400 glError=0 fps=30
+INSPECTOR_QA clockFrame=0.8851271
+INSPECTOR_QA_COMPLETE

@@ -1,0 +1,15 @@
+{
+  "required": 71,
+  "passed": 71,
+  "failed": 0,
+  "fresh_independent_run_directory": true,
+  "namespaces": [
+    "taremon_coordinated019_qa",
+    "taremon_reef327_qa"
+  ],
+  "earlier_standard_directory_retries": [
+    "1 setup failure",
+    "1 arena setup and 1 ordinary feeding scenario failure"
+  ],
+  "production_ai_or_current_code_changed": false
+}

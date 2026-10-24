@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.client.Beta3245SpongeVertexParityTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-10-20T15:48:50" hostname="cb70a91ba574" time="0.035">
+  <properties/>
+  <testcase name="allFaceNormalsUvsAndLightingAreByteIdenticalForAttachedAndMobileSponge()" classname="com.taremon.shores.client.Beta3245SpongeVertexParityTest" time="0.035"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

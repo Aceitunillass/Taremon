@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.anchorlib.ai.SpatialIndex075Test" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-10-20T17:24:17" hostname="cb70a91ba574" time="0.013">
+  <properties/>
+  <testcase name="ordinaryNearestSelectionAndBucketMovementKeepTheirResults()" classname="com.taremon.anchorlib.ai.SpatialIndex075Test" time="0.001"/>
+  <testcase name="invalidBucketSizeCannotCreateAnUnusableIndex()" classname="com.taremon.anchorlib.ai.SpatialIndex075Test" time="0.002"/>
+  <testcase name="nonfiniteQueriesAreRejectedBeforeBucketIteration()" classname="com.taremon.anchorlib.ai.SpatialIndex075Test" time="0.002"/>
+  <testcase name="aFinitePointInTheExtremeIntegerBucketTerminatesWithoutCounterWraparound()" classname="com.taremon.anchorlib.ai.SpatialIndex075Test" time="0.006"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

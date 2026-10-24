@@ -1,0 +1,432 @@
+{
+  "frames": 120,
+  "activeFrames": 79,
+  "firstActiveTick": 840,
+  "lastTick": 2400,
+  "initialAnimals": 136,
+  "finalAnimals": 134,
+  "morphs": {
+    "taremon_shores:anemone": {
+      "count": 8,
+      "samples": 632,
+      "meanHunger": 0.3842610364238711,
+      "meanEnergy": 0.6999409384006529,
+      "meanDisplacement": 1.3929625102335326,
+      "hungerDecreases": 3,
+      "intents": {
+        "": 439,
+        "FEED": 4,
+        "SEEK_SUPPORT": 165,
+        "RETRACT": 2,
+        "REST": 14,
+        "EMERGE": 8
+      },
+      "lockedSelections": 0
+    },
+    "taremon_shores:barnacle_colony": {
+      "count": 10,
+      "samples": 706,
+      "meanHunger": 0.326470554363457,
+      "meanEnergy": 0.768070261592267,
+      "meanDisplacement": 0.46512739752921284,
+      "hungerDecreases": 1,
+      "intents": {
+        "": 629,
+        "RELEASE_LARVAE": 2,
+        "BROADCAST_SPAWN": 2,
+        "DRIFT": 72,
+        "FEED": 1
+      },
+      "lockedSelections": 0
+    },
+    "taremon_shores:blue_whale": {
+      "count": 1,
+      "samples": 79,
+      "meanHunger": 0.1723183653156433,
+      "meanEnergy": 0.9193685117676635,
+      "meanDisplacement": 2.6466577079856703,
+      "hungerDecreases": 0,
+      "intents": {
+        "STRANDED": 1,
+        "EXPLORE": 23,
+        "INSPECT": 55
+      },
+      "lockedSelections": 0
+    },
+    "taremon_shores:chonky_shrimp": {
+      "count": 4,
+      "samples": 316,
+      "meanHunger": 0.47050000000000003,
+      "meanEnergy": 0.6759999999999999,
+      "meanDisplacement": 6.6467887797476575,
+      "hungerDecreases": 9,
+      "intents": {
+        "EXPLORE": 122,
+        "REST": 171,
+        "FEED": 21,
+        "": 2
+      },
+      "lockedSelections": 0
+    },
+    "taremon_shores:clam": {
+      "count": 9,
+      "samples": 711,
+      "meanHunger": 0.2776666666666667,
+      "meanEnergy": 0.5432222222222223,
+      "meanDisplacement": 1.276125112881959,
+      "hungerDecreases": 42,
+      "intents": {
+        "REST": 122,
+        "EXPLORE": 44,
+        "SEDIMENT_FILTER": 45,
+        "SETTLEMENT": 8,
+        "SAFE": 2,
+        "SHELL_BUILD": 210,
+        "SOCIAL": 236,
+        "FORAGE": 36,
+        "HABITAT": 8
+      },
+      "lockedSelections": 0
+    },
+    "taremon_shores:crayfish": {
+      "count": 11,
+      "samples": 869,
+      "meanHunger": 0.6312727272727273,
+      "meanEnergy": 0.5305454545454545,
+      "meanDisplacement": 2.1026885136808295,
+      "hungerDecreases": 16,
+      "intents": {
+        "SEEK_MATE": 3,
+        "FORAGE": 55,
+        "FEED": 37,
+        "HABITAT": 449,
+        "REST": 231,
+        "COURT": 1,
+        "EXPLORE": 25,
+        "SOCIAL": 68
+      },
+      "lockedSelections": 0
+    },
+    "taremon_shores:deep_hagfish": {
+      "count": 1,
+      "samples": 79,
+      "meanHunger": 0.3220697850857178,
+      "meanEnergy": 0.745356529116877,
+      "meanDisplacement": 5.877062569394601,
+      "hungerDecreases": 2,
+      "intents": {
+        "EXPLORE": 48,
+        "FORAGE": 5,
+        "REST": 3,
+        "RECOVER": 21,
+        "INSPECT": 2
+      },
+      "lockedSelections": 0
+    },
+    "taremon_shores:forager_fish": {
+      "count": 3,
+      "samples": 237,
+      "meanHunger": 0.43273659720471985,
+      "meanEnergy": 0.5938719706863501,
+      "meanDisplacement": 15.914203335567164,
+      "hungerDecreases": 4,
+      "intents": {
+        "EXPLORE": 117,
+        "FORAGE": 9,
+        "HABITAT": 9,
+        "SELECT_NEST": 68,
+        "INSPECT": 16,
+        "REST": 18
+      },
+      "lockedSelections": 0
+    },
+    "taremon_shores:gull": {
+      "count": 6,
+      "samples": 539,
+      "meanHunger": 0.5616666666666666,
+      "meanEnergy": 0.7361666666666666,
+      "meanDisplacement": 4.515322095651171,
+      "hungerDecreases": 0,
+      "intents": {
+        "FLOAT_REST": 50,
+        "EXPLORE": 347,
+        "": 4,
+        "IMPROVE_HABITAT": 108,
+        "SOCIAL": 22,
+        "SEARCH_WATER": 3,
+        "ESCAPE": 5
+      },
+      "lockedSelections": 0
+    },
+    "taremon_shores:hermit_crab": {
+      "count": 9,
+      "samples": 711,
+      "meanHunger": 0.394,
+      "meanEnergy": 0.6423333333333333,
+      "meanDisplacement": 3.895989522500807,
+      "hungerDecreases": 12,
+      "intents": {
+        "": 74,
+        "EXPLORE": 154,
+        "HABITAT": 59,
+        "SOCIAL": 232,
+        "REST": 156,
+        "SCAVENGE": 7,
+        "FEED": 20,
+        "SAFE": 9
+      },
+      "lockedSelections": 0
+    },
+    "taremon_shores:jellyfish": {
+      "count": 9,
+      "samples": 799,
+      "meanHunger": 0.6258890504112309,
+      "meanEnergy": 0.3395882799039305,
+      "meanDisplacement": 4.669321292758373,
+      "hungerDecreases": 3,
+      "intents": {
+        "": 79,
+        "REST": 151,
+        "HABITAT": 477,
+        "SEEK_HABITAT": 88,
+        "FEED": 4
+      },
+      "lockedSelections": 0
+    },
+    "taremon_shores:mantis_shrimp": {
+      "count": 2,
+      "samples": 158,
+      "meanHunger": 0.5705,
+      "meanEnergy": 0.6075,
+      "meanDisplacement": 2.3872216248341283,
+      "hungerDecreases": 13,
+      "intents": {
+        "EXPLORE": 69,
+        "FEED": 30,
+        "REST": 25,
+        "HUNT": 34
+      },
+      "lockedSelections": 0
+    },
+    "taremon_shores:murex": {
+      "count": 3,
+      "samples": 237,
+      "meanHunger": 0.9866666666666667,
+      "meanEnergy": 0.221,
+      "meanDisplacement": 4.917419364897153,
+      "hungerDecreases": 0,
+      "intents": {
+        "EXPLORE": 114,
+        "FORAGE": 61,
+        "REST": 36,
+        "HUNT": 16,
+        "": 7,
+        "SOCIAL": 3
+      },
+      "lockedSelections": 0
+    },
+    "taremon_shores:mussel": {
+      "count": 4,
+      "samples": 316,
+      "meanHunger": 0.36425,
+      "meanEnergy": 0.4025,
+      "meanDisplacement": 0.48760440383061265,
+      "hungerDecreases": 1,
+      "intents": {
+        "SHELL_BUILD": 129,
+        "SETTLEMENT": 164,
+        "EXPLORE": 1,
+        "REST": 22
+      },
+      "lockedSelections": 0
+    },
+    "taremon_shores:oyster": {
+      "count": 1,
+      "samples": 79,
+      "meanHunger": 0.465,
+      "meanEnergy": 0.503,
+      "meanDisplacement": 0.45152575131243955,
+      "hungerDecreases": 0,
+      "intents": {
+        "EXPLORE": 1,
+        "SOCIAL": 78
+      },
+      "lockedSelections": 0
+    },
+    "taremon_shores:razor_limpet": {
+      "count": 2,
+      "samples": 158,
+      "meanHunger": 0.42900000000000005,
+      "meanEnergy": 0.6405000000000001,
+      "meanDisplacement": 0.020164101373052086,
+      "hungerDecreases": 1,
+      "intents": {
+        "EXPLORE": 80,
+        "SHELL_BUILD": 61,
+        "REST": 17
+      },
+      "lockedSelections": 0
+    },
+    "taremon_shores:reef_echinoderm": {
+      "count": 9,
+      "samples": 711,
+      "meanHunger": 0.47527680520934823,
+      "meanEnergy": 0.8667627067302509,
+      "meanDisplacement": 0.779346243549288,
+      "hungerDecreases": 4,
+      "intents": {
+        "INSPECT": 609,
+        "FEED": 11,
+        "EXPLORE": 37,
+        "RECOVER": 51,
+        "SOCIAL": 3
+      },
+      "lockedSelections": 0
+    },
+    "taremon_shores:reef_symbiont": {
+      "count": 2,
+      "samples": 168,
+      "meanHunger": 0.0,
+      "meanEnergy": 0.7590204608060751,
+      "meanDisplacement": 0.8087845875819623,
+      "hungerDecreases": 22,
+      "intents": {
+        "RESPIRATORY_REST": 40,
+        "PHOTOSYNTHESIZE": 128
+      },
+      "lockedSelections": 0
+    },
+    "taremon_shores:sea_cucumber": {
+      "count": 5,
+      "samples": 395,
+      "meanHunger": 0.4591126418692645,
+      "meanEnergy": 0.7294060714306275,
+      "meanDisplacement": 4.410899892774121,
+      "hungerDecreases": 14,
+      "intents": {
+        "EXPLORE": 130,
+        "HABITAT": 199,
+        "FLEE": 1,
+        "INSPECT": 30,
+        "DEPOSIT_FEED": 19,
+        "SOCIAL": 16
+      },
+      "lockedSelections": 0
+    },
+    "taremon_shores:sea_slug": {
+      "count": 8,
+      "samples": 632,
+      "meanHunger": 0.437625,
+      "meanEnergy": 0.6381249999999999,
+      "meanDisplacement": 16.40385702978889,
+      "hungerDecreases": 4,
+      "intents": {
+        "EXPLORE": 238,
+        "FEED": 4,
+        "": 4,
+        "REST": 123,
+        "SOCIAL": 214,
+        "SAFE": 49
+      },
+      "lockedSelections": 0
+    },
+    "taremon_shores:sea_star": {
+      "count": 4,
+      "samples": 316,
+      "meanHunger": 0.5804765796110203,
+      "meanEnergy": 0.6695430046250752,
+      "meanDisplacement": 3.5445240116150583,
+      "hungerDecreases": 0,
+      "intents": {
+        "EXPLORE": 144,
+        "HUNT": 120,
+        "INSPECT": 51,
+        "SOCIAL": 1
+      },
+      "lockedSelections": 0
+    },
+    "taremon_shores:seahorse": {
+      "count": 5,
+      "samples": 395,
+      "meanHunger": 0.3486972104670204,
+      "meanEnergy": 0.5860008711857987,
+      "meanDisplacement": 12.538322325861369,
+      "hungerDecreases": 16,
+      "intents": {
+        "EXPLORE": 239,
+        "SUCTION_FEED": 27,
+        "HABITAT": 38,
+        "INSPECT": 55,
+        "SOCIAL": 31,
+        "REST": 5
+      },
+      "lockedSelections": 0
+    },
+    "taremon_shores:shore_crab": {
+      "count": 5,
+      "samples": 395,
+      "meanHunger": 0.4344926194419004,
+      "meanEnergy": 0.5934843901684641,
+      "meanDisplacement": 5.306002308257222,
+      "hungerDecreases": 37,
+      "intents": {
+        "REST": 90,
+        "INSPECT": 80,
+        "SCAVENGE": 1,
+        "FORAGE": 46,
+        "EXPLORE": 81,
+        "HABITAT": 91,
+        "SOCIAL": 6
+      },
+      "lockedSelections": 0
+    },
+    "taremon_shores:stingray": {
+      "count": 3,
+      "samples": 237,
+      "meanHunger": 0.4028797423475097,
+      "meanEnergy": 0.7411625446523508,
+      "meanDisplacement": 7.391989040356184,
+      "hungerDecreases": 2,
+      "intents": {
+        "INSPECT": 111,
+        "EXPLORE": 80,
+        "VENTRAL_FEED": 18,
+        "HABITAT": 14,
+        "SOCIAL": 14
+      },
+      "lockedSelections": 0
+    },
+    "taremon_shores:turban_snail": {
+      "count": 7,
+      "samples": 553,
+      "meanHunger": 0.5225714285714286,
+      "meanEnergy": 0.587,
+      "meanDisplacement": 7.793889635322487,
+      "hungerDecreases": 33,
+      "intents": {
+        "REST": 192,
+        "EXPLORE": 23,
+        "FEED": 78,
+        "HABITAT": 157,
+        "SAFE": 32,
+        "SOCIAL": 68,
+        "": 3
+      },
+      "lockedSelections": 0
+    },
+    "taremon_shores:urchin": {
+      "count": 3,
+      "samples": 237,
+      "meanHunger": 0.8253333333333334,
+      "meanEnergy": 0.19599999999999998,
+      "meanDisplacement": 0.47179038012793956,
+      "hungerDecreases": 7,
+      "intents": {
+        "EXPLORE": 159,
+        "REST": 38,
+        "SHELL_BUILD": 40
+      },
+      "lockedSelections": 0
+    }
+  }
+}

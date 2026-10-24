@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.anchorlib.environmentmodule.client.WaveSurfaceLocatorTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-10-20T16:40:22" hostname="cb70a91ba574" time="0.008">
+  <properties/>
+  <testcase name="staleLowAndHighHintsAndRoofDoNotHideSurface()" classname="com.taremon.anchorlib.environmentmodule.client.WaveSurfaceLocatorTest" time="0.002"/>
+  <testcase name="actualWaterSurfaceIsIndependentOfWorldHeight()" classname="com.taremon.anchorlib.environmentmodule.client.WaveSurfaceLocatorTest" time="0.001"/>
+  <testcase name="realVolumeAndExposedTopAreRequired()" classname="com.taremon.anchorlib.environmentmodule.client.WaveSurfaceLocatorTest" time="0.001"/>
+  <testcase name="validNaturalOceanHintKeepsConstantCost()" classname="com.taremon.anchorlib.environmentmodule.client.WaveSurfaceLocatorTest" time="0.001"/>
+  <testcase name="voidHeightmapDoesNotHideArtificialWater()" classname="com.taremon.anchorlib.environmentmodule.client.WaveSurfaceLocatorTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,28 @@
+version='2.0.11'
+base { archivesName='AnchorLibEnvironment' }
+neoForge { mods { anchorlib_environment { sourceSet sourceSets.main } } }
+dependencies { api project(':anchorlib') }
+sourceSets.test.compileClasspath += sourceSets.main.compileClasspath
+sourceSets.test.runtimeClasspath += sourceSets.main.compileClasspath
+
+// Native CPU buffers used by the renderer regression tests; no OpenGL context required.
+def nativeOs = System.getProperty('os.name').toLowerCase()
+def nativeClassifier = nativeOs.contains('win') ? 'natives-windows' : nativeOs.contains('mac') ? 'natives-macos' : 'natives-linux'
+if (System.getProperty('os.arch') in ['aarch64','arm64']) nativeClassifier += '-arm64'
+dependencies { testRuntimeOnly "org.lwjgl:lwjgl:3.3.3:${nativeClassifier}"; testRuntimeOnly "org.lwjgl:lwjgl-jemalloc:3.3.3:${nativeClassifier}"; testRuntimeOnly "org.lwjgl:lwjgl-opengl:3.3.3:${nativeClassifier}" }
+
+// Explicit offscreen graphics validation; ordinary source builds remain usable without EGL.
+test { systemProperty 'taremon.nativeGraphics', providers.gradleProperty('nativeGraphics').isPresent() ? 'true' : 'false' }
+
+// EGL fixtures require independent Minecraft static GL caches per JVM.
+tasks.register('nativeGraphicsTest', Test) {
+ dependsOn testClasses
+ testClassesDirs = sourceSets.test.output.classesDirs
+ classpath = sourceSets.test.runtimeClasspath
+ useJUnitPlatform()
+ maxHeapSize = '1G'
+ forkEvery = 1
+ systemProperty 'taremon.nativeGraphics', 'true'
+ include '**/NativeGpuParityTest.class', '**/CoastalGroundRegressionTest.class', '**/OceanNativeEvidenceTest.class', '**/WaterSeam018GraphicsTest.class', '**/NativeGraphicsDisposalTest.class'
+}
+jar { manifest { attributes('Taremon-Build': rootProject.releaseVersion) } }

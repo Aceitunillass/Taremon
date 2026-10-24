@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:mud",
+    "minecraft:clay",
+    "minecraft:packed_mud",
+    {
+      "id": "#taremon_shores:substrate/muddy",
+      "required": false
+    }
+  ]
+}

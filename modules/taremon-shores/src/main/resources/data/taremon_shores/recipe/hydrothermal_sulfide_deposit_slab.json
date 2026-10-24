@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "taremon_shores:hydrothermal_sulfide_deposit"
+    }
+  },
+  "result": {
+    "id": "taremon_shores:hydrothermal_sulfide_deposit_slab",
+    "count": 6
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "simulacion": "personajes ficticios, sin traduccion de vocalizaciones reales",
+  "anchor": {
+    "limite_envoltura": [
+      75,
+      75,
+      75
+    ],
+    "escucha_maxima_sugerida_bloques": 105,
+    "filtrar_por_EcosystemAnchor_contains": true,
+    "mismo_anchor": true,
+    "max_emisores_simultaneos": 2,
+    "no_forzar_carga_chunks": true
+  },
+  "tiempos_s": {
+    "silencio_interlocutores": [
+      1.8,
+      4.5
+    ],
+    "cooldown_social_individual": [
+      35,
+      100
+    ],
+    "cooldown_cancion_individual": [
+      180,
+      450
+    ],
+    "pausas_internas_palabra": [
+      0.17,
+      0.36
+    ],
+    "silencio_ante_alarma": 5.0
+  },
+  "aplicacion": {
+    "pausas": "se ajustan por plantillas y semilla estable",
+    "voz": "fenotipo de Genome17, edad y tamano observable",
+    "generador_de_palabras": "secuencia de unidades cortas de sonido",
+    "respuesta": "en función del evento, estados de IA y ballenas presentes, no de significado lingüístico real"
+  },
+  "plantillas_conversacion": [
+    {
+      "evento": "encuentro",
+      "inicio": [
+        "CONTACTO",
+        "AQUI"
+      ],
+      "respuesta": [
+        "TE_OIGO",
+        "CERCA"
+      ],
+      "continuacion": [
+        "VEN",
+        "JUNTOS"
+      ],
+      "peso": 3
+    },
+    {
+      "evento": "separacion_madre_cria",
+      "inicio": [
+        "CRIA",
+        "AQUI"
+      ],
+      "respuesta": [
+        "FAMILIA",
+        "VEN",
+        "CALMA"
+      ],
+      "peso": 5
+    },
+    {
+      "evento": "migracion",
+      "inicio": [
+        "VIAJE",
+        "SIGUEME"
+      ],
+      "respuesta": [
+        "TE_OIGO",
+        "JUNTOS"
+      ],
+      "peso": 3
+    },
+    {
+      "evento": "riesgo",
+      "inicio": [
+        "ALERTA",
+        "PELIGRO"
+      ],
+      "respuesta": [
+        "TE_OIGO",
+        "VEN"
+      ],
+      "peso": 2
+    },
+    {
+      "evento": "alimentacion",
+      "inicio": [
+        "BUSCAR",
+        "ALIMENTO"
+      ],
+      "respuesta": [
+        "TE_OIGO",
+        "CERCA"
+      ],
+      "peso": 2
+    },
+    {
+      "evento": "reencuentro",
+      "inicio": [
+        "CONTACTO",
+        "FAMILIA"
+      ],
+      "respuesta": [
+        "AQUI",
+        "JUNTOS"
+      ],
+      "peso": 2
+    },
+    {
+      "evento": "reposo",
+      "inicio": [
+        "CALMA",
+        "DESCANSO"
+      ],
+      "respuesta": [
+        "TE_OIGO",
+        "DESCANSO"
+      ],
+      "peso": 2
+    }
+  ],
+  "patrones_cancion": [
+    {
+      "nombre": "canto_aguas_abiertas",
+      "palabras": [
+        "CANTO",
+        "VIAJE",
+        "LEJOS",
+        "CANTO",
+        "JUNTOS"
+      ],
+      "pausa_palabra_s": [
+        1.8,
+        2.3,
+        2.0,
+        1.9
+      ]
+    },
+    {
+      "nombre": "canto_regreso",
+      "palabras": [
+        "CANTO",
+        "FAMILIA",
+        "AQUI",
+        "JUNTOS",
+        "DESPEDIDA"
+      ],
+      "pausa_palabra_s": [
+        2.2,
+        2.0,
+        2.0,
+        2.7
+      ]
+    },
+    {
+      "nombre": "canto_profundo",
+      "palabras": [
+        "CANTO",
+        "LEJOS",
+        "BUSCAR",
+        "CANTO",
+        "DESPEDIDA"
+      ],
+      "pausa_palabra_s": [
+        2.6,
+        2.6,
+        3.3,
+        2.6
+      ]
+    }
+  ]
+}

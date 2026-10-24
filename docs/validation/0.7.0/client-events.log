@@ -1,0 +1,33 @@
+GUIDE_QA interpolation=passed both-nonliving-body-families
+GUIDE_QA tick=330 screen=FieldGuideScreen size=640x400 glError=0
+GUIDE_QA_CAPTURE Saved screenshot as guide-330.png
+GUIDE_QA tick=380 screen=FieldGuideScreen size=640x400 glError=0
+GUIDE_QA_CAPTURE Saved screenshot as guide-380.png
+GUIDE_QA press=Habitat
+GUIDE_QA tick=430 screen=FieldGuideScreen size=640x400 glError=0
+GUIDE_QA_CAPTURE Saved screenshot as guide-430.png
+GUIDE_QA pointer=480.0,285.0
+GUIDE_QA hover=term:niche popup=false
+GUIDE_QA tick=510 screen=FieldGuideScreen size=640x400 glError=0
+GUIDE_QA_CAPTURE Saved screenshot as guide-510.png
+GUIDE_QA pointer=660.0,427.0
+GUIDE_QA hover=term:genetics popup=true
+GUIDE_QA nestedPinned=2
+GUIDE_QA tick=590 screen=FieldGuideScreen size=640x400 glError=0
+GUIDE_QA_CAPTURE Saved screenshot as guide-590.png
+GUIDE_QA press=Food web
+GUIDE_QA tick=630 screen=FieldGuideScreen size=640x400 glError=0
+GUIDE_QA_CAPTURE Saved screenshot as guide-630.png
+GUIDE_QA press=Discoveries
+GUIDE_QA tick=670 screen=FieldGuideScreen size=640x400 glError=0
+GUIDE_QA_CAPTURE Saved screenshot as guide-670.png
+GUIDE_QA tick=720 screen=FieldGuideScreen size=427x267 glError=0
+GUIDE_QA_CAPTURE Saved screenshot as guide-720.png
+GUIDE_QA tick=790 screen=OverlaySelectionScreen size=640x400 glError=0
+GUIDE_QA_CAPTURE Saved screenshot as guide-790.png
+GUIDE_QA press=Biology
+GUIDE_QA tick=940 screen=CreatureInspectorScreen size=640x400 glError=0
+GUIDE_QA_CAPTURE Saved screenshot as guide-940.png
+GUIDE_QA tick=1020 screen=none size=640x400 glError=0
+GUIDE_QA_CAPTURE Saved screenshot as guide-1020.png
+GUIDE_QA_COMPLETE

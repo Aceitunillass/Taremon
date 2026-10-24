@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.biology.Beta3245GoldenTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-10-22T18:57:46" hostname="4a294ee7be38" time="6.109">
+  <properties/>
+  <testcase name="ecologyMealsSnapshotsAndReloadProduceDeterministicTrace()" classname="com.taremon.shores.biology.Beta3245GoldenTest" time="6.109"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

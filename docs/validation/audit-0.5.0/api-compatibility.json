@@ -1,0 +1,53 @@
+{
+  "modules": [
+    {
+      "module": "taremon-shores",
+      "existing_classes": 493,
+      "removed_classes": [],
+      "added_classes": [
+        "com.taremon.shores.client.BiologyRenderer$SolidEntry",
+        "com.taremon.shores.client.BiologyReservationIndex"
+      ],
+      "removed_public_signatures": [],
+      "public_signatures_checked": 4641
+    },
+    {
+      "module": "anchorlib-environment",
+      "existing_classes": 199,
+      "removed_classes": [],
+      "added_classes": [],
+      "removed_public_signatures": [],
+      "public_signatures_checked": 1470
+    },
+    {
+      "module": "anchorlib",
+      "existing_classes": 165,
+      "removed_classes": [],
+      "added_classes": [],
+      "removed_public_signatures": [],
+      "public_signatures_checked": 1369
+    },
+    {
+      "module": "anchorlib-psychology",
+      "existing_classes": 21,
+      "removed_classes": [],
+      "added_classes": [],
+      "removed_public_signatures": [],
+      "public_signatures_checked": 184
+    },
+    {
+      "module": "anchorlib-biology",
+      "existing_classes": 95,
+      "removed_classes": [],
+      "added_classes": [
+        "com.taremon.anchorlib.biology.ai.GoalExecution",
+        "com.taremon.anchorlib.biology.ai.GoalExecution$Phase",
+        "com.taremon.anchorlib.biology.ai.GoalExecution$Status",
+        "com.taremon.anchorlib.biology.ai.TargetHabituation"
+      ],
+      "removed_public_signatures": [],
+      "public_signatures_checked": 915
+    }
+  ],
+  "compatible": true
+}

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.anchorlib.time.SimulationCalendarDisplayTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-10-19T11:41:19" hostname="25fd4afe8598" time="0.074">
+  <properties/>
+  <testcase name="ageStartsAtZeroWhileCalendarStartsOnDayOne()" classname="com.taremon.anchorlib.time.SimulationCalendarDisplayTest" time="0.031"/>
+  <testcase name="pauseAndSpeedAffectClockAndAgeTogether()" classname="com.taremon.anchorlib.time.SimulationCalendarDisplayTest" time="0.015"/>
+  <testcase name="ageAndDatesUseTheSameConfiguredLocalDay()" classname="com.taremon.anchorlib.time.SimulationCalendarDisplayTest" time="0.024"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.ecology.AnimationExpansionTest" tests="16" skipped="0" failures="0" errors="0" timestamp="2026-10-20T17:27:01" hostname="cb70a91ba574" time="0.111">
+  <properties/>
+  <testcase name="clipsUseRealBonesAndFiniteOrderedTimes()" classname="com.taremon.shores.ecology.AnimationExpansionTest" time="0.016"/>
+  <testcase name="defensiveRetractionIsFastAndFinalPoseHeld()" classname="com.taremon.shores.ecology.AnimationExpansionTest" time="0.002"/>
+  <testcase name="chibiCourtAndResponsesAreReadableWithoutDeformingVoxels()" classname="com.taremon.shores.ecology.AnimationExpansionTest" time="0.004"/>
+  <testcase name="persistentStimulusCannotRestartStartle()" classname="com.taremon.shores.ecology.AnimationExpansionTest" time="0.001"/>
+  <testcase name="actualGullBonesAndReusableBuffer()" classname="com.taremon.shores.ecology.AnimationExpansionTest" time="0.001"/>
+  <testcase name="computedGullStartleIsBoundedAndCourtResponsesDiffer()" classname="com.taremon.shores.ecology.AnimationExpansionTest" time="0.0"/>
+  <testcase name="filterSpeciesReallyDiffer()" classname="com.taremon.shores.ecology.AnimationExpansionTest" time="0.001"/>
+  <testcase name="sleepingPoseDoesNotLeakIntoInspectOrWalking()" classname="com.taremon.shores.ecology.AnimationExpansionTest" time="0.0"/>
+  <testcase name="groomInterruptsAllUrgentAndIncompatibleConditions()" classname="com.taremon.shores.ecology.AnimationExpansionTest" time="0.001"/>
+  <testcase name="realParentalContactAndRecoveryAreDistinct()" classname="com.taremon.shores.ecology.AnimationExpansionTest" time="0.0"/>
+  <testcase name="noRootTranslationInNewActions()" classname="com.taremon.shores.ecology.AnimationExpansionTest" time="0.029"/>
+  <testcase name="exportActualComputedPoses()" classname="com.taremon.shores.ecology.AnimationExpansionTest" time="0.044"/>
+  <testcase name="cueStopsAndPauseDoesNotAdvanceIt()" classname="com.taremon.shores.ecology.AnimationExpansionTest" time="0.001"/>
+  <testcase name="valveStrokeIsBoundedMeanOneAndPeaksOnClosure()" classname="com.taremon.shores.ecology.AnimationExpansionTest" time="0.0"/>
+  <testcase name="simulationRateIntegrationRemainsContinuous()" classname="com.taremon.shores.ecology.AnimationExpansionTest" time="0.001"/>
+  <testcase name="chibiGullGesturesRecoverAndKeepContactAtThePaidEvent()" classname="com.taremon.shores.ecology.AnimationExpansionTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

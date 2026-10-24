@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "taremon_shores:marine_clay"
+    }
+  },
+  "result": {
+    "id": "taremon_shores:marine_clay_slab",
+    "count": 6
+  }
+}

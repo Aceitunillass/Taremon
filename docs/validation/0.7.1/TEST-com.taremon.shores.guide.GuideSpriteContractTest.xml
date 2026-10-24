@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.guide.GuideSpriteContractTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-10-19T06:59:11" hostname="8fa19fbc06c0" time="0.123">
+  <properties/>
+  <testcase name="everyMorphHasAnExactRgba32PixelSpriteAndMatchingAtlasSlot()" classname="com.taremon.shores.guide.GuideSpriteContractTest" time="0.123"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

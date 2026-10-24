@@ -1,0 +1,866 @@
+{
+  "carcass/cnidarian_baby_polyp": [
+    -0.03125,
+    0.13499999999999998,
+    -0.1875,
+    90
+  ],
+  "carcass/razor_limpet_body": [
+    -0.5,
+    -0.0525,
+    -0.49999999999999994,
+    0
+  ],
+  "carcass/chonky_shrimp": [
+    -0.5,
+    0.0018500655750366326,
+    -0.34528730858497614,
+    0
+  ],
+  "carcass/shore_crab": [
+    -0.0,
+    0.05399312407045708,
+    0.11775124029857592,
+    0
+  ],
+  "carcass/turban_snail_body": [
+    -0.5,
+    0.01,
+    -0.3125,
+    0
+  ],
+  "carcass/cnidarian_jellyfish": [
+    -0.0,
+    0.25999999999999995,
+    -0.6875,
+    90
+  ],
+  "carcass/gull_baby": [
+    -0.0,
+    0.13499999999999998,
+    -0.1875,
+    90
+  ],
+  "carcass/seahorse_form_2": [
+    -0.0,
+    0.260625,
+    -0.34375,
+    90
+  ],
+  "carcass/cnidarian_anemone_medium": [
+    -0.0,
+    0.3225,
+    -0.5,
+    90
+  ],
+  "carcass/sea_star_baby": [
+    -2.7755575615628914e-17,
+    -0.0525,
+    -0.025711967088920096,
+    0
+  ],
+  "carcass/oyster_body": [
+    -0.5,
+    -0.021249999999999998,
+    -0.3125,
+    0
+  ],
+  "carcass/cnidarian_planula": [
+    -0.0,
+    0.14662870572197284,
+    -0.05668564713901359,
+    90
+  ],
+  "carcass/bivalve_body": [
+    -0.5,
+    -0.021249999999999998,
+    -0.3125,
+    0
+  ],
+  "carcass/sea_cucumber_baby": [
+    -0.0,
+    -0.021249999999999998,
+    -0.0,
+    0
+  ],
+  "carcass/hermit_crab_body": [
+    -0.5,
+    -0.021249999999999998,
+    -0.3125,
+    0
+  ],
+  "carcass/urchin_body": [
+    -0.5,
+    0.0725,
+    -0.3125,
+    0
+  ],
+  "carcass/seahorse_form_3": [
+    -0.0,
+    0.260625,
+    -0.34375,
+    90
+  ],
+  "carcass/cnidarian_shell_attached_polyp": [
+    -0.03125,
+    0.13499999999999998,
+    -0.21875,
+    90
+  ],
+  "carcass/seahorse_form_1": [
+    -0.0,
+    0.260625,
+    -0.34375,
+    90
+  ],
+  "carcass/seahorse_baby": [
+    -0.0,
+    0.260625,
+    -0.25,
+    90
+  ],
+  "carcass/seahorse": [
+    -0.0,
+    0.260625,
+    -0.34375,
+    90
+  ],
+  "carcass/soft_gastropod_body": [
+    -0.5,
+    0.01,
+    -0.40625,
+    0
+  ],
+  "carcass/sea_slug_body": [
+    -0.5,
+    0.01,
+    -0.40625,
+    0
+  ],
+  "carcass/sea_star": [
+    -0.0,
+    -0.008749999999999999,
+    -0.03797739598771119,
+    0
+  ],
+  "carcass/cnidarian_anemone_large": [
+    -0.0,
+    0.4475,
+    -0.6875,
+    90
+  ],
+  "carcass/gull": [
+    -0.0,
+    0.385,
+    -0.5,
+    90
+  ],
+  "carcass/seahorse_form_0": [
+    -0.0,
+    0.260625,
+    -0.34375,
+    90
+  ],
+  "carcass/sea_cucumber": [
+    -0.0,
+    0.06332309680534126,
+    0.06022034322265135,
+    0
+  ],
+  "carcass/shore_crab_baby": [
+    -0.0,
+    -0.022779483865776447,
+    0.09857839053710854,
+    0
+  ],
+  "carcass/boring_sponge": [
+    -0.0,
+    0.01,
+    -0.0,
+    0
+  ],
+  "carcass/cnidarian_anemone": [
+    -0.0,
+    0.19749999999999998,
+    -0.3125,
+    90
+  ],
+  "carcass/baby/chonky_shrimp": [
+    -0.0,
+    0.01,
+    0.03125,
+    0
+  ],
+  "carcass/baby/sea_slug": [
+    -0.0,
+    0.01,
+    -0.0625,
+    0
+  ],
+  "carcass/baby/mussel": [
+    -0.0,
+    0.01,
+    -0.03125,
+    0
+  ],
+  "carcass/baby/turban_snail": [
+    -0.0,
+    0.01,
+    -0.03125,
+    0
+  ],
+  "carcass/baby/razor_limpet": [
+    -0.0,
+    -0.0525,
+    -0.03125,
+    0
+  ],
+  "carcass/baby/mollusk": [
+    -0.0,
+    0.01,
+    -0.03125,
+    0
+  ],
+  "carcass/baby/murex": [
+    -0.0,
+    0.01,
+    0.0625,
+    0
+  ],
+  "carcass/baby/urchin": [
+    -0.0,
+    0.01,
+    -0.0,
+    0
+  ],
+  "carcass/baby/clam": [
+    -0.0,
+    0.01,
+    -0.0,
+    0
+  ],
+  "carcass/baby/hermit_crab": [
+    -0.0,
+    0.01,
+    -0.0,
+    0
+  ],
+  "carcass/baby/oyster": [
+    -0.0,
+    0.01,
+    -0.03125,
+    0
+  ],
+  "remains/cnidarian_baby_polyp": [
+    -0.03125,
+    0.13499999999999998,
+    -0.1875,
+    90
+  ],
+  "remains/razor_limpet_body": [
+    -0.5,
+    -0.0525,
+    -0.46875,
+    0
+  ],
+  "remains/chonky_shrimp": [
+    0,
+    0.01,
+    0,
+    0
+  ],
+  "remains/shore_crab": [
+    0,
+    0.01,
+    0,
+    0
+  ],
+  "remains/turban_snail_body": [
+    -0.5,
+    0.01,
+    -0.3125,
+    0
+  ],
+  "remains/cnidarian_jellyfish": [
+    -0.03125,
+    0.25999999999999995,
+    -0.6875,
+    90
+  ],
+  "remains/gull_baby": [
+    0,
+    0.01,
+    0,
+    0
+  ],
+  "remains/seahorse_form_2": [
+    0,
+    0.01,
+    0,
+    0
+  ],
+  "remains/cnidarian_anemone_medium": [
+    0.03125,
+    0.3225,
+    -0.5,
+    90
+  ],
+  "remains/sea_star_baby": [
+    0,
+    0.01,
+    0,
+    0
+  ],
+  "remains/oyster_body": [
+    -0.5,
+    0.01,
+    -0.3125,
+    0
+  ],
+  "remains/cnidarian_planula": [
+    -0.0,
+    0.14662870572197284,
+    -0.05668564713901359,
+    90
+  ],
+  "remains/bivalve_body": [
+    -0.5,
+    0.01,
+    -0.3125,
+    0
+  ],
+  "remains/sea_cucumber_baby": [
+    0,
+    0.01,
+    0,
+    0
+  ],
+  "remains/hermit_crab_body": [
+    -0.5,
+    0.01,
+    -0.28125,
+    0
+  ],
+  "remains/urchin_body": [
+    -0.5,
+    0.135,
+    -0.3125,
+    0
+  ],
+  "remains/seahorse_form_3": [
+    0,
+    0.01,
+    0,
+    0
+  ],
+  "remains/cnidarian_shell_attached_polyp": [
+    -0.03125,
+    0.13499999999999998,
+    -0.21875,
+    90
+  ],
+  "remains/seahorse_form_1": [
+    0,
+    0.01,
+    0,
+    0
+  ],
+  "remains/seahorse_baby": [
+    0,
+    0.01,
+    0,
+    0
+  ],
+  "remains/seahorse": [
+    -0.03125,
+    0.25999999999999995,
+    -0.34375,
+    90
+  ],
+  "remains/soft_gastropod_body": [
+    -0.53125,
+    0.01,
+    -0.375,
+    0
+  ],
+  "remains/sea_slug_body": [
+    -0.5,
+    0.01,
+    -0.40625,
+    0
+  ],
+  "remains/sea_star": [
+    0,
+    0.01,
+    0,
+    0
+  ],
+  "remains/cnidarian_anemone_large": [
+    0.03125,
+    0.4475,
+    -0.6875,
+    90
+  ],
+  "remains/gull": [
+    0,
+    0.01,
+    0,
+    0
+  ],
+  "remains/seahorse_form_0": [
+    0,
+    0.01,
+    0,
+    0
+  ],
+  "remains/sea_cucumber": [
+    0,
+    0.01,
+    0,
+    0
+  ],
+  "remains/shore_crab_baby": [
+    0,
+    0.01,
+    0,
+    0
+  ],
+  "remains/boring_sponge": [
+    -0.0,
+    -0.1775,
+    -0.0,
+    0
+  ],
+  "remains/cnidarian_anemone": [
+    -0.03125,
+    0.19749999999999998,
+    -0.3125,
+    90
+  ],
+  "remains/baby/chonky_shrimp": [
+    0,
+    0.01,
+    0,
+    0
+  ],
+  "remains/baby/sea_slug": [
+    -0.0,
+    0.01,
+    -0.0625,
+    0
+  ],
+  "remains/baby/mussel": [
+    -0.03125,
+    0.01,
+    -0.03125,
+    0
+  ],
+  "remains/baby/turban_snail": [
+    -0.0,
+    0.01,
+    -0.03125,
+    0
+  ],
+  "remains/baby/razor_limpet": [
+    -0.03125,
+    -0.0525,
+    -0.03125,
+    0
+  ],
+  "remains/baby/mollusk": [
+    -0.0,
+    0.01,
+    -0.03125,
+    0
+  ],
+  "remains/baby/murex": [
+    -0.03125,
+    0.01,
+    0.0625,
+    0
+  ],
+  "remains/baby/urchin": [
+    -0.0,
+    0.01,
+    -0.0,
+    0
+  ],
+  "remains/baby/clam": [
+    -0.0,
+    0.01,
+    -0.0,
+    0
+  ],
+  "remains/baby/hermit_crab": [
+    -0.0,
+    0.01,
+    -0.0,
+    0
+  ],
+  "remains/baby/oyster": [
+    -0.0,
+    0.01,
+    -0.03125,
+    0
+  ],
+  "carcass/forager_fish": [
+    0,
+    0.01,
+    0,
+    0
+  ],
+  "remains/forager_fish": [
+    0,
+    0.01,
+    0,
+    0
+  ],
+  "carcass/forager_fish_baby": [
+    0,
+    0.01,
+    0,
+    0
+  ],
+  "remains/forager_fish_baby": [
+    0,
+    0.01,
+    0,
+    0
+  ],
+  "carcass/hagfish": [
+    0,
+    0.01,
+    0,
+    0
+  ],
+  "remains/hagfish": [
+    0,
+    0.01,
+    0,
+    0
+  ],
+  "carcass/hagfish_baby": [
+    0,
+    0.01,
+    0,
+    0
+  ],
+  "remains/hagfish_baby": [
+    0,
+    0.01,
+    0,
+    0
+  ],
+  "carcass/blue_whale": [
+    0,
+    0.01,
+    0,
+    0
+  ],
+  "remains/blue_whale": [
+    0,
+    0.01,
+    0,
+    0
+  ],
+  "carcass/blue_whale_baby": [
+    0,
+    0.01,
+    0,
+    0
+  ],
+  "remains/blue_whale_baby": [
+    0,
+    0.01,
+    0,
+    0
+  ],
+  "carcass/stingray": [
+    0,
+    0.01,
+    0,
+    0
+  ],
+  "remains/stingray": [
+    0,
+    0.01,
+    0,
+    0
+  ],
+  "carcass/stingray_baby": [
+    0,
+    0.01,
+    0,
+    0
+  ],
+  "remains/stingray_baby": [
+    0,
+    0.01,
+    0,
+    0
+  ],
+  "carcass/zooid_copepod": [
+    0,
+    0.01,
+    0,
+    0
+  ],
+  "remains/zooid_copepod": [
+    0,
+    0.01,
+    0,
+    0
+  ],
+  "carcass/zooid_copepod_baby": [
+    0,
+    0.01,
+    0,
+    0
+  ],
+  "remains/zooid_copepod_baby": [
+    0,
+    0.01,
+    0,
+    0
+  ],
+  "carcass/zooid_ostracod": [
+    0,
+    0.01,
+    0,
+    0
+  ],
+  "remains/zooid_ostracod": [
+    0,
+    0.01,
+    0,
+    0
+  ],
+  "carcass/zooid_ostracod_baby": [
+    0,
+    0.01,
+    0,
+    0
+  ],
+  "remains/zooid_ostracod_baby": [
+    0,
+    0.01,
+    0,
+    0
+  ],
+  "carcass/zooid_krill": [
+    0,
+    0.01,
+    0,
+    0
+  ],
+  "remains/zooid_krill": [
+    0,
+    0.01,
+    0,
+    0
+  ],
+  "carcass/zooid_krill_baby": [
+    0,
+    0.01,
+    0,
+    0
+  ],
+  "remains/zooid_krill_baby": [
+    0,
+    0.01,
+    0,
+    0
+  ],
+  "carcass/zooid_sea_butterfly": [
+    0,
+    0.01,
+    0,
+    0
+  ],
+  "remains/zooid_sea_butterfly": [
+    0,
+    0.01,
+    0,
+    0
+  ],
+  "carcass/zooid_sea_butterfly_baby": [
+    0,
+    0.01,
+    0,
+    0
+  ],
+  "remains/zooid_sea_butterfly_baby": [
+    0,
+    0.01,
+    0,
+    0
+  ],
+  "carcass/barnacle_colony": [
+    0,
+    0.01,
+    0,
+    0
+  ],
+  "remains/barnacle_colony": [
+    0,
+    0.01,
+    0,
+    0
+  ],
+  "carcass/barnacle_baby": [
+    0,
+    0.01,
+    0,
+    0
+  ],
+  "remains/barnacle_baby": [
+    0,
+    0.01,
+    0,
+    0
+  ],
+  "carcass/barnacle_larva": [
+    0,
+    0.01,
+    0,
+    0
+  ],
+  "remains/barnacle_larva": [
+    0,
+    0.01,
+    0,
+    0
+  ],
+  "carcass/mantis_shrimp": [
+    -0.5,
+    0.0018500655750366326,
+    -0.34528730858497614,
+    0
+  ],
+  "remains/mantis_shrimp": [
+    0,
+    0.01,
+    0,
+    0
+  ],
+  "carcass/baby/mantis_shrimp": [
+    -0.0,
+    0.01,
+    0.03125,
+    0
+  ],
+  "remains/baby/mantis_shrimp": [
+    0,
+    0.01,
+    0,
+    0
+  ],
+  "carcass/prawn": [
+    -0.5,
+    0.0018500655750366326,
+    -0.34528730858497614,
+    0
+  ],
+  "remains/prawn": [
+    0,
+    0.01,
+    0,
+    0
+  ],
+  "carcass/baby/prawn": [
+    -0.0,
+    0.01,
+    0.03125,
+    0
+  ],
+  "remains/baby/prawn": [
+    0,
+    0.01,
+    0,
+    0
+  ],
+  "carcass/crayfish": [
+    -0.5,
+    0.0018500655750366326,
+    -0.34528730858497614,
+    0
+  ],
+  "remains/crayfish": [
+    0,
+    0.01,
+    0,
+    0
+  ],
+  "carcass/baby/crayfish": [
+    -0.0,
+    0.01,
+    0.03125,
+    0
+  ],
+  "remains/baby/crayfish": [
+    0,
+    0.01,
+    0,
+    0
+  ],
+  "carcass/deep_hagfish": [
+    0,
+    0.01,
+    0,
+    0
+  ],
+  "remains/deep_hagfish": [
+    0,
+    0.01,
+    0,
+    0
+  ],
+  "carcass/deep_hagfish_baby": [
+    0,
+    0.01,
+    0,
+    0
+  ],
+  "remains/deep_hagfish_baby": [
+    0,
+    0.01,
+    0,
+    0
+  ],
+  "carcass/deep_sea_cucumber_baby": [
+    -0.0,
+    -0.021249999999999998,
+    -0.0,
+    0
+  ],
+  "carcass/deep_sea_cucumber": [
+    -0.0,
+    0.06332309680534126,
+    0.06022034322265135,
+    0
+  ],
+  "remains/deep_sea_cucumber_baby": [
+    0,
+    0.01,
+    0,
+    0
+  ],
+  "remains/deep_sea_cucumber": [
+    0,
+    0.01,
+    0,
+    0
+  ],
+  "remains/reef_echinoderm": [
+    0,
+    0.01,
+    0,
+    0
+  ],
+  "remains/reef_echinoderm_baby": [
+    0,
+    0.01,
+    0,
+    0
+  ]
+}

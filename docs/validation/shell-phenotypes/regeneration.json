@@ -1,0 +1,31 @@
+{
+  "generators": [
+    "shrimp",
+    "baby_shrimp_reference",
+    "juvenile_anatomy",
+    "shrimp_bounds",
+    "abyssal",
+    "native_anatomy",
+    "contact_markers",
+    "surface_repairs",
+    "carcass_detail",
+    "shell_surfaces",
+    "juvenile_shells",
+    "baby_eggs",
+    "urchin_nest_brood",
+    "shell_phenotypes",
+    "remains_bounds"
+  ],
+  "resources_updated_for_spine_tip_pattern": [
+    "modules/taremon-shores/src/main/resources/assets/taremon_shores/shell_growth/baby_sea_urchin.json",
+    "modules/taremon-shores/src/main/resources/assets/taremon_shores/shell_growth/sea_urchin.json",
+    "modules/taremon-shores/src/main/resources/assets/taremon_shores/textures/entity/sea_urchin.png",
+    "modules/taremon-shores/src/main/resources/assets/taremon_shores/textures/entity/baby_sea_urchin.png",
+    "modules/taremon-shores/src/main/resources/assets/taremon_shores/textures/entity/baby_sea_urchin_p2.png",
+    "modules/taremon-shores/src/main/resources/assets/taremon_shores/textures/entity/sea_urchin_p3.png",
+    "modules/taremon-shores/src/main/resources/assets/taremon_shores/textures/entity/sea_urchin_p2.png",
+    "modules/taremon-shores/src/main/resources/assets/taremon_shores/textures/entity/sea_urchin_p1.png",
+    "modules/taremon-shores/src/main/resources/assets/taremon_shores/textures/entity/baby_sea_urchin_p1.png",
+    "modules/taremon-shores/src/main/resources/assets/taremon_shores/textures/entity/baby_sea_urchin_p3.png"
+  ]
+}

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.anchorlib.psychology.BehaviorAuditTest" tests="18" skipped="0" failures="0" errors="0" timestamp="2026-10-20T08:35:44" hostname="e3220f57d1b3" time="0.818">
+  <properties/>
+  <testcase name="informationNeedDependsOnOwnUncertaintyAndCannotReadUnseenPeerKnowledge()" classname="com.taremon.anchorlib.psychology.BehaviorAuditTest" time="0.057"/>
+  <testcase name="failuresAndAgeWeakenKnowledgeWithoutAddingSuccessfulTrials()" classname="com.taremon.anchorlib.psychology.BehaviorAuditTest" time="0.003"/>
+  <testcase name="learnedCueActuallyBiasesLocationAndWorksAfterSocialTransfer()" classname="com.taremon.anchorlib.psychology.BehaviorAuditTest" time="0.012"/>
+  <testcase name="benefitAndConfidenceAreDistinctAndAlwaysNormalized()" classname="com.taremon.anchorlib.psychology.BehaviorAuditTest" time="0.006"/>
+  <testcase name="staleReportsCannotBeRejuvenatedBySharing()" classname="com.taremon.anchorlib.psychology.BehaviorAuditTest" time="0.662"/>
+  <testcase name="successfulReproductionSignalIsNotDoubleCountedBySnapshot()" classname="com.taremon.anchorlib.psychology.BehaviorAuditTest" time="0.001"/>
+  <testcase name="overlappingWindowsCannotFabricateRepeatedSuccess()" classname="com.taremon.anchorlib.psychology.BehaviorAuditTest" time="0.001"/>
+  <testcase name="reliablePrivateKnowledgeCanYieldAfterRepeatedFailures()" classname="com.taremon.anchorlib.psychology.BehaviorAuditTest" time="0.001"/>
+  <testcase name="allSpeciesFeedingAndLifeCycleActionsMapToExistingBehaviorFamilies()" classname="com.taremon.anchorlib.psychology.BehaviorAuditTest" time="0.001"/>
+  <testcase name="dangerReducesTrustButParentalTransferStillExceedsOrdinaryTransfer()" classname="com.taremon.anchorlib.psychology.BehaviorAuditTest" time="0.005"/>
+  <testcase name="finishedPrefixFavorsNextStepInsteadOfRepeatingExplore()" classname="com.taremon.anchorlib.psychology.BehaviorAuditTest" time="0.001"/>
+  <testcase name="removingAnimalCleansEveryAcquiredLayer()" classname="com.taremon.anchorlib.psychology.BehaviorAuditTest" time="0.007"/>
+  <testcase name="learnedValueChangesAnActualUtilityDecisionAndCanExceedHysteresis()" classname="com.taremon.anchorlib.psychology.BehaviorAuditTest" time="0.032"/>
+  <testcase name="accumulatedSmallSocialBenefitsCanBecomeSignificant()" classname="com.taremon.anchorlib.psychology.BehaviorAuditTest" time="0.002"/>
+  <testcase name="drinkingProtectionAndOxygenReliefHaveMeasuredLearningSignals()" classname="com.taremon.anchorlib.psychology.BehaviorAuditTest" time="0.003"/>
+  <testcase name="careAfterOrdinarySocialContactUpgradesConfidenceImmediately()" classname="com.taremon.anchorlib.psychology.BehaviorAuditTest" time="0.001"/>
+  <testcase name="multiContextPatternsCanHaveMoreThanThreeStepsAndPersist()" classname="com.taremon.anchorlib.psychology.BehaviorAuditTest" time="0.001"/>
+  <testcase name="associationsAffinitiesPlacesConductsAndCuesAllTransferAndReload()" classname="com.taremon.anchorlib.psychology.BehaviorAuditTest" time="0.006"/>
+  <system-out><![CDATA[WARN StatusConsoleListener Advanced terminal features are not available in this environment
+AUDIT_UTILITY_CONTROL=FORAGE; learned=FEED; psych_delta=0.1727465369183246; switch_margin=0.075
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.taremon.shores.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "BiologicalWaterContactMixin",
+    "BiologicalCollisionMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "client": [
+    "SalinityWaterTintMixin",
+    "BufferSourcePendingAccess"
+  ]
+}

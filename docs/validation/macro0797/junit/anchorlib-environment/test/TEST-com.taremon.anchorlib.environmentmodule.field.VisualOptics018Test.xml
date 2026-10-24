@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.anchorlib.environmentmodule.field.VisualOptics018Test" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-10-22T19:59:17" hostname="4a294ee7be38" time="0.008">
+  <properties/>
+  <testcase name="darknessIsContinuousMonotonicAndDeepVisibilityIsAboutOneBlock()" classname="com.taremon.anchorlib.environmentmodule.field.VisualOptics018Test" time="0.001"/>
+  <testcase name="unknownWaterIsPreservedWithoutInventingASurface()" classname="com.taremon.anchorlib.environmentmodule.field.VisualOptics018Test" time="0.002"/>
+  <testcase name="preparationWaitsForRealSurveyBudgetAndKeepsSeparateWaterBodiesByLayer()" classname="com.taremon.anchorlib.environmentmodule.field.VisualOptics018Test" time="0.002"/>
+  <testcase name="unrelatedChunkLoadsDoNotInvalidateThePreparedWaterSurface()" classname="com.taremon.anchorlib.environmentmodule.field.VisualOptics018Test" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

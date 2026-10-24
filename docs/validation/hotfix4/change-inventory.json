@@ -1,0 +1,43 @@
+{
+  "changed_from_OPT": [
+    "COMPILAR_EN_WINDOWS.bat",
+    "OPTIMIZACION_SEGURA.md",
+    "README.md",
+    "modules/anchorlib-biology/build.gradle",
+    "modules/anchorlib-biology/src/main/java/com/taremon/anchorlib/biology/organism/WellbeingProgress.java",
+    "modules/anchorlib-biology/src/main/java/com/taremon/anchorlib/biology/reproduction/AnimalReproduction.java",
+    "modules/anchorlib-biology/src/main/resources/META-INF/neoforge.mods.toml",
+    "modules/anchorlib-biology/src/test/java/com/taremon/anchorlib/biology/organism/WellbeingProgressTest.java",
+    "modules/anchorlib-environment/build.gradle",
+    "modules/anchorlib-environment/src/main/java/com/taremon/anchorlib/environmentmodule/field/MarineEnvironment.java",
+    "modules/anchorlib-environment/src/main/resources/META-INF/neoforge.mods.toml",
+    "modules/taremon-shores/build.gradle",
+    "modules/taremon-shores/src/main/java/com/taremon/shores/TaremonShores.java",
+    "modules/taremon-shores/src/main/java/com/taremon/shores/biology/AlgalGeometry.java",
+    "modules/taremon-shores/src/main/java/com/taremon/shores/biology/AlgalSurfaceLayout.java",
+    "modules/taremon-shores/src/main/java/com/taremon/shores/biology/AnimalMetabolism.java",
+    "modules/taremon-shores/src/main/java/com/taremon/shores/biology/BiologyMotion.java",
+    "modules/taremon-shores/src/main/java/com/taremon/shores/biology/BiologyRates.java",
+    "modules/taremon-shores/src/main/java/com/taremon/shores/biology/BiologyStore.java",
+    "modules/taremon-shores/src/main/java/com/taremon/shores/biology/SessileClearance.java",
+    "modules/taremon-shores/src/main/java/com/taremon/shores/biology/SessileOrganism.java",
+    "modules/taremon-shores/src/main/java/com/taremon/shores/biology/SessileReproduction.java",
+    "modules/taremon-shores/src/main/java/com/taremon/shores/biology/SpatialEcosystem.java",
+    "modules/taremon-shores/src/main/java/com/taremon/shores/entity/ArticulatedBody.java",
+    "modules/taremon-shores/src/main/java/com/taremon/shores/entity/FlightBody.java",
+    "modules/taremon-shores/src/main/java/com/taremon/shores/fauna/ForagingBody.java",
+    "modules/taremon-shores/src/main/java/com/taremon/shores/fauna/MetabolicBody.java",
+    "modules/taremon-shores/src/main/resources/META-INF/neoforge.mods.toml",
+    "modules/taremon-shores/src/main/resources/assets/taremon_shores/shaders/core/biology.vsh",
+    "modules/taremon-shores/src/main/resources/data/taremon_shores/environment/biology_rates.json",
+    "modules/taremon-shores/src/test/java/com/taremon/shores/biology/ProducerRebalanceTest.java",
+    "modules/taremon-shores/src/test/java/com/taremon/shores/client/BiologyShaderMotionTest.java",
+    "modules/taremon-shores/src/test/java/com/taremon/shores/ecology/AnimalReproductionTest.java",
+    "tests/fixtures/runtime-resource-contract.json"
+  ],
+  "added_source": [
+    "modules/taremon-shores/src/gameTest/java/com/taremon/shores/test/EcologyBalance0794GameTests.java",
+    "modules/taremon-shores/src/test/java/com/taremon/shores/biology/EcologyEconomy0794Test.java"
+  ],
+  "png_models_animations_changed": 0
+}

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.anchorlib.environmentmodule.client.WaveBlockArchitectureTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-10-22T19:59:16" hostname="4a294ee7be38" time="0.438">
+  <properties/>
+  <testcase name="finiteBlockModelsCannotDirectlyRepresentTheExistingFlowUvAndNeighborCuts()" classname="com.taremon.anchorlib.environmentmodule.client.WaveBlockArchitectureTest" time="0.039"/>
+  <testcase name="cachedNativeArenasCloseCleanlyThroughRepeatedWorldLifecycleReplacements()" classname="com.taremon.anchorlib.environmentmodule.client.WaveBlockArchitectureTest" time="0.011"/>
+  <testcase name="realBlockImplementationWouldRequirePerFrameWorldStateChangesAndChangedFluidVolume()" classname="com.taremon.anchorlib.environmentmodule.client.WaveBlockArchitectureTest" time="0.386"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

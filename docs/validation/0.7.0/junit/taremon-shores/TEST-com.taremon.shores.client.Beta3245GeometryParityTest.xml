@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.client.Beta3245GeometryParityTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-10-19T06:34:27" hostname="8fa19fbc06c0" time="0.09">
+  <properties/>
+  <testcase name="obstacleAndResourceChangesInvalidateButUnrelatedObstaclesDoNot()" classname="com.taremon.shores.client.Beta3245GeometryParityTest" time="0.002"/>
+  <testcase name="fullFacesAndEveryAnimatedVertexMatchWithLocalAndDistantObstacles()" classname="com.taremon.shores.client.Beta3245GeometryParityTest" time="0.048"/>
+  <testcase name="signedZeroAndPendingPresentationPreserveBaselineBits()" classname="com.taremon.shores.client.Beta3245GeometryParityTest" time="0.002"/>
+  <testcase name="cacheRetentionIsBoundedAndIndependentBetweenAnchorsAndReloads()" classname="com.taremon.shores.client.Beta3245GeometryParityTest" time="0.012"/>
+  <testcase name="presentationMatchesOriginalIncludingCrossCellPriorPositionsAndSignedZero()" classname="com.taremon.shores.client.Beta3245GeometryParityTest" time="0.025"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

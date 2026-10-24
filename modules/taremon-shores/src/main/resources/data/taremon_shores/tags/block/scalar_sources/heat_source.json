@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "taremon_shores:hydrothermal_basalt",
+    "taremon_shores:hydrothermal_basalt_slab",
+    "taremon_shores:active_hydrothermal_scoria",
+    "taremon_shores:active_hydrothermal_scoria_slab",
+    "taremon_shores:hydrothermal_vent",
+    "taremon_shores:sulfurous_stone",
+    "taremon_shores:abyssal_stone"
+  ]
+}

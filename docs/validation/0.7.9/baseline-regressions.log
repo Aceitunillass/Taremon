@@ -1,0 +1,128 @@
+Note: Annotation processing is enabled because one or more processors were found
+  on the class path. A future release of javac may disable annotation processing
+  unless at least one processor is specified by name (-processor), or a search
+  path is specified (--processor-path, --processor-module-path), or annotation
+  processing is enabled explicitly (-proc:only, -proc:full).
+  Use -Xlint:-options to suppress this message.
+  Use -proc:none to disable annotation processing.
+warning: unknown enum constant Status.STABLE
+  reason: class file for org.apiguardian.api.API$Status not found
+warning: unknown enum constant Status.STABLE
+warning: unknown enum constant Status.STABLE
+warning: unknown enum constant Status.EXPERIMENTAL
+warning: unknown enum constant Status.EXPERIMENTAL
+warning: unknown enum constant Status.EXPERIMENTAL
+warning: unknown enum constant Status.EXPERIMENTAL
+warning: unknown enum constant Status.EXPERIMENTAL
+warning: unknown enum constant Status.EXPERIMENTAL
+warning: unknown enum constant Status.STABLE
+warning: unknown enum constant Status.STABLE
+warning: unknown enum constant Status.EXPERIMENTAL
+warning: unknown enum constant Status.STABLE
+warning: unknown enum constant Status.EXPERIMENTAL
+warning: unknown enum constant Status.STABLE
+warning: unknown enum constant Status.EXPERIMENTAL
+warning: unknown enum constant Status.EXPERIMENTAL
+warning: unknown enum constant Status.STABLE
+warning: unknown enum constant Status.STABLE
+warning: unknown enum constant Status.EXPERIMENTAL
+warning: unknown enum constant Status.STABLE
+warning: unknown enum constant Status.EXPERIMENTAL
+warning: unknown enum constant Status.EXPERIMENTAL
+warning: unknown enum constant Status.EXPERIMENTAL
+warning: unknown enum constant Status.EXPERIMENTAL
+warning: unknown enum constant Status.EXPERIMENTAL
+Note: SpongePowered MIXIN Annotation Processor Version=0.8.7
+Note: Supported obfuscation types: ObfuscationServiceMCP supports [searge,notch]
+warning: unknown enum constant Status.STABLE
+  reason: class file for org.apiguardian.api.API$Status not found
+warning: unknown enum constant Status.STABLE
+warning: unknown enum constant Status.STABLE
+warning: unknown enum constant Status.EXPERIMENTAL
+warning: unknown enum constant Status.EXPERIMENTAL
+warning: unknown enum constant Status.EXPERIMENTAL
+warning: unknown enum constant Status.EXPERIMENTAL
+warning: unknown enum constant Status.EXPERIMENTAL
+warning: unknown enum constant Status.EXPERIMENTAL
+warning: unknown enum constant Status.STABLE
+warning: unknown enum constant Status.STABLE
+warning: unknown enum constant Status.EXPERIMENTAL
+warning: unknown enum constant Status.STABLE
+warning: unknown enum constant Status.EXPERIMENTAL
+warning: unknown enum constant Status.STABLE
+warning: unknown enum constant Status.EXPERIMENTAL
+warning: unknown enum constant Status.EXPERIMENTAL
+warning: unknown enum constant Status.STABLE
+warning: unknown enum constant Status.STABLE
+warning: unknown enum constant Status.EXPERIMENTAL
+warning: unknown enum constant Status.STABLE
+warning: unknown enum constant Status.EXPERIMENTAL
+warning: unknown enum constant Status.EXPERIMENTAL
+warning: unknown enum constant Status.EXPERIMENTAL
+warning: unknown enum constant Status.EXPERIMENTAL
+warning: unknown enum constant Status.EXPERIMENTAL
+warning: unknown enum constant Status.STABLE
+  reason: class file for org.apiguardian.api.API$Status not found
+warning: unknown enum constant Status.STABLE
+warning: unknown enum constant Status.STABLE
+warning: unknown enum constant Status.EXPERIMENTAL
+warning: unknown enum constant Status.EXPERIMENTAL
+warning: unknown enum constant Status.EXPERIMENTAL
+warning: unknown enum constant Status.EXPERIMENTAL
+warning: unknown enum constant Status.EXPERIMENTAL
+warning: unknown enum constant Status.EXPERIMENTAL
+warning: unknown enum constant Status.STABLE
+warning: unknown enum constant Status.STABLE
+warning: unknown enum constant Status.EXPERIMENTAL
+warning: unknown enum constant Status.STABLE
+warning: unknown enum constant Status.EXPERIMENTAL
+warning: unknown enum constant Status.STABLE
+warning: unknown enum constant Status.EXPERIMENTAL
+warning: unknown enum constant Status.EXPERIMENTAL
+warning: unknown enum constant Status.STABLE
+warning: unknown enum constant Status.STABLE
+warning: unknown enum constant Status.EXPERIMENTAL
+warning: unknown enum constant Status.STABLE
+warning: unknown enum constant Status.EXPERIMENTAL
+warning: unknown enum constant Status.EXPERIMENTAL
+warning: unknown enum constant Status.EXPERIMENTAL
+warning: unknown enum constant Status.EXPERIMENTAL
+warning: unknown enum constant Status.EXPERIMENTAL
+warning: unknown enum constant Status.STABLE
+warning: unknown enum constant Status.EXPERIMENTAL
+warning: unknown enum constant Status.STABLE
+warning: unknown enum constant Status.STABLE
+warning: unknown enum constant Status.STABLE
+warning: unknown enum constant Status.DEPRECATED
+warning: unknown enum constant Status.STABLE
+warning: unknown enum constant Status.STABLE
+warning: unknown enum constant Status.STABLE
+warning: unknown enum constant Status.STABLE
+warning: unknown enum constant Status.EXPERIMENTAL
+warning: unknown enum constant Status.STABLE
+warning: unknown enum constant Status.STABLE
+warning: unknown enum constant Status.STABLE
+warning: unknown enum constant Status.STABLE
+warning: unknown enum constant Status.STABLE
+warning: unknown enum constant Status.STABLE
+warning: unknown enum constant Status.STABLE
+warning: unknown enum constant Status.STABLE
+warning: unknown enum constant Status.STABLE
+warning: unknown enum constant Status.STABLE
+warning: unknown enum constant Status.MAINTAINED
+100 warnings
+only showing the first 100 warnings, of 121 total; use -Xmaxwarns if you would like to see more
+BASELINE079 total=16 failed=13 passed=3
+REPRODUCED rollbackDoesNotKeepAFutureFailureBlocked() AssertionFailedError
+REPRODUCED aFutureCommitmentCannotLockAnAnimalAfterClockRollback() AssertionFailedError
+REPRODUCED ineligibleBiologicalOptionsCannotWinEvenWithHighScoresOrInterruptFlags() AssertionFailedError
+REPRODUCED malformedFailureCounterCannotWrapIntoShortCooldown() AssertionFailedError
+REPRODUCED nonfiniteInterruptCannotWin() AssertionFailedError
+REPRODUCED invalidDistanceCannotRunMotor() AssertionFailedError
+REPRODUCED sensoryMetadataIsSampledOncePerCandidateAndSightRemainsBudgeted() AssertionFailedError
+REPRODUCED completedCommitmentDoesNotExecuteMotorAgain() AssertionFailedError
+REPRODUCED resumedExecutionClearsPreviousFailureInMind() AssertionFailedError
+REPRODUCED unknownDistanceCannotSkipApproachWatchdog() AssertionFailedError
+REPRODUCED invalidHabitatNumbersCannotPoisonFoodOrNavigation() AssertionFailedError
+REPRODUCED invalidRouteCoordinatesAreNotSavedOrRecalled() NullPointerException
+REPRODUCED futureRoutePenaltyDoesNotTrapAnAnimalAfterClockReset() AssertionFailedError

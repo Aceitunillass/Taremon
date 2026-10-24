@@ -1,0 +1,216 @@
+{
+  "fuente_genetica": "Genome17.Locus.PHENOTYPIC_VARIANT; mismo locus que puede modular fenotipo visual",
+  "herencia": "Genome17 ya aplica herencia/mutación; este diseño añade expresión vocal determinista",
+  "edad": "la cría comparte el alelo, pero tiene rango vocal juvenil y cuerpo de menor tamano",
+  "matiz_individual": "si se desea, variacion UUID pequeña persistente; NO azar en cada llamada salvo expresividad breve",
+  "alelos": {
+    "A": {
+      "alelo": "A",
+      "juvenil": false,
+      "tamano_relativo": 1.0,
+      "transposicion_semitonos": -2.125,
+      "filtro_hz": 1050,
+      "velocidad": 0.94
+    },
+    "B": {
+      "alelo": "B",
+      "juvenil": false,
+      "tamano_relativo": 1.0,
+      "transposicion_semitonos": -1.955,
+      "filtro_hz": 1666,
+      "velocidad": 1.017
+    },
+    "C": {
+      "alelo": "C",
+      "juvenil": false,
+      "tamano_relativo": 1.0,
+      "transposicion_semitonos": -1.785,
+      "filtro_hz": 1554,
+      "velocidad": 0.973
+    },
+    "D": {
+      "alelo": "D",
+      "juvenil": false,
+      "tamano_relativo": 1.0,
+      "transposicion_semitonos": -1.615,
+      "filtro_hz": 1442,
+      "velocidad": 1.05
+    },
+    "E": {
+      "alelo": "E",
+      "juvenil": false,
+      "tamano_relativo": 1.0,
+      "transposicion_semitonos": -1.445,
+      "filtro_hz": 1330,
+      "velocidad": 1.006
+    },
+    "F": {
+      "alelo": "F",
+      "juvenil": false,
+      "tamano_relativo": 1.0,
+      "transposicion_semitonos": -1.275,
+      "filtro_hz": 1218,
+      "velocidad": 0.962
+    },
+    "G": {
+      "alelo": "G",
+      "juvenil": false,
+      "tamano_relativo": 1.0,
+      "transposicion_semitonos": -1.105,
+      "filtro_hz": 1106,
+      "velocidad": 1.039
+    },
+    "H": {
+      "alelo": "H",
+      "juvenil": false,
+      "tamano_relativo": 1.0,
+      "transposicion_semitonos": -0.935,
+      "filtro_hz": 1722,
+      "velocidad": 0.995
+    },
+    "I": {
+      "alelo": "I",
+      "juvenil": false,
+      "tamano_relativo": 1.0,
+      "transposicion_semitonos": -0.765,
+      "filtro_hz": 1610,
+      "velocidad": 0.951
+    },
+    "J": {
+      "alelo": "J",
+      "juvenil": false,
+      "tamano_relativo": 1.0,
+      "transposicion_semitonos": -0.595,
+      "filtro_hz": 1498,
+      "velocidad": 1.028
+    },
+    "K": {
+      "alelo": "K",
+      "juvenil": false,
+      "tamano_relativo": 1.0,
+      "transposicion_semitonos": -0.425,
+      "filtro_hz": 1386,
+      "velocidad": 0.984
+    },
+    "L": {
+      "alelo": "L",
+      "juvenil": false,
+      "tamano_relativo": 1.0,
+      "transposicion_semitonos": -0.255,
+      "filtro_hz": 1274,
+      "velocidad": 0.94
+    },
+    "M": {
+      "alelo": "M",
+      "juvenil": false,
+      "tamano_relativo": 1.0,
+      "transposicion_semitonos": -0.085,
+      "filtro_hz": 1162,
+      "velocidad": 1.017
+    },
+    "N": {
+      "alelo": "N",
+      "juvenil": false,
+      "tamano_relativo": 1.0,
+      "transposicion_semitonos": 0.085,
+      "filtro_hz": 1050,
+      "velocidad": 0.973
+    },
+    "O": {
+      "alelo": "O",
+      "juvenil": false,
+      "tamano_relativo": 1.0,
+      "transposicion_semitonos": 0.255,
+      "filtro_hz": 1666,
+      "velocidad": 1.05
+    },
+    "P": {
+      "alelo": "P",
+      "juvenil": false,
+      "tamano_relativo": 1.0,
+      "transposicion_semitonos": 0.425,
+      "filtro_hz": 1554,
+      "velocidad": 1.006
+    },
+    "Q": {
+      "alelo": "Q",
+      "juvenil": false,
+      "tamano_relativo": 1.0,
+      "transposicion_semitonos": 0.595,
+      "filtro_hz": 1442,
+      "velocidad": 0.962
+    },
+    "R": {
+      "alelo": "R",
+      "juvenil": false,
+      "tamano_relativo": 1.0,
+      "transposicion_semitonos": 0.765,
+      "filtro_hz": 1330,
+      "velocidad": 1.039
+    },
+    "S": {
+      "alelo": "S",
+      "juvenil": false,
+      "tamano_relativo": 1.0,
+      "transposicion_semitonos": 0.935,
+      "filtro_hz": 1218,
+      "velocidad": 0.995
+    },
+    "T": {
+      "alelo": "T",
+      "juvenil": false,
+      "tamano_relativo": 1.0,
+      "transposicion_semitonos": 1.105,
+      "filtro_hz": 1106,
+      "velocidad": 0.951
+    },
+    "U": {
+      "alelo": "U",
+      "juvenil": false,
+      "tamano_relativo": 1.0,
+      "transposicion_semitonos": 1.275,
+      "filtro_hz": 1722,
+      "velocidad": 1.028
+    },
+    "V": {
+      "alelo": "V",
+      "juvenil": false,
+      "tamano_relativo": 1.0,
+      "transposicion_semitonos": 1.445,
+      "filtro_hz": 1610,
+      "velocidad": 0.984
+    },
+    "W": {
+      "alelo": "W",
+      "juvenil": false,
+      "tamano_relativo": 1.0,
+      "transposicion_semitonos": 1.615,
+      "filtro_hz": 1498,
+      "velocidad": 0.94
+    },
+    "X": {
+      "alelo": "X",
+      "juvenil": false,
+      "tamano_relativo": 1.0,
+      "transposicion_semitonos": 1.785,
+      "filtro_hz": 1386,
+      "velocidad": 1.017
+    },
+    "Y": {
+      "alelo": "Y",
+      "juvenil": false,
+      "tamano_relativo": 1.0,
+      "transposicion_semitonos": 1.955,
+      "filtro_hz": 1274,
+      "velocidad": 0.973
+    },
+    "Z": {
+      "alelo": "Z",
+      "juvenil": false,
+      "tamano_relativo": 1.0,
+      "transposicion_semitonos": 2.125,
+      "filtro_hz": 1162,
+      "velocidad": 1.05
+    }
+  }
+}

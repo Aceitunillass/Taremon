@@ -1,0 +1,59 @@
+
+version='0.8.0-pre.1'
+group='com.taremon.shores'
+base { archivesName='TaremonShores' }
+java.toolchain.languageVersion=JavaLanguageVersion.of(21)
+repositories { mavenCentral(); maven { url='https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' } }
+neoForge { runs { client { client() }; server { server(); programArgument '--nogui' }; gameTestServer { type='gameTestServer'; systemProperty 'taremon.validation.mods', 'anchorlib,anchorlib_environment,anchorlib_biology,taremon_shores' + (providers.gradleProperty('withPsychology').isPresent() ? ',anchorlib_psychology' : ''); systemProperty 'neoforge.enabledGameTestNamespaces',providers.gradleProperty('gameTestNamespaces').getOrElse('') } }; mods { anchorlib_environment { sourceSet project(':anchorlib-environment').sourceSets.main }; anchorlib_biology { sourceSet project(':anchorlib-biology').sourceSets.main }; anchorlib { sourceSet project(':anchorlib').sourceSets.main; if (providers.gradleProperty('gameTests').isPresent()) sourceSet project(':anchorlib').sourceSets.gameTest }; taremon_shores { sourceSet sourceSets.main; if (providers.gradleProperty('gameTests').isPresent()) sourceSet sourceSets.gameTest } } }
+dependencies { implementation project(':anchorlib'); implementation project(':anchorlib-environment'); implementation project(':anchorlib-biology'); implementation 'software.bernie.geckolib:geckolib-neoforge-1.21.1:4.8.4'; testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'; testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.11.4'; testImplementation 'org.joml:joml:1.10.5' }
+tasks.withType(JavaCompile).configureEach { options.encoding='UTF-8' }
+test { useJUnitPlatform() }
+jar { archiveVersion=project.version }
+
+if (providers.gradleProperty("clientSmoke").isPresent()) { neoForge.runs.client { systemProperty "taremon.smoke", "true"; programArguments.addAll("--quickPlaySingleplayer", "Pre1Smoke", "--width", "1280", "--height", "800") } }
+
+// Make the checkpoint reproducible after extraction in a different directory.
+tasks.withType(AbstractArchiveTask).configureEach {
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+}
+
+// Exercise the actual Minecraft VBO index sorter in the overlay regression tests.
+sourceSets.test.compileClasspath += sourceSets.main.compileClasspath
+sourceSets.test.runtimeClasspath += sourceSets.main.compileClasspath
+
+// Optional addon remains absent from the default development/runtime configuration.
+if (providers.gradleProperty('withPsychology').isPresent()) {
+ dependencies { runtimeOnly project(':anchorlib-psychology') }
+ neoForge.mods { anchorlib_psychology { sourceSet project(':anchorlib-psychology').sourceSets.main } }
+}
+
+// 3.24.5 equivalence uses the real biology VBO/shader in opt-in EGL, with a 3.2-compatible path.
+def validationOs = System.getProperty('os.name').toLowerCase()
+def validationNatives = validationOs.contains('win') ? 'natives-windows' : validationOs.contains('mac') ? 'natives-macos' : 'natives-linux'
+if (System.getProperty('os.arch') in ['aarch64','arm64']) validationNatives += '-arm64'
+dependencies { testRuntimeOnly "org.lwjgl:lwjgl:3.3.3:${validationNatives}"; testRuntimeOnly "org.lwjgl:lwjgl-jemalloc:3.3.3:${validationNatives}"; testRuntimeOnly "org.lwjgl:lwjgl-opengl:3.3.3:${validationNatives}" }
+test { systemProperty 'taremon.nativeGraphics', providers.gradleProperty('nativeGraphics').isPresent() ? 'true' : 'false' }
+
+// Long ecological calibration runs separately from the normal unit suite.
+test { maxHeapSize='1G'; exclude '**/PlanktonWeekBenchmark*' }
+tasks.register('planktonWeek',JavaExec) { dependsOn testClasses; classpath=sourceSets.test.runtimeClasspath; mainClass='com.taremon.shores.biology.PlanktonWeekBenchmark'; maxHeapSize='2G'; args providers.gradleProperty('weekCase').getOrElse('regular'),providers.gradleProperty('weekDays').getOrElse('7') }
+
+tasks.register('writeValidationClasspath') { doLast { layout.buildDirectory.dir('validation').get().asFile.mkdirs();layout.buildDirectory.file('validation/test-classpath.txt').get().asFile.text=sourceSets.test.runtimeClasspath.asPath } }
+
+jar { manifest { attributes('Taremon-Build': rootProject.releaseVersion, 'Taremon-Assets': '20261022-CHECKPOINT') } }
+
+// EGL contexts cannot share Minecraft's static GL object caches across test classes.
+// Keep each native graphics fixture in a fresh JVM; never run an interactive client.
+tasks.register('nativeGraphicsTest', Test) {
+    dependsOn testClasses
+    testClassesDirs = sourceSets.test.output.classesDirs
+    classpath = sourceSets.test.runtimeClasspath
+    useJUnitPlatform()
+    maxHeapSize = '1G'
+    forkEvery = 1
+    systemProperty 'taremon.nativeGraphics', 'true'
+    include '**/NativeMacroCullingTest.class', '**/NativeCreatureBatchParityTest.class', '**/Beta3245NativeBiologyParityTest.class',
+            '**/OpaqueVegetationRecoveryTest.class', '**/NativeAlgalRender050Test.class',
+            '**/BiologyShaderMotionTest.class', '**/CreatureTranslucency077Test.class', '**/NativeSnailLayeringTest.class'
+}

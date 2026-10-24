@@ -1,0 +1,7 @@
+[13:11:30] [Server thread/INFO] [minecraft/GameTestServer]: 2 tests are now running at position 1903547, -59, 3813978!
+ALGAE076_MOSAIC morphs=7 plots=7 biomass=7.0
+ALGAE076_TIDE wet=false/true holdfast=retained/removed health=1.0
+[13:11:31] [Server thread/INFO] [minecraft/GameTestServer]: ========= 2 GAME TESTS COMPLETE IN 904.2 ms ======================
+[13:11:31] [Server thread/INFO] [minecraft/GameTestServer]: All 2 required tests passed :)
+
+Validation server interrupted after successful tests because chunk unloading during shutdown did not finish. No graphical client or personal save was started.

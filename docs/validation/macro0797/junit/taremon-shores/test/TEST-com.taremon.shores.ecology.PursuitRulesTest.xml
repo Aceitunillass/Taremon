@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.ecology.PursuitRulesTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-10-22T20:00:02" hostname="4a294ee7be38" time="0.001">
+  <properties/>
+  <testcase name="nearPreyIsAttackedInsteadOfMovingIntoIt()" classname="com.taremon.shores.ecology.PursuitRulesTest" time="0.0"/>
+  <testcase name="finishedOneNodePathCannotBeAcceptedAsChasingPrey()" classname="com.taremon.shores.ecology.PursuitRulesTest" time="0.0"/>
+  <testcase name="completedPathCanStillUseCollisionCheckedFinalSteering()" classname="com.taremon.shores.ecology.PursuitRulesTest" time="0.001"/>
+  <testcase name="farPreyStillRequiresAPath()" classname="com.taremon.shores.ecology.PursuitRulesTest" time="0.0"/>
+  <testcase name="directApproachNeverCrossesSolidObstacles()" classname="com.taremon.shores.ecology.PursuitRulesTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

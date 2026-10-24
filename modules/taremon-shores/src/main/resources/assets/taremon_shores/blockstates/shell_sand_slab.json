@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "taremon_shores:block/shell_sand_slab"
+    },
+    "type=top": {
+      "model": "taremon_shores:block/shell_sand_slab_top"
+    },
+    "type=double": {
+      "model": "taremon_shores:block/shell_sand"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.biology.ShellCnidarianTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-10-20T08:36:12" hostname="e3220f57d1b3" time="0.216">
+  <properties/>
+  <testcase name="tentaclesAreMovingNativeFlatSegmentsOnRealSurfaceFaces()" classname="com.taremon.shores.biology.ShellCnidarianTest" time="0.151"/>
+  <testcase name="coverIsLivingAndNeverCreatesHardCalcareousSubstrate()" classname="com.taremon.shores.biology.ShellCnidarianTest" time="0.001"/>
+  <testcase name="socketAndTentacleGrowthRoundTripWithoutChangingColonyMaturity()" classname="com.taremon.shores.biology.ShellCnidarianTest" time="0.004"/>
+  <testcase name="sharedSurfaceCacheIsSafeForIntegratedClientAndServer()" classname="com.taremon.shores.biology.ShellCnidarianTest" time="0.06"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

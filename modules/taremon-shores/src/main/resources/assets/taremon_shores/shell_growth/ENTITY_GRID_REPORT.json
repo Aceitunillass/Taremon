@@ -1,0 +1,202 @@
+{
+  "clam_shell": {
+    "count": 296,
+    "growth_cycles": 85,
+    "bounds": [
+      [
+        3,
+        13
+      ],
+      [
+        1,
+        7
+      ],
+      [
+        2,
+        14
+      ]
+    ],
+    "upper": 148,
+    "lower": 148
+  },
+  "mussel_shell": {
+    "count": 316,
+    "growth_cycles": 92,
+    "bounds": [
+      [
+        3,
+        13
+      ],
+      [
+        2,
+        6
+      ],
+      [
+        2,
+        17
+      ]
+    ],
+    "upper": 158,
+    "lower": 158
+  },
+  "oyster_shell": {
+    "count": 784,
+    "growth_cycles": 122,
+    "bounds": [
+      [
+        -1,
+        17
+      ],
+      [
+        1,
+        7
+      ],
+      [
+        -2,
+        19
+      ]
+    ],
+    "upper": 376,
+    "lower": 408
+  },
+  "sea_urchin": {
+    "count": 2016,
+    "growth_cycles": 244,
+    "bounds": [
+      [
+        -9,
+        25
+      ],
+      [
+        2,
+        14
+      ],
+      [
+        -6,
+        22
+      ]
+    ],
+    "upper": 208,
+    "lower": 1808
+  },
+  "mollusk_shell": {
+    "count": 1464,
+    "growth_cycles": 209,
+    "bounds": [
+      [
+        0,
+        16
+      ],
+      [
+        0,
+        16
+      ],
+      [
+        2,
+        14
+      ]
+    ],
+    "upper": 0,
+    "lower": 1656
+  },
+  "murex_shell": {
+    "count": 1568,
+    "growth_cycles": 271,
+    "bounds": [
+      [
+        -6,
+        22
+      ],
+      [
+        0,
+        16
+      ],
+      [
+        -4,
+        20
+      ]
+    ],
+    "upper": 0,
+    "lower": 1760
+  },
+  "banded_dye_murex": {
+    "count": 1584,
+    "growth_cycles": 314,
+    "bounds": [
+      [
+        -6,
+        22
+      ],
+      [
+        0,
+        21
+      ],
+      [
+        -4,
+        20
+      ]
+    ],
+    "upper": 0,
+    "lower": 1776
+  },
+  "spiny_dye_murex": {
+    "count": 2180,
+    "growth_cycles": 400,
+    "bounds": [
+      [
+        -7,
+        23
+      ],
+      [
+        0,
+        18
+      ],
+      [
+        -4,
+        20
+      ]
+    ],
+    "upper": 0,
+    "lower": 2372
+  },
+  "dog_winkle_shell": {
+    "count": 2768,
+    "growth_cycles": 494,
+    "bounds": [
+      [
+        -3,
+        19
+      ],
+      [
+        0,
+        18
+      ],
+      [
+        0,
+        16
+      ]
+    ],
+    "upper": 0,
+    "lower": 2960
+  },
+  "razor_limpet_shell": {
+    "count": 432,
+    "growth_cycles": 168,
+    "bounds": [
+      [
+        3,
+        13
+      ],
+      [
+        0,
+        12
+      ],
+      [
+        4,
+        12
+      ]
+    ],
+    "upper": 0,
+    "lower": 432
+  }
+}

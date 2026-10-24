@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.anchorlib.biology.ai.ActionContinuationTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-10-20T16:38:52" hostname="cb70a91ba574" time="0.045">
+  <properties/>
+  <testcase name="urgentMealNeverOutranksARealAirOrSafetyEmergency()" classname="com.taremon.anchorlib.biology.ai.ActionContinuationTest" time="0.023"/>
+  <testcase name="lowValueWorkCanBeReconsideredWithinTheSameCircadianPhase()" classname="com.taremon.anchorlib.biology.ai.ActionContinuationTest" time="0.002"/>
+  <testcase name="successfulEndpointAndPhysicallyMissingTargetReleaseTheCommitment()" classname="com.taremon.anchorlib.biology.ai.ActionContinuationTest" time="0.005"/>
+  <testcase name="obsoleteWorkCannotLockOutABetterActionIndefinitely()" classname="com.taremon.anchorlib.biology.ai.ActionContinuationTest" time="0.001"/>
+  <testcase name="actualDamageCriticalEnergyHappinessHungerAndHypoxiaPermitAnInterrupt()" classname="com.taremon.anchorlib.biology.ai.ActionContinuationTest" time="0.005"/>
+  <testcase name="physicalFallbackUsesTheSameUtilityOrderInsteadOfRestoringSexualPriority()" classname="com.taremon.anchorlib.biology.ai.ActionContinuationTest" time="0.004"/>
+  <testcase name="severeHungerCanFinishAKnownMealBeforeContinuingAnOtherwiseFeasibleWaypoint()" classname="com.taremon.anchorlib.biology.ai.ActionContinuationTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

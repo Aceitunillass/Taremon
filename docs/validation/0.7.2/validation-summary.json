@@ -1,0 +1,25 @@
+{
+  "anchorlib": {
+    "tests": 44,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "anchorlib-biology": {
+    "tests": 11,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "taremon-shores": {
+    "tests": 22,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "game_tests": {
+    "required": 2,
+    "passed": 2,
+    "namespace": "taremon_guide072_qa"
+  }
+}

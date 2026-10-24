@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.anchorlib.psychology.ConductLearningTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-10-20T16:40:27" hostname="cb70a91ba574" time="0.036">
+  <properties/>
+  <testcase name="onlySignificantRealNeedGainsTeachSurvival()" classname="com.taremon.anchorlib.psychology.ConductLearningTest" time="0.002"/>
+  <testcase name="riskAndBenignIndividualRecognitionSurviveSocialSharingAndReload()" classname="com.taremon.anchorlib.psychology.ConductLearningTest" time="0.002"/>
+  <testcase name="healthCostsCanPreventLearningAnOtherwiseBetterHabitat()" classname="com.taremon.anchorlib.psychology.ConductLearningTest" time="0.0"/>
+  <testcase name="reproductionMilestonesApplyToBothActualParents()" classname="com.taremon.anchorlib.psychology.ConductLearningTest" time="0.002"/>
+  <testcase name="pauseOrDuplicateTimestampsCannotLearnTwice()" classname="com.taremon.anchorlib.psychology.ConductLearningTest" time="0.001"/>
+  <testcase name="socialAndParentalTeachingAreBoundedAndCareTransfersMore()" classname="com.taremon.anchorlib.psychology.ConductLearningTest" time="0.002"/>
+  <testcase name="habitatThreeHundredthsDoesNotConsolidateButFiveDoes()" classname="com.taremon.anchorlib.psychology.ConductLearningTest" time="0.001"/>
+  <testcase name="repeatsDoNotAmplifyReportsOrOverwriteOwnExperience()" classname="com.taremon.anchorlib.psychology.ConductLearningTest" time="0.002"/>
+  <testcase name="recentCacheAndLongMemoryPersistAndRemainBounded()" classname="com.taremon.anchorlib.psychology.ConductLearningTest" time="0.015"/>
+  <testcase name="learnedRestDoesNotBecomeAnEndlessFullEnergyPreference()" classname="com.taremon.anchorlib.psychology.ConductLearningTest" time="0.001"/>
+  <testcase name="stepsCondenseAndDoNotRetainOriginalCausePlaceOrDate()" classname="com.taremon.anchorlib.psychology.ConductLearningTest" time="0.002"/>
+  <testcase name="unknownHabitatIsNotAFalseImprovement()" classname="com.taremon.anchorlib.psychology.ConductLearningTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

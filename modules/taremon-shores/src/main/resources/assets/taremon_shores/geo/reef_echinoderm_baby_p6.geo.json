@@ -1,0 +1,598 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.reef_echinoderm_baby",
+        "texture_width": 128,
+        "texture_height": 128,
+        "visible_bounds_width": 1,
+        "visible_bounds_height": 1,
+        "visible_bounds_offset": [
+          0,
+          0.125,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "body",
+          "parent": "root",
+          "pivot": [
+            0,
+            2,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -2,
+                0,
+                -2
+              ],
+              "size": [
+                4,
+                4,
+                4
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    1,
+                    1
+                  ],
+                  "uv_size": [
+                    4,
+                    4
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    6,
+                    1
+                  ],
+                  "uv_size": [
+                    4,
+                    4
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    11,
+                    1
+                  ],
+                  "uv_size": [
+                    4,
+                    4
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    16,
+                    1
+                  ],
+                  "uv_size": [
+                    4,
+                    4
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    21,
+                    1
+                  ],
+                  "uv_size": [
+                    4,
+                    4
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    26,
+                    1
+                  ],
+                  "uv_size": [
+                    4,
+                    4
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "organs_digestive",
+          "parent": "body",
+          "pivot": [
+            0,
+            2,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -0.5,
+                1,
+                -1
+              ],
+              "size": [
+                1,
+                2,
+                2
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    31,
+                    1
+                  ],
+                  "uv_size": [
+                    1,
+                    2
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    33,
+                    1
+                  ],
+                  "uv_size": [
+                    1,
+                    2
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    35,
+                    1
+                  ],
+                  "uv_size": [
+                    2,
+                    2
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    38,
+                    1
+                  ],
+                  "uv_size": [
+                    2,
+                    2
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    41,
+                    1
+                  ],
+                  "uv_size": [
+                    1,
+                    2
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    43,
+                    1
+                  ],
+                  "uv_size": [
+                    1,
+                    2
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "organs_lobes",
+          "parent": "body",
+          "pivot": [
+            0,
+            2,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -1.5,
+                1.5,
+                -0.5
+              ],
+              "size": [
+                1,
+                1,
+                1
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    45,
+                    1
+                  ],
+                  "uv_size": [
+                    1,
+                    1
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    47,
+                    1
+                  ],
+                  "uv_size": [
+                    1,
+                    1
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    49,
+                    1
+                  ],
+                  "uv_size": [
+                    1,
+                    1
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    51,
+                    1
+                  ],
+                  "uv_size": [
+                    1,
+                    1
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    53,
+                    1
+                  ],
+                  "uv_size": [
+                    1,
+                    1
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    55,
+                    1
+                  ],
+                  "uv_size": [
+                    1,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                0.5,
+                1.5,
+                -0.5
+              ],
+              "size": [
+                1,
+                1,
+                1
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    57,
+                    1
+                  ],
+                  "uv_size": [
+                    1,
+                    1
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    59,
+                    1
+                  ],
+                  "uv_size": [
+                    1,
+                    1
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    61,
+                    1
+                  ],
+                  "uv_size": [
+                    1,
+                    1
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    63,
+                    1
+                  ],
+                  "uv_size": [
+                    1,
+                    1
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    65,
+                    1
+                  ],
+                  "uv_size": [
+                    1,
+                    1
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    67,
+                    1
+                  ],
+                  "uv_size": [
+                    1,
+                    1
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "tentacle_0",
+          "parent": "body",
+          "pivot": [
+            -2,
+            3,
+            -1.5
+          ],
+          "rotation": [
+            0,
+            0,
+            -12
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -5,
+                3,
+                -2.0
+              ],
+              "size": [
+                3,
+                0,
+                1
+              ],
+              "uv": {
+                "up": {
+                  "uv": [
+                    69,
+                    1
+                  ],
+                  "uv_size": [
+                    3,
+                    1
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "tentacle_1",
+          "parent": "body",
+          "pivot": [
+            -2,
+            3,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            -12
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -5,
+                3,
+                -0.5
+              ],
+              "size": [
+                3,
+                0,
+                1
+              ],
+              "uv": {
+                "up": {
+                  "uv": [
+                    73,
+                    1
+                  ],
+                  "uv_size": [
+                    3,
+                    1
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "tentacle_2",
+          "parent": "body",
+          "pivot": [
+            -2,
+            3,
+            1.5
+          ],
+          "rotation": [
+            0,
+            0,
+            -12
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -5,
+                3,
+                1.0
+              ],
+              "size": [
+                3,
+                0,
+                1
+              ],
+              "uv": {
+                "up": {
+                  "uv": [
+                    77,
+                    1
+                  ],
+                  "uv_size": [
+                    3,
+                    1
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "tentacle_3",
+          "parent": "body",
+          "pivot": [
+            2,
+            3,
+            -1.5
+          ],
+          "rotation": [
+            0,
+            0,
+            12
+          ],
+          "cubes": [
+            {
+              "origin": [
+                2,
+                3,
+                -2.0
+              ],
+              "size": [
+                3,
+                0,
+                1
+              ],
+              "uv": {
+                "up": {
+                  "uv": [
+                    81,
+                    1
+                  ],
+                  "uv_size": [
+                    3,
+                    1
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "tentacle_4",
+          "parent": "body",
+          "pivot": [
+            2,
+            3,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            12
+          ],
+          "cubes": [
+            {
+              "origin": [
+                2,
+                3,
+                -0.5
+              ],
+              "size": [
+                3,
+                0,
+                1
+              ],
+              "uv": {
+                "up": {
+                  "uv": [
+                    85,
+                    1
+                  ],
+                  "uv_size": [
+                    3,
+                    1
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "tentacle_5",
+          "parent": "body",
+          "pivot": [
+            2,
+            3,
+            1.5
+          ],
+          "rotation": [
+            0,
+            0,
+            12
+          ],
+          "cubes": [
+            {
+              "origin": [
+                2,
+                3,
+                1.0
+              ],
+              "size": [
+                3,
+                0,
+                1
+              ],
+              "uv": {
+                "up": {
+                  "uv": [
+                    89,
+                    1
+                  ],
+                  "uv_size": [
+                    3,
+                    1
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

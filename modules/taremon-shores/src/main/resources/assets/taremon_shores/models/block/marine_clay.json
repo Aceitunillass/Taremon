@@ -1,0 +1,9 @@
+{
+  "parent": "taremon_shores:block/geological",
+  "textures": {
+    "side": "taremon_shores:block/marine_clay",
+    "top": "taremon_shores:block/marine_clay",
+    "bottom": "taremon_shores:block/marine_clay",
+    "particle": "taremon_shores:block/marine_clay"
+  }
+}

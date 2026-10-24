@@ -1,0 +1,22 @@
+[
+  {
+    "url": "https://raw.githubusercontent.com/h2r/burlapcraft/master/build.gradle",
+    "file": "craft-build.gradle",
+    "sha256": "061fa28aa7f5bd5c7ad5d32c1fa66d63d2cec72b5c910c86833c0f2269338940"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/h2r/burlapcraft/master/src/main/java/edu/brown/cs/h2r/burlapcraft/command/CommandRMax.java",
+    "file": "craft-CommandRMax.java",
+    "sha256": "2881bf615acf2288b23f880f7e6d0838065a614cd27d966137bcdac443f268fd"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/h2r/burlapcraft/master/src/main/java/edu/brown/cs/h2r/burlapcraft/domaingenerator/MinecraftModel.java",
+    "file": "craft-MinecraftModel.java",
+    "sha256": "00e5362fd3d16ddc84d49e35913999b61dbb6ab6991053f959cd54d276d5519c"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/h2r/burlapcraft/master/src/main/java/edu/brown/cs/h2r/burlapcraft/environment/MinecraftEnvironment.java",
+    "file": "craft-MinecraftEnvironment.java",
+    "sha256": "2e5f1824ed941305d712df90302eae6cf3c386551b381189665b06241466f4bb"
+  }
+]

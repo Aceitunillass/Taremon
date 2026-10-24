@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.anchorlib.environmentmodule.client.WaveDiagnosticsTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-10-20T08:35:41" hostname="e3220f57d1b3" time="0.003">
+  <properties/>
+  <testcase name="diagnosticCsvFormattingWorksForEveryExperimentalModeWithoutTouchingMinecraft()" classname="com.taremon.anchorlib.environmentmodule.client.WaveDiagnosticsTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,6 @@
+[
+  "modules/taremon-shores/src/main/java/com/taremon/shores/TaremonShores.java",
+  "modules/taremon-shores/src/main/java/com/taremon/shores/fauna/FaunaMorph.java",
+  "modules/taremon-shores/src/main/java/com/taremon/shores/guide/GuideCatalog.java",
+  "modules/taremon-shores/src/test/java/com/taremon/shores/guide/GuideCatalogTest.java"
+]

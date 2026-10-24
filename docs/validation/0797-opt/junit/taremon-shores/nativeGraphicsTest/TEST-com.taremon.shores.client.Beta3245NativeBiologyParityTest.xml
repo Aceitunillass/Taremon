@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.client.Beta3245NativeBiologyParityTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-10-22T18:58:15" hostname="4a294ee7be38" time="16.785">
+  <properties/>
+  <testcase name="completeAnimatedSequencesKeepExactVerticesAndFramebuffersWithFewerCellBuilds()" classname="com.taremon.shores.client.Beta3245NativeBiologyParityTest" time="16.785"/>
+  <system-out><![CDATA[WARN StatusConsoleListener Advanced terminal features are not available in this environment
+[13:58:16] [Test worker/WARN] [minecraft/DetectedVersion]: Missing version information!
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

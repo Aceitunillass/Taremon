@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "taremon_shores:block/calcareous_ooze",
+    "top": "taremon_shores:block/calcareous_ooze",
+    "side": "taremon_shores:block/calcareous_ooze"
+  }
+}

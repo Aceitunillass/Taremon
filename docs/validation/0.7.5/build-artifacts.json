@@ -1,0 +1,40 @@
+{
+  "artifacts": [
+    {
+      "module": "anchorlib",
+      "jar": "AnchorLib-2.0.8.jar",
+      "sha256": "84c6981dfc47b31fad7e9d8cb5cb9b7734589b9f62f2ec26f0d2d55719b0f98c",
+      "compiled_classes_compared": 185,
+      "classes_match": true
+    },
+    {
+      "module": "anchorlib-environment",
+      "jar": "AnchorLibEnvironment-2.0.9.jar",
+      "sha256": "35a9e508028d3c9a7011d7a8b28712b2167a35e2caae42f82001e3daec76cebd",
+      "compiled_classes_compared": 199,
+      "classes_match": true
+    },
+    {
+      "module": "anchorlib-biology",
+      "jar": "AnchorLibBiology-2.3.3.jar",
+      "sha256": "4ffa1edb96b24b1c9a229f39f87e53b05a4771d3679ec5d49c5406472542a0ea",
+      "compiled_classes_compared": 109,
+      "classes_match": true
+    },
+    {
+      "module": "anchorlib-psychology",
+      "jar": "AnchorLibPsychology-2.0.2.jar",
+      "sha256": "db4095a2c367b2b8301df88fac575ff839bbbb1829bffc177901dddd43d37dc6",
+      "compiled_classes_compared": 21,
+      "classes_match": true
+    },
+    {
+      "module": "taremon-shores",
+      "jar": "TAREMON_SHORES_PRERELEASE_0_7_5.jar",
+      "sha256": "b5d4c59490a84d09b4534f9d10d48e5821465cdfa262a30975007215be0f7313",
+      "compiled_classes_compared": 525,
+      "classes_match": true
+    }
+  ],
+  "total_compiled_classes_compared": 1039
+}

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.anchorlib.CoreContractsTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-10-20T13:21:37" hostname="cb70a91ba574" time="0.22">
+  <properties/>
+  <testcase name="regionAndParticipantAreNotTiedToMinecraftOrWater()" classname="com.taremon.anchorlib.CoreContractsTest" time="0.123"/>
+  <testcase name="readableNumbersPersistByDomainAndRejectCollisions()" classname="com.taremon.anchorlib.CoreContractsTest" time="0.032"/>
+  <testcase name="readableCounterSurvivesMissingEarlierIndividuals()" classname="com.taremon.anchorlib.CoreContractsTest" time="0.001"/>
+  <testcase name="rejectsForeignGuildAndDuplicateIdentity()" classname="com.taremon.anchorlib.CoreContractsTest" time="0.034"/>
+  <testcase name="influenceableIsNotSocial()" classname="com.taremon.anchorlib.CoreContractsTest" time="0.002"/>
+  <testcase name="registryOwnsGuildIdentityAndMorphRelationship()" classname="com.taremon.anchorlib.CoreContractsTest" time="0.002"/>
+  <testcase name="scoresFormatWithoutMutatingSourceAndPhysicalUnitsRemainNative()" classname="com.taremon.anchorlib.CoreContractsTest" time="0.014"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

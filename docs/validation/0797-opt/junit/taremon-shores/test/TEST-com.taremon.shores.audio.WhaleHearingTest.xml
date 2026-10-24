@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.audio.WhaleHearingTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-10-22T18:57:44" hostname="4a294ee7be38" time="0.007">
+  <properties/>
+  <testcase name="completePhraseAndResponseMustBeActuallyReceived()" classname="com.taremon.shores.audio.WhaleHearingTest" time="0.004"/>
+  <testcase name="unrelatedOrLateWordsCannotFinishAnotherPhrase()" classname="com.taremon.shores.audio.WhaleHearingTest" time="0.001"/>
+  <testcase name="missingPrefixCannotCauseReply()" classname="com.taremon.shores.audio.WhaleHearingTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

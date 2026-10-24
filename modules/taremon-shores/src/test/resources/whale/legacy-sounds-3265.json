@@ -1,0 +1,358 @@
+{
+  "fauna.gull_contact": {
+    "subtitle": "subtitles.taremon_shores.fauna.gull_contact",
+    "sounds": [
+      {
+        "name": "taremon_shores:fauna/gull_contact",
+        "stream": false,
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "fauna.gull_social": {
+    "subtitle": "subtitles.taremon_shores.fauna.gull_social",
+    "sounds": [
+      {
+        "name": "taremon_shores:fauna/gull_social",
+        "stream": false,
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "fauna.gull_alarm": {
+    "subtitle": "subtitles.taremon_shores.fauna.gull_alarm",
+    "sounds": [
+      {
+        "name": "taremon_shores:fauna/gull_alarm",
+        "stream": false,
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "fauna.chonky_curious": {
+    "subtitle": "subtitles.taremon_shores.fauna.chonky_curious",
+    "sounds": [
+      {
+        "name": "taremon_shores:fauna/chonky_curious",
+        "stream": false,
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "fauna.chonky_territorial": {
+    "subtitle": "subtitles.taremon_shores.fauna.chonky_territorial",
+    "sounds": [
+      {
+        "name": "taremon_shores:fauna/chonky_territorial",
+        "stream": false,
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "fauna.chonky_startle": {
+    "subtitle": "subtitles.taremon_shores.fauna.chonky_startle",
+    "sounds": [
+      {
+        "name": "taremon_shores:fauna/chonky_startle",
+        "stream": false,
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "fauna.hermit_calm": {
+    "subtitle": "subtitles.taremon_shores.fauna.hermit_calm",
+    "sounds": [
+      {
+        "name": "taremon_shores:fauna/hermit_calm",
+        "stream": false,
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "fauna.hermit_social_long": {
+    "subtitle": "subtitles.taremon_shores.fauna.hermit_social_long",
+    "sounds": [
+      {
+        "name": "taremon_shores:fauna/hermit_social_long",
+        "stream": false,
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "fauna.hermit_fear": {
+    "subtitle": "subtitles.taremon_shores.fauna.hermit_fear",
+    "sounds": [
+      {
+        "name": "taremon_shores:fauna/hermit_fear",
+        "stream": false,
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "fauna.bivalve_bubbles": {
+    "subtitle": "subtitles.taremon_shores.fauna.bivalve_bubbles",
+    "sounds": [
+      {
+        "name": "taremon_shores:fauna/bivalve_bubbles",
+        "stream": false,
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "fauna.bivalve_shell_move": {
+    "subtitle": "subtitles.taremon_shores.fauna.bivalve_shell_move",
+    "sounds": [
+      {
+        "name": "taremon_shores:fauna/bivalve_shell_move",
+        "stream": false,
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "fauna.bivalve_burrow": {
+    "subtitle": "subtitles.taremon_shores.fauna.bivalve_burrow",
+    "sounds": [
+      {
+        "name": "taremon_shores:fauna/bivalve_burrow",
+        "stream": false,
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "fauna.gull_flight_call": {
+    "sounds": [
+      {
+        "name": "taremon_shores:fauna/gull_flight_call",
+        "stream": false,
+        "attenuation_distance": 24
+      }
+    ],
+    "subtitle": "subtitles.taremon_shores.fauna.gull_flight_call"
+  },
+  "fauna.gull_family_call": {
+    "sounds": [
+      {
+        "name": "taremon_shores:fauna/gull_family_call",
+        "stream": false,
+        "attenuation_distance": 24
+      }
+    ],
+    "subtitle": "subtitles.taremon_shores.fauna.gull_family_call"
+  },
+  "fauna.gull_chick_call": {
+    "sounds": [
+      {
+        "name": "taremon_shores:fauna/gull_chick_call",
+        "stream": false,
+        "attenuation_distance": 24
+      }
+    ],
+    "subtitle": "subtitles.taremon_shores.fauna.gull_chick_call"
+  },
+  "fauna.shore_crab_flee_threat": {
+    "sounds": [
+      {
+        "name": "taremon_shores:fauna/shore_crab_flee_threat",
+        "stream": false,
+        "attenuation_distance": 16
+      }
+    ],
+    "subtitle": "subtitles.taremon_shores.fauna.shore_crab_flee_threat"
+  },
+  "fauna.boring_sponge_bubbles": {
+    "sounds": [
+      {
+        "name": "taremon_shores:fauna/boring_sponge_bubbles",
+        "stream": false,
+        "attenuation_distance": 16
+      }
+    ],
+    "subtitle": "subtitles.taremon_shores.fauna.boring_sponge_bubbles"
+  },
+  "fauna.seahorse_generic_click": {
+    "sounds": [
+      {
+        "name": "taremon_shores:fauna/seahorse_generic_click",
+        "stream": false,
+        "attenuation_distance": 16
+      }
+    ],
+    "subtitle": "subtitles.taremon_shores.fauna.seahorse_generic_click"
+  },
+  "ambience.rain_soft": {
+    "sounds": [
+      {
+        "name": "taremon_shores:ambience/rain_soft",
+        "stream": true
+      }
+    ],
+    "subtitle": "subtitles.taremon_shores.ambience.rain_soft"
+  },
+  "ambience.storm_rain": {
+    "sounds": [
+      {
+        "name": "taremon_shores:ambience/storm_rain",
+        "stream": true
+      }
+    ],
+    "subtitle": "subtitles.taremon_shores.ambience.storm_rain"
+  },
+  "ambience.thunder": {
+    "sounds": [
+      {
+        "name": "taremon_shores:ambience/thunder",
+        "stream": false,
+        "attenuation_distance": 64
+      }
+    ],
+    "subtitle": "subtitles.taremon_shores.ambience.thunder"
+  },
+  "ambience.coastal_wind": {
+    "sounds": [
+      {
+        "name": "taremon_shores:ambience/coastal_wind",
+        "stream": true
+      }
+    ],
+    "subtitle": "subtitles.taremon_shores.ambience.coastal_wind"
+  },
+  "ambience.beach_surf": {
+    "sounds": [
+      {
+        "name": "taremon_shores:ambience/beach_surf",
+        "stream": true
+      }
+    ],
+    "subtitle": "subtitles.taremon_shores.ambience.beach_surf"
+  },
+  "ambience.open_waves": {
+    "sounds": [
+      {
+        "name": "taremon_shores:ambience/open_waves",
+        "stream": true
+      }
+    ],
+    "subtitle": "subtitles.taremon_shores.ambience.open_waves"
+  },
+  "ambience.rough_sea": {
+    "sounds": [
+      {
+        "name": "taremon_shores:ambience/rough_sea",
+        "stream": true
+      }
+    ],
+    "subtitle": "subtitles.taremon_shores.ambience.rough_sea"
+  },
+  "ambience.diving_entry": {
+    "sounds": [
+      {
+        "name": "taremon_shores:ambience/diving_entry",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.taremon_shores.ambience.diving_entry"
+  },
+  "ambience.abyssal_ocean": {
+    "sounds": [
+      {
+        "name": "taremon_shores:ambience/abyssal_ocean",
+        "stream": true
+      }
+    ],
+    "subtitle": "subtitles.taremon_shores.ambience.abyssal_ocean"
+  },
+  "ambience.ocean_currents": {
+    "sounds": [
+      {
+        "name": "taremon_shores:ambience/ocean_currents",
+        "stream": true
+      }
+    ],
+    "subtitle": "subtitles.taremon_shores.ambience.ocean_currents"
+  },
+  "ambience.hydrothermal_vent": {
+    "sounds": [
+      {
+        "name": "taremon_shores:ambience/hydrothermal_vent",
+        "stream": true
+      }
+    ],
+    "subtitle": "subtitles.taremon_shores.ambience.hydrothermal_vent"
+  },
+  "ambience.coral_reef": {
+    "sounds": [
+      {
+        "name": "taremon_shores:ambience/coral_reef",
+        "stream": true
+      }
+    ],
+    "subtitle": "subtitles.taremon_shores.ambience.coral_reef"
+  },
+  "ambience.open_ocean_anemones": {
+    "sounds": [
+      {
+        "name": "taremon_shores:ambience/open_ocean_anemones",
+        "stream": true
+      }
+    ],
+    "subtitle": "subtitles.taremon_shores.ambience.open_ocean_anemones"
+  },
+  "ambience.distant_whale_song": {
+    "sounds": [
+      {
+        "name": "taremon_shores:ambience/distant_whale_song",
+        "stream": false,
+        "attenuation_distance": 64
+      }
+    ],
+    "subtitle": "subtitles.taremon_shores.ambience.distant_whale_song"
+  },
+  "music.01_orillas_de_taremon": {
+    "sounds": [
+      {
+        "name": "taremon_shores:music/01_orillas_de_taremon",
+        "stream": true
+      }
+    ]
+  },
+  "music.02_la_lira_del_puerto": {
+    "sounds": [
+      {
+        "name": "taremon_shores:music/02_la_lira_del_puerto",
+        "stream": true
+      }
+    ]
+  },
+  "music.03_luz_sobre_las_salinas": {
+    "sounds": [
+      {
+        "name": "taremon_shores:music/03_luz_sobre_las_salinas",
+        "stream": true
+      }
+    ]
+  },
+  "music.04_donde_se_apaga_la_luz": {
+    "sounds": [
+      {
+        "name": "taremon_shores:music/04_donde_se_apaga_la_luz",
+        "stream": true
+      }
+    ]
+  },
+  "music.05_el_primer_aliento": {
+    "sounds": [
+      {
+        "name": "taremon_shores:music/05_el_primer_aliento",
+        "stream": true
+      }
+    ]
+  },
+  "music.06_el_pulso_de_las_mareas": {
+    "sounds": [
+      {
+        "name": "taremon_shores:music/06_el_pulso_de_las_mareas",
+        "stream": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "normal_adult_spine_planes": 122,
+  "baby_spine_planes": 38,
+  "grown_juvenile_shell_spine_planes": 512,
+  "visible_coplanar_overlaps": 0,
+  "buried_roots_excluded": true
+}

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.anchorlib.biology.environment.FlowAndTransportTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-10-20T08:33:30" hostname="e3220f57d1b3" time="0.006">
+  <properties/>
+  <testcase name="zeroSusceptibilityAndCompensation()" classname="com.taremon.anchorlib.biology.environment.FlowAndTransportTest" time="0.001"/>
+  <testcase name="snapshotBeforeApplyAndPause()" classname="com.taremon.anchorlib.biology.environment.FlowAndTransportTest" time="0.001"/>
+  <testcase name="fourRealPoolsConserveNoNegativesCappedAndReversed()" classname="com.taremon.anchorlib.biology.environment.FlowAndTransportTest" time="0.001"/>
+  <testcase name="zeroFlowNoTransferAndVerticalTransport()" classname="com.taremon.anchorlib.biology.environment.FlowAndTransportTest" time="0.0"/>
+  <testcase name="genericAerialAndAquaticEffects()" classname="com.taremon.anchorlib.biology.environment.FlowAndTransportTest" time="0.001"/>
+  <testcase name="highSkillCanPreferFavorableNeighbor()" classname="com.taremon.anchorlib.biology.environment.FlowAndTransportTest" time="0.0"/>
+  <testcase name="settlingIsExistingDetritusAndSnowDerived()" classname="com.taremon.anchorlib.biology.environment.FlowAndTransportTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

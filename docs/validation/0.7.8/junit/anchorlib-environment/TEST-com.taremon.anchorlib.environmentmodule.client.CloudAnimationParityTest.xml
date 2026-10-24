@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.anchorlib.environmentmodule.client.CloudAnimationParityTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-10-20T16:39:08" hostname="cb70a91ba574" time="6.491">
+  <properties/>
+  <testcase name="animatedCoordinatesByteColoursClippingAndOrderMatchAcrossWholeCycles()" classname="com.taremon.anchorlib.environmentmodule.client.CloudAnimationParityTest" time="6.491"/>
+  <system-out><![CDATA[[17:39:00] [Test worker/WARN] [minecraft/DetectedVersion]: Missing version information!
+CLOUD_ANIMATED_VERTEX_PARITY=19550356; 2160 temporal frames, byte-exact coordinates/colour and native transparent ordering; CPU kernels, not FPS.
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

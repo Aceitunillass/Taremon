@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.anchorlib.inspection.client.TooltipChainTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-10-19T06:32:59" hostname="8fa19fbc06c0" time="0.003">
+  <properties/>
+  <testcase name="graceAllowsCrossingGap()" classname="com.taremon.anchorlib.inspection.client.TooltipChainTest" time="0.0"/>
+  <testcase name="childRequiresPinnedParent()" classname="com.taremon.anchorlib.inspection.client.TooltipChainTest" time="0.001"/>
+  <testcase name="depthIsBounded()" classname="com.taremon.anchorlib.inspection.client.TooltipChainTest" time="0.001"/>
+  <testcase name="replacedBranchAndScreenBounds()" classname="com.taremon.anchorlib.inspection.client.TooltipChainTest" time="0.0"/>
+  <testcase name="pinRequiresDwell()" classname="com.taremon.anchorlib.inspection.client.TooltipChainTest" time="0.0"/>
+  <testcase name="descendantKeepsParent()" classname="com.taremon.anchorlib.inspection.client.TooltipChainTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

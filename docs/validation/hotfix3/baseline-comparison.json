@@ -1,0 +1,45 @@
+{
+  "regression": {
+    "failures": {
+      "hungryjuvenilenaturallyselectssocialinformationandactuallyreceivesmemories": 2,
+      "cnidarianrestandblockedroutescleartargetsandswimmingpose": 1,
+      "realhabitatandwireforfaunacnidariansandgull": 1,
+      "realparentalfooddeliveryupgradesconfidenceafteranordinaryexchange": 2,
+      "realtemperaturefieldchangesexplorationdestinations": 2,
+      "realhabitatreachesinspectorforeverylegacymorph": 1,
+      "bothcnidarianmorphssufferhypoxiaanddiewithpaidremains": 1,
+      "realfeedingconsolidatesconductthroughshareddecisionpipeline": 1,
+      "actualpaidparentalfeedingtransferscondensedconduct": 1,
+      "initiatedburrowingfinishesandshelllessclamremainsburied": 1,
+      "physicallarvaeandremainshaveclearanceandpreservematter": 1
+    },
+    "summary": [
+      "[08:59:48] [Server thread/INFO] [minecraft/GameTestServer]: ========= 126 GAME TESTS COMPLETE IN 30.41 s ======================"
+    ]
+  },
+  "baseline126": {
+    "failures": {
+      "missingmotorwaypointstilldetectsanunreachableentity": 1,
+      "hungryjuvenilenaturallyselectssocialinformationandactuallyreceivesmemories": 2,
+      "fractionalnutritionsurvivesreload": 1,
+      "cnidarianrestandblockedroutescleartargetsandswimmingpose": 1,
+      "realhabitatandwireforfaunacnidariansandgull": 1,
+      "healthyfreesymbiontscanchooseanactualnearbyhost": 1,
+      "realparentalfooddeliveryupgradesconfidenceafteranordinaryexchange": 2,
+      "realtemperaturefieldchangesexplorationdestinations": 2,
+      "repeatedsmallmealsactuallyreducegullhunger": 1,
+      "realhabitatreachesinspectorforeverylegacymorph": 1,
+      "airopentotheskyisnotanexhaustedsealedcell": 1,
+      "bothcnidarianmorphssufferhypoxiaanddiewithpaidremains": 1,
+      "realfeedingconsolidatesconductthroughshareddecisionpipeline": 1,
+      "actualpaidparentalfeedingtransferscondensedconduct": 1,
+      "initiatedburrowingfinishesandshelllessclamremainsburied": 1,
+      "physicallarvaeandremainshaveclearanceandpreservematter": 1
+    },
+    "summary": [
+      "[09:01:33] [Server thread/INFO] [minecraft/GameTestServer]: ========= 126 GAME TESTS COMPLETE IN 32.32 s ======================"
+    ]
+  },
+  "candidate_only_failures": {},
+  "note": "Broad suites include pre-existing failures; not claimed all passing. Attention reproduction uses fixed UUID in final targeted suite."
+}

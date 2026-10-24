@@ -1,0 +1,133 @@
+{
+  "scope": "Microbenchmark in a shared container, five samples after warmup. Not a gameplay FPS or whole-tick measurement. Identical JVM, dataset and arguments; no Minecraft world.",
+  "results": {
+    "0.7.8": {
+      "jitter_1000000": {
+        "samples": [
+          {
+            "ns": 65774178,
+            "allocated_bytes": 24000160,
+            "checksum": "-49.057350907239986"
+          },
+          {
+            "ns": 123252108,
+            "allocated_bytes": 24000000,
+            "checksum": "-49.057350907239986"
+          },
+          {
+            "ns": 98346071,
+            "allocated_bytes": 24000000,
+            "checksum": "-49.057350907239986"
+          },
+          {
+            "ns": 109957704,
+            "allocated_bytes": 24000000,
+            "checksum": "-49.057350907239986"
+          },
+          {
+            "ns": 57995306,
+            "allocated_bytes": 24000000,
+            "checksum": "-49.057350907239986"
+          }
+        ],
+        "median_ns": 98346071,
+        "median_allocated_bytes": 24000000
+      },
+      "neighbors_3000_k16_q300": {
+        "samples": [
+          {
+            "ns": 397578876,
+            "allocated_bytes": 20913696,
+            "checksum": "4800.0"
+          },
+          {
+            "ns": 354556673,
+            "allocated_bytes": 20911200,
+            "checksum": "4800.0"
+          },
+          {
+            "ns": 268058895,
+            "allocated_bytes": 20911200,
+            "checksum": "4800.0"
+          },
+          {
+            "ns": 252345138,
+            "allocated_bytes": 20911200,
+            "checksum": "4800.0"
+          },
+          {
+            "ns": 248319618,
+            "allocated_bytes": 20911200,
+            "checksum": "4800.0"
+          }
+        ],
+        "median_ns": 268058895,
+        "median_allocated_bytes": 20911200
+      }
+    },
+    "0.7.9": {
+      "jitter_1000000": {
+        "samples": [
+          {
+            "ns": 8650437,
+            "allocated_bytes": 160,
+            "checksum": "-49.057350907239986"
+          },
+          {
+            "ns": 5908008,
+            "allocated_bytes": 0,
+            "checksum": "-49.057350907239986"
+          },
+          {
+            "ns": 5624799,
+            "allocated_bytes": 0,
+            "checksum": "-49.057350907239986"
+          },
+          {
+            "ns": 5987746,
+            "allocated_bytes": 0,
+            "checksum": "-49.057350907239986"
+          },
+          {
+            "ns": 7851109,
+            "allocated_bytes": 0,
+            "checksum": "-49.057350907239986"
+          }
+        ],
+        "median_ns": 5987746,
+        "median_allocated_bytes": 0
+      },
+      "neighbors_3000_k16_q300": {
+        "samples": [
+          {
+            "ns": 271781370,
+            "allocated_bytes": 1204800,
+            "checksum": "4800.0"
+          },
+          {
+            "ns": 87257890,
+            "allocated_bytes": 1204800,
+            "checksum": "4800.0"
+          },
+          {
+            "ns": 46894186,
+            "allocated_bytes": 1141568,
+            "checksum": "4800.0"
+          },
+          {
+            "ns": 23249652,
+            "allocated_bytes": 1113600,
+            "checksum": "4800.0"
+          },
+          {
+            "ns": 18404023,
+            "allocated_bytes": 1113600,
+            "checksum": "4800.0"
+          }
+        ],
+        "median_ns": 46894186,
+        "median_allocated_bytes": 1141568
+      }
+    }
+  }
+}

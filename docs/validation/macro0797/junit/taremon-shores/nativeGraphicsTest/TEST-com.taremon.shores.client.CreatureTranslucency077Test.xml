@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.client.CreatureTranslucency077Test" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-10-22T20:00:31" hostname="4a294ee7be38" time="6.122">
+  <properties/>
+  <testcase name="planulaDrawsOnlyTheFacingSideOfItsDoubleSidedPlanes()" classname="com.taremon.shores.client.CreatureTranslucency077Test" time="6.028"/>
+  <testcase name="deferredSkinRetainsDepthAgainstLaterWater()" classname="com.taremon.shores.client.CreatureTranslucency077Test" time="0.026"/>
+  <testcase name="bivalveVolumeCullsBackfacesButItsFootAndCirriStayVisibleFromBothSides()" classname="com.taremon.shores.client.CreatureTranslucency077Test" time="0.042"/>
+  <testcase name="textureStateIsCachedAndReloadInvalidatesIt()" classname="com.taremon.shores.client.CreatureTranslucency077Test" time="0.023"/>
+  <system-out><![CDATA[WARN StatusConsoleListener Advanced terminal features are not available in this environment
+[15:00:32] [Test worker/WARN] [minecraft/DetectedVersion]: Missing version information!
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

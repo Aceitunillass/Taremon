@@ -1,0 +1,58 @@
+{
+  "build": "0.6.1-20261018-CLIENT",
+  "copyOnly": true,
+  "overlay": [
+    {
+      "tick": 1130,
+      "active": true,
+      "header": true,
+      "visible": true,
+      "faces": 5799,
+      "loaded": 78
+    },
+    {
+      "tick": 1300,
+      "active": true,
+      "header": true,
+      "visible": true,
+      "faces": 9103,
+      "loaded": 100
+    },
+    {
+      "tick": 1450,
+      "active": true,
+      "header": true,
+      "visible": true,
+      "faces": 10924,
+      "loaded": 100
+    },
+    {
+      "tick": 1550,
+      "active": true,
+      "header": true,
+      "visible": false,
+      "faces": 10924,
+      "loaded": 100
+    },
+    {
+      "tick": 1750,
+      "active": true,
+      "header": true,
+      "visible": true,
+      "faces": 10924,
+      "loaded": 100
+    }
+  ],
+  "resourceReload": true,
+  "glErrorsAtFourSamples": 0,
+  "renderer": "llvmpipe; FPS not hardware-comparable",
+  "algaeSample": [
+    "CLIENT_AUDIT_ALGAE count=107 healthSum=60.48283961184005 minPSU=0.15455373384469887 maxPSU=19.42121308521341"
+  ],
+  "sampledMotion": [
+    "CLIENT_AUDIT_MOTION mobile=73 moved=0 sampledDistance=0.0",
+    "CLIENT_AUDIT_MOTION mobile=73 moved=0 sampledDistance=0.0",
+    "CLIENT_AUDIT_MOTION mobile=73 moved=0 sampledDistance=0.0",
+    "CLIENT_AUDIT_MOTION mobile=74 moved=21 sampledDistance=23.751646827723786"
+  ]
+}

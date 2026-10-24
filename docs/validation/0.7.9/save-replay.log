@@ -1,0 +1,523 @@
+Picked up JAVA_TOOL_OPTIONS: --add-exports=java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED -javaagent:/workspace/scratch/a20ce4a056b8/toolchain077/agent/host.jar -Djava.net.preferIPv4Stack=true -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=41241 -Dhttp.proxyHost=127.0.0.1 -Dhttp.proxyPort=41241
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.12/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Invalid Java installation found at '/usr/lib/jvm/java-17-openjdk-amd64' (Common Linux Locations) auto-detected. It will be re-checked in the next build. This might have performance impact if it keeps failing. Run the 'javaToolchains' task for more details.
+> Task :anchorlib:createMinecraftArtifacts UP-TO-DATE
+> Task :anchorlib:compileJava UP-TO-DATE
+> Task :anchorlib:processResources UP-TO-DATE
+> Task :anchorlib:classes UP-TO-DATE
+> Task :anchorlib:compileGameTestJava UP-TO-DATE
+> Task :anchorlib:processGameTestResources UP-TO-DATE
+> Task :anchorlib:gameTestClasses UP-TO-DATE
+> Task :anchorlib:jarJar NO-SOURCE
+> Task :anchorlib:jar UP-TO-DATE
+> Task :anchorlib-biology:createMinecraftArtifacts UP-TO-DATE
+> Task :anchorlib-environment:createMinecraftArtifacts UP-TO-DATE
+> Task :anchorlib-environment:compileJava UP-TO-DATE
+> Task :anchorlib-biology:compileJava UP-TO-DATE
+> Task :anchorlib-biology:processResources UP-TO-DATE
+> Task :anchorlib-biology:classes UP-TO-DATE
+> Task :anchorlib-biology:jarJar NO-SOURCE
+> Task :anchorlib-biology:jar UP-TO-DATE
+> Task :anchorlib-environment:processResources UP-TO-DATE
+> Task :anchorlib-environment:classes UP-TO-DATE
+> Task :anchorlib-environment:jarJar NO-SOURCE
+> Task :anchorlib-environment:jar UP-TO-DATE
+> Task :anchorlib-psychology:createMinecraftArtifacts UP-TO-DATE
+> Task :anchorlib-psychology:compileJava UP-TO-DATE
+> Task :anchorlib-psychology:processResources UP-TO-DATE
+> Task :anchorlib-psychology:classes UP-TO-DATE
+> Task :anchorlib-psychology:jarJar NO-SOURCE
+> Task :anchorlib-psychology:jar UP-TO-DATE
+> Task :taremon-shores:createMinecraftArtifacts UP-TO-DATE
+> Task :taremon-shores:compileJava UP-TO-DATE
+> Task :taremon-shores:processResources UP-TO-DATE
+> Task :taremon-shores:classes UP-TO-DATE
+> Task :taremon-shores:compileGameTestJava UP-TO-DATE
+> Task :taremon-shores:processGameTestResources UP-TO-DATE
+> Task :taremon-shores:gameTestClasses UP-TO-DATE
+> Task :taremon-shores:downloadAssets UP-TO-DATE
+> Task :taremon-shores:writeServerLegacyClasspath UP-TO-DATE
+> Task :taremon-shores:prepareServerRun
+
+> Task :taremon-shores:runServer
+Picked up JAVA_TOOL_OPTIONS: --add-exports=java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED -javaagent:/workspace/scratch/a20ce4a056b8/toolchain077/agent/host.jar -Djava.net.preferIPv4Stack=true -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=41241 -Dhttp.proxyHost=127.0.0.1 -Dhttp.proxyPort=41241
+WARN StatusConsoleListener Advanced terminal features are not available in this environment
+[18:28:50] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserverdev, --gameDir, ., --fml.fmlVersion, 4.0.44, --fml.mcVersion, 1.21.1, --fml.neoForgeVersion, 21.1.249, --fml.neoFormVersion, 20240808.144430, --nogui, --universe, /workspace/scratch/a20ce4a056b8/review079/pristine-replay, --world, El Kariba]
+[18:28:50] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: JVM identified as Oracle Corporation OpenJDK 64-Bit Server VM 21.0.2+13-58
+[18:28:50] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 11.0.5+main.901c6ea8 starting: java version 21.0.2 by Oracle Corporation; OS Linux arch amd64 version 6.18.55
+[18:28:50] [main/INFO] [ne.ne.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserverdev
+[18:28:50] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=union:/workspace/scratch/a20ce4a056b8/toolchain077/gradle-home/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.15.2+mixin.0.8.7/2af2f021d8e02a0220dc27a7a72b4666d66d44ca/sponge-mixin-0.15.2+mixin.0.8.7.jar%2394!/ Service=ModLauncher Env=SERVER
+[18:28:51] [main/INFO] [ne.ne.fm.lo.mo.lo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[18:28:51] [main/INFO] [ne.ne.fm.lo.mo.ModDiscoverer/]: 
+     Mod List:
+		Name Version (Mod Id)
+
+		AnchorLib 2.0.10 (anchorlib)
+		AnchorLib Biology 2.3.5 (anchorlib_biology)
+		AnchorLib Environment 2.0.9 (anchorlib_environment)
+		AnchorLib Psychology 2.0.2 (anchorlib_psychology)
+		GeckoLib 4 4.8.4 (geckolib)
+		Minecraft 1.21.1 (minecraft)
+		NeoForge 21.1.249 (neoforge)
+		Taremon Shores 0.7.9 (taremon_shores)
+[18:28:52] [main/INFO] [mixin/]: Compatibility level set to JAVA_21
+[18:28:52] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserverdev' with arguments [--gameDir, ., --nogui, --universe, /workspace/scratch/a20ce4a056b8/review079/pristine-replay, --world, El Kariba]
+[18:28:52] [main/WARN] [mixin/]: Reference map 'geckolib.refmap.json' for geckolib.mixins.json could not be read. If this is a development environment you can ignore this message
+[18:28:53] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.3).
+[18:29:00] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, location] and [teleport, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[18:29:00] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, location] and [teleport, targets] with inputs: [0.1 -0.5 .9, 0 0 0]
+[18:29:00] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, destination] and [teleport, targets] with inputs: [Player, 0123, @e, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[18:29:00] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, targets] and [teleport, destination] with inputs: [Player, 0123, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[18:29:00] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, targets, location] and [teleport, targets, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[18:29:00] [modloading-worker-0/INFO] [ne.ne.ne.co.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 21.1.249, for MC 1.21.1
+[18:29:00] [modloading-worker-0/INFO] [co.ta.sh.TaremonShores/]: TAREMON_SHORES_BUILD 0.7.9-20261020-AUDIT
+[18:29:00] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[18:29:01] [main/WARN] [ne.ne.ne.co.CommonHooks/WP]: The following mods have version differences that were not resolved:
+anchorlib (version 2.0.8 -> 2.0.10)
+anchorlib_biology (version 2.3.3 -> 2.3.5)
+taremon_shores (version 0.7.7 -> 0.7.9)
+worldedit (version 7.3.8+6939-7d32b45 -> MISSING)
+Things may not work well.
+[18:29:01] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/tmp/taremon077-build/taremon-shores/moddev/artifacts/neoforge-21.1.249.jar%23129!/assets/.mcassetsroot' uses unexpected schema
+[18:29:01] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/tmp/taremon077-build/taremon-shores/moddev/artifacts/neoforge-21.1.249.jar%23129!/data/.mcassetsroot' uses unexpected schema
+[18:29:01] [Yggdrasil Key Fetcher/ERROR] [mojang/YggdrasilServicesKeyInfo]: Failed to request yggdrasil public key
+com.mojang.authlib.exceptions.MinecraftClientException: Failed to read from https://api.minecraftservices.com/publickeys due to api.minecraftservices.com
+	at MC-BOOTSTRAP/authlib@6.0.54/com.mojang.authlib.minecraft.client.MinecraftClient.readInputStream(MinecraftClient.java:108) ~[authlib-6.0.54.jar%2377!/:?] {}
+	at MC-BOOTSTRAP/authlib@6.0.54/com.mojang.authlib.minecraft.client.MinecraftClient.get(MinecraftClient.java:57) ~[authlib-6.0.54.jar%2377!/:?] {}
+	at MC-BOOTSTRAP/authlib@6.0.54/com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.fetch(YggdrasilServicesKeyInfo.java:114) ~[authlib-6.0.54.jar%2377!/:?] {}
+	at MC-BOOTSTRAP/authlib@6.0.54/com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo$1.run(YggdrasilServicesKeyInfo.java:89) ~[authlib-6.0.54.jar%2377!/:?] {}
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:572) ~[?:?] {}
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317) ~[?:?] {}
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:304) ~[?:?] {}
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144) ~[?:?] {}
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642) ~[?:?] {}
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}
+Caused by: java.net.UnknownHostException: api.minecraftservices.com
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:567) ~[?:?] {}
+	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:327) ~[?:?] {}
+	at java.base/java.net.Socket.connect(Socket.java:751) ~[?:?] {}
+	at java.base/sun.security.ssl.SSLSocketImpl.connect(SSLSocketImpl.java:304) ~[?:?] {}
+	at java.base/sun.net.NetworkClient.doConnect(NetworkClient.java:178) ~[?:?] {}
+	at java.base/sun.net.www.http.HttpClient.openServer(HttpClient.java:531) ~[?:?] {}
+	at java.base/sun.net.www.http.HttpClient.openServer(HttpClient.java:636) ~[?:?] {}
+	at java.base/sun.net.www.protocol.https.HttpsClient.<init>(HttpsClient.java:264) ~[?:?] {}
+	at java.base/sun.net.www.protocol.https.HttpsClient.New(HttpsClient.java:377) ~[?:?] {}
+	at java.base/sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.getNewHttpClient(AbstractDelegateHttpsURLConnection.java:193) ~[?:?] {}
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.plainConnect0(HttpURLConnection.java:1282) ~[?:?] {}
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.plainConnect(HttpURLConnection.java:1123) ~[?:?] {}
+	at java.base/sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.connect(AbstractDelegateHttpsURLConnection.java:179) ~[?:?] {}
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1675) ~[?:?] {}
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.getInputStream(HttpURLConnection.java:1599) ~[?:?] {}
+	at java.base/java.net.HttpURLConnection.getResponseCode(HttpURLConnection.java:531) ~[?:?] {}
+	at java.base/sun.net.www.protocol.https.HttpsURLConnectionImpl.getResponseCode(HttpsURLConnectionImpl.java:307) ~[?:?] {}
+	at MC-BOOTSTRAP/authlib@6.0.54/com.mojang.authlib.minecraft.client.MinecraftClient.readInputStream(MinecraftClient.java:84) ~[authlib-6.0.54.jar%2377!/:?] {}
+	... 9 more
+[18:29:02] [main/INFO] [minecraft/RecipeManager]: Loaded 1301 recipes
+[18:29:02] [main/INFO] [minecraft/AdvancementTree]: Loaded 1399 advancements
+[18:29:03] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.21.1
+[18:29:03] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
+[18:29:03] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: SURVIVAL
+[18:29:03] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[18:29:03] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on *:25565
+[18:29:03] [Server thread/INFO] [minecraft/ServerConnectionListener]: Using epoll channel type
+[18:29:03] [Server thread/WARN] [io.ne.ut.in.MacAddressUtil/]: Failed to find a usable hardware address from the network interfaces; using random bytes: 6d:e6:eb:d0:91:fa:19:d0
+[18:29:03] [Server thread/WARN] [minecraft/DedicatedServer]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[18:29:03] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
+[18:29:03] [Server thread/WARN] [minecraft/DedicatedServer]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[18:29:03] [Server thread/WARN] [minecraft/DedicatedServer]: To change this, set "online-mode" to "true" in the server.properties file.
+[18:29:03] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "El Kariba"
+[18:29:03] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[18:29:04] [worldgen/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:29:08] [worldgen/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 2%
+[18:29:08] [worldgen/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 2%
+[18:29:08] [worldgen/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 2%
+[18:29:08] [worldgen/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 2%
+[18:29:08] [worldgen/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 4%
+[18:29:08] [worldgen/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 4%
+[18:29:08] [worldgen/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 6%
+[18:29:08] [worldgen/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 6%
+[18:29:08] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 4723 ms
+[18:29:08] [Server thread/INFO] [minecraft/DedicatedServer]: Done (4.963s)! For help, type "help"
+[18:29:08] [LanServerPinger #1/WARN] [minecraft/LanServerPinger]: LanServerPinger: Network is unreachable
+[18:29:08] [Server thread/INFO] [ne.ne.ne.ga.GameTestHooks/]: Enabled Gametest Namespaces: []
+[18:29:09] [Server thread/INFO] [ne.ne.ne.se.pe.PermissionAPI/]: Successfully initialized permission handler neoforge:default_handler
+KARIBA078_START original save copy, all saved organisms retained
+KARIBA078_ENTITY tick=1 id=87867c89-be57-4d9c-b2b0-eb58a813da62 type=cnidarian pos=(5.0, 107.002, 9.5) initial=(5.0, 107.002, 9.5) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=1 id=03f0def5-9547-4c2e-8dc8-96b0151a62da type=cnidarian pos=(8.5, 107.002, 8.0) initial=(8.5, 107.002, 8.0) action=FEED travel=0.0
+KARIBA078_ENTITY tick=1 id=9a1c5016-ab6d-4202-890d-3fde7349a70c type=cnidarian pos=(11.5, 107.002, 6.5) initial=(11.5, 107.002, 6.5) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=1 id=e8c173fc-45ff-4309-8954-7fed4119d69e type=cnidarian pos=(6.5, 107.002, 5.0) initial=(6.5, 107.002, 5.0) action=FEED travel=0.0
+KARIBA078_ENTITY tick=1 id=421f7a9f-957e-455c-abfa-5ac06c4605f8 type=cnidarian pos=(4.5, 107.002, 2.0) initial=(4.5, 107.002, 2.0) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=1 id=327c3a7f-8ac4-4933-8e2e-c9e4b36596af type=cnidarian pos=(6.5, 107.002, 2.5) initial=(6.5, 107.002, 2.5) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=1 id=58317eee-bf8c-416f-863e-59546ca09cf0 type=cnidarian pos=(6.0, 107.002, 0.5) initial=(6.0, 107.002, 0.5) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=1 id=cb4ab657-4f95-4307-b85f-b8052458658b type=cnidarian pos=(9.5, 106.002, 1.5) initial=(9.5, 106.002, 1.5) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=1 id=056751ba-e107-4f58-8ba3-4d949e7cf533 type=cnidarian pos=(8.5, 106.002, 2.5) initial=(8.5, 106.002, 2.5) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=1 id=58278342-de1c-416a-b91b-004ef86e02e7 type=cnidarian pos=(9.5, 108.5, 2.998) initial=(9.5, 108.5, 2.998) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=1 id=0eaf72c8-7c70-46fd-88b3-1026dcd931ea type=clam pos=(8.203902256092512, 106.0, 6.059110664152076) initial=(8.203902256092512, 106.0, 6.059110664152076) action=SOCIAL travel=0.0
+KARIBA078_ENTITY tick=1 id=d492f67f-6029-4145-85d4-df13e478decb type=clam pos=(7.8786789662388275, 106.00989245125236, 6.275865443858672) initial=(7.8786789662388275, 106.00989245125236, 6.275865443858672) action=SOCIAL travel=0.0
+KARIBA078_ENTITY tick=1 id=6d01023f-9f6a-40a9-a3d0-3e96ce1cce4e type=clam pos=(8.571278871659645, 107.872, 7.911405945026839) initial=(8.571278871659645, 107.872, 7.911405945026839) action=RETRACTED travel=0.0
+KARIBA078_ENTITY tick=1 id=e832b487-e47f-4cf8-9b61-cf26653a529a type=clam pos=(6.761574025721042, 104.00810247175023, 15.556467501989681) initial=(6.761574025721042, 104.00810247175023, 15.556467501989681) action=BURIED_FILTERING travel=0.0
+KARIBA078_ENTITY tick=1 id=f08bcd79-5dbf-4d58-86a8-c4e3415a4990 type=cnidarian pos=(7.3125, 106.72907379751327, 3.7728261134296712) initial=(7.3125, 106.72907379751327, 3.7728261134296712) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=1 id=72607790-7c95-42a0-8cc0-2125203382b8 type=cnidarian pos=(6.615231007971384, 106.31112997455676, 3.479081734657841) initial=(6.615231007971384, 106.31112997455676, 3.479081734657841) action=FEED travel=0.0
+KARIBA078_ENTITY tick=1 id=c2dd5bf6-180b-4ec1-b3ed-1f2590bc68ac type=reef_echinoderm pos=(6.5, 107.002, 7.5) initial=(6.5, 107.002, 7.5) action=REEF_MAINTAIN travel=0.0 baby=false
+KARIBA078_ENTITY tick=1 id=caec8597-10ce-44f0-a787-38d2051cf544 type=reef_echinoderm pos=(7.5, 107.002, 8.5) initial=(7.5, 107.002, 8.5) action=INSPECT travel=0.0 baby=false
+KARIBA078_ENTITY tick=1 id=aeca91da-8fe6-4287-9d37-9ee97f800c17 type=reef_echinoderm pos=(6.5, 107.002, 8.5) initial=(6.5, 107.002, 8.5) action=REEF_MAINTAIN travel=0.0 baby=false
+KARIBA078_ENTITY tick=1 id=2d4e2738-2ce9-4c07-be0b-55e247d12529 type=reef_echinoderm pos=(6.5, 108.002, 9.5) initial=(6.5, 108.002, 9.5) action=INSPECT travel=0.0 baby=false
+KARIBA078_ENTITY tick=1 id=1ced7167-365e-4c64-843f-34c449a18755 type=cnidarian pos=(10.002, 107.5, 3.5) initial=(10.002, 107.5, 3.5) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=1 id=37cefc1d-1e9c-4942-a584-21dd39b4e6cb type=cnidarian pos=(10.002, 107.5, 4.5) initial=(10.002, 107.5, 4.5) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=1 id=5123914b-563b-445b-a05a-9ef3f2526ef3 type=cnidarian pos=(4.695787760054026, 107.00330652670594, 10.540057398074607) initial=(4.695787760054026, 107.00330652670594, 10.540057398074607) action=FEED travel=0.0
+KARIBA078_ENTITY tick=1 id=3a5272f5-c326-47e3-b901-88a31d5c7f3c type=cnidarian pos=(6.5, 108.503, 9.75) initial=(6.5, 108.503, 9.75) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=1 id=92712c1f-0aef-300b-9812-0f21258e4750 type=sea_cucumber pos=(12.802939086248998, 97.00488191370108, 12.676590224010079) initial=(12.802939086248998, 97.00488191370108, 12.676590224010079) action=EXPLORE travel=0.0
+KARIBA078_ENTITY tick=1 id=0435efb8-bcd9-4bd7-9007-862b41d06b62 type=cnidarian pos=(8.248872777998239, 106.377, 6.454307801236249) initial=(8.248872777998239, 106.377, 6.454307801236249) action=FEED travel=0.0
+KARIBA078_ENTITY tick=1 id=66de21cb-2c7b-4499-ba13-ad05bd8fd7b5 type=cnidarian pos=(2.5, 106.002, 7.5) initial=(2.5, 106.002, 7.5) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=1 id=70187a0f-d9ce-321e-bc07-3c982dff2db7 type=sea_cucumber pos=(13.064019490599131, 98.02341779736673, 12.466460554146472) initial=(13.064019490599131, 98.02341779736673, 12.466460554146472) action=EXPLORE travel=0.0
+KARIBA078_ENTITY tick=1 id=31e29d50-8726-3922-b421-6ec07104302b type=reef_echinoderm pos=(6.941941738241592, 107.00999999999988, 7.941941738241592) initial=(6.941941738241592, 107.00999999999988, 7.941941738241592) action=REEF_MAINTAIN travel=0.0 baby=true
+KARIBA078_ENTITY tick=1 id=3b1dccd8-4bc3-3b01-970d-6c88aa569ac7 type=reef_echinoderm pos=(7.571789571797533, 107.28729571041252, 5.137299886130204) initial=(7.571789571797533, 107.28729571041252, 5.137299886130204) action=REEF_RETRACT travel=0.0 baby=true
+KARIBA078_ENTITY tick=1 id=1939d075-f214-3c23-a982-6ad4c82ed355 type=sea_cucumber pos=(7.190520931290861, 106.03459394270624, 6.876128799763165) initial=(7.190520931290861, 106.03459394270624, 6.876128799763165) action=EXPLORE travel=0.0
+KARIBA078_ENTITY tick=1 id=c94e2cc0-f07f-369e-adfa-499d7b3c9c47 type=sea_cucumber pos=(3.6764471836357164, 108.00402717902956, 6.73603230842516) initial=(3.6764471836357164, 108.00402717902956, 6.73603230842516) action=HABITAT travel=0.0
+KARIBA078_ENTITY tick=1 id=7eace3c9-fa88-42ca-904a-dcd1b98787b1 type=cnidarian pos=(7.5, 106.002, 4.5) initial=(7.5, 106.002, 4.5) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=1 id=669633c7-ec03-31f8-adea-9ae24392baab type=sea_cucumber pos=(7.344431236971812, 106.036987487703, 6.938790365073005) initial=(7.344431236971812, 106.036987487703, 6.938790365073005) action=HABITAT travel=0.0
+KARIBA078_ENTITY tick=1 id=487f9b74-c3bf-30a0-8740-a80e1e931cf7 type=sea_cucumber pos=(7.591880583172406, 106.00198106602036, 3.831130847543752) initial=(7.591880583172406, 106.00198106602036, 3.831130847543752) action=HABITAT travel=0.0
+KARIBA078_ENTITY tick=1 id=83a17382-f4a6-39a3-beba-15b993fdd2fa type=sea_cucumber pos=(10.624804848292976, 105.03189923911344, 0.5429205659112545) initial=(10.624804848292976, 105.03189923911344, 0.5429205659112545) action=HABITAT travel=0.0
+KARIBA078_ENTITY tick=1 id=479c4a31-e79e-4210-a6cf-b9a788c83542 type=zooid_krill pos=(-1.2503475104050679, 106.38249937102934, -10.582228045098214) initial=(-1.2503475104050679, 106.38249937102934, -10.582228045098214) action=EXPLORE travel=0.0
+KARIBA078_ENTITY tick=1 id=b7585ef9-9f30-43c5-b4c5-e325ffe0b650 type=zooid_krill pos=(-7.11321689775192, 108.19897249965253, -4.7560616302225585) initial=(-7.11321689775192, 108.19897249965253, -4.7560616302225585) action=EXPLORE travel=0.0
+KARIBA078_RESUME requested=2
+[18:29:10] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 1032ms or 1032 ticks behind
+KARIBA078_ENTITY tick=200 id=87867c89-be57-4d9c-b2b0-eb58a813da62 type=cnidarian pos=(5.0, 107.002, 9.5) initial=(5.0, 107.002, 9.5) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=200 id=03f0def5-9547-4c2e-8dc8-96b0151a62da type=cnidarian pos=(8.5, 107.002, 8.0) initial=(8.5, 107.002, 8.0) action=FEED travel=0.0
+KARIBA078_ENTITY tick=200 id=9a1c5016-ab6d-4202-890d-3fde7349a70c type=cnidarian pos=(11.5, 107.002, 6.5) initial=(11.5, 107.002, 6.5) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=200 id=e8c173fc-45ff-4309-8954-7fed4119d69e type=cnidarian pos=(6.5, 107.002, 5.0) initial=(6.5, 107.002, 5.0) action=FEED travel=0.0
+KARIBA078_ENTITY tick=200 id=421f7a9f-957e-455c-abfa-5ac06c4605f8 type=cnidarian pos=(4.5, 107.002, 2.0) initial=(4.5, 107.002, 2.0) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=200 id=327c3a7f-8ac4-4933-8e2e-c9e4b36596af type=cnidarian pos=(6.5, 107.002, 2.5) initial=(6.5, 107.002, 2.5) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=200 id=58317eee-bf8c-416f-863e-59546ca09cf0 type=cnidarian pos=(6.0, 107.002, 0.5) initial=(6.0, 107.002, 0.5) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=200 id=cb4ab657-4f95-4307-b85f-b8052458658b type=cnidarian pos=(9.5, 106.002, 1.5) initial=(9.5, 106.002, 1.5) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=200 id=056751ba-e107-4f58-8ba3-4d949e7cf533 type=cnidarian pos=(8.5, 106.002, 2.5) initial=(8.5, 106.002, 2.5) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=200 id=58278342-de1c-416a-b91b-004ef86e02e7 type=cnidarian pos=(9.5, 108.5, 2.998) initial=(9.5, 108.5, 2.998) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=200 id=0eaf72c8-7c70-46fd-88b3-1026dcd931ea type=clam pos=(8.203902256092512, 106.0, 6.059110664152076) initial=(8.203902256092512, 106.0, 6.059110664152076) action=SOCIAL travel=0.0
+KARIBA078_ENTITY tick=200 id=d492f67f-6029-4145-85d4-df13e478decb type=clam pos=(7.8786789662388275, 106.00989245125236, 6.275865443858672) initial=(7.8786789662388275, 106.00989245125236, 6.275865443858672) action=SOCIAL travel=0.0
+KARIBA078_ENTITY tick=200 id=6d01023f-9f6a-40a9-a3d0-3e96ce1cce4e type=clam pos=(8.571278871659645, 107.872, 7.911405945026839) initial=(8.571278871659645, 107.872, 7.911405945026839) action=RETRACTED travel=0.0
+KARIBA078_ENTITY tick=200 id=e832b487-e47f-4cf8-9b61-cf26653a529a type=clam pos=(6.761574025721042, 104.00810247175023, 15.556467501989681) initial=(6.761574025721042, 104.00810247175023, 15.556467501989681) action=BURIED_FILTERING travel=0.0
+KARIBA078_ENTITY tick=200 id=f08bcd79-5dbf-4d58-86a8-c4e3415a4990 type=cnidarian pos=(7.3125, 106.72907379751327, 3.7728261134296712) initial=(7.3125, 106.72907379751327, 3.7728261134296712) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=200 id=72607790-7c95-42a0-8cc0-2125203382b8 type=cnidarian pos=(6.615231007971384, 106.31112997455676, 3.479081734657841) initial=(6.615231007971384, 106.31112997455676, 3.479081734657841) action=FEED travel=0.0
+KARIBA078_ENTITY tick=200 id=c2dd5bf6-180b-4ec1-b3ed-1f2590bc68ac type=reef_echinoderm pos=(6.5, 107.002, 7.5) initial=(6.5, 107.002, 7.5) action=REEF_MAINTAIN travel=0.0 baby=false
+KARIBA078_ENTITY tick=200 id=caec8597-10ce-44f0-a787-38d2051cf544 type=reef_echinoderm pos=(7.5, 107.002, 8.5) initial=(7.5, 107.002, 8.5) action=INSPECT travel=0.0 baby=false
+KARIBA078_ENTITY tick=200 id=aeca91da-8fe6-4287-9d37-9ee97f800c17 type=reef_echinoderm pos=(6.5, 107.002, 8.5) initial=(6.5, 107.002, 8.5) action=REEF_MAINTAIN travel=0.0 baby=false
+KARIBA078_ENTITY tick=200 id=2d4e2738-2ce9-4c07-be0b-55e247d12529 type=reef_echinoderm pos=(6.5, 108.002, 9.5) initial=(6.5, 108.002, 9.5) action=INSPECT travel=0.0 baby=false
+KARIBA078_ENTITY tick=200 id=1ced7167-365e-4c64-843f-34c449a18755 type=cnidarian pos=(10.002, 107.5, 3.5) initial=(10.002, 107.5, 3.5) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=200 id=37cefc1d-1e9c-4942-a584-21dd39b4e6cb type=cnidarian pos=(10.002, 107.5, 4.5) initial=(10.002, 107.5, 4.5) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=200 id=5123914b-563b-445b-a05a-9ef3f2526ef3 type=cnidarian pos=(4.695787760054026, 107.00330652670594, 10.540057398074607) initial=(4.695787760054026, 107.00330652670594, 10.540057398074607) action=FEED travel=0.0
+KARIBA078_ENTITY tick=200 id=3a5272f5-c326-47e3-b901-88a31d5c7f3c type=cnidarian pos=(6.5, 108.503, 9.75) initial=(6.5, 108.503, 9.75) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=200 id=92712c1f-0aef-300b-9812-0f21258e4750 type=sea_cucumber pos=(12.802939086248998, 97.00488191370108, 12.676590224010079) initial=(12.802939086248998, 97.00488191370108, 12.676590224010079) action=EXPLORE travel=0.0
+KARIBA078_ENTITY tick=200 id=0435efb8-bcd9-4bd7-9007-862b41d06b62 type=cnidarian pos=(8.248872777998239, 106.377, 6.454307801236249) initial=(8.248872777998239, 106.377, 6.454307801236249) action=FEED travel=0.0
+KARIBA078_ENTITY tick=200 id=66de21cb-2c7b-4499-ba13-ad05bd8fd7b5 type=cnidarian pos=(2.5, 106.002, 7.5) initial=(2.5, 106.002, 7.5) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=200 id=70187a0f-d9ce-321e-bc07-3c982dff2db7 type=sea_cucumber pos=(13.064019490599131, 98.02341779736673, 12.466460554146472) initial=(13.064019490599131, 98.02341779736673, 12.466460554146472) action=EXPLORE travel=0.0
+KARIBA078_ENTITY tick=200 id=31e29d50-8726-3922-b421-6ec07104302b type=reef_echinoderm pos=(6.941941738241592, 107.00999999999988, 7.941941738241592) initial=(6.941941738241592, 107.00999999999988, 7.941941738241592) action=REEF_MAINTAIN travel=0.0 baby=true
+KARIBA078_ENTITY tick=200 id=3b1dccd8-4bc3-3b01-970d-6c88aa569ac7 type=reef_echinoderm pos=(7.571789571797533, 107.28729571041252, 5.137299886130204) initial=(7.571789571797533, 107.28729571041252, 5.137299886130204) action=REEF_RETRACT travel=0.0 baby=true
+KARIBA078_ENTITY tick=200 id=1939d075-f214-3c23-a982-6ad4c82ed355 type=sea_cucumber pos=(7.190520931290861, 106.03459394270624, 6.876128799763165) initial=(7.190520931290861, 106.03459394270624, 6.876128799763165) action=EXPLORE travel=0.0
+KARIBA078_ENTITY tick=200 id=c94e2cc0-f07f-369e-adfa-499d7b3c9c47 type=sea_cucumber pos=(3.6764471836357164, 108.00402717902956, 6.73603230842516) initial=(3.6764471836357164, 108.00402717902956, 6.73603230842516) action=HABITAT travel=0.0
+KARIBA078_ENTITY tick=200 id=7eace3c9-fa88-42ca-904a-dcd1b98787b1 type=cnidarian pos=(7.5, 106.002, 4.5) initial=(7.5, 106.002, 4.5) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=200 id=669633c7-ec03-31f8-adea-9ae24392baab type=sea_cucumber pos=(7.344431236971812, 106.036987487703, 6.938790365073005) initial=(7.344431236971812, 106.036987487703, 6.938790365073005) action=HABITAT travel=0.0
+KARIBA078_ENTITY tick=200 id=487f9b74-c3bf-30a0-8740-a80e1e931cf7 type=sea_cucumber pos=(7.591880583172406, 106.00198106602036, 3.831130847543752) initial=(7.591880583172406, 106.00198106602036, 3.831130847543752) action=HABITAT travel=0.0
+KARIBA078_ENTITY tick=200 id=83a17382-f4a6-39a3-beba-15b993fdd2fa type=sea_cucumber pos=(10.624804848292976, 105.03189923911344, 0.5429205659112545) initial=(10.624804848292976, 105.03189923911344, 0.5429205659112545) action=HABITAT travel=0.0
+KARIBA078_ENTITY tick=200 id=479c4a31-e79e-4210-a6cf-b9a788c83542 type=zooid_krill pos=(-1.2503475104050679, 106.38249937102934, -10.582228045098214) initial=(-1.2503475104050679, 106.38249937102934, -10.582228045098214) action=EXPLORE travel=0.0
+KARIBA078_ENTITY tick=200 id=b7585ef9-9f30-43c5-b4c5-e325ffe0b650 type=zooid_krill pos=(-7.11321689775192, 108.19897249965253, -4.7560616302225585) initial=(-7.11321689775192, 108.19897249965253, -4.7560616302225585) action=EXPLORE travel=0.0
+KARIBA078_ENTITY tick=200 id=5a2b61f0-2db9-3036-ab4d-88565a0796fc type=sea_cucumber pos=(-8.782312855690947, 109.0, 1.26238576604562) initial=(-8.782312855690947, 109.0, 1.26238576604562) action=HABITAT travel=0.0
+KARIBA078_ENTITY tick=200 id=0ccfdbbc-d545-4b66-8285-22d93f29c428 type=cnidarian pos=(9.5, 108.002, -0.5) initial=(9.5, 108.002, -0.5) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=200 id=0a5eacca-b7b1-4e68-9dec-050de8a08734 type=clam pos=(6.370488405884357, 107.0, -0.2189473431003652) initial=(6.370488405884357, 107.0, -0.2189473431003652) action=SEEK_SUBSTRATE travel=0.0
+KARIBA078_ENTITY tick=200 id=70960697-01b6-4665-9c66-2d596a8400fe type=cnidarian pos=(7.3125, 106.49712637339428, -2.1100590989042582) initial=(7.3125, 106.49712637339428, -2.1100590989042582) action=HABITAT travel=0.0
+KARIBA078_ENTITY tick=200 id=2d96041f-217e-4b0e-8ea6-93b7904fa3b7 type=zooid_krill pos=(0.5730169666166649, 103.92543824816076, -12.777181379379062) initial=(0.5730169666166649, 103.92543824816076, -12.777181379379062) action=REST travel=0.0
+KARIBA078_ENTITY tick=200 id=d51eae8b-83c2-4eb9-8671-ba38e3e32e46 type=sea_slug pos=(35.2081017748585, 83.00029267560626, -1.3406290720565772) initial=(35.2081017748585, 83.00029267560626, -1.3406290720565772) action=EXPLORE_HABITAT travel=0.0
+KARIBA078_ENTITY tick=200 id=844f4fc6-42f7-4c63-81d9-ab01a4817f08 type=mantis_shrimp pos=(32.67647180511879, 76.0, 10.721785604727422) initial=(32.67647180511879, 76.0, 10.721785604727422) action=EXPLORE_HABITAT travel=0.0
+KARIBA078_ENTITY tick=200 id=22729bad-c7b1-4a91-9573-d41f8f3a99dd type=sea_slug pos=(23.108874169791587, 85.9505198950353, 6.192633071916977) initial=(23.108874169791587, 85.9505198950353, 6.192633071916977) action=EXPLORE_HABITAT travel=0.0
+KARIBA078_ENTITY tick=200 id=cc1a9673-70e9-3a5f-b4db-7db13a233b52 type=sea_star pos=(18.418311421172714, 91.15015486414808, 4.500881416359019) initial=(18.418311421172714, 91.15015486414808, 4.500881416359019) action=HUNT travel=0.0
+KARIBA078_ENTITY tick=200 id=245f72aa-8a1a-4a15-aff2-4e9f21f9a5a4 type=sea_slug pos=(17.053537790336303, 109.0, 14.987132313432285) initial=(17.053537790336303, 109.0, 14.987132313432285) action=REST travel=0.0
+KARIBA078_ENTITY tick=200 id=92cc5bb3-d115-4a8a-8d3f-37ea2a520c59 type=sea_slug pos=(16.366844772069015, 99.98809653132726, 12.005445892898639) initial=(16.366844772069015, 99.98809653132726, 12.005445892898639) action=EXPLORE_HABITAT travel=0.0
+KARIBA078_ENTITY tick=200 id=7bbf487d-9731-311a-99f6-ee5cc2967fe9 type=sea_cucumber pos=(-0.5712372423699116, 104.03193533064845, 16.07619316867612) initial=(-0.5712372423699116, 104.03193533064845, 16.07619316867612) action=HABITAT travel=0.0
+KARIBA078_ENTITY tick=200 id=0959d7fb-5d5c-347e-be77-5fc4762949ba type=reef_echinoderm pos=(6.804155857035611, 107.09913003050043, 29.876462033006515) initial=(6.804155857035611, 107.09913003050043, 29.876462033006515) action=HABITAT travel=0.0 baby=true
+KARIBA078_ENTITY tick=200 id=4bfb1474-53ad-3989-b3d1-88ec1c5a9577 type=reef_echinoderm pos=(2.0150889593536156, 102.88200004754081, 24.23960634711618) initial=(2.0150889593536156, 102.88200004754081, 24.23960634711618) action=EXPLORE travel=0.0 baby=true
+KARIBA078_ENTITY tick=200 id=277b4013-472c-447a-b8a9-b4e5eb63c128 type=cnidarian pos=(26.703686843992188, 103.43338175930418, 33.4997231953276) initial=(26.703686843992188, 103.43338175930418, 33.4997231953276) action=HABITAT travel=0.0
+KARIBA078_CLOCK tick=200 delta=0 paused=true progress=0.794 status=Static terrain ready
+KARIBA078_ENTITY tick=400 id=87867c89-be57-4d9c-b2b0-eb58a813da62 type=cnidarian pos=(5.0, 107.002, 9.5) initial=(5.0, 107.002, 9.5) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=400 id=03f0def5-9547-4c2e-8dc8-96b0151a62da type=cnidarian pos=(8.5, 107.002, 8.0) initial=(8.5, 107.002, 8.0) action=FEED travel=0.0
+KARIBA078_ENTITY tick=400 id=9a1c5016-ab6d-4202-890d-3fde7349a70c type=cnidarian pos=(11.5, 107.002, 6.5) initial=(11.5, 107.002, 6.5) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=400 id=e8c173fc-45ff-4309-8954-7fed4119d69e type=cnidarian pos=(6.5, 107.002, 5.0) initial=(6.5, 107.002, 5.0) action=FEED travel=0.0
+KARIBA078_ENTITY tick=400 id=421f7a9f-957e-455c-abfa-5ac06c4605f8 type=cnidarian pos=(4.5, 107.002, 2.0) initial=(4.5, 107.002, 2.0) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=400 id=327c3a7f-8ac4-4933-8e2e-c9e4b36596af type=cnidarian pos=(6.5, 107.002, 2.5) initial=(6.5, 107.002, 2.5) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=400 id=58317eee-bf8c-416f-863e-59546ca09cf0 type=cnidarian pos=(6.0, 107.002, 0.5) initial=(6.0, 107.002, 0.5) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=400 id=cb4ab657-4f95-4307-b85f-b8052458658b type=cnidarian pos=(9.5, 106.002, 1.5) initial=(9.5, 106.002, 1.5) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=400 id=056751ba-e107-4f58-8ba3-4d949e7cf533 type=cnidarian pos=(8.5, 106.002, 2.5) initial=(8.5, 106.002, 2.5) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=400 id=58278342-de1c-416a-b91b-004ef86e02e7 type=cnidarian pos=(9.5, 108.5, 2.998) initial=(9.5, 108.5, 2.998) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=400 id=0eaf72c8-7c70-46fd-88b3-1026dcd931ea type=clam pos=(8.203902256092512, 106.0, 6.059110664152076) initial=(8.203902256092512, 106.0, 6.059110664152076) action=SOCIAL travel=0.0
+KARIBA078_ENTITY tick=400 id=d492f67f-6029-4145-85d4-df13e478decb type=clam pos=(7.8786789662388275, 106.00989245125236, 6.275865443858672) initial=(7.8786789662388275, 106.00989245125236, 6.275865443858672) action=SOCIAL travel=0.0
+KARIBA078_ENTITY tick=400 id=6d01023f-9f6a-40a9-a3d0-3e96ce1cce4e type=clam pos=(8.571278871659645, 107.872, 7.911405945026839) initial=(8.571278871659645, 107.872, 7.911405945026839) action=RETRACTED travel=0.0
+KARIBA078_ENTITY tick=400 id=e832b487-e47f-4cf8-9b61-cf26653a529a type=clam pos=(6.761574025721042, 104.00810247175023, 15.556467501989681) initial=(6.761574025721042, 104.00810247175023, 15.556467501989681) action=BURIED_FILTERING travel=0.0
+KARIBA078_ENTITY tick=400 id=f08bcd79-5dbf-4d58-86a8-c4e3415a4990 type=cnidarian pos=(7.3125, 106.72907379751327, 3.7728261134296712) initial=(7.3125, 106.72907379751327, 3.7728261134296712) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=400 id=72607790-7c95-42a0-8cc0-2125203382b8 type=cnidarian pos=(6.615231007971384, 106.31112997455676, 3.479081734657841) initial=(6.615231007971384, 106.31112997455676, 3.479081734657841) action=FEED travel=0.0
+KARIBA078_ENTITY tick=400 id=c2dd5bf6-180b-4ec1-b3ed-1f2590bc68ac type=reef_echinoderm pos=(6.5, 107.002, 7.5) initial=(6.5, 107.002, 7.5) action=REEF_MAINTAIN travel=0.0 baby=false
+KARIBA078_ENTITY tick=400 id=caec8597-10ce-44f0-a787-38d2051cf544 type=reef_echinoderm pos=(7.5, 107.002, 8.5) initial=(7.5, 107.002, 8.5) action=INSPECT travel=0.0 baby=false
+KARIBA078_ENTITY tick=400 id=aeca91da-8fe6-4287-9d37-9ee97f800c17 type=reef_echinoderm pos=(6.5, 107.002, 8.5) initial=(6.5, 107.002, 8.5) action=REEF_MAINTAIN travel=0.0 baby=false
+KARIBA078_ENTITY tick=400 id=2d4e2738-2ce9-4c07-be0b-55e247d12529 type=reef_echinoderm pos=(6.5, 108.002, 9.5) initial=(6.5, 108.002, 9.5) action=INSPECT travel=0.0 baby=false
+KARIBA078_ENTITY tick=400 id=1ced7167-365e-4c64-843f-34c449a18755 type=cnidarian pos=(10.002, 107.5, 3.5) initial=(10.002, 107.5, 3.5) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=400 id=37cefc1d-1e9c-4942-a584-21dd39b4e6cb type=cnidarian pos=(10.002, 107.5, 4.5) initial=(10.002, 107.5, 4.5) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=400 id=5123914b-563b-445b-a05a-9ef3f2526ef3 type=cnidarian pos=(4.695787760054026, 107.00330652670594, 10.540057398074607) initial=(4.695787760054026, 107.00330652670594, 10.540057398074607) action=FEED travel=0.0
+KARIBA078_ENTITY tick=400 id=3a5272f5-c326-47e3-b901-88a31d5c7f3c type=cnidarian pos=(6.5, 108.503, 9.75) initial=(6.5, 108.503, 9.75) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=400 id=92712c1f-0aef-300b-9812-0f21258e4750 type=sea_cucumber pos=(12.802939086248998, 97.00488191370108, 12.676590224010079) initial=(12.802939086248998, 97.00488191370108, 12.676590224010079) action=EXPLORE travel=0.0
+KARIBA078_ENTITY tick=400 id=0435efb8-bcd9-4bd7-9007-862b41d06b62 type=cnidarian pos=(8.248872777998239, 106.377, 6.454307801236249) initial=(8.248872777998239, 106.377, 6.454307801236249) action=FEED travel=0.0
+KARIBA078_ENTITY tick=400 id=66de21cb-2c7b-4499-ba13-ad05bd8fd7b5 type=cnidarian pos=(2.5, 106.002, 7.5) initial=(2.5, 106.002, 7.5) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=400 id=70187a0f-d9ce-321e-bc07-3c982dff2db7 type=sea_cucumber pos=(13.064019490599131, 98.02341779736673, 12.466460554146472) initial=(13.064019490599131, 98.02341779736673, 12.466460554146472) action=EXPLORE travel=0.0
+KARIBA078_ENTITY tick=400 id=31e29d50-8726-3922-b421-6ec07104302b type=reef_echinoderm pos=(6.941941738241592, 107.00999999999988, 7.941941738241592) initial=(6.941941738241592, 107.00999999999988, 7.941941738241592) action=REEF_MAINTAIN travel=0.0 baby=true
+KARIBA078_ENTITY tick=400 id=3b1dccd8-4bc3-3b01-970d-6c88aa569ac7 type=reef_echinoderm pos=(7.571789571797533, 107.28729571041252, 5.137299886130204) initial=(7.571789571797533, 107.28729571041252, 5.137299886130204) action=REEF_RETRACT travel=0.0 baby=true
+KARIBA078_ENTITY tick=400 id=1939d075-f214-3c23-a982-6ad4c82ed355 type=sea_cucumber pos=(7.190520931290861, 106.03459394270624, 6.876128799763165) initial=(7.190520931290861, 106.03459394270624, 6.876128799763165) action=EXPLORE travel=0.0
+KARIBA078_ENTITY tick=400 id=c94e2cc0-f07f-369e-adfa-499d7b3c9c47 type=sea_cucumber pos=(3.6764471836357164, 108.00402717902956, 6.73603230842516) initial=(3.6764471836357164, 108.00402717902956, 6.73603230842516) action=HABITAT travel=0.0
+KARIBA078_ENTITY tick=400 id=7eace3c9-fa88-42ca-904a-dcd1b98787b1 type=cnidarian pos=(7.5, 106.002, 4.5) initial=(7.5, 106.002, 4.5) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=400 id=669633c7-ec03-31f8-adea-9ae24392baab type=sea_cucumber pos=(7.344431236971812, 106.036987487703, 6.938790365073005) initial=(7.344431236971812, 106.036987487703, 6.938790365073005) action=HABITAT travel=0.0
+KARIBA078_ENTITY tick=400 id=487f9b74-c3bf-30a0-8740-a80e1e931cf7 type=sea_cucumber pos=(7.591880583172406, 106.00198106602036, 3.831130847543752) initial=(7.591880583172406, 106.00198106602036, 3.831130847543752) action=HABITAT travel=0.0
+KARIBA078_ENTITY tick=400 id=83a17382-f4a6-39a3-beba-15b993fdd2fa type=sea_cucumber pos=(10.624804848292976, 105.03189923911344, 0.5429205659112545) initial=(10.624804848292976, 105.03189923911344, 0.5429205659112545) action=HABITAT travel=0.0
+KARIBA078_ENTITY tick=400 id=479c4a31-e79e-4210-a6cf-b9a788c83542 type=zooid_krill pos=(-1.2503475104050679, 106.38249937102934, -10.582228045098214) initial=(-1.2503475104050679, 106.38249937102934, -10.582228045098214) action=EXPLORE travel=0.0
+KARIBA078_ENTITY tick=400 id=b7585ef9-9f30-43c5-b4c5-e325ffe0b650 type=zooid_krill pos=(-7.11321689775192, 108.19897249965253, -4.7560616302225585) initial=(-7.11321689775192, 108.19897249965253, -4.7560616302225585) action=EXPLORE travel=0.0
+KARIBA078_ENTITY tick=400 id=5a2b61f0-2db9-3036-ab4d-88565a0796fc type=sea_cucumber pos=(-8.782312855690947, 109.0, 1.26238576604562) initial=(-8.782312855690947, 109.0, 1.26238576604562) action=HABITAT travel=0.0
+KARIBA078_ENTITY tick=400 id=0ccfdbbc-d545-4b66-8285-22d93f29c428 type=cnidarian pos=(9.5, 108.002, -0.5) initial=(9.5, 108.002, -0.5) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=400 id=0a5eacca-b7b1-4e68-9dec-050de8a08734 type=clam pos=(6.370488405884357, 107.0, -0.2189473431003652) initial=(6.370488405884357, 107.0, -0.2189473431003652) action=SEEK_SUBSTRATE travel=0.0
+KARIBA078_ENTITY tick=400 id=70960697-01b6-4665-9c66-2d596a8400fe type=cnidarian pos=(7.3125, 106.49712637339428, -2.1100590989042582) initial=(7.3125, 106.49712637339428, -2.1100590989042582) action=HABITAT travel=0.0
+KARIBA078_ENTITY tick=400 id=2d96041f-217e-4b0e-8ea6-93b7904fa3b7 type=zooid_krill pos=(0.5730169666166649, 103.92543824816076, -12.777181379379062) initial=(0.5730169666166649, 103.92543824816076, -12.777181379379062) action=REST travel=0.0
+KARIBA078_ENTITY tick=400 id=d51eae8b-83c2-4eb9-8671-ba38e3e32e46 type=sea_slug pos=(35.2081017748585, 83.00029267560626, -1.3406290720565772) initial=(35.2081017748585, 83.00029267560626, -1.3406290720565772) action=EXPLORE_HABITAT travel=0.0
+KARIBA078_ENTITY tick=400 id=844f4fc6-42f7-4c63-81d9-ab01a4817f08 type=mantis_shrimp pos=(32.67647180511879, 76.0, 10.721785604727422) initial=(32.67647180511879, 76.0, 10.721785604727422) action=EXPLORE_HABITAT travel=0.0
+KARIBA078_ENTITY tick=400 id=22729bad-c7b1-4a91-9573-d41f8f3a99dd type=sea_slug pos=(23.108874169791587, 85.9505198950353, 6.192633071916977) initial=(23.108874169791587, 85.9505198950353, 6.192633071916977) action=EXPLORE_HABITAT travel=0.0
+KARIBA078_ENTITY tick=400 id=cc1a9673-70e9-3a5f-b4db-7db13a233b52 type=sea_star pos=(18.418311421172714, 91.15015486414808, 4.500881416359019) initial=(18.418311421172714, 91.15015486414808, 4.500881416359019) action=HUNT travel=0.0
+KARIBA078_ENTITY tick=400 id=245f72aa-8a1a-4a15-aff2-4e9f21f9a5a4 type=sea_slug pos=(17.053537790336303, 109.0, 14.987132313432285) initial=(17.053537790336303, 109.0, 14.987132313432285) action=REST travel=0.0
+KARIBA078_ENTITY tick=400 id=92cc5bb3-d115-4a8a-8d3f-37ea2a520c59 type=sea_slug pos=(16.366844772069015, 99.98809653132726, 12.005445892898639) initial=(16.366844772069015, 99.98809653132726, 12.005445892898639) action=EXPLORE_HABITAT travel=0.0
+KARIBA078_ENTITY tick=400 id=7bbf487d-9731-311a-99f6-ee5cc2967fe9 type=sea_cucumber pos=(-0.5712372423699116, 104.03193533064845, 16.07619316867612) initial=(-0.5712372423699116, 104.03193533064845, 16.07619316867612) action=HABITAT travel=0.0
+KARIBA078_ENTITY tick=400 id=0959d7fb-5d5c-347e-be77-5fc4762949ba type=reef_echinoderm pos=(6.804155857035611, 107.09913003050043, 29.876462033006515) initial=(6.804155857035611, 107.09913003050043, 29.876462033006515) action=HABITAT travel=0.0 baby=true
+KARIBA078_ENTITY tick=400 id=4bfb1474-53ad-3989-b3d1-88ec1c5a9577 type=reef_echinoderm pos=(2.0150889593536156, 102.88200004754081, 24.23960634711618) initial=(2.0150889593536156, 102.88200004754081, 24.23960634711618) action=EXPLORE travel=0.0 baby=true
+KARIBA078_ENTITY tick=400 id=277b4013-472c-447a-b8a9-b4e5eb63c128 type=cnidarian pos=(26.703686843992188, 103.43338175930418, 33.4997231953276) initial=(26.703686843992188, 103.43338175930418, 33.4997231953276) action=HABITAT travel=0.0
+KARIBA078_CLOCK tick=400 delta=0 paused=true progress=0.99 status=Static terrain ready
+KARIBA078_ENTITY tick=600 id=87867c89-be57-4d9c-b2b0-eb58a813da62 type=cnidarian pos=(5.0, 107.002, 9.5) initial=(5.0, 107.002, 9.5) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=600 id=03f0def5-9547-4c2e-8dc8-96b0151a62da type=cnidarian pos=(8.5, 107.002, 8.0) initial=(8.5, 107.002, 8.0) action=FEED travel=0.0
+KARIBA078_ENTITY tick=600 id=9a1c5016-ab6d-4202-890d-3fde7349a70c type=cnidarian pos=(11.5, 107.002, 6.5) initial=(11.5, 107.002, 6.5) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=600 id=e8c173fc-45ff-4309-8954-7fed4119d69e type=cnidarian pos=(6.5, 107.002, 5.0) initial=(6.5, 107.002, 5.0) action=FEED travel=0.0
+KARIBA078_ENTITY tick=600 id=421f7a9f-957e-455c-abfa-5ac06c4605f8 type=cnidarian pos=(4.5, 107.002, 2.0) initial=(4.5, 107.002, 2.0) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=600 id=327c3a7f-8ac4-4933-8e2e-c9e4b36596af type=cnidarian pos=(6.5, 107.002, 2.5) initial=(6.5, 107.002, 2.5) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=600 id=58317eee-bf8c-416f-863e-59546ca09cf0 type=cnidarian pos=(6.0, 107.002, 0.5) initial=(6.0, 107.002, 0.5) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=600 id=cb4ab657-4f95-4307-b85f-b8052458658b type=cnidarian pos=(9.5, 106.002, 1.5) initial=(9.5, 106.002, 1.5) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=600 id=056751ba-e107-4f58-8ba3-4d949e7cf533 type=cnidarian pos=(8.5, 106.002, 2.5) initial=(8.5, 106.002, 2.5) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=600 id=58278342-de1c-416a-b91b-004ef86e02e7 type=cnidarian pos=(9.5, 108.5, 2.998) initial=(9.5, 108.5, 2.998) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=600 id=0eaf72c8-7c70-46fd-88b3-1026dcd931ea type=clam pos=(8.203902256092512, 106.0, 6.059110664152076) initial=(8.203902256092512, 106.0, 6.059110664152076) action=SOCIAL travel=0.0
+KARIBA078_ENTITY tick=600 id=d492f67f-6029-4145-85d4-df13e478decb type=clam pos=(7.8786789662388275, 106.00989245125236, 6.275865443858672) initial=(7.8786789662388275, 106.00989245125236, 6.275865443858672) action=SOCIAL travel=0.0
+KARIBA078_ENTITY tick=600 id=6d01023f-9f6a-40a9-a3d0-3e96ce1cce4e type=clam pos=(8.571278871659645, 107.872, 7.911405945026839) initial=(8.571278871659645, 107.872, 7.911405945026839) action=RETRACTED travel=0.0
+KARIBA078_ENTITY tick=600 id=e832b487-e47f-4cf8-9b61-cf26653a529a type=clam pos=(6.761574025721042, 104.00810247175023, 15.556467501989681) initial=(6.761574025721042, 104.00810247175023, 15.556467501989681) action=BURIED_FILTERING travel=0.0
+KARIBA078_ENTITY tick=600 id=f08bcd79-5dbf-4d58-86a8-c4e3415a4990 type=cnidarian pos=(7.3125, 106.72907379751327, 3.7728261134296712) initial=(7.3125, 106.72907379751327, 3.7728261134296712) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=600 id=72607790-7c95-42a0-8cc0-2125203382b8 type=cnidarian pos=(6.615231007971384, 106.31112997455676, 3.479081734657841) initial=(6.615231007971384, 106.31112997455676, 3.479081734657841) action=FEED travel=0.0
+KARIBA078_ENTITY tick=600 id=c2dd5bf6-180b-4ec1-b3ed-1f2590bc68ac type=reef_echinoderm pos=(6.5, 107.002, 7.5) initial=(6.5, 107.002, 7.5) action=REEF_MAINTAIN travel=0.0 baby=false
+KARIBA078_ENTITY tick=600 id=caec8597-10ce-44f0-a787-38d2051cf544 type=reef_echinoderm pos=(7.5, 107.002, 8.5) initial=(7.5, 107.002, 8.5) action=INSPECT travel=0.0 baby=false
+KARIBA078_ENTITY tick=600 id=aeca91da-8fe6-4287-9d37-9ee97f800c17 type=reef_echinoderm pos=(6.5, 107.002, 8.5) initial=(6.5, 107.002, 8.5) action=REEF_MAINTAIN travel=0.0 baby=false
+KARIBA078_ENTITY tick=600 id=2d4e2738-2ce9-4c07-be0b-55e247d12529 type=reef_echinoderm pos=(6.5, 108.002, 9.5) initial=(6.5, 108.002, 9.5) action=INSPECT travel=0.0 baby=false
+KARIBA078_ENTITY tick=600 id=1ced7167-365e-4c64-843f-34c449a18755 type=cnidarian pos=(10.002, 107.5, 3.5) initial=(10.002, 107.5, 3.5) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=600 id=37cefc1d-1e9c-4942-a584-21dd39b4e6cb type=cnidarian pos=(10.002, 107.5, 4.5) initial=(10.002, 107.5, 4.5) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=600 id=5123914b-563b-445b-a05a-9ef3f2526ef3 type=cnidarian pos=(4.695787760054026, 107.00330652670594, 10.540057398074607) initial=(4.695787760054026, 107.00330652670594, 10.540057398074607) action=FEED travel=0.0
+KARIBA078_ENTITY tick=600 id=3a5272f5-c326-47e3-b901-88a31d5c7f3c type=cnidarian pos=(6.5, 108.503, 9.75) initial=(6.5, 108.503, 9.75) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=600 id=92712c1f-0aef-300b-9812-0f21258e4750 type=sea_cucumber pos=(12.802939086248998, 97.00488191370108, 12.676590224010079) initial=(12.802939086248998, 97.00488191370108, 12.676590224010079) action=EXPLORE travel=0.0
+KARIBA078_ENTITY tick=600 id=0435efb8-bcd9-4bd7-9007-862b41d06b62 type=cnidarian pos=(8.248872777998239, 106.377, 6.454307801236249) initial=(8.248872777998239, 106.377, 6.454307801236249) action=FEED travel=0.0
+KARIBA078_ENTITY tick=600 id=66de21cb-2c7b-4499-ba13-ad05bd8fd7b5 type=cnidarian pos=(2.5, 106.002, 7.5) initial=(2.5, 106.002, 7.5) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=600 id=70187a0f-d9ce-321e-bc07-3c982dff2db7 type=sea_cucumber pos=(13.064019490599131, 98.02341779736673, 12.466460554146472) initial=(13.064019490599131, 98.02341779736673, 12.466460554146472) action=EXPLORE travel=0.0
+KARIBA078_ENTITY tick=600 id=31e29d50-8726-3922-b421-6ec07104302b type=reef_echinoderm pos=(6.941941738241592, 107.00999999999988, 7.941941738241592) initial=(6.941941738241592, 107.00999999999988, 7.941941738241592) action=REEF_MAINTAIN travel=0.0 baby=true
+KARIBA078_ENTITY tick=600 id=3b1dccd8-4bc3-3b01-970d-6c88aa569ac7 type=reef_echinoderm pos=(7.571789571797533, 107.28729571041252, 5.137299886130204) initial=(7.571789571797533, 107.28729571041252, 5.137299886130204) action=REEF_RETRACT travel=0.0 baby=true
+KARIBA078_ENTITY tick=600 id=1939d075-f214-3c23-a982-6ad4c82ed355 type=sea_cucumber pos=(7.190520931290861, 106.03459394270624, 6.876128799763165) initial=(7.190520931290861, 106.03459394270624, 6.876128799763165) action=EXPLORE travel=0.0
+KARIBA078_ENTITY tick=600 id=c94e2cc0-f07f-369e-adfa-499d7b3c9c47 type=sea_cucumber pos=(3.6764471836357164, 108.00402717902956, 6.73603230842516) initial=(3.6764471836357164, 108.00402717902956, 6.73603230842516) action=HABITAT travel=0.0
+KARIBA078_ENTITY tick=600 id=7eace3c9-fa88-42ca-904a-dcd1b98787b1 type=cnidarian pos=(7.5, 106.002, 4.5) initial=(7.5, 106.002, 4.5) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=600 id=669633c7-ec03-31f8-adea-9ae24392baab type=sea_cucumber pos=(7.344431236971812, 106.036987487703, 6.938790365073005) initial=(7.344431236971812, 106.036987487703, 6.938790365073005) action=HABITAT travel=0.0
+KARIBA078_ENTITY tick=600 id=487f9b74-c3bf-30a0-8740-a80e1e931cf7 type=sea_cucumber pos=(7.591880583172406, 106.00198106602036, 3.831130847543752) initial=(7.591880583172406, 106.00198106602036, 3.831130847543752) action=HABITAT travel=0.0
+KARIBA078_ENTITY tick=600 id=83a17382-f4a6-39a3-beba-15b993fdd2fa type=sea_cucumber pos=(10.624804848292976, 105.03189923911344, 0.5429205659112545) initial=(10.624804848292976, 105.03189923911344, 0.5429205659112545) action=HABITAT travel=0.0
+KARIBA078_ENTITY tick=600 id=479c4a31-e79e-4210-a6cf-b9a788c83542 type=zooid_krill pos=(-1.2503475104050679, 106.38249937102934, -10.582228045098214) initial=(-1.2503475104050679, 106.38249937102934, -10.582228045098214) action=EXPLORE travel=0.0
+KARIBA078_ENTITY tick=600 id=b7585ef9-9f30-43c5-b4c5-e325ffe0b650 type=zooid_krill pos=(-7.11321689775192, 108.19897249965253, -4.7560616302225585) initial=(-7.11321689775192, 108.19897249965253, -4.7560616302225585) action=EXPLORE travel=0.0
+KARIBA078_ENTITY tick=600 id=5a2b61f0-2db9-3036-ab4d-88565a0796fc type=sea_cucumber pos=(-8.782312855690947, 109.0, 1.26238576604562) initial=(-8.782312855690947, 109.0, 1.26238576604562) action=HABITAT travel=0.0
+KARIBA078_ENTITY tick=600 id=0ccfdbbc-d545-4b66-8285-22d93f29c428 type=cnidarian pos=(9.5, 108.002, -0.5) initial=(9.5, 108.002, -0.5) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=600 id=0a5eacca-b7b1-4e68-9dec-050de8a08734 type=clam pos=(6.370488405884357, 107.0, -0.2189473431003652) initial=(6.370488405884357, 107.0, -0.2189473431003652) action=SEEK_SUBSTRATE travel=0.0
+KARIBA078_ENTITY tick=600 id=70960697-01b6-4665-9c66-2d596a8400fe type=cnidarian pos=(7.3125, 106.49712637339428, -2.1100590989042582) initial=(7.3125, 106.49712637339428, -2.1100590989042582) action=HABITAT travel=0.0
+KARIBA078_ENTITY tick=600 id=2d96041f-217e-4b0e-8ea6-93b7904fa3b7 type=zooid_krill pos=(0.5730169666166649, 103.92543824816076, -12.777181379379062) initial=(0.5730169666166649, 103.92543824816076, -12.777181379379062) action=REST travel=0.0
+KARIBA078_ENTITY tick=600 id=d51eae8b-83c2-4eb9-8671-ba38e3e32e46 type=sea_slug pos=(35.2081017748585, 83.00029267560626, -1.3406290720565772) initial=(35.2081017748585, 83.00029267560626, -1.3406290720565772) action=EXPLORE_HABITAT travel=0.0
+KARIBA078_ENTITY tick=600 id=844f4fc6-42f7-4c63-81d9-ab01a4817f08 type=mantis_shrimp pos=(32.67647180511879, 76.0, 10.721785604727422) initial=(32.67647180511879, 76.0, 10.721785604727422) action=EXPLORE_HABITAT travel=0.0
+KARIBA078_ENTITY tick=600 id=22729bad-c7b1-4a91-9573-d41f8f3a99dd type=sea_slug pos=(23.108874169791587, 85.9505198950353, 6.192633071916977) initial=(23.108874169791587, 85.9505198950353, 6.192633071916977) action=EXPLORE_HABITAT travel=0.0
+KARIBA078_ENTITY tick=600 id=cc1a9673-70e9-3a5f-b4db-7db13a233b52 type=sea_star pos=(18.418311421172714, 91.15015486414808, 4.500881416359019) initial=(18.418311421172714, 91.15015486414808, 4.500881416359019) action=HUNT travel=0.0
+KARIBA078_ENTITY tick=600 id=245f72aa-8a1a-4a15-aff2-4e9f21f9a5a4 type=sea_slug pos=(17.053537790336303, 109.0, 14.987132313432285) initial=(17.053537790336303, 109.0, 14.987132313432285) action=REST travel=0.0
+KARIBA078_ENTITY tick=600 id=92cc5bb3-d115-4a8a-8d3f-37ea2a520c59 type=sea_slug pos=(16.366844772069015, 99.98809653132726, 12.005445892898639) initial=(16.366844772069015, 99.98809653132726, 12.005445892898639) action=EXPLORE_HABITAT travel=0.0
+KARIBA078_ENTITY tick=600 id=7bbf487d-9731-311a-99f6-ee5cc2967fe9 type=sea_cucumber pos=(-0.5712372423699116, 104.03193533064845, 16.07619316867612) initial=(-0.5712372423699116, 104.03193533064845, 16.07619316867612) action=HABITAT travel=0.0
+KARIBA078_ENTITY tick=600 id=0959d7fb-5d5c-347e-be77-5fc4762949ba type=reef_echinoderm pos=(6.804155857035611, 107.09913003050043, 29.876462033006515) initial=(6.804155857035611, 107.09913003050043, 29.876462033006515) action=HABITAT travel=0.0 baby=true
+KARIBA078_ENTITY tick=600 id=4bfb1474-53ad-3989-b3d1-88ec1c5a9577 type=reef_echinoderm pos=(2.0150889593536156, 102.88200004754081, 24.23960634711618) initial=(2.0150889593536156, 102.88200004754081, 24.23960634711618) action=EXPLORE travel=0.0 baby=true
+KARIBA078_ENTITY tick=600 id=277b4013-472c-447a-b8a9-b4e5eb63c128 type=cnidarian pos=(26.703686843992188, 103.43338175930418, 33.4997231953276) initial=(26.703686843992188, 103.43338175930418, 33.4997231953276) action=HABITAT travel=0.0
+KARIBA078_CLOCK tick=600 delta=0 paused=true progress=0.99 status=Static terrain ready
+KARIBA078_ENTITY tick=800 id=87867c89-be57-4d9c-b2b0-eb58a813da62 type=cnidarian pos=(5.0, 107.002, 9.5) initial=(5.0, 107.002, 9.5) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=800 id=03f0def5-9547-4c2e-8dc8-96b0151a62da type=cnidarian pos=(8.5, 107.002, 8.0) initial=(8.5, 107.002, 8.0) action=FEED travel=0.0
+KARIBA078_ENTITY tick=800 id=9a1c5016-ab6d-4202-890d-3fde7349a70c type=cnidarian pos=(11.5, 107.002, 6.5) initial=(11.5, 107.002, 6.5) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=800 id=e8c173fc-45ff-4309-8954-7fed4119d69e type=cnidarian pos=(6.5, 107.002, 5.0) initial=(6.5, 107.002, 5.0) action=FEED travel=0.0
+KARIBA078_ENTITY tick=800 id=421f7a9f-957e-455c-abfa-5ac06c4605f8 type=cnidarian pos=(4.5, 107.002, 2.0) initial=(4.5, 107.002, 2.0) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=800 id=327c3a7f-8ac4-4933-8e2e-c9e4b36596af type=cnidarian pos=(6.5, 107.002, 2.5) initial=(6.5, 107.002, 2.5) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=800 id=58317eee-bf8c-416f-863e-59546ca09cf0 type=cnidarian pos=(6.0, 107.002, 0.5) initial=(6.0, 107.002, 0.5) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=800 id=cb4ab657-4f95-4307-b85f-b8052458658b type=cnidarian pos=(9.5, 106.002, 1.5) initial=(9.5, 106.002, 1.5) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=800 id=056751ba-e107-4f58-8ba3-4d949e7cf533 type=cnidarian pos=(8.5, 106.002, 2.5) initial=(8.5, 106.002, 2.5) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=800 id=58278342-de1c-416a-b91b-004ef86e02e7 type=cnidarian pos=(9.5, 108.5, 2.998) initial=(9.5, 108.5, 2.998) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=800 id=0eaf72c8-7c70-46fd-88b3-1026dcd931ea type=clam pos=(8.203902256092512, 106.0, 6.059110664152076) initial=(8.203902256092512, 106.0, 6.059110664152076) action=SOCIAL travel=0.0
+KARIBA078_ENTITY tick=800 id=d492f67f-6029-4145-85d4-df13e478decb type=clam pos=(7.8786789662388275, 106.00989245125236, 6.275865443858672) initial=(7.8786789662388275, 106.00989245125236, 6.275865443858672) action=SOCIAL travel=0.0
+KARIBA078_ENTITY tick=800 id=6d01023f-9f6a-40a9-a3d0-3e96ce1cce4e type=clam pos=(8.571278871659645, 107.872, 7.911405945026839) initial=(8.571278871659645, 107.872, 7.911405945026839) action=RETRACTED travel=0.0
+KARIBA078_ENTITY tick=800 id=e832b487-e47f-4cf8-9b61-cf26653a529a type=clam pos=(6.761574025721042, 104.00810247175023, 15.556467501989681) initial=(6.761574025721042, 104.00810247175023, 15.556467501989681) action=BURIED_FILTERING travel=0.0
+KARIBA078_ENTITY tick=800 id=f08bcd79-5dbf-4d58-86a8-c4e3415a4990 type=cnidarian pos=(7.3125, 106.72907379751327, 3.7728261134296712) initial=(7.3125, 106.72907379751327, 3.7728261134296712) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=800 id=72607790-7c95-42a0-8cc0-2125203382b8 type=cnidarian pos=(6.615231007971384, 106.31112997455676, 3.479081734657841) initial=(6.615231007971384, 106.31112997455676, 3.479081734657841) action=FEED travel=0.0
+KARIBA078_ENTITY tick=800 id=c2dd5bf6-180b-4ec1-b3ed-1f2590bc68ac type=reef_echinoderm pos=(6.5, 107.002, 7.5) initial=(6.5, 107.002, 7.5) action=REEF_MAINTAIN travel=0.0 baby=false
+KARIBA078_ENTITY tick=800 id=caec8597-10ce-44f0-a787-38d2051cf544 type=reef_echinoderm pos=(7.5, 107.002, 8.5) initial=(7.5, 107.002, 8.5) action=INSPECT travel=0.0 baby=false
+KARIBA078_ENTITY tick=800 id=aeca91da-8fe6-4287-9d37-9ee97f800c17 type=reef_echinoderm pos=(6.5, 107.002, 8.5) initial=(6.5, 107.002, 8.5) action=REEF_MAINTAIN travel=0.0 baby=false
+KARIBA078_ENTITY tick=800 id=2d4e2738-2ce9-4c07-be0b-55e247d12529 type=reef_echinoderm pos=(6.5, 108.002, 9.5) initial=(6.5, 108.002, 9.5) action=INSPECT travel=0.0 baby=false
+KARIBA078_ENTITY tick=800 id=1ced7167-365e-4c64-843f-34c449a18755 type=cnidarian pos=(10.002, 107.5, 3.5) initial=(10.002, 107.5, 3.5) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=800 id=37cefc1d-1e9c-4942-a584-21dd39b4e6cb type=cnidarian pos=(10.002, 107.5, 4.5) initial=(10.002, 107.5, 4.5) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=800 id=5123914b-563b-445b-a05a-9ef3f2526ef3 type=cnidarian pos=(4.695787760054026, 107.00330652670594, 10.540057398074607) initial=(4.695787760054026, 107.00330652670594, 10.540057398074607) action=FEED travel=0.0
+KARIBA078_ENTITY tick=800 id=3a5272f5-c326-47e3-b901-88a31d5c7f3c type=cnidarian pos=(6.5, 108.503, 9.75) initial=(6.5, 108.503, 9.75) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=800 id=92712c1f-0aef-300b-9812-0f21258e4750 type=sea_cucumber pos=(12.802939086248998, 97.00488191370108, 12.676590224010079) initial=(12.802939086248998, 97.00488191370108, 12.676590224010079) action=EXPLORE travel=0.0
+KARIBA078_ENTITY tick=800 id=0435efb8-bcd9-4bd7-9007-862b41d06b62 type=cnidarian pos=(8.248872777998239, 106.377, 6.454307801236249) initial=(8.248872777998239, 106.377, 6.454307801236249) action=FEED travel=0.0
+KARIBA078_ENTITY tick=800 id=66de21cb-2c7b-4499-ba13-ad05bd8fd7b5 type=cnidarian pos=(2.5, 106.002, 7.5) initial=(2.5, 106.002, 7.5) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=800 id=70187a0f-d9ce-321e-bc07-3c982dff2db7 type=sea_cucumber pos=(13.064019490599131, 98.02341779736673, 12.466460554146472) initial=(13.064019490599131, 98.02341779736673, 12.466460554146472) action=EXPLORE travel=0.0
+KARIBA078_ENTITY tick=800 id=31e29d50-8726-3922-b421-6ec07104302b type=reef_echinoderm pos=(6.941941738241592, 107.00999999999988, 7.941941738241592) initial=(6.941941738241592, 107.00999999999988, 7.941941738241592) action=REEF_MAINTAIN travel=0.0 baby=true
+KARIBA078_ENTITY tick=800 id=3b1dccd8-4bc3-3b01-970d-6c88aa569ac7 type=reef_echinoderm pos=(7.571789571797533, 107.28729571041252, 5.137299886130204) initial=(7.571789571797533, 107.28729571041252, 5.137299886130204) action=REEF_RETRACT travel=0.0 baby=true
+KARIBA078_ENTITY tick=800 id=1939d075-f214-3c23-a982-6ad4c82ed355 type=sea_cucumber pos=(7.190520931290861, 106.03459394270624, 6.876128799763165) initial=(7.190520931290861, 106.03459394270624, 6.876128799763165) action=EXPLORE travel=0.0
+KARIBA078_ENTITY tick=800 id=c94e2cc0-f07f-369e-adfa-499d7b3c9c47 type=sea_cucumber pos=(3.6764471836357164, 108.00402717902956, 6.73603230842516) initial=(3.6764471836357164, 108.00402717902956, 6.73603230842516) action=HABITAT travel=0.0
+KARIBA078_ENTITY tick=800 id=7eace3c9-fa88-42ca-904a-dcd1b98787b1 type=cnidarian pos=(7.5, 106.002, 4.5) initial=(7.5, 106.002, 4.5) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=800 id=669633c7-ec03-31f8-adea-9ae24392baab type=sea_cucumber pos=(7.344431236971812, 106.036987487703, 6.938790365073005) initial=(7.344431236971812, 106.036987487703, 6.938790365073005) action=HABITAT travel=0.0
+KARIBA078_ENTITY tick=800 id=487f9b74-c3bf-30a0-8740-a80e1e931cf7 type=sea_cucumber pos=(7.591880583172406, 106.00198106602036, 3.831130847543752) initial=(7.591880583172406, 106.00198106602036, 3.831130847543752) action=HABITAT travel=0.0
+KARIBA078_ENTITY tick=800 id=83a17382-f4a6-39a3-beba-15b993fdd2fa type=sea_cucumber pos=(10.624804848292976, 105.03189923911344, 0.5429205659112545) initial=(10.624804848292976, 105.03189923911344, 0.5429205659112545) action=HABITAT travel=0.0
+KARIBA078_ENTITY tick=800 id=479c4a31-e79e-4210-a6cf-b9a788c83542 type=zooid_krill pos=(-1.2503475104050679, 106.38249937102934, -10.582228045098214) initial=(-1.2503475104050679, 106.38249937102934, -10.582228045098214) action=EXPLORE travel=0.0
+KARIBA078_ENTITY tick=800 id=b7585ef9-9f30-43c5-b4c5-e325ffe0b650 type=zooid_krill pos=(-7.11321689775192, 108.19897249965253, -4.7560616302225585) initial=(-7.11321689775192, 108.19897249965253, -4.7560616302225585) action=EXPLORE travel=0.0
+KARIBA078_ENTITY tick=800 id=5a2b61f0-2db9-3036-ab4d-88565a0796fc type=sea_cucumber pos=(-8.782312855690947, 109.0, 1.26238576604562) initial=(-8.782312855690947, 109.0, 1.26238576604562) action=HABITAT travel=0.0
+KARIBA078_ENTITY tick=800 id=0ccfdbbc-d545-4b66-8285-22d93f29c428 type=cnidarian pos=(9.5, 108.002, -0.5) initial=(9.5, 108.002, -0.5) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=800 id=0a5eacca-b7b1-4e68-9dec-050de8a08734 type=clam pos=(6.370488405884357, 107.0, -0.2189473431003652) initial=(6.370488405884357, 107.0, -0.2189473431003652) action=SEEK_SUBSTRATE travel=0.0
+KARIBA078_ENTITY tick=800 id=70960697-01b6-4665-9c66-2d596a8400fe type=cnidarian pos=(7.3125, 106.49712637339428, -2.1100590989042582) initial=(7.3125, 106.49712637339428, -2.1100590989042582) action=HABITAT travel=0.0
+KARIBA078_ENTITY tick=800 id=2d96041f-217e-4b0e-8ea6-93b7904fa3b7 type=zooid_krill pos=(0.5730169666166649, 103.92543824816076, -12.777181379379062) initial=(0.5730169666166649, 103.92543824816076, -12.777181379379062) action=REST travel=0.0
+KARIBA078_ENTITY tick=800 id=d51eae8b-83c2-4eb9-8671-ba38e3e32e46 type=sea_slug pos=(35.2081017748585, 83.00029267560626, -1.3406290720565772) initial=(35.2081017748585, 83.00029267560626, -1.3406290720565772) action=EXPLORE_HABITAT travel=0.0
+KARIBA078_ENTITY tick=800 id=844f4fc6-42f7-4c63-81d9-ab01a4817f08 type=mantis_shrimp pos=(32.67647180511879, 76.0, 10.721785604727422) initial=(32.67647180511879, 76.0, 10.721785604727422) action=EXPLORE_HABITAT travel=0.0
+KARIBA078_ENTITY tick=800 id=22729bad-c7b1-4a91-9573-d41f8f3a99dd type=sea_slug pos=(23.108874169791587, 85.9505198950353, 6.192633071916977) initial=(23.108874169791587, 85.9505198950353, 6.192633071916977) action=EXPLORE_HABITAT travel=0.0
+KARIBA078_ENTITY tick=800 id=cc1a9673-70e9-3a5f-b4db-7db13a233b52 type=sea_star pos=(18.418311421172714, 91.15015486414808, 4.500881416359019) initial=(18.418311421172714, 91.15015486414808, 4.500881416359019) action=HUNT travel=0.0
+KARIBA078_ENTITY tick=800 id=245f72aa-8a1a-4a15-aff2-4e9f21f9a5a4 type=sea_slug pos=(17.053537790336303, 109.0, 14.987132313432285) initial=(17.053537790336303, 109.0, 14.987132313432285) action=REST travel=0.0
+KARIBA078_ENTITY tick=800 id=92cc5bb3-d115-4a8a-8d3f-37ea2a520c59 type=sea_slug pos=(16.366844772069015, 99.98809653132726, 12.005445892898639) initial=(16.366844772069015, 99.98809653132726, 12.005445892898639) action=EXPLORE_HABITAT travel=0.0
+KARIBA078_ENTITY tick=800 id=7bbf487d-9731-311a-99f6-ee5cc2967fe9 type=sea_cucumber pos=(-0.5712372423699116, 104.03193533064845, 16.07619316867612) initial=(-0.5712372423699116, 104.03193533064845, 16.07619316867612) action=HABITAT travel=0.0
+KARIBA078_ENTITY tick=800 id=0959d7fb-5d5c-347e-be77-5fc4762949ba type=reef_echinoderm pos=(6.804155857035611, 107.09913003050043, 29.876462033006515) initial=(6.804155857035611, 107.09913003050043, 29.876462033006515) action=HABITAT travel=0.0 baby=true
+KARIBA078_ENTITY tick=800 id=4bfb1474-53ad-3989-b3d1-88ec1c5a9577 type=reef_echinoderm pos=(2.0150889593536156, 102.88200004754081, 24.23960634711618) initial=(2.0150889593536156, 102.88200004754081, 24.23960634711618) action=EXPLORE travel=0.0 baby=true
+KARIBA078_ENTITY tick=800 id=277b4013-472c-447a-b8a9-b4e5eb63c128 type=cnidarian pos=(26.703686843992188, 103.43338175930418, 33.4997231953276) initial=(26.703686843992188, 103.43338175930418, 33.4997231953276) action=HABITAT travel=0.0
+KARIBA078_CLOCK tick=800 delta=0 paused=true progress=0.99 status=Static terrain ready
+KARIBA078_ENTITY tick=1000 id=87867c89-be57-4d9c-b2b0-eb58a813da62 type=cnidarian pos=(5.0, 107.002, 9.5) initial=(5.0, 107.002, 9.5) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=1000 id=03f0def5-9547-4c2e-8dc8-96b0151a62da type=cnidarian pos=(8.5, 107.002, 8.0) initial=(8.5, 107.002, 8.0) action=FEED travel=0.0
+KARIBA078_ENTITY tick=1000 id=9a1c5016-ab6d-4202-890d-3fde7349a70c type=cnidarian pos=(11.5, 107.002, 6.5) initial=(11.5, 107.002, 6.5) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=1000 id=e8c173fc-45ff-4309-8954-7fed4119d69e type=cnidarian pos=(6.5, 107.002, 5.0) initial=(6.5, 107.002, 5.0) action=FEED travel=0.0
+KARIBA078_ENTITY tick=1000 id=421f7a9f-957e-455c-abfa-5ac06c4605f8 type=cnidarian pos=(4.5, 107.002, 2.0) initial=(4.5, 107.002, 2.0) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=1000 id=327c3a7f-8ac4-4933-8e2e-c9e4b36596af type=cnidarian pos=(6.5, 107.002, 2.5) initial=(6.5, 107.002, 2.5) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=1000 id=58317eee-bf8c-416f-863e-59546ca09cf0 type=cnidarian pos=(6.0, 107.002, 0.5) initial=(6.0, 107.002, 0.5) action=FEED travel=0.0
+KARIBA078_ENTITY tick=1000 id=cb4ab657-4f95-4307-b85f-b8052458658b type=cnidarian pos=(9.0, 106.002, 1.0) initial=(9.5, 106.002, 1.5) action=INSPECT travel=0.7071067811865476
+KARIBA078_ENTITY tick=1000 id=056751ba-e107-4f58-8ba3-4d949e7cf533 type=cnidarian pos=(8.5, 106.002, 2.5) initial=(8.5, 106.002, 2.5) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=1000 id=58278342-de1c-416a-b91b-004ef86e02e7 type=cnidarian pos=(9.5, 108.5, 2.998) initial=(9.5, 108.5, 2.998) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=1000 id=0eaf72c8-7c70-46fd-88b3-1026dcd931ea type=clam pos=(8.203902256092512, 106.0, 6.059110664152076) initial=(8.203902256092512, 106.0, 6.059110664152076) action=SOCIAL travel=0.0
+KARIBA078_ENTITY tick=1000 id=d492f67f-6029-4145-85d4-df13e478decb type=clam pos=(7.8786789662388275, 106.00989245125236, 6.275865443858672) initial=(7.8786789662388275, 106.00989245125236, 6.275865443858672) action=SOCIAL travel=0.0
+KARIBA078_ENTITY tick=1000 id=6d01023f-9f6a-40a9-a3d0-3e96ce1cce4e type=clam pos=(8.571278871659645, 107.3145, 7.911405945026839) initial=(8.571278871659645, 107.872, 7.911405945026839) action=RETRACTED travel=0.5575000000000045
+KARIBA078_ENTITY tick=1000 id=e832b487-e47f-4cf8-9b61-cf26653a529a type=clam pos=(7.531798768542493, 102.00372580875897, 15.494489916277955) initial=(6.761574025721042, 104.00810247175023, 15.556467501989681) action=FILTERING travel=2.68376614129748
+KARIBA078_ENTITY tick=1000 id=f08bcd79-5dbf-4d58-86a8-c4e3415a4990 type=cnidarian pos=(7.3125, 106.72907379751327, 3.7728261134296712) initial=(7.3125, 106.72907379751327, 3.7728261134296712) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=1000 id=72607790-7c95-42a0-8cc0-2125203382b8 type=cnidarian pos=(6.615231007971384, 106.31112997455676, 3.479081734657841) initial=(6.615231007971384, 106.31112997455676, 3.479081734657841) action=FEED travel=0.0
+KARIBA078_ENTITY tick=1000 id=c2dd5bf6-180b-4ec1-b3ed-1f2590bc68ac type=reef_echinoderm pos=(6.5, 107.002, 7.5) initial=(6.5, 107.002, 7.5) action=REST travel=0.0 baby=false
+KARIBA078_ENTITY tick=1000 id=caec8597-10ce-44f0-a787-38d2051cf544 type=reef_echinoderm pos=(7.5, 107.002, 8.5) initial=(7.5, 107.002, 8.5) action=INSPECT travel=0.0 baby=false
+KARIBA078_ENTITY tick=1000 id=aeca91da-8fe6-4287-9d37-9ee97f800c17 type=reef_echinoderm pos=(6.5, 107.002, 8.5) initial=(6.5, 107.002, 8.5) action=REST travel=0.0 baby=false
+KARIBA078_ENTITY tick=1000 id=2d4e2738-2ce9-4c07-be0b-55e247d12529 type=reef_echinoderm pos=(6.5, 108.002, 9.5) initial=(6.5, 108.002, 9.5) action=INSPECT travel=0.0 baby=false
+KARIBA078_ENTITY tick=1000 id=1ced7167-365e-4c64-843f-34c449a18755 type=cnidarian pos=(10.002, 107.5, 3.5) initial=(10.002, 107.5, 3.5) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=1000 id=37cefc1d-1e9c-4942-a584-21dd39b4e6cb type=cnidarian pos=(10.002, 107.5, 4.5) initial=(10.002, 107.5, 4.5) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=1000 id=5123914b-563b-445b-a05a-9ef3f2526ef3 type=cnidarian pos=(4.695787760054026, 107.00330652670594, 10.540057398074607) initial=(4.695787760054026, 107.00330652670594, 10.540057398074607) action=FEED travel=0.0
+KARIBA078_ENTITY tick=1000 id=3a5272f5-c326-47e3-b901-88a31d5c7f3c type=cnidarian pos=(6.5, 108.503, 9.75) initial=(6.5, 108.503, 9.75) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=1000 id=92712c1f-0aef-300b-9812-0f21258e4750 type=sea_cucumber pos=(12.581209392217579, 97.03927768631667, 12.31822814379907) initial=(12.802939086248998, 97.00488191370108, 12.676590224010079) action=HABITAT travel=3.1913767760202933
+KARIBA078_ENTITY tick=1000 id=0435efb8-bcd9-4bd7-9007-862b41d06b62 type=cnidarian pos=(8.248872777998239, 106.377, 6.454307801236249) initial=(8.248872777998239, 106.377, 6.454307801236249) action=FEED travel=0.0
+KARIBA078_ENTITY tick=1000 id=66de21cb-2c7b-4499-ba13-ad05bd8fd7b5 type=cnidarian pos=(2.5, 106.002, 7.5) initial=(2.5, 106.002, 7.5) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=1000 id=70187a0f-d9ce-321e-bc07-3c982dff2db7 type=sea_cucumber pos=(13.440336696577912, 98.04140691565357, 12.246922807004283) initial=(13.064019490599131, 98.02341779736673, 12.466460554146472) action=HABITAT travel=3.284789681572904
+KARIBA078_ENTITY tick=1000 id=31e29d50-8726-3922-b421-6ec07104302b type=reef_echinoderm pos=(7.357859577709986, 107.26515847599559, 7.432916517294871) initial=(6.941941738241592, 107.00999999999988, 7.941941738241592) action=EXPLORE travel=0.7080000000000103 baby=true
+KARIBA078_ENTITY tick=1000 id=3b1dccd8-4bc3-3b01-970d-6c88aa569ac7 type=reef_echinoderm pos=(7.797901236661856, 107.59867870255776, 6.649091587131082) initial=(7.571789571797533, 107.28729571041252, 5.137299886130204) action=FLEE travel=1.5600000000000511 baby=true
+KARIBA078_ENTITY tick=1000 id=1939d075-f214-3c23-a982-6ad4c82ed355 type=sea_cucumber pos=(5.649573510283715, 107.01888616718476, 7.130042113267522) initial=(7.190520931290861, 106.03459394270624, 6.876128799763165) action=HABITAT travel=2.558425094540063
+KARIBA078_ENTITY tick=1000 id=c94e2cc0-f07f-369e-adfa-499d7b3c9c47 type=sea_cucumber pos=(2.737111829820214, 107.89246242863673, 6.853525593753996) initial=(3.6764471836357164, 108.00402717902956, 6.73603230842516) action=HABITAT travel=5.177772473791315
+KARIBA078_ENTITY tick=1000 id=7eace3c9-fa88-42ca-904a-dcd1b98787b1 type=cnidarian pos=(7.5, 106.002, 4.5) initial=(7.5, 106.002, 4.5) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=1000 id=669633c7-ec03-31f8-adea-9ae24392baab type=sea_cucumber pos=(7.246323436413491, 106.03060979521294, 7.314248014729056) initial=(7.344431236971812, 106.036987487703, 6.938790365073005) action=EXPLORE travel=0.41745295807277355
+KARIBA078_ENTITY tick=1000 id=487f9b74-c3bf-30a0-8740-a80e1e931cf7 type=sea_cucumber pos=(7.913016106046691, 106.03203241467139, 4.532818684276496) initial=(7.591880583172406, 106.00198106602036, 3.831130847543752) action=EXPLORE travel=0.7934577618225062
+KARIBA078_ENTITY tick=1000 id=83a17382-f4a6-39a3-beba-15b993fdd2fa type=sea_cucumber pos=(10.088850223531136, 106.02694828095275, 1.768237635967156) initial=(10.624804848292976, 105.03189923911344, 0.5429205659112545) action=HABITAT travel=2.625350199815471
+KARIBA078_ENTITY tick=1000 id=479c4a31-e79e-4210-a6cf-b9a788c83542 type=zooid_krill pos=(-0.11906516055080996, 105.02958006173418, -13.02353303774734) initial=(-1.2503475104050679, 106.38249937102934, -10.582228045098214) action=HABITAT travel=3.5999999999999996
+KARIBA078_ENTITY tick=1000 id=b7585ef9-9f30-43c5-b4c5-e325ffe0b650 type=zooid_krill pos=(-4.065186803564265, 108.19897249965253, -7.223146929413243) initial=(-7.11321689775192, 108.19897249965253, -4.7560616302225585) action=INSPECT travel=3.9839999999999938
+KARIBA078_ENTITY tick=1000 id=5a2b61f0-2db9-3036-ab4d-88565a0796fc type=sea_cucumber pos=(-8.848533707313575, 109.0, 0.4365558710820297) initial=(-8.782312855690947, 109.0, 1.26238576604562) action=HABITAT travel=1.1971857443472727
+KARIBA078_ENTITY tick=1000 id=0ccfdbbc-d545-4b66-8285-22d93f29c428 type=cnidarian pos=(9.5, 108.002, -0.5) initial=(9.5, 108.002, -0.5) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=1000 id=0a5eacca-b7b1-4e68-9dec-050de8a08734 type=clam pos=(6.370488405884357, 107.0, -0.2189473431003652) initial=(6.370488405884357, 107.0, -0.2189473431003652) action=RETRACTED travel=0.0
+KARIBA078_ENTITY tick=1000 id=70960697-01b6-4665-9c66-2d596a8400fe type=cnidarian pos=(6.52261972790242, 106.49640585852913, -2.367499947361112) initial=(7.3125, 106.49712637339428, -2.1100590989042582) action=HABITAT travel=0.9955447076019234
+KARIBA078_ENTITY tick=1000 id=2d96041f-217e-4b0e-8ea6-93b7904fa3b7 type=zooid_krill pos=(-0.6104787510648978, 105.42102754532681, -10.462371323368826) initial=(0.5730169666166649, 103.92543824816076, -12.777181379379062) action=HABITAT travel=3.8160000000000354
+KARIBA078_ENTITY tick=1000 id=d51eae8b-83c2-4eb9-8671-ba38e3e32e46 type=sea_slug pos=(31.14942039951458, 83.95025044574481, 0.6143913458426625) initial=(35.2081017748585, 83.00029267560626, -1.3406290720565772) action=EXPLORE_HABITAT travel=8.156499220471485
+KARIBA078_ENTITY tick=1000 id=844f4fc6-42f7-4c63-81d9-ab01a4817f08 type=mantis_shrimp pos=(34.579654142421305, 76.0, 10.95866927743353) initial=(32.67647180511879, 76.0, 10.721785604727422) action=EXPLORE_HABITAT travel=4.301396903828583
+KARIBA078_ENTITY tick=1000 id=22729bad-c7b1-4a91-9573-d41f8f3a99dd type=sea_slug pos=(23.44280734590005, 85.9505198950353, 4.4716555085910406) initial=(23.108874169791587, 85.9505198950353, 6.192633071916977) action=EXPLORE_HABITAT travel=5.800806970247624
+KARIBA078_ENTITY tick=1000 id=cc1a9673-70e9-3a5f-b4db-7db13a233b52 type=sea_star pos=(19.152801934513874, 90.0091192996606, 4.664644428560115) initial=(18.418311421172714, 91.15015486414808, 4.500881416359019) action=HUNT travel=4.538833637994379
+KARIBA078_ENTITY tick=1000 id=245f72aa-8a1a-4a15-aff2-4e9f21f9a5a4 type=sea_slug pos=(16.882355162228226, 109.0, 15.145755829890666) initial=(17.053537790336303, 109.0, 14.987132313432285) action=EXPLORE_HABITAT travel=0.23337718855880224
+KARIBA078_ENTITY tick=1000 id=92cc5bb3-d115-4a8a-8d3f-37ea2a520c59 type=sea_slug pos=(20.19900171968894, 96.21809018977571, 13.0400327650081) initial=(16.366844772069015, 99.98809653132726, 12.005445892898639) action=EXPLORE_HABITAT travel=10.57211800923095
+KARIBA078_ENTITY tick=1000 id=7bbf487d-9731-311a-99f6-ee5cc2967fe9 type=sea_cucumber pos=(-1.7196097365255774, 104.0020124875839, 17.05609666311769) initial=(-0.5712372423699116, 104.03193533064845, 16.07619316867612) action=EXPLORE travel=1.636371727132888
+KARIBA078_ENTITY tick=1000 id=0959d7fb-5d5c-347e-be77-5fc4762949ba type=reef_echinoderm pos=(6.740666430524552, 106.68494172108308, 29.107181110935194) initial=(6.804155857035611, 107.09913003050043, 29.876462033006515) action=HABITAT travel=0.8759999999997797 baby=true
+KARIBA078_ENTITY tick=1000 id=4bfb1474-53ad-3989-b3d1-88ec1c5a9577 type=reef_echinoderm pos=(1.669324663578787, 103.58699434042815, 26.010731695454755) initial=(2.0150889593536156, 102.88200004754081, 24.23960634711618) action=EXPLORE travel=1.9679999999999862 baby=true
+KARIBA078_ENTITY tick=1000 id=277b4013-472c-447a-b8a9-b4e5eb63c128 type=cnidarian pos=(25.05663454185259, 101.08716440597877, 33.49728046834936) initial=(26.703686843992188, 103.43338175930418, 33.4997231953276) action=HABITAT travel=2.8666222496073246
+KARIBA078_CLOCK tick=1000 delta=2 paused=false progress=1.0 status=Static terrain ready
+KARIBA078_ENTITY tick=1200 id=87867c89-be57-4d9c-b2b0-eb58a813da62 type=cnidarian pos=(5.0, 107.002, 9.5) initial=(5.0, 107.002, 9.5) action=FEED travel=0.0
+KARIBA078_ENTITY tick=1200 id=03f0def5-9547-4c2e-8dc8-96b0151a62da type=cnidarian pos=(8.5, 107.002, 8.0) initial=(8.5, 107.002, 8.0) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=1200 id=9a1c5016-ab6d-4202-890d-3fde7349a70c type=cnidarian pos=(11.5, 107.002, 6.5) initial=(11.5, 107.002, 6.5) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=1200 id=e8c173fc-45ff-4309-8954-7fed4119d69e type=cnidarian pos=(6.5, 107.002, 5.0) initial=(6.5, 107.002, 5.0) action=FEED travel=0.0
+KARIBA078_ENTITY tick=1200 id=421f7a9f-957e-455c-abfa-5ac06c4605f8 type=cnidarian pos=(4.5, 107.002, 2.0) initial=(4.5, 107.002, 2.0) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=1200 id=327c3a7f-8ac4-4933-8e2e-c9e4b36596af type=cnidarian pos=(6.5, 107.002, 2.5) initial=(6.5, 107.002, 2.5) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=1200 id=58317eee-bf8c-416f-863e-59546ca09cf0 type=cnidarian pos=(6.0, 107.002, 0.5) initial=(6.0, 107.002, 0.5) action=FEED travel=0.0
+KARIBA078_ENTITY tick=1200 id=cb4ab657-4f95-4307-b85f-b8052458658b type=cnidarian pos=(9.0, 106.002, 1.0) initial=(9.5, 106.002, 1.5) action=INSPECT travel=0.7071067811865476
+KARIBA078_ENTITY tick=1200 id=056751ba-e107-4f58-8ba3-4d949e7cf533 type=cnidarian pos=(8.5, 106.002, 2.5) initial=(8.5, 106.002, 2.5) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=1200 id=58278342-de1c-416a-b91b-004ef86e02e7 type=cnidarian pos=(9.5, 108.5, 2.998) initial=(9.5, 108.5, 2.998) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=1200 id=0eaf72c8-7c70-46fd-88b3-1026dcd931ea type=clam pos=(8.203902256092512, 106.0, 6.059110664152076) initial=(8.203902256092512, 106.0, 6.059110664152076) action=SOCIAL travel=0.0
+KARIBA078_ENTITY tick=1200 id=d492f67f-6029-4145-85d4-df13e478decb type=clam pos=(7.8786789662388275, 106.00989245125236, 6.275865443858672) initial=(7.8786789662388275, 106.00989245125236, 6.275865443858672) action=SOCIAL travel=0.0
+KARIBA078_ENTITY tick=1200 id=6d01023f-9f6a-40a9-a3d0-3e96ce1cce4e type=clam pos=(9.650000005960464, 107.9502042294512, 7.6680668714306455) initial=(8.571278871659645, 107.872, 7.911405945026839) action=EXPLORE_HABITAT travel=2.0345893631156526
+KARIBA078_ENTITY tick=1200 id=e832b487-e47f-4cf8-9b61-cf26653a529a type=clam pos=(7.532299137572761, 102.0, 15.49862902206544) initial=(6.761574025721042, 104.00810247175023, 15.556467501989681) action=FILTERING travel=2.6898329223727697
+KARIBA078_ENTITY tick=1200 id=f08bcd79-5dbf-4d58-86a8-c4e3415a4990 type=cnidarian pos=(7.3125, 106.72907379751327, 3.7728261134296712) initial=(7.3125, 106.72907379751327, 3.7728261134296712) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=1200 id=72607790-7c95-42a0-8cc0-2125203382b8 type=cnidarian pos=(6.615231007971384, 106.31112997455676, 3.479081734657841) initial=(6.615231007971384, 106.31112997455676, 3.479081734657841) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=1200 id=c2dd5bf6-180b-4ec1-b3ed-1f2590bc68ac type=reef_echinoderm pos=(6.5, 107.002, 7.5) initial=(6.5, 107.002, 7.5) action=REEF_GROW travel=0.0 baby=false
+KARIBA078_ENTITY tick=1200 id=caec8597-10ce-44f0-a787-38d2051cf544 type=reef_echinoderm pos=(7.5, 107.002, 8.5) initial=(7.5, 107.002, 8.5) action=INSPECT travel=0.0 baby=false
+KARIBA078_ENTITY tick=1200 id=aeca91da-8fe6-4287-9d37-9ee97f800c17 type=reef_echinoderm pos=(6.5, 107.002, 8.5) initial=(6.5, 107.002, 8.5) action=REEF_MAINTAIN travel=0.0 baby=false
+KARIBA078_ENTITY tick=1200 id=2d4e2738-2ce9-4c07-be0b-55e247d12529 type=reef_echinoderm pos=(6.5, 108.002, 9.5) initial=(6.5, 108.002, 9.5) action=INSPECT travel=0.0 baby=false
+KARIBA078_ENTITY tick=1200 id=1ced7167-365e-4c64-843f-34c449a18755 type=cnidarian pos=(10.002, 107.5, 3.5) initial=(10.002, 107.5, 3.5) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=1200 id=37cefc1d-1e9c-4942-a584-21dd39b4e6cb type=cnidarian pos=(10.002, 107.5, 4.5) initial=(10.002, 107.5, 4.5) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=1200 id=5123914b-563b-445b-a05a-9ef3f2526ef3 type=cnidarian pos=(4.695787760054026, 107.00330652670594, 10.540057398074607) initial=(4.695787760054026, 107.00330652670594, 10.540057398074607) action=FEED travel=0.0
+KARIBA078_ENTITY tick=1200 id=3a5272f5-c326-47e3-b901-88a31d5c7f3c type=cnidarian pos=(6.5, 108.503, 9.75) initial=(6.5, 108.503, 9.75) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=1200 id=92712c1f-0aef-300b-9812-0f21258e4750 type=sea_cucumber pos=(11.598553339549412, 98.02982425482523, 12.478873156130224) initial=(12.802939086248998, 97.00488191370108, 12.676590224010079) action=HABITAT travel=5.696705132434785
+KARIBA078_ENTITY tick=1200 id=0435efb8-bcd9-4bd7-9007-862b41d06b62 type=cnidarian pos=(8.248872777998239, 106.377, 6.454307801236249) initial=(8.248872777998239, 106.377, 6.454307801236249) action=FEED travel=0.0
+KARIBA078_ENTITY tick=1200 id=66de21cb-2c7b-4499-ba13-ad05bd8fd7b5 type=cnidarian pos=(2.5, 106.002, 7.5) initial=(2.5, 106.002, 7.5) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=1200 id=70187a0f-d9ce-321e-bc07-3c982dff2db7 type=sea_cucumber pos=(12.658235721889902, 97.03306652974263, 12.357604108599302) initial=(13.064019490599131, 98.02341779736673, 12.466460554146472) action=REST travel=5.1791685953949065
+KARIBA078_ENTITY tick=1200 id=31e29d50-8726-3922-b421-6ec07104302b type=reef_echinoderm pos=(6.132514221672105, 108.15754307507672, 5.490672211698715) initial=(6.941941738241592, 107.00999999999988, 7.941941738241592) action=FLEE travel=5.254351488470339 baby=true
+KARIBA078_ENTITY tick=1200 id=3b1dccd8-4bc3-3b01-970d-6c88aa569ac7 type=reef_echinoderm pos=(7.792178798451633, 107.81302898389364, 8.278984071499579) initial=(7.571789571797533, 107.28729571041252, 5.137299886130204) action=EXPLORE travel=3.9691089274886164 baby=true
+KARIBA078_ENTITY tick=1200 id=1939d075-f214-3c23-a982-6ad4c82ed355 type=sea_cucumber pos=(3.6951599931143693, 107.00178769129961, 7.465902155282765) initial=(7.190520931290861, 106.03459394270624, 6.876128799763165) action=INSPECT travel=4.541560820290285
+KARIBA078_ENTITY tick=1200 id=c94e2cc0-f07f-369e-adfa-499d7b3c9c47 type=sea_cucumber pos=(2.1908831446269668, 107.03314922846296, 5.452021585146966) initial=(3.6764471836357164, 108.00402717902956, 6.73603230842516) action=HABITAT travel=7.8702280351810385
+KARIBA078_ENTITY tick=1200 id=7eace3c9-fa88-42ca-904a-dcd1b98787b1 type=cnidarian pos=(7.5, 106.002, 4.5) initial=(7.5, 106.002, 4.5) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=1200 id=669633c7-ec03-31f8-adea-9ae24392baab type=sea_cucumber pos=(5.625263147678064, 107.00003179625064, 7.2480391171963845) initial=(7.344431236971812, 106.036987487703, 6.938790365073005) action=HABITAT travel=3.4167090952256567
+KARIBA078_ENTITY tick=1200 id=487f9b74-c3bf-30a0-8740-a80e1e931cf7 type=sea_cucumber pos=(9.269971770104517, 106.03088462331826, 5.823213564476394) initial=(7.591880583172406, 106.00198106602036, 3.831130847543752) action=EXPLORE travel=2.7719041676358613
+KARIBA078_ENTITY tick=1200 id=83a17382-f4a6-39a3-beba-15b993fdd2fa type=sea_cucumber pos=(8.192854437651803, 106.02613921752643, 2.0123624853961126) initial=(10.624804848292976, 105.03189923911344, 0.5429205659112545) action=HABITAT travel=4.626000919345745
+KARIBA078_ENTITY tick=1200 id=479c4a31-e79e-4210-a6cf-b9a788c83542 type=zooid_krill pos=(-1.0769615668882186, 105.20565908782484, -16.8811793999395) initial=(-1.2503475104050679, 106.38249937102934, -10.582228045098214) action=HABITAT travel=8.046314915345395
+KARIBA078_ENTITY tick=1200 id=b7585ef9-9f30-43c5-b4c5-e325ffe0b650 type=zooid_krill pos=(-2.0997546572693935, 106.88133666805253, -8.078884053892466) initial=(-7.11321689775192, 108.19897249965253, -4.7560616302225585) action=SHOAL travel=8.026771010700136
+KARIBA078_ENTITY tick=1200 id=5a2b61f0-2db9-3036-ab4d-88565a0796fc type=sea_cucumber pos=(-9.346564971474358, 109.0, 0.9929870352989626) initial=(-8.782312855690947, 109.0, 1.26238576604562) action=INSPECT travel=2.7114167843590016
+KARIBA078_ENTITY tick=1200 id=0ccfdbbc-d545-4b66-8285-22d93f29c428 type=cnidarian pos=(9.5, 108.002, -0.5) initial=(9.5, 108.002, -0.5) action=INSPECT travel=0.0
+KARIBA078_ENTITY tick=1200 id=0a5eacca-b7b1-4e68-9dec-050de8a08734 type=clam pos=(6.370488405884357, 107.0, -0.2189473431003652) initial=(6.370488405884357, 107.0, -0.2189473431003652) action=RETRACTED travel=0.0
+KARIBA078_ENTITY tick=1200 id=70960697-01b6-4665-9c66-2d596a8400fe type=cnidarian pos=(3.1495458321890895, 106.49539847911849, -2.4825305574433876) initial=(7.3125, 106.49712637339428, -2.1100590989042582) action=HABITAT travel=4.372442216422927
+KARIBA078_ENTITY tick=1200 id=2d96041f-217e-4b0e-8ea6-93b7904fa3b7 type=zooid_krill pos=(-1.1923963328260592, 107.10019893409567, -7.257119655694703) initial=(0.5730169666166649, 103.92543824816076, -12.777181379379062) action=HABITAT travel=8.439800765483351
+KARIBA078_ENTITY tick=1200 id=d51eae8b-83c2-4eb9-8671-ba38e3e32e46 type=sea_slug pos=(26.11667080862337, 83.94008054380834, 1.9056392360316385) initial=(35.2081017748585, 83.00029267560626, -1.3406290720565772) action=GRAZE travel=14.972657605820725
+KARIBA078_ENTITY tick=1200 id=844f4fc6-42f7-4c63-81d9-ab01a4817f08 type=mantis_shrimp pos=(34.124274640667316, 76.0, 10.763214698699818) initial=(32.67647180511879, 76.0, 10.721785604727422) action=EXPLORE_HABITAT travel=8.768093988136503
+KARIBA078_ENTITY tick=1200 id=22729bad-c7b1-4a91-9573-d41f8f3a99dd type=sea_slug pos=(23.57103840754852, 84.88778127776041, 8.625) initial=(23.108874169791587, 85.9505198950353, 6.192633071916977) action=EXPLORE_HABITAT travel=12.472835963125489
+KARIBA078_ENTITY tick=1200 id=cc1a9673-70e9-3a5f-b4db-7db13a233b52 type=sea_star pos=(19.30716387442355, 89.0005520046252, 3.5613927787661925) initial=(18.418311421172714, 91.15015486414808, 4.500881416359019) action=EXPLORE travel=8.754431080131587
+KARIBA078_ENTITY tick=1200 id=245f72aa-8a1a-4a15-aff2-4e9f21f9a5a4 type=sea_slug pos=(16.88857651904596, 109.0, 15.182598115975928) initial=(17.053537790336303, 109.0, 14.987132313432285) action=EMERGING travel=0.27659518629853924
+KARIBA078_ENTITY tick=1200 id=92cc5bb3-d115-4a8a-8d3f-37ea2a520c59 type=sea_slug pos=(19.66597478157188, 96.81641730411937, 12.039190430874477) initial=(16.366844772069015, 99.98809653132726, 12.005445892898639) action=EXPLORE_HABITAT travel=27.79268712511703
+KARIBA078_ENTITY tick=1200 id=7bbf487d-9731-311a-99f6-ee5cc2967fe9 type=sea_cucumber pos=(-0.5188114815625343, 103.03236091636347, 17.742632582702132) initial=(-0.5712372423699116, 104.03193533064845, 16.07619316867612) action=EXPLORE travel=4.087697372685497
+KARIBA078_ENTITY tick=1200 id=0959d7fb-5d5c-347e-be77-5fc4762949ba type=reef_echinoderm pos=(6.56615981799893, 105.54812986891044, 26.991078072561876) initial=(6.804155857035611, 107.09913003050043, 29.876462033006515) action=HABITAT travel=3.2844615995977926 baby=true
+KARIBA078_ENTITY tick=1200 id=4bfb1474-53ad-3989-b3d1-88ec1c5a9577 type=reef_echinoderm pos=(2.762402052548815, 104.4110659782067, 26.611070695968667) initial=(2.0150889593536156, 102.88200004754081, 24.23960634711618) action=HABITAT travel=4.3414240408732585 baby=true
+KARIBA078_ENTITY tick=1200 id=277b4013-472c-447a-b8a9-b4e5eb63c128 type=cnidarian pos=(23.100702561477924, 98.29838680802595, 33.49598778959346) initial=(26.703686843992188, 103.43338175930418, 33.4997231953276) action=HABITAT travel=6.272933636777813
+KARIBA078_CLOCK tick=1200 delta=2 paused=false progress=1.0 status=Static terrain ready
+KARIBA078_END activeTicks=400 observed=53 moved=27
+[18:29:23] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[18:29:23] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[18:29:23] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[18:29:23] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[El Kariba]'/minecraft:overworld
+[18:29:29] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[El Kariba]'/minecraft:the_end
+[18:29:29] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[El Kariba]'/minecraft:the_nether
+[18:29:29] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (El Kariba): All chunks are saved
+[18:29:29] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[18:29:29] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[18:29:29] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+
+BUILD SUCCESSFUL in 53s
+27 actionable tasks: 2 executed, 25 up-to-date

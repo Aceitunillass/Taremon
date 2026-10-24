@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.anchorlib.environmentmodule.CubeEnvironmentTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-10-20T13:22:04" hostname="cb70a91ba574" time="4.096">
+  <properties/>
+  <testcase name="pauseAndSpeedDoNotMultiplyWorkBudgets()" classname="com.taremon.anchorlib.environmentmodule.CubeEnvironmentTest" time="0.209"/>
+  <testcase name="fieldsExistInEightExtremeLayersAndCorners()" classname="com.taremon.anchorlib.environmentmodule.CubeEnvironmentTest" time="0.012"/>
+  <testcase name="visualSkyIncludesCubeCornersAndReversesContinuously()" classname="com.taremon.anchorlib.environmentmodule.CubeEnvironmentTest" time="1.825"/>
+  <testcase name="measuredEmptyPartialDenseAndMultipleAnchorFields()" classname="com.taremon.anchorlib.environmentmodule.CubeEnvironmentTest" time="2.033"/>
+  <system-out><![CDATA[WARN StatusConsoleListener Advanced terminal features are not available in this environment
+CUBE_FIELD_BENCH scene=empty anchors=1 active=0 known=0 p50_ms=1.97E-4 p95_ms=2.27E-4 max_ms=0.050499
+CUBE_FIELD_BENCH scene=partial anchors=1 active=3751 known=3751 p50_ms=2.27E-4 p95_ms=0.149533 max_ms=3.181475
+CUBE_FIELD_BENCH scene=dense anchors=1 active=29791 known=29791 p50_ms=0.267199 p95_ms=0.94039 max_ms=6.62963
+CUBE_FIELD_BENCH scene=four-dense anchors=4 active=29791 known=29791 p50_ms=0.363278 p95_ms=1.479698 max_ms=93.378966
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

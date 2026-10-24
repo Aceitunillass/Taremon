@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.anchorlib.biology.ai.LifeGoalRiskTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-10-20T17:24:28" hostname="cb70a91ba574" time="0.018">
+  <properties/>
+  <testcase name="actualCellForageIsFoodButRemoteSearchIsNot()" classname="com.taremon.anchorlib.biology.ai.LifeGoalRiskTest" time="0.0"/>
+  <testcase name="realHypoxiaStillEscapesEvenBesideFood()" classname="com.taremon.anchorlib.biology.ai.LifeGoalRiskTest" time="0.001"/>
+  <testcase name="lackOfFoodAloneCannotInventTemperatureOrDepthDistress()" classname="com.taremon.anchorlib.biology.ai.LifeGoalRiskTest" time="0.006"/>
+  <testcase name="riskModifiesAllThreeGoalsContinuouslyWithoutAProhibition()" classname="com.taremon.anchorlib.biology.ai.LifeGoalRiskTest" time="0.001"/>
+  <testcase name="ordinaryGoalOrderAndRealHardInterruptsRemain()" classname="com.taremon.anchorlib.biology.ai.LifeGoalRiskTest" time="0.001"/>
+  <testcase name="environmentalDiscomfortCannotTurnUninformedExplorationIntoAProvenHabitatImprovement()" classname="com.taremon.anchorlib.biology.ai.LifeGoalRiskTest" time="0.001"/>
+  <testcase name="starvationDoesNotMakeBlindExplorationOutrankPerceivedFood()" classname="com.taremon.anchorlib.biology.ai.LifeGoalRiskTest" time="0.001"/>
+  <testcase name="ForbiddenOrSpeculativeFoodCannotSuppressSurvivalSearch()" classname="com.taremon.anchorlib.biology.ai.LifeGoalRiskTest" time="0.001"/>
+  <testcase name="realMeasuredScalarDiscomfortMakesRelocationASurvivalNeedWithoutBlockingSex()" classname="com.taremon.anchorlib.biology.ai.LifeGoalRiskTest" time="0.001"/>
+  <testcase name="dangerOfStayingCanPrioritiseAnUnknownPhysicalRoute()" classname="com.taremon.anchorlib.biology.ai.LifeGoalRiskTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

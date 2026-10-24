@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.biology.BroodRecordTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-10-19T11:43:11" hostname="25fd4afe8598" time="8.728">
+  <properties/>
+  <testcase name="hatchingIsStablePerIndexAndCannotRepeatAcrossSaveLoad()" classname="com.taremon.shores.biology.BroodRecordTest" time="8.514"/>
+  <testcase name="noArbitraryAssignmentBeforeReadyOrWithoutHabitat()" classname="com.taremon.shores.biology.BroodRecordTest" time="0.054"/>
+  <testcase name="facultativeCloningDoesNotCreatePenaltyGenes()" classname="com.taremon.shores.biology.BroodRecordTest" time="0.059"/>
+  <system-out><![CDATA[WARN StatusConsoleListener Advanced terminal features are not available in this environment
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

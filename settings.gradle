@@ -1,0 +1,11 @@
+pluginManagement { repositories { mavenCentral(); gradlePluginPortal(); maven { url='https://maven.neoforged.net/releases' } } }
+rootProject.name='taremon-ecosystems'
+include 'anchorlib'
+if (providers.gradleProperty('libraryScope').getOrElse('all') != 'core') include 'anchorlib-environment'
+def libraryScope = providers.gradleProperty('libraryScope').getOrElse('all')
+if (!(libraryScope in ['core','environment'])) include 'anchorlib-biology'
+if (!(libraryScope in ['core','environment','biology'])) include 'anchorlib-psychology'
+if (libraryScope == 'all') include 'taremon-shores'
+if (!(libraryScope in ['all','core','environment','biology','psychology'])) throw new GradleException('Unknown libraryScope')
+
+rootProject.children.each { project -> project.projectDir = file("modules/${project.name}") }

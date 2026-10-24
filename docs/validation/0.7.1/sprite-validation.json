@@ -1,0 +1,475 @@
+{
+  "sprites": 77,
+  "young": 37,
+  "only_guide_art_changed": true,
+  "changed_resources": [
+    "META-INF/neoforge.mods.toml",
+    "assets/taremon_shores/textures/gui/guide/jellyfish_young.png",
+    "assets/taremon_shores/textures/gui/guide/turban_snail.png",
+    "assets/taremon_shores/textures/gui/guide/urchin.png",
+    "assets/taremon_shores/textures/gui/guide/chonky_shrimp_young.png",
+    "assets/taremon_shores/textures/gui/guide/hermit_crab_young.png",
+    "assets/taremon_shores/textures/gui/guide/zooid_sea_butterfly.png",
+    "assets/taremon_shores/textures/gui/guide/reef_echinoderm_young.png",
+    "assets/taremon_shores/textures/gui/guide/deep_hagfish.png",
+    "assets/taremon_shores/textures/gui/guide/palmaria_young.png",
+    "assets/taremon_shores/textures/gui/guide/zooid_copepod_young.png",
+    "assets/taremon_shores/textures/gui/guide/forager_fish.png",
+    "assets/taremon_shores/textures/gui/guide/zooid_ostracod_young.png",
+    "assets/taremon_shores/textures/gui/guide/mantis_shrimp_young.png",
+    "assets/taremon_shores/textures/gui/guide/sprites.png",
+    "assets/taremon_shores/textures/gui/guide/deep_sea_cucumber_young.png",
+    "assets/taremon_shores/textures/gui/guide/branching_coral_prototype_young.png",
+    "assets/taremon_shores/textures/gui/guide/zooid_sea_butterfly_young.png",
+    "assets/taremon_shores/textures/gui/guide/branching_coral_prototype.png",
+    "assets/taremon_shores/textures/gui/guide/fucus.png",
+    "assets/taremon_shores/textures/gui/guide/prawn.png",
+    "assets/taremon_shores/textures/gui/guide/shore_crab_young.png",
+    "assets/taremon_shores/textures/gui/guide/mussel_young.png",
+    "assets/taremon_shores/textures/gui/guide/zooid_krill_young.png",
+    "assets/taremon_shores/textures/gui/guide/sea_cucumber_young.png",
+    "assets/taremon_shores/textures/gui/guide/zooid_krill.png",
+    "assets/taremon_shores/textures/gui/guide/deep_hagfish_young.png",
+    "assets/taremon_shores/textures/gui/guide/crayfish.png",
+    "assets/taremon_shores/textures/gui/guide/phytoplankton.png",
+    "assets/taremon_shores/textures/gui/guide/gull.png",
+    "assets/taremon_shores/textures/gui/guide/anemone.png",
+    "assets/taremon_shores/textures/gui/guide/crayfish_young.png",
+    "assets/taremon_shores/textures/gui/guide/reef_echinoderm.png",
+    "assets/taremon_shores/textures/gui/guide/zooid_ostracod.png",
+    "assets/taremon_shores/textures/gui/guide/turban_snail_young.png",
+    "assets/taremon_shores/textures/gui/guide/boring_sponge_young.png",
+    "assets/taremon_shores/textures/gui/guide/hermit_crab.png",
+    "assets/taremon_shores/textures/gui/guide/blue_whale.png",
+    "assets/taremon_shores/textures/gui/guide/shore_crab.png",
+    "assets/taremon_shores/textures/gui/guide/reef_symbiont.png",
+    "assets/taremon_shores/textures/gui/guide/sea_star.png",
+    "assets/taremon_shores/textures/gui/guide/hagfish.png",
+    "assets/taremon_shores/textures/gui/guide/razor_limpet.png",
+    "assets/taremon_shores/textures/gui/guide/zooid_copepod.png",
+    "assets/taremon_shores/textures/gui/guide/seahorse.png",
+    "assets/taremon_shores/textures/gui/guide/anemone_young.png",
+    "assets/taremon_shores/textures/gui/guide/jellyfish.png",
+    "assets/taremon_shores/textures/gui/guide/chonky_shrimp.png",
+    "assets/taremon_shores/textures/gui/guide/sea_slug.png",
+    "assets/taremon_shores/textures/gui/guide/ulva.png",
+    "assets/taremon_shores/textures/gui/guide/deep_sea_cucumber.png",
+    "assets/taremon_shores/textures/gui/guide/barnacle_colony.png",
+    "assets/taremon_shores/textures/gui/guide/prawn_young.png",
+    "assets/taremon_shores/textures/gui/guide/barnacle_colony_young.png",
+    "assets/taremon_shores/textures/gui/guide/oyster_young.png",
+    "assets/taremon_shores/textures/gui/guide/urchin_young.png",
+    "assets/taremon_shores/textures/gui/guide/mussel.png",
+    "assets/taremon_shores/textures/gui/guide/boring_sponge.png",
+    "assets/taremon_shores/textures/gui/guide/murex.png",
+    "assets/taremon_shores/textures/gui/guide/stingray_young.png",
+    "assets/taremon_shores/textures/gui/guide/sea_cucumber.png",
+    "assets/taremon_shores/textures/gui/guide/hagfish_young.png",
+    "assets/taremon_shores/textures/gui/guide/sea_star_young.png",
+    "assets/taremon_shores/textures/gui/guide/stingray.png",
+    "assets/taremon_shores/textures/gui/guide/gull_young.png",
+    "assets/taremon_shores/textures/gui/guide/blue_whale_young.png",
+    "assets/taremon_shores/textures/gui/guide/clam.png",
+    "assets/taremon_shores/textures/gui/guide/oyster.png",
+    "assets/taremon_shores/textures/gui/guide/seahorse_young.png",
+    "assets/taremon_shores/textures/gui/guide/sea_slug_young.png",
+    "assets/taremon_shores/textures/gui/guide/ulva_young.png",
+    "assets/taremon_shores/textures/gui/guide/murex_young.png",
+    "assets/taremon_shores/textures/gui/guide/fucus_young.png",
+    "assets/taremon_shores/textures/gui/guide/palmaria.png",
+    "assets/taremon_shores/textures/gui/guide/mantis_shrimp.png",
+    "assets/taremon_shores/textures/gui/guide/forager_fish_young.png",
+    "assets/taremon_shores/textures/gui/guide/zooplankton.png",
+    "assets/taremon_shores/textures/gui/guide/razor_limpet_young.png",
+    "assets/taremon_shores/textures/gui/guide/clam_young.png"
+  ],
+  "transparent_border": true,
+  "young_body_area_at_most_72_percent_of_adult": true,
+  "metrics": [
+    {
+      "key": "clam",
+      "body_pixels": 349,
+      "framing_extent": 26
+    },
+    {
+      "key": "clam/young",
+      "body_pixels": 203,
+      "framing_extent": 19
+    },
+    {
+      "key": "mussel",
+      "body_pixels": 344,
+      "framing_extent": 26
+    },
+    {
+      "key": "mussel/young",
+      "body_pixels": 195,
+      "framing_extent": 17
+    },
+    {
+      "key": "oyster",
+      "body_pixels": 262,
+      "framing_extent": 26
+    },
+    {
+      "key": "oyster/young",
+      "body_pixels": 185,
+      "framing_extent": 18
+    },
+    {
+      "key": "urchin",
+      "body_pixels": 290,
+      "framing_extent": 26
+    },
+    {
+      "key": "urchin/young",
+      "body_pixels": 175,
+      "framing_extent": 19
+    },
+    {
+      "key": "razor_limpet",
+      "body_pixels": 479,
+      "framing_extent": 26
+    },
+    {
+      "key": "razor_limpet/young",
+      "body_pixels": 198,
+      "framing_extent": 19
+    },
+    {
+      "key": "turban_snail",
+      "body_pixels": 436,
+      "framing_extent": 26
+    },
+    {
+      "key": "turban_snail/young",
+      "body_pixels": 197,
+      "framing_extent": 19
+    },
+    {
+      "key": "murex",
+      "body_pixels": 243,
+      "framing_extent": 26
+    },
+    {
+      "key": "murex/young",
+      "body_pixels": 162,
+      "framing_extent": 16
+    },
+    {
+      "key": "hermit_crab",
+      "body_pixels": 297,
+      "framing_extent": 26
+    },
+    {
+      "key": "hermit_crab/young",
+      "body_pixels": 197,
+      "framing_extent": 17
+    },
+    {
+      "key": "chonky_shrimp",
+      "body_pixels": 242,
+      "framing_extent": 26
+    },
+    {
+      "key": "chonky_shrimp/young",
+      "body_pixels": 94,
+      "framing_extent": 19
+    },
+    {
+      "key": "sea_slug",
+      "body_pixels": 303,
+      "framing_extent": 26
+    },
+    {
+      "key": "sea_slug/young",
+      "body_pixels": 174,
+      "framing_extent": 19
+    },
+    {
+      "key": "mantis_shrimp",
+      "body_pixels": 204,
+      "framing_extent": 26
+    },
+    {
+      "key": "mantis_shrimp/young",
+      "body_pixels": 111,
+      "framing_extent": 19
+    },
+    {
+      "key": "prawn",
+      "body_pixels": 156,
+      "framing_extent": 26
+    },
+    {
+      "key": "prawn/young",
+      "body_pixels": 96,
+      "framing_extent": 19
+    },
+    {
+      "key": "crayfish",
+      "body_pixels": 137,
+      "framing_extent": 26
+    },
+    {
+      "key": "crayfish/young",
+      "body_pixels": 95,
+      "framing_extent": 19
+    },
+    {
+      "key": "sea_star",
+      "body_pixels": 132,
+      "framing_extent": 26
+    },
+    {
+      "key": "sea_star/young",
+      "body_pixels": 74,
+      "framing_extent": 19
+    },
+    {
+      "key": "sea_cucumber",
+      "body_pixels": 286,
+      "framing_extent": 26
+    },
+    {
+      "key": "sea_cucumber/young",
+      "body_pixels": 193,
+      "framing_extent": 18
+    },
+    {
+      "key": "shore_crab",
+      "body_pixels": 186,
+      "framing_extent": 26
+    },
+    {
+      "key": "shore_crab/young",
+      "body_pixels": 126,
+      "framing_extent": 18
+    },
+    {
+      "key": "seahorse",
+      "body_pixels": 194,
+      "framing_extent": 26
+    },
+    {
+      "key": "seahorse/young",
+      "body_pixels": 100,
+      "framing_extent": 19
+    },
+    {
+      "key": "forager_fish",
+      "body_pixels": 183,
+      "framing_extent": 26
+    },
+    {
+      "key": "forager_fish/young",
+      "body_pixels": 101,
+      "framing_extent": 19
+    },
+    {
+      "key": "hagfish",
+      "body_pixels": 65,
+      "framing_extent": 26
+    },
+    {
+      "key": "hagfish/young",
+      "body_pixels": 42,
+      "framing_extent": 17
+    },
+    {
+      "key": "zooid_copepod",
+      "body_pixels": 333,
+      "framing_extent": 26
+    },
+    {
+      "key": "zooid_copepod/young",
+      "body_pixels": 160,
+      "framing_extent": 19
+    },
+    {
+      "key": "zooid_ostracod",
+      "body_pixels": 319,
+      "framing_extent": 26
+    },
+    {
+      "key": "zooid_ostracod/young",
+      "body_pixels": 185,
+      "framing_extent": 19
+    },
+    {
+      "key": "zooid_krill",
+      "body_pixels": 357,
+      "framing_extent": 26
+    },
+    {
+      "key": "zooid_krill/young",
+      "body_pixels": 191,
+      "framing_extent": 19
+    },
+    {
+      "key": "zooid_sea_butterfly",
+      "body_pixels": 307,
+      "framing_extent": 26
+    },
+    {
+      "key": "zooid_sea_butterfly/young",
+      "body_pixels": 141,
+      "framing_extent": 19
+    },
+    {
+      "key": "blue_whale",
+      "body_pixels": 176,
+      "framing_extent": 26
+    },
+    {
+      "key": "blue_whale/young",
+      "body_pixels": 94,
+      "framing_extent": 19
+    },
+    {
+      "key": "stingray",
+      "body_pixels": 114,
+      "framing_extent": 26
+    },
+    {
+      "key": "stingray/young",
+      "body_pixels": 56,
+      "framing_extent": 19
+    },
+    {
+      "key": "reef_echinoderm",
+      "body_pixels": 320,
+      "framing_extent": 26
+    },
+    {
+      "key": "reef_echinoderm/young",
+      "body_pixels": 115,
+      "framing_extent": 19
+    },
+    {
+      "key": "deep_hagfish",
+      "body_pixels": 70,
+      "framing_extent": 26
+    },
+    {
+      "key": "deep_hagfish/young",
+      "body_pixels": 42,
+      "framing_extent": 15
+    },
+    {
+      "key": "deep_sea_cucumber",
+      "body_pixels": 288,
+      "framing_extent": 26
+    },
+    {
+      "key": "deep_sea_cucumber/young",
+      "body_pixels": 194,
+      "framing_extent": 19
+    },
+    {
+      "key": "gull",
+      "body_pixels": 335,
+      "framing_extent": 26
+    },
+    {
+      "key": "gull/young",
+      "body_pixels": 231,
+      "framing_extent": 18
+    },
+    {
+      "key": "anemone",
+      "body_pixels": 327,
+      "framing_extent": 26
+    },
+    {
+      "key": "anemone/young",
+      "body_pixels": 112,
+      "framing_extent": 19
+    },
+    {
+      "key": "jellyfish",
+      "body_pixels": 300,
+      "framing_extent": 26
+    },
+    {
+      "key": "jellyfish/young",
+      "body_pixels": 112,
+      "framing_extent": 19
+    },
+    {
+      "key": "barnacle_colony",
+      "body_pixels": 292,
+      "framing_extent": 26
+    },
+    {
+      "key": "barnacle_colony/young",
+      "body_pixels": 159,
+      "framing_extent": 19
+    },
+    {
+      "key": "boring_sponge",
+      "body_pixels": 310,
+      "framing_extent": 26
+    },
+    {
+      "key": "boring_sponge/young",
+      "body_pixels": 189,
+      "framing_extent": 15
+    },
+    {
+      "key": "reef_symbiont",
+      "body_pixels": 369,
+      "framing_extent": 26
+    },
+    {
+      "key": "ulva",
+      "body_pixels": 375,
+      "framing_extent": 26
+    },
+    {
+      "key": "ulva/young",
+      "body_pixels": 201,
+      "framing_extent": 19
+    },
+    {
+      "key": "fucus",
+      "body_pixels": 426,
+      "framing_extent": 26
+    },
+    {
+      "key": "fucus/young",
+      "body_pixels": 201,
+      "framing_extent": 19
+    },
+    {
+      "key": "palmaria",
+      "body_pixels": 403,
+      "framing_extent": 26
+    },
+    {
+      "key": "palmaria/young",
+      "body_pixels": 201,
+      "framing_extent": 19
+    },
+    {
+      "key": "branching_coral_prototype",
+      "body_pixels": 619,
+      "framing_extent": 26
+    },
+    {
+      "key": "branching_coral_prototype/young",
+      "body_pixels": 201,
+      "framing_extent": 19
+    },
+    {
+      "key": "phytoplankton",
+      "body_pixels": 199,
+      "framing_extent": 26
+    },
+    {
+      "key": "zooplankton",
+      "body_pixels": 345,
+      "framing_extent": 26
+    }
+  ]
+}

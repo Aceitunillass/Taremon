@@ -1,0 +1,630 @@
+{
+  "resolution": [
+    32,
+    32
+  ],
+  "method": "Actual production meshes and UV, direct pixel raster; guide alpha floor only",
+  "sprites": [
+    {
+      "key": "clam",
+      "faces": 846,
+      "sha256": "b2903a279358cd29461351b4b393d5544e26c858d18cad5fd04fceb281470288",
+      "opaque_pixels": 374
+    },
+    {
+      "key": "clam/young",
+      "faces": 70,
+      "sha256": "59412709363f0a05d0fba1b952cd9f0af7c9e0a147a0e8bb420601ea58ba9987",
+      "opaque_pixels": 378
+    },
+    {
+      "key": "mussel",
+      "faces": 786,
+      "sha256": "98baf8f0db091c66c5b199082e655fc54d3e8931f0cf5f2a8fdaa96654fe87be",
+      "opaque_pixels": 355
+    },
+    {
+      "key": "mussel/young",
+      "faces": 66,
+      "sha256": "e97b13a2a97a68930cb27b8c9e3d74edb0f43b06720b40b2942687cd8f6b9d51",
+      "opaque_pixels": 564
+    },
+    {
+      "key": "oyster",
+      "faces": 1916,
+      "sha256": "6a4367def1fd29cb10d6e730f7654547f3214231504eefe297e9a43cf72159da",
+      "opaque_pixels": 261
+    },
+    {
+      "key": "oyster/young",
+      "faces": 56,
+      "sha256": "c2711e03d7e8f896a7f257807f06d7a883ce459ab41e912487aaca5831c7aee2",
+      "opaque_pixels": 375
+    },
+    {
+      "key": "urchin",
+      "faces": 912,
+      "sha256": "301331eb8b5504025eaf33502d9d9e3344adbf866b70e3d8d6ad56bbd674cf7d",
+      "opaque_pixels": 324
+    },
+    {
+      "key": "urchin/young",
+      "faces": 270,
+      "sha256": "1aadef9109371e68c4be6a664642032f2beec7ac2f0b66fab82d449593548a0a",
+      "opaque_pixels": 346
+    },
+    {
+      "key": "razor_limpet",
+      "faces": 918,
+      "sha256": "ef4098c8b8ae85803ce67c38b0536f4937055489a83d01c0c30787cfc62ab081",
+      "opaque_pixels": 541
+    },
+    {
+      "key": "razor_limpet/young",
+      "faces": 189,
+      "sha256": "4b7665dcedc0746bcedd9b74383adb1c3faa8514d796cde6f00e09fb145539fe",
+      "opaque_pixels": 387
+    },
+    {
+      "key": "turban_snail",
+      "faces": 900,
+      "sha256": "c508c5934a65fc4dafedd32053553ca2b09ec93a08fa40422e652fb826ebd03d",
+      "opaque_pixels": 504
+    },
+    {
+      "key": "turban_snail/young",
+      "faces": 476,
+      "sha256": "cd8231176532f46fa79bb143e1fc7f3f9059564716c7aa86413b2e06d3ea3f60",
+      "opaque_pixels": 423
+    },
+    {
+      "key": "murex",
+      "faces": 1584,
+      "sha256": "feccc3c7e3f9a9bf8f0b8cf8d1a0ca8a9ceb63b7ebe51eea973494becd67295c",
+      "opaque_pixels": 298
+    },
+    {
+      "key": "murex/young",
+      "faces": 320,
+      "sha256": "fbf64cf527949631b8c60b59ba8a1e4e8a3bd3b924012eeda41f18d7f6109ba0",
+      "opaque_pixels": 436
+    },
+    {
+      "key": "hermit_crab",
+      "faces": 976,
+      "sha256": "1f83869e97da2ddeaf551b89de1f6ded72138a045d45ca4cf8540b7c7e1ad8ea",
+      "opaque_pixels": 295
+    },
+    {
+      "key": "hermit_crab/young",
+      "faces": 472,
+      "sha256": "8a9d372dff0d9cc7c06f595b73b4cd89f96529f0bff31160943ab5f99b3679ba",
+      "opaque_pixels": 567
+    },
+    {
+      "key": "chonky_shrimp",
+      "faces": 140,
+      "sha256": "06041dc77bf757bca8ae95623fe0dfd34dd1b857141ed189a2fa685f516564ea",
+      "opaque_pixels": 161
+    },
+    {
+      "key": "chonky_shrimp/young",
+      "faces": 37,
+      "sha256": "f4c8b1de202fa3cf51a568f62ffde8107b1fcbc29c195eab32fd31ef8f78977d",
+      "opaque_pixels": 263
+    },
+    {
+      "key": "sea_slug",
+      "faces": 46,
+      "sha256": "cb41a73a642a69700d44c47a843d11fbeba53ffa8bd9a0a36f0c6c75f478767c",
+      "opaque_pixels": 302
+    },
+    {
+      "key": "sea_slug/young",
+      "faces": 36,
+      "sha256": "dae627546df3d5d953606f2aa80ecd9f3c5d1b1d8bbbdf58c0b24a14ed5cf58a",
+      "opaque_pixels": 271
+    },
+    {
+      "key": "mantis_shrimp",
+      "faces": 137,
+      "sha256": "8cc92db5ae69146d17b5c5311fcd335b9a98888beaea35395b39658b874414f1",
+      "opaque_pixels": 140
+    },
+    {
+      "key": "mantis_shrimp/young",
+      "faces": 67,
+      "sha256": "6f766288747726e060dea6dc78dbced882090f3356dae03025cdc869ac74ba62",
+      "opaque_pixels": 330
+    },
+    {
+      "key": "prawn",
+      "faces": 97,
+      "sha256": "e28597fd80c29e62a1abdf2abc5301767bcd9a36ca606a61f9aa1917cf9d6716",
+      "opaque_pixels": 98
+    },
+    {
+      "key": "prawn/young",
+      "faces": 41,
+      "sha256": "3dbbf1234b2bc830b6b6a770d1dbb5bcd737605a3b13ab70ec754b600a1debba",
+      "opaque_pixels": 268
+    },
+    {
+      "key": "crayfish",
+      "faces": 140,
+      "sha256": "4a218051e73549d102eeed88083eef0dea2ff38ffbc6b54394931c1b55fd267c",
+      "opaque_pixels": 138
+    },
+    {
+      "key": "crayfish/young",
+      "faces": 41,
+      "sha256": "b0435db1e43f769312c906ec6f84c5c5c596a9440e0f52bae2990e970e81201f",
+      "opaque_pixels": 268
+    },
+    {
+      "key": "sea_star",
+      "faces": 81,
+      "sha256": "ffefe238778e5122e7956c51ab6b7706bfe94262162d75ff0eb0d3db9ffd0f17",
+      "opaque_pixels": 160
+    },
+    {
+      "key": "sea_star/young",
+      "faces": 17,
+      "sha256": "b2b75084b7150ea3088447bacbf9152e2a0b71b4203b1180a340706799826cb2",
+      "opaque_pixels": 118
+    },
+    {
+      "key": "sea_cucumber",
+      "faces": 59,
+      "sha256": "1f6e10a3e754f056d5fd1fc2994c712c068809df67217edf4b94f4e870aada83",
+      "opaque_pixels": 306
+    },
+    {
+      "key": "sea_cucumber/young",
+      "faces": 10,
+      "sha256": "8e1926ead585c37b76ecbf3a1db29e50182f776b5c3ec6667b4dc8248206ee49",
+      "opaque_pixels": 352
+    },
+    {
+      "key": "shore_crab",
+      "faces": 61,
+      "sha256": "e26f99eb8f7c120ee0defba524e5f19e03c389e250dd1a2ae380a3fb4e8db90b",
+      "opaque_pixels": 224
+    },
+    {
+      "key": "shore_crab/young",
+      "faces": 26,
+      "sha256": "d91fbbd7c6c387b8e6e7828bc1c8f6722e8db40ad8728e8476cc3315ac095973",
+      "opaque_pixels": 310
+    },
+    {
+      "key": "seahorse",
+      "faces": 48,
+      "sha256": "7c9edf8729580c1e4a9227d7f65356dc25bd325b784c7abbc405e04c1316bd38",
+      "opaque_pixels": 194
+    },
+    {
+      "key": "seahorse/young",
+      "faces": 31,
+      "sha256": "effb7c047679e6d3df1cb2dfadc086e0280549ccba9e6959a28b6389e002fa53",
+      "opaque_pixels": 197
+    },
+    {
+      "key": "forager_fish",
+      "faces": 43,
+      "sha256": "c1539941cd43645f515896670337e14202fa630eb84f70d708584ee836dbb18d",
+      "opaque_pixels": 323
+    },
+    {
+      "key": "forager_fish/young",
+      "faces": 35,
+      "sha256": "f1dd925ea51b31a1fa55892425d674f567f236ae2adc29a9f5f193cf12ab6f82",
+      "opaque_pixels": 347
+    },
+    {
+      "key": "hagfish",
+      "faces": 65,
+      "sha256": "7100922f3de9334cb259ec5966660ca663edb5212796ed87dd7cebcb61fda353",
+      "opaque_pixels": 94
+    },
+    {
+      "key": "hagfish/young",
+      "faces": 41,
+      "sha256": "440abbbb047ece4a36ff60274c52cb24849567bc2eb31f8f30ba71b17ea28101",
+      "opaque_pixels": 136
+    },
+    {
+      "key": "zooid_copepod",
+      "faces": 16,
+      "sha256": "2f5b6e2eed3b7da891cb8882a5ec2f4f07085b0febf35bcd48382b019bedbfcc",
+      "opaque_pixels": 332
+    },
+    {
+      "key": "zooid_copepod/young",
+      "faces": 28,
+      "sha256": "11a0f0cfffcc40ce739b7a439e6b22b67daf46b10c8fbb4124b581cf2ad7c145",
+      "opaque_pixels": 332
+    },
+    {
+      "key": "zooid_ostracod",
+      "faces": 14,
+      "sha256": "48586ed2156ece99b2aab0d39914cab3c64b8b0aca02c35fa3ce7cf576855b10",
+      "opaque_pixels": 376
+    },
+    {
+      "key": "zooid_ostracod/young",
+      "faces": 22,
+      "sha256": "2f492e86f46b10b08b99d59be6ee95c173c2a87d85a028d518706e98d00c4594",
+      "opaque_pixels": 376
+    },
+    {
+      "key": "zooid_krill",
+      "faces": 21,
+      "sha256": "94aa1bbf0a06970d1469ab015d618f8548469047fc79d4a4253b334178839b9c",
+      "opaque_pixels": 385
+    },
+    {
+      "key": "zooid_krill/young",
+      "faces": 31,
+      "sha256": "3c65e2f6f0413f8f46d93b2c195981dfca3dc6ed4c47985efaaaa128d078deb4",
+      "opaque_pixels": 385
+    },
+    {
+      "key": "zooid_sea_butterfly",
+      "faces": 18,
+      "sha256": "23da45a7bf7dce4b12d221c162502851456a2e3989290a106897fe8d64eee96f",
+      "opaque_pixels": 254
+    },
+    {
+      "key": "zooid_sea_butterfly/young",
+      "faces": 32,
+      "sha256": "bccd335bceef9fa1ff60036d0e9b68a6889ef7f28b04b14a804e0e7f06f38c73",
+      "opaque_pixels": 254
+    },
+    {
+      "key": "blue_whale",
+      "faces": 143,
+      "sha256": "e21608dabacc77d0399b99a4dc3f318f7aad432bb3ab1c2c8b2fecb5cbcd9a51",
+      "opaque_pixels": 192
+    },
+    {
+      "key": "blue_whale/young",
+      "faces": 97,
+      "sha256": "6e12aad995bbfecfa2aa1e389d17efd575749b1ea6e3bfce228eb7e5c08ddd09",
+      "opaque_pixels": 197
+    },
+    {
+      "key": "stingray",
+      "faces": 66,
+      "sha256": "9cecb9c4376740a38ddfa7bc07fe8fde4b5d601e397cf293f2c996a0e9c7ed0f",
+      "opaque_pixels": 121
+    },
+    {
+      "key": "stingray/young",
+      "faces": 60,
+      "sha256": "47867763e7d3447fabdd8c766a55866c785f86154bdb74ec27eac247a1431645",
+      "opaque_pixels": 111
+    },
+    {
+      "key": "reef_echinoderm",
+      "faces": 12,
+      "sha256": "d0a1d51aecf0d7185e5365702919e3d4f7fa7c791a4e5654cf1e9871adb6bf2b",
+      "opaque_pixels": 320
+    },
+    {
+      "key": "reef_echinoderm/young",
+      "faces": 30,
+      "sha256": "3f5934e1c86320dbf63d20c9d55cb3ba32619953db3b568722c836a2d97098c4",
+      "opaque_pixels": 203
+    },
+    {
+      "key": "deep_hagfish",
+      "faces": 74,
+      "sha256": "ac4b8d1442737188ad0844d775dee145eb651da8d0f930dbccf68b3f5512cb30",
+      "opaque_pixels": 110
+    },
+    {
+      "key": "deep_hagfish/young",
+      "faces": 46,
+      "sha256": "dbafdeeed1922b82aa042e0315374ffb8906e72e6a8c053d515ffbe1ece96319",
+      "opaque_pixels": 155
+    },
+    {
+      "key": "deep_sea_cucumber",
+      "faces": 84,
+      "sha256": "7b0db55f4dc689b1b9f9e557e0a5c05a54a6b39d014b8b9d81ddbba1fafdeaaa",
+      "opaque_pixels": 333
+    },
+    {
+      "key": "deep_sea_cucumber/young",
+      "faces": 60,
+      "sha256": "5af2ae9c359c35ff9f88636a7fe61b02105edf5f61cdbd217cca57a0a7884c7b",
+      "opaque_pixels": 380
+    },
+    {
+      "key": "gull",
+      "faces": 46,
+      "sha256": "9654177194e7fed360887d177e72386f8d9c28e3dbebade275ba0706f3a0113a",
+      "opaque_pixels": 324
+    },
+    {
+      "key": "gull/young",
+      "faces": 30,
+      "sha256": "261fae02ff14683eaadea1bb8159a99e260be4fff431bc00fc497d02eea131f7",
+      "opaque_pixels": 471
+    },
+    {
+      "key": "anemone",
+      "faces": 39,
+      "sha256": "9f5a7fd05bb94794d506aa2adfde630b88234c0f2ff13b9305b6c6693cbe1604",
+      "opaque_pixels": 327
+    },
+    {
+      "key": "anemone/young",
+      "faces": 14,
+      "sha256": "403f6708bc358e813114f75d78ee59701e529ee0bdd3926263cb8fc8b2340532",
+      "opaque_pixels": 227
+    },
+    {
+      "key": "jellyfish",
+      "faces": 39,
+      "sha256": "f8cff462bc1c74050198c18e7bc667e190cce8977dd0e30fbb3ddf26c8d26e7d",
+      "opaque_pixels": 300
+    },
+    {
+      "key": "jellyfish/young",
+      "faces": 14,
+      "sha256": "7b4669d0754a9cb1e7bcb958e6ded33e37cc387e3c9e597f362c77e383d04c1d",
+      "opaque_pixels": 227
+    },
+    {
+      "key": "barnacle_colony",
+      "faces": 52,
+      "sha256": "6b25aa1323f29c93921bd95f6fca33081a6ff08e8474067652851b1033bfd33d",
+      "opaque_pixels": 291
+    },
+    {
+      "key": "barnacle_colony/young",
+      "faces": 7,
+      "sha256": "3c2125f1770c1948c5e798221996132cd63b07b7e78d58dd35db3e5a9f4f185f",
+      "opaque_pixels": 292
+    },
+    {
+      "key": "boring_sponge",
+      "faces": 72,
+      "sha256": "007be67d82c6289e7a481b556c390cda1a55a089a729b91cd5d541b89c373f47",
+      "opaque_pixels": 364
+    },
+    {
+      "key": "boring_sponge/young",
+      "faces": 6,
+      "sha256": "4624958c149136e31d92f05f7ca10c845e08568c3f6e61a63374cf40652c1317",
+      "opaque_pixels": 619
+    },
+    {
+      "key": "reef_symbiont",
+      "faces": 3,
+      "sha256": "d56cdcb6b8d29c0621844fb68076b7c89a2f97a889a13d2c340e10fe5e11e955",
+      "opaque_pixels": 369
+    },
+    {
+      "key": "ulva",
+      "faces": 8,
+      "sha256": "bca252bea5021cc9188f968f085ea76d91872e83da40fbb70e5f04f6211f29be",
+      "opaque_pixels": 348
+    },
+    {
+      "key": "ulva/young",
+      "faces": 84,
+      "sha256": "4478fa425eeebfebfbbee3b32251d1c232d578a58612402361b08dd70e219467",
+      "opaque_pixels": 401
+    },
+    {
+      "key": "fucus",
+      "faces": 6,
+      "sha256": "031df2c2bd587d199ae7177780f34951bad832a5a31ef0c50a702e7fce025c96",
+      "opaque_pixels": 179
+    },
+    {
+      "key": "fucus/young",
+      "faces": 84,
+      "sha256": "4478fa425eeebfebfbbee3b32251d1c232d578a58612402361b08dd70e219467",
+      "opaque_pixels": 401
+    },
+    {
+      "key": "palmaria",
+      "faces": 6,
+      "sha256": "84c09391c4758b39763b251d388748937aede28afd83aac9e205f0d221676e61",
+      "opaque_pixels": 189
+    },
+    {
+      "key": "palmaria/young",
+      "faces": 84,
+      "sha256": "4478fa425eeebfebfbbee3b32251d1c232d578a58612402361b08dd70e219467",
+      "opaque_pixels": 401
+    },
+    {
+      "key": "branching_coral_prototype",
+      "faces": 6,
+      "sha256": "59fed87f44c2b98a631dcf99132bf04a7ecb51767ccf1b91eb9180ca5a87f1e5",
+      "opaque_pixels": 619
+    },
+    {
+      "key": "branching_coral_prototype/young",
+      "faces": 84,
+      "sha256": "cdd11eec34b58c935b4d012b685e835061012aacd16444c65cb772434aaca71f",
+      "opaque_pixels": 401
+    },
+    {
+      "key": "phytoplankton",
+      "faces": 12,
+      "sha256": "1299f6797af56a9da73cc0df756473c3c90d622bffda417195318b53b45d33dd",
+      "opaque_pixels": 164
+    },
+    {
+      "key": "zooplankton",
+      "faces": 152,
+      "sha256": "28c041bdfcc5494e507ff60b03ce8c2414b122577cab8de51351f8f0dc23c28d",
+      "opaque_pixels": 370
+    }
+  ],
+  "resources": {
+    "geo/bivalve_body.geo.json": "b703e03481ed825c3c541ba63d8ca7babd85d6bf7e4fa81d88c506ca51850708",
+    "textures/entity/bivalve_body_cirri.png": "618fc2c397da60bd782111e6a90793b8971eaf6a7c89d7d2b5c119dfa94c778c",
+    "shell_growth/clam_shell.json": "ecca84421af6aaaec17af8e5e1d596c81264c744c0a4c4d6b288f7b33d9dad71",
+    "textures/entity/clam_shell.png": "4c1e5986083a63cdcd427d202327447e8860ad709e1e1ed628559f491711dfb5",
+    "geo/baby/clam.geo.json": "d5c496542b61ab98c588ea6cb13cb8a0462b351ed8343ae923437aa550d623eb",
+    "textures/entity/baby/clam.png": "745893469702e4c65e894443bb9606b70c745234235ab1661292511e6ceda0a1",
+    "shell_growth/baby_clam_shell.json": "b582468111822bff56f350d2b50cac18383c38b4bf49741a2a6e046d3664ce3b",
+    "textures/entity/baby_clam_shell.png": "441f3e662ce38762f0af96891714d821f78427232439d303d24c726d3246268b",
+    "textures/entity/bivalve_orange_cirri.png": "52dc037beba6e374dadc40c0583e7d9d5e9ab4e602a4bf2ad111d019f7cba529",
+    "shell_growth/mussel_shell.json": "a75d1fa7265ca7cd7e8626055158b910bc4d979e799a2891286108d02ce1c591",
+    "textures/entity/mussel_shell.png": "e054c403b36c208c965ddb576efc803f9af37428685ae3dc667cecf0f40719d4",
+    "geo/baby/mussel.geo.json": "c74d20973ad41ddc4f757640e68a6bf9d9bff9ee80a7817999d6eb2ef3eb90ef",
+    "textures/entity/baby/mussel.png": "36bd890c37fd8b12f8a4b0ef62c15294ae084814e0ec5a66214d99d401a2a382",
+    "shell_growth/baby_mussel_shell.json": "ae3f8cc15c513bac9ad67294bb93ca64855d17865722727f6ee7f1bcb65cb576",
+    "textures/entity/baby_mussel_shell.png": "5b83a6942d3c0a1ec88b1501f1fcd3cbd5d7807db29155bb82aae26bfa5e217c",
+    "geo/oyster_body.geo.json": "f3248678bfd44279e232a51f5c7742055bd519a28948e37d1ab15fd2ab9b6dfd",
+    "shell_growth/oyster_shell.json": "d00d4eedefa3b9fbd623991a2b66de6c36aa6bf4dca34e36fcb52bda9636b9a6",
+    "textures/entity/oyster_shell.png": "996660c2d1cecba638ea240f72b719bb4ffe965f8eb69d78c259c39feaac71f4",
+    "geo/baby/oyster.geo.json": "bba55008e6007182ec702e8d011b547785a36ea3ad111eaed4d4d799721bea16",
+    "textures/entity/baby/oyster.png": "8768baa0821e8350bd2084cd14079026ecc9726e21ab9bdb47a72c7361e34de9",
+    "shell_growth/baby_oyster_shell.json": "b8bef2e679862c569620c65b5fb131a8016a17bdeec8abcdd5f6ee0ae2d2dc0e",
+    "textures/entity/baby_oyster_shell.png": "06511754e50b410d576d68021d38a86ee5ee88cb38c3ab2d3f8e4fdc847a0e04",
+    "geo/urchin_body.geo.json": "68347673d063804e915a69aeb0893bfaebddc7b87f1fb94eb4fa9ff1e1f7693f",
+    "shell_growth/sea_urchin.json": "2ef44ab80200534a8d3bbfdae5f757d9b2f1c6c36854d19788297122f4387f32",
+    "textures/entity/sea_urchin.png": "445ebce6f4724d992a14d618de12a30771681fe07e0e61986aa683d80e000e02",
+    "geo/baby/urchin.geo.json": "af68447ac8f26bcbea96064a31df64a062bed2db766b982e0a05273dff4b3675",
+    "textures/entity/baby/urchin.png": "5cf1a7208dd6f52716733018a27a679831fd382e6333e60b00445d6ee609dfce",
+    "shell_growth/baby_sea_urchin.json": "67cb363900aab614b64757ed1b3e5610d8a14da8191c63ad4644124fb26577c2",
+    "textures/entity/baby_sea_urchin.png": "7579d7a7f000894cd1e25a120e9e3929a6f969738c237a0f5f36704e7bf30dd3",
+    "geo/razor_limpet_body.geo.json": "6023a8ae75784b95d06bd3c2cdd0695290a3fbdc77e439cd411f59e3ed3ecd62",
+    "textures/entity/razor_limpet_body_cirri.png": "36f8ecb31f80940e75e43df21d7ed6d102b47c340f090fba4ebf11df379e2e60",
+    "shell_growth/razor_limpet_shell.json": "360c1c98a2828a6b41c9aa15ec0d93be8ef6724afc024635f86c09d2240a8c85",
+    "textures/entity/razor_limpet_shell.png": "e49700423cead21166daa681e1976c193e1c3cc173fe82fea1cfa8b4f8b89308",
+    "geo/baby/razor_limpet.geo.json": "5a834ecc8a2aede9018743cd44521e160e7485f204806d4b7728ce85867bcd3f",
+    "textures/entity/baby/razor_limpet.png": "698e724cd716e71fda7e5f305aa5c764b6c9956374de8c17eaf9baa25b915858",
+    "shell_growth/baby_razor_limpet_shell.json": "3af86be829b553096204ddd4cb0a696284b0a5c87dd3f7a174a19159d4536396",
+    "textures/entity/baby_razor_limpet_shell.png": "936ea3ea0c34fa8770c3624679cc17281fb5b21932ac847734c92fa20881ac95",
+    "geo/turban_snail_body.geo.json": "de2534ac95e3aaaed3c4f909ff02ec0df7899f59cbbc7ab1e9b61a19e6286edf",
+    "textures/entity/turban_snail_body.png": "809ffbb192181a3fccf6be38acbea9ab1ec9a8bd0ee788bc832da90369bbc925",
+    "shell_growth/turban_snail_shell.json": "8d28b2d3208ae7e95829864bd7fd3bf401a240d66f40449f93a832a0c918fbb4",
+    "textures/entity/turban_snail_shell.png": "ff08a68af390a2fed0c66da0b463d33cbca2fc4e723dfa4abd8b04e363691b56",
+    "geo/baby/turban_snail.geo.json": "f2e1d6eb12054965ca746d6e3b79bf775c62401414b965d11be0110df6ea610e",
+    "textures/entity/baby/turban_snail.png": "bd66dd9dca1ebf4b7ae75e34ec74354688538019240873eee932bddf433857d8",
+    "shell_growth/baby_turban_snail_shell.json": "a8483e04bf5d4b7df208b4f33197773aede2f0e3898e64254e3a47b11d7145df",
+    "textures/entity/baby_turban_snail_shell.png": "2b22bb2ca039d02b8113b759b7ae636d7e8e34a32bfecd11b555971b69b838d0",
+    "geo/soft_gastropod_body.geo.json": "d5f429d0276ec1f1dd43d3c4da4b67670b8e994c79ce7321e39ea27587646b3d",
+    "textures/entity/soft_gastropod_body.png": "7ebd6557b2678df79640bf6c3cc7f1b91681291f9280e3bde6e0edd80c1a24f5",
+    "shell_growth/murex_shell.json": "ad98fc5ecf8345affcb302d96d090a648d5f4e1e02fad7002423c6072d975256",
+    "textures/entity/murex_shell.png": "5ea3a28f57cdbca611db37b7838950c41089ab69611770479a3d66cd0988315d",
+    "geo/baby/murex.geo.json": "84fff8d23aa17fbed7fafd0b62e3ab0766a23bdd7cd658b4bf2efe9593a86a3e",
+    "textures/entity/baby/murex.png": "064d501ec7473811604e276ba49c589e6f1ef5d4f1b1df9e1d78d18218c41330",
+    "shell_growth/baby_murex_shell.json": "25aab7c1f9eec27caa8a924a48dc8f98c386acb1279aa10eae277f863c4d2f51",
+    "textures/entity/baby_murex_shell.png": "710429ebaf7e3a3a09572e94f797a4e9fc6fb92dbb848131acbf3c08c4869858",
+    "geo/hermit_crab_body_p0.geo.json": "c341133231585cc50fb7d38ccc62b93c2fa522f24cdd6458f756abc94ffacc7b",
+    "textures/entity/hermit_crab_body_p0.png": "1faa885cc7e6acc3a83e371adbffe469a78c235fad8a50a4725887b2c071fe35",
+    "geo/baby/hermit_crab.geo.json": "e9a1ffc377c224894f1cf054f44e3ea564dbca16810c8dd88764715dd1037c73",
+    "textures/entity/baby/hermit_crab_p0.png": "69ba089f3e2cb57b37cd75fa5ee190c9fab727e5bdd1fd96194e3559f3354922",
+    "geo/chonky_shrimp.geo.json": "0913bb9d1cabeb3f263d132938687ff951d0e19759e001983e0156d9e4599210",
+    "textures/entity/chonky_shrimp.png": "9827b125873a68e349acf43bc7182562d0d6e25d55f847a919bc3b07abd8966f",
+    "geo/baby/chonky_shrimp.geo.json": "f1181d1146fdb5858e70027cf8930e451916228a4d86144968dac3d71a0dee82",
+    "textures/entity/baby/chonky_shrimp.png": "982b4ddf4bc7658b50ea8f1fd48524c73f5279ff980daceff2d600e8c350cb1c",
+    "geo/sea_slug_body.geo.json": "de0eb49eb69db7631118ee0ae0eb65ed8d9ae47053e175c88dcec6f53faef4b5",
+    "textures/entity/sea_slug_body_p0_s0.png": "e6833c5e5c2fd627cab76d2c157c0b04038a74445b33f11e6687a206e100ed7b",
+    "geo/baby/sea_slug.geo.json": "d6050c89ee5763438811541d59af5ad473f2876b90369617783c70b325e1060c",
+    "textures/entity/baby/sea_slug_p0_s0.png": "82568674b51fa2fe5a77edcd3ff558a7aff61d2c00f88c5d0afeefdd7da105f7",
+    "geo/mantis_shrimp.geo.json": "51e4842571c6ab576d6fedfe87216199559e01aa192446c8305c6db7ca820f7c",
+    "textures/entity/mantis_shrimp.png": "1d4c928dca9e08580e579278d5e9c2a2094b6593fb9905a474f17b02f0173364",
+    "geo/baby/mantis_shrimp.geo.json": "4b02f0f50ab94f2e22495f0de68331b6986f3b93c2f87a1eb61196f6b7fa461c",
+    "textures/entity/baby/mantis_shrimp.png": "346092f58b680e24d797e428915ad8324f00cccc3d8c06b5a9aba2e086f0325e",
+    "geo/prawn.geo.json": "4f63702f1523feba50ca1cbdd578a8edd46bb2acfc495115300e5e85cc8f7db2",
+    "textures/entity/prawn.png": "d9b60a428cab8e088f52133395de07033cc507d5e9b121cb2e1d6ad25d6f8001",
+    "geo/baby/prawn.geo.json": "512bad39ea09b054a0607d2bfe42822d4791f1a5656e9a92264475eb5dbc164a",
+    "textures/entity/baby/prawn.png": "7b0e1d55f1baee5fe913e61f2c0cebd9f38800eb4316a8f15e2078eff643ef3c",
+    "geo/crayfish.geo.json": "122db4b6b2d31e658d74fe669b75ad472fa9e8fea7df8b95c114ecfdcdd3acdb",
+    "textures/entity/crayfish.png": "47c04e65e0ac6109f7f4532605033ee0884bbdd78d2ac7ec871c99ab0cd5d174",
+    "geo/baby/crayfish.geo.json": "35b2b0cd452247b87cfc90cb5b6b77ad01ff737eef98ad8afefba261eb76a388",
+    "textures/entity/baby/crayfish.png": "d5d9e57b8c22592b08fb98a23e98bf9e59da2967d1c909227095710e3ebadc3b",
+    "geo/sea_star.geo.json": "eb7a5a0418878df8b5839f91d66122cc3cbefe68a2c995a43f46778bedd44e35",
+    "textures/entity/sea_star.png": "13dd954659c93af39dd197e33eeeecb3bc73b24359a28011968d6de4c1e7ead8",
+    "geo/sea_star_baby.geo.json": "674f9a17f488eb3fdaca0d072d11d9a3f9ab74cf540592e1f42c07ca8f772ca1",
+    "textures/entity/sea_star_baby.png": "a8695590c3b8415a6e49fae67d5ae00655c6a3b2fd66a86987a59481d5c1f17e",
+    "geo/sea_cucumber.geo.json": "7d9d5448d583a0b7145e9dcd9f48364de803b5017bf9727029728790657de382",
+    "textures/entity/sea_cucumber.png": "e02f96b75ae4bfbfdb451628676b1e5356156ecae4f0529568579fbd3986d2bf",
+    "geo/sea_cucumber_baby.geo.json": "5027d8fa004138a1f14186caf5c5d33587f90457580fe87dad92d8444fba72e3",
+    "textures/entity/sea_cucumber_baby.png": "2fdf2b72067a3e94216444e1a1156e802afe06f7f4f7ef90c88df3bab9363b83",
+    "geo/shore_crab_p0.geo.json": "4b46bfe2748fcbb24857a4eb0482094774c139d914b1ccc1eb6a49e3a1057276",
+    "textures/entity/shore_crab_p0.png": "bf542574ed81853f0b9b5680cba9c4c8573179208dd65637864d57816272b23d",
+    "geo/shore_crab_baby.geo.json": "37cd2c099660ecac5e97286fa70d778a4b9761fdf77527b286dcc82cf84ec59e",
+    "textures/entity/shore_crab_baby_p0.png": "eb2a3f0104a68835326aa36d3bc4fd941c6bb35030c4b9319f2d9a5bc890e874",
+    "geo/seahorse.geo.json": "885780ce928b5c673efc74ff7c5d64fb60324f1ecbb04ca0f557b331e465b5b4",
+    "textures/entity/seahorse.png": "0f9425dbc6cd90c50a27f7261089ef94b3d16daf9f9d3adfffe8d430e928622b",
+    "geo/seahorse_baby.geo.json": "8c1f5728376e0f72c643585b5a81b438d2186a0e117e2ecfddda1cd910dd0655",
+    "textures/entity/seahorse_baby.png": "771bb6062aee627b4de6784bfe5517a3ddc085160a4a89e1c34c286cd29b47f6",
+    "geo/forager_fish_p0.geo.json": "6e2a7cc1188de0038d84e9fbcaba6acb42550731cbf296e17232bfc65e9b4884",
+    "textures/entity/forager_fish_p0.png": "4268a6dd1bd330771fcbce7dc993a4b5f8fce52d35e41a2dc1b499e6381e11f0",
+    "geo/forager_fish_baby.geo.json": "98d1421e361294a209baeb4716dd0f42d2454c84961bf918338112aee5d50dac",
+    "textures/entity/forager_fish_baby_p0.png": "2d19b9b2ebe4389c6bc171a2fcc3a3505c71645258d8c8a35c35d450704458d0",
+    "geo/hagfish_p0.geo.json": "6276cad82fcc2169e46ef1cc6c9a74ab59c7b5a00c2df7897934e6a9a8720d51",
+    "textures/entity/hagfish_p0.png": "087b83c64754cfe092f29c57a3ce7938ef85180097e1d63b8330c2a76c251635",
+    "geo/hagfish_baby.geo.json": "1729d04a6668c4a1a3b03f396eae56ca515b225e5d2670080f0839d7aa71fdf3",
+    "textures/entity/hagfish_baby_p0.png": "ec29a954fe90c5951f2ed7cdcb364bdde8468eea2e7a315f2d7c38e066abb2bb",
+    "geo/zooid_copepod_p0.geo.json": "5a8a7c7fc53823efba31209eba6ca10b4dd2fca1d2f4954ffb447e42a62025ae",
+    "textures/entity/zooid_copepod_p0.png": "0e1df82c337b2c7bebf75fe9b21f50c145fd6a064afbeba6658450f5c5328c7f",
+    "geo/zooid_copepod_baby_p0.geo.json": "b983caeba97d357a62ad9aee3ea3abc835fbe4e6736aa5d5b6c5b41b88ceb940",
+    "textures/entity/zooid_copepod_baby_p0.png": "a0f31ea8f8f5f8c919216249712268cabbded617fe364f55e0436e7c3b6a7cc1",
+    "geo/zooid_ostracod_p0.geo.json": "01c3212bb097a5d49340774251688f8bddcd9a29bc4b4d1d2dcebfd549cfc051",
+    "textures/entity/zooid_ostracod_p0.png": "b811bc0fb2867066087133b81a94d11283d72768bbc7201f37eb298fb852a4b2",
+    "geo/zooid_ostracod_baby_p0.geo.json": "75ae7b548b53c65438d5f39707618334f16f23e4037e7a0d982f3758bc4ad860",
+    "textures/entity/zooid_ostracod_baby_p0.png": "aab11a8fe4311492c2dba2e244028e3238bb18875eb62e99a6c09acbd1715e50",
+    "geo/zooid_krill_p0.geo.json": "c1232aeda951dee8f8890bd4a68ada7340400a8eedb03c7d2256ac925a44d673",
+    "textures/entity/zooid_krill_p0.png": "9b987025c7ac09bb6122e42923d0a57cc09d06f933df9ff2745b62b7c9eca760",
+    "geo/zooid_krill_baby_p0.geo.json": "7571d43ba271eb53424468ec35517dd3fc3e96abb0eca257742b55e91253806a",
+    "textures/entity/zooid_krill_baby_p0.png": "05b3dd7a13f8cda619b2d84e56c842c7f3ef229c3970af3c415ce7f627238c52",
+    "geo/zooid_sea_butterfly_p0.geo.json": "04fad83219ebe75cee6437cf347a1e9eb1ffa0065b91f4089d839098a93aa9ac",
+    "textures/entity/zooid_sea_butterfly_p0.png": "28d2e7a833e2a46d0b4a5fba0efea9378534f255ae0d0f30b52e573351268b0a",
+    "geo/zooid_sea_butterfly_baby_p0.geo.json": "2f34d948b2266d86d2d3b9f247120e413ad6b8efd98f89bcb5785cc720e11352",
+    "textures/entity/zooid_sea_butterfly_baby_p0.png": "39ef4b9f418f22756d91f6780201c3e656c7798938ae6cc3a952c86379343310",
+    "geo/blue_whale_p0.geo.json": "29794777ba15cc4b6f61d54ca874528b506b5ad013db51bef3a2a04031412096",
+    "textures/entity/blue_whale_p0.png": "1a3e8ef69e47c808ac70232935fcfef92aa3102307fecdf0ebea963127ae5c65",
+    "geo/blue_whale_baby.geo.json": "714de68aa6a38a68ae5b1b03f3ad364386caa83947aca92707865001de5334e1",
+    "textures/entity/blue_whale_baby_p0.png": "5503c8a39cf35ab07c92f1955fc91941019d71899d789ef7c709646c9ead3682",
+    "geo/stingray_p0.geo.json": "ce16e6a5344c75039d9cf4c14a2145a08c1883ac975fbe9746e61290b2f000c8",
+    "textures/entity/stingray_p0.png": "71887abfba03e50570fba54aaa30134b1e35ba94b3d13b43c92e18c3f24603f7",
+    "geo/stingray_baby_p0.geo.json": "437e56b5c3e3a1e45ca500a37961f02e141ec4ed2b060390bef889ad26ef7a19",
+    "textures/entity/stingray_baby_p0.png": "a0af134691509a0157d5dc94ad830594a7fb325e6dcc149cbb5bd80dd7f79d82",
+    "geo/reef_echinoderm_p0.geo.json": "c34ae0ab25172bd836934a30995d7d58bf6aa66959c8ec58820bca4361e3ea4d",
+    "textures/entity/reef_echinoderm_p0.png": "f0fbc6f9b22b6f9d3461371afd6e307075edee5686db995e2ba104b2cf8a97de",
+    "geo/reef_echinoderm_baby_p0.geo.json": "28c3701cef31c98d0dc4aebe669ba0d2d828c70946888e29ea7ead587c92253b",
+    "textures/entity/reef_echinoderm_baby_p0.png": "cf9f8291ad72bf0dcca9dead048336bea56a2e5941e1726a69153bd3b452491b",
+    "geo/deep_hagfish_p0.geo.json": "79a1aa25ebe04643d996be5d7ec52a5a89efc92b58665ff4c45d3a23a80fb20b",
+    "textures/entity/deep_hagfish_p0.png": "7c365fc6b98dca1dfbe3eac6057a71802f9554fa6132600299b80c103fc6f8cc",
+    "geo/deep_hagfish_baby.geo.json": "7a437f3ee6ed1f588b395c32708674609cbabf945f134ec83180869c5180088a",
+    "textures/entity/deep_hagfish_baby_p0.png": "107cdd1152ee0508a61e232ce6c3df242b0414c1c55dc10e34106b71f0df2acf",
+    "geo/deep_sea_cucumber.geo.json": "afcbb361e3e86bbbee95600aaf618a059b328539d50b5b6e868a93a49644e559",
+    "textures/entity/deep_sea_cucumber.png": "3ee2ba8c7ac9925b3d178a859746ac14389516c13964989acf2d5d3376924586",
+    "geo/deep_sea_cucumber_baby.geo.json": "d4ad4c80be7c29c408f04241f2cb98ef281d27302a7f4bddc7737006b7b15ead",
+    "textures/entity/deep_sea_cucumber_baby.png": "e260a0f9234315faf49a1158ed950d783da4a21dceed07ba38178e73ca2b37b6",
+    "geo/gull.geo.json": "202c6c59c5e2fce2bd1651e50647931d6cfce91048bfbacd664aa81d621b30c3",
+    "textures/entity/gull.png": "85b080e1575b95fe51a71a193d59d290b8e7bb337c50d6e30c617514113e7101",
+    "geo/gull_baby.geo.json": "ed7efe7fb414d780d2de7f3ffdf5f3a01b30607e1014a09300d4ecd6d62b5646",
+    "textures/entity/gull_baby.png": "88b1a280b89b7b8600aca443743f1d53887500d3b6e8ebf3d4a0c22d8546a52d",
+    "geo/cnidarian_anemone_medium.geo.json": "c6e2627e0422b6f89cbdd2700250c142de59d750c7fff0a2fd8056eba127a996",
+    "textures/entity/cnidarian_anemone_medium_p0_s0.png": "1c0c275b9069affa197d65cfd64cc0a4d339062f51c6e28915fc7cd4e375fcf5",
+    "geo/cnidarian_planula.geo.json": "e457926ee9c14572cf3ec039993512efce47703887a1136981cdc18393518dbf",
+    "textures/entity/cnidarian_planula_p0_s0.png": "1296c3e2f369cbb84c73174973be470796fbf9df90d7f81e3390453209f73f67",
+    "geo/cnidarian_jellyfish_v0.geo.json": "2f77f03a208af67cf04c072dd893b29eed10efc778693bcdae16d708555e109b",
+    "textures/entity/cnidarian_jellyfish_v0.png": "312083da57862f2f61f27b244b9cd2c89fa8aade7e05db33116dcb6458a152b1",
+    "textures/entity/cnidarian_planula_opal.png": "543b93001077cb6c7c10709e4a66077c721a7989b23012d01281aa674fcd7f56",
+    "geo/barnacle_colony.geo.json": "7f34f5b9992f8ed032fdab53323602a813c484d5cfefc2219f43e3f1e678da15",
+    "textures/entity/barnacle_colony_p0.png": "4f4b0156c34b5fca6ed71baaef182bac2f91158ff190bd3028afa56e90ded431",
+    "geo/barnacle_larva.geo.json": "7c3720e482c0927c7d38b50e041806ee5e1127604ea675c2d99553ecebae807e",
+    "textures/entity/barnacle_larva_p0.png": "7749e99ad7ef0ac5dcb44ca7534c73f0207b7791facdcbb348ba03e169432e1d",
+    "textures/block/macroalgae_propagule.png": "d4959e69c6dd6ae0b435cded3da4c557494a50d69fed91d96f59d8dbfc4b024b",
+    "textures/block/algae/fucus_p0.png": "2939cdbf877d7d406d413eab67ef83805581e864834423eb36eec1fb282fe721",
+    "textures/block/algae/palmaria_p0.png": "f7f8516a1ec8f18e6c6c5badb009c4c9f4e4a711a19c4a1944fbe021fd795302",
+    "textures/block/coral_planula.png": "d4959e69c6dd6ae0b435cded3da4c557494a50d69fed91d96f59d8dbfc4b024b",
+    "textures/block/biomass_haze.png": "360705c88f6d0b924536702ca028892eb6b5f079581b156442024c9956e20d55"
+  }
+}

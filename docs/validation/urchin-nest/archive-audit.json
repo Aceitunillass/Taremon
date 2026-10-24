@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "runtime_resources": 5770,
+  "unchanged_runtime_resources": 3233,
+  "removed_resources": 33,
+  "modified_resources": 2418,
+  "added_resources": 119,
+  "parsed_json": 1938,
+  "resolved_model_texture_sound_references": 628,
+  "production_archives_checked": [
+    "TAREMON_SHORES_0_2_0_20261018_URCHIN.jar",
+    "AnchorLibEnvironment-2.0.4.jar",
+    "AnchorLib-2.0.0.jar",
+    "AnchorLibPsychology-2.0.0.jar",
+    "AnchorLibBiology-2.0.3.jar"
+  ],
+  "errors": []
+}

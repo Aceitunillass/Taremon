@@ -1,0 +1,7 @@
+package com.taremon.shores.test;
+import com.taremon.shores.*;import net.minecraft.core.registries.BuiltInRegistries;import net.minecraft.resources.ResourceLocation;import net.minecraft.world.level.block.*;import net.minecraft.gametest.framework.*;import net.neoforged.neoforge.gametest.*;import com.taremon.anchorlib.environmentmodule.field.SubstrateLookup;
+@GameTestHolder("taremon_geology318_qa") @PrefixGameTestTemplate(false)
+public final class Geological318GameTests {
+ @GameTest(template="empty",templateNamespace="taremon_beta_qa",timeoutTicks=60)
+ public static void newGeologyRegistersBlocksSlabsAndRealSubstrates(GameTestHelper h){var creative=ShoreCreativeTab.items();for(var skin:GeologicalReskins.SKINS)for(String suffix:java.util.List.of("","_slab")){var key=ResourceLocation.fromNamespaceAndPath(TaremonShores.MOD_ID,skin.id()+suffix);var block=BuiltInRegistries.BLOCK.get(key);h.assertTrue(block!=Blocks.AIR,"Registered "+key);h.assertTrue(creative.contains(block.asItem()),"Creative tab contains "+key);h.assertTrue(SubstrateLookup.mask(block.defaultBlockState())==skin.traits(),"Native loaded substrate tags match "+key);if(!suffix.isEmpty())h.assertTrue(block instanceof SlabBlock,"Normal waterloggable slab "+key);}var marl=BuiltInRegistries.BLOCK.get(ResourceLocation.fromNamespaceAndPath(TaremonShores.MOD_ID,"marl"));h.assertTrue(marl!=Blocks.AIR,"Existing Marl kept without duplicate");h.succeed();}
+}

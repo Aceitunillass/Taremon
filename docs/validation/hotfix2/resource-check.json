@@ -1,0 +1,6 @@
+{
+  "changed": [
+    "modules/taremon-shores/src/main/resources/META-INF/neoforge.mods.toml"
+  ],
+  "models_textures_animations_sprites_unchanged": true
+}

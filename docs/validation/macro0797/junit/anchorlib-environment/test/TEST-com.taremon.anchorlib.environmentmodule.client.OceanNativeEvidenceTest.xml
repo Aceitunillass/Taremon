@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.anchorlib.environmentmodule.client.OceanNativeEvidenceTest" tests="1" skipped="1" failures="0" errors="0" timestamp="2026-10-22T19:58:40" hostname="4a294ee7be38" time="0.0">
+  <properties/>
+  <testcase name="visibleTracersUseConservativeSimulatorVectorsAndRealShader()" classname="com.taremon.anchorlib.environmentmodule.client.OceanNativeEvidenceTest" time="0.0">
+    <skipped/>
+  </testcase>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

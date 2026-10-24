@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.audio.AnimalSpeech018Test" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-10-22T18:57:43" hostname="4a294ee7be38" time="0.042">
+  <properties/>
+  <testcase name="everyRegisteredFaunaSoundHasACaptionButUnknownSoundsDoNot()" classname="com.taremon.shores.audio.AnimalSpeech018Test" time="0.04"/>
+  <testcase name="foodCaptionsRequireAnActualFoodContext()" classname="com.taremon.shores.audio.AnimalSpeech018Test" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

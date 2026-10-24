@@ -1,0 +1,12 @@
+{
+  "release": "0.2.0",
+  "assets_revision": "20261018-URCHIN",
+  "java_base": "0.2.0-20261018-CLEAR",
+  "updated_resources": 9,
+  "shores_class_files_byte_identical": 486,
+  "java_sources_byte_identical": 935,
+  "junit_rerun": false,
+  "gametests_rerun": false,
+  "gradle_blocker": "Gradle distribution not cached; Network is unreachable",
+  "minecraft_client_started": false
+}

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.client.NativeMacroCullingTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-10-22T20:00:53" hostname="4a294ee7be38" time="8.732">
+  <properties/>
+  <testcase name="opaquePagesCullWithoutChangingPixelsAtAllAnchorSides()" classname="com.taremon.shores.client.NativeMacroCullingTest" time="8.732"/>
+  <system-out><![CDATA[WARN StatusConsoleListener Advanced terminal features are not available in this environment
+[15:00:54] [Test worker/WARN] [minecraft/DetectedVersion]: Missing version information!
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

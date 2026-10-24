@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.anchorlib.psychology.PatternHistoryNoticeTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-10-20T13:24:41" hostname="cb70a91ba574" time="0.047">
+  <properties/>
+  <testcase name="receivedOrFailedExperienceDoesNotCountAsPersonalSuccessfulTrials()" classname="com.taremon.anchorlib.psychology.PatternHistoryNoticeTest" time="0.003"/>
+  <testcase name="expiredObservationDoesNotInventCurrentContext()" classname="com.taremon.anchorlib.psychology.PatternHistoryNoticeTest" time="0.002"/>
+  <testcase name="insignificantOutcomeAndUnseenContextCannotInventPattern()" classname="com.taremon.anchorlib.psychology.PatternHistoryNoticeTest" time="0.002"/>
+  <testcase name="actualTransferReportsBothNamesAndDoesNotSpamEchoes()" classname="com.taremon.anchorlib.psychology.PatternHistoryNoticeTest" time="0.002"/>
+  <testcase name="pendingEventsAndPatternsRemainBounded()" classname="com.taremon.anchorlib.psychology.PatternHistoryNoticeTest" time="0.014"/>
+  <testcase name="meaningfulObservedSequenceHasLearnedAndReinforcedNotices()" classname="com.taremon.anchorlib.psychology.PatternHistoryNoticeTest" time="0.021"/>
+  <testcase name="parentalTransferIsDistinguishedAndSavedPendingNoticeDrainsOnce()" classname="com.taremon.anchorlib.psychology.PatternHistoryNoticeTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

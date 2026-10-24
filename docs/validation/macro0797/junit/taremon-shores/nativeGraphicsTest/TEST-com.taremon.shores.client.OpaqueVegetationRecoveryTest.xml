@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.client.OpaqueVegetationRecoveryTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-10-22T20:01:03" hostname="4a294ee7be38" time="7.294">
+  <properties/>
+  <testcase name="opaqueFrondsKeepExactPixelsWithoutCameraIndexResorts()" classname="com.taremon.shores.client.OpaqueVegetationRecoveryTest" time="7.294"/>
+  <system-out><![CDATA[WARN StatusConsoleListener Advanced terminal features are not available in this environment
+[15:01:04] [Test worker/WARN] [minecraft/DetectedVersion]: Missing version information!
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

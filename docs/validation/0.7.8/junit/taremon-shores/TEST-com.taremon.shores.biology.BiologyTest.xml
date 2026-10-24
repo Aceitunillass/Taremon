@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.biology.BiologyTest" tests="26" skipped="0" failures="0" errors="0" timestamp="2026-10-20T16:50:22" hostname="cb70a91ba574" time="0.321">
+  <properties/>
+  <testcase name="oxygenUsesGenericScalarInfrastructure()" classname="com.taremon.shores.biology.BiologyTest" time="0.108"/>
+  <testcase name="maturityAloneCannotProduceSpontaneousOffspring()" classname="com.taremon.shores.biology.BiologyTest" time="0.003"/>
+  <testcase name="zooConsumesPhytoRatherThanNutrients()" classname="com.taremon.shores.biology.BiologyTest" time="0.0"/>
+  <testcase name="pauseFreezesAllResourceProgress()" classname="com.taremon.shores.biology.BiologyTest" time="0.004"/>
+  <testcase name="salinityAloneDeterminesWaterModifier()" classname="com.taremon.shores.biology.BiologyTest" time="0.001"/>
+  <testcase name="individualPersistenceRetainsIdentityAndPhysiology()" classname="com.taremon.shores.biology.BiologyTest" time="0.018"/>
+  <testcase name="compactSnapshotRoundTripsCellsAndPersistentVisualIdentity()" classname="com.taremon.shores.biology.BiologyTest" time="0.003"/>
+  <testcase name="coralGrowthRevealsStableUnitsWithoutScaling()" classname="com.taremon.shores.biology.BiologyTest" time="0.007"/>
+  <testcase name="phytoGrowthPaysAbioticAndPreservesMass()" classname="com.taremon.shores.biology.BiologyTest" time="0.001"/>
+  <testcase name="localFilteringDebitsBothPrecursorPools()" classname="com.taremon.shores.biology.BiologyTest" time="0.0"/>
+  <testcase name="onlyDetritusSlowlyRecyclesToAbiotic()" classname="com.taremon.shores.biology.BiologyTest" time="0.001"/>
+  <testcase name="saltRelaxationIsContinuousAndClockAware()" classname="com.taremon.shores.biology.BiologyTest" time="0.0"/>
+  <testcase name="exportActualBiologyGeometryForOffscreenValidation()" classname="com.taremon.shores.biology.BiologyTest" time="0.002"/>
+  <testcase name="cellsNeverBorrowFoodFromAnotherPool()" classname="com.taremon.shores.biology.BiologyTest" time="0.008"/>
+  <testcase name="depthAndEffectiveLightAreSeparateMetrics()" classname="com.taremon.shores.biology.BiologyTest" time="0.01"/>
+  <testcase name="manyIndividualsShareCellWithoutMerging()" classname="com.taremon.shores.biology.BiologyTest" time="0.001"/>
+  <testcase name="dryMortalityTransfersLivingMassToDetritus()" classname="com.taremon.shores.biology.BiologyTest" time="0.001"/>
+  <testcase name="eachDeathCreditsTheCorrectMassExactlyOnceAcrossSaveLoad()" classname="com.taremon.shores.biology.BiologyTest" time="0.004"/>
+  <testcase name="duplicateSavedIndividualCannotDuplicateLifeOrMass()" classname="com.taremon.shores.biology.BiologyTest" time="0.004"/>
+  <testcase name="pigmentLagsPhysiologyAndStopsAtPause()" classname="com.taremon.shores.biology.BiologyTest" time="0.002"/>
+  <testcase name="unavailableDepthCannotProducePhyto()" classname="com.taremon.shores.biology.BiologyTest" time="0.002"/>
+  <testcase name="quantitiesRemainUnboundedByOverlayNormalization()" classname="com.taremon.shores.biology.BiologyTest" time="0.004"/>
+  <testcase name="suspendedVisualsAreDeterministicAndDensityTracksBiomass()" classname="com.taremon.shores.biology.BiologyTest" time="0.064"/>
+  <testcase name="darknessCannotCausePrimaryGrowth()" classname="com.taremon.shores.biology.BiologyTest" time="0.015"/>
+  <testcase name="requestsCannotDrivePoolsNegative()" classname="com.taremon.shores.biology.BiologyTest" time="0.002"/>
+  <testcase name="simulationRatesScaleAgeWithoutAdditionalScans()" classname="com.taremon.shores.biology.BiologyTest" time="0.028"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

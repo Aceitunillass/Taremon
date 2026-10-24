@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.anchorlib.time.SimulationClockTest" tests="29" skipped="0" failures="0" errors="0" timestamp="2026-10-20T17:24:23" hostname="cb70a91ba574" time="0.029">
+  <properties/>
+  <testcase name="fractionalBoundaryMustNotLoseCooldown()" classname="com.taremon.anchorlib.time.SimulationClockTest" time="0.001"/>
+  <testcase name="legacyPausedMapsToZero()" classname="com.taremon.anchorlib.time.SimulationClockTest" time="0.0"/>
+  <testcase name="driveCoalescingMatchesRepeatedBaseline()" classname="com.taremon.anchorlib.time.SimulationClockTest" time="0.0"/>
+  <testcase name="halfSpeedHasNoDrift()" classname="com.taremon.anchorlib.time.SimulationClockTest" time="0.001"/>
+  <testcase name="playbackIgnoresReorderedPartialFrames()" classname="com.taremon.anchorlib.time.SimulationClockTest" time="0.001"/>
+  <testcase name="stableStaggeringCoversAllPhases()" classname="com.taremon.anchorlib.time.SimulationClockTest" time="0.0"/>
+  <testcase name="decisionsCoalesceWithoutReplay()" classname="com.taremon.anchorlib.time.SimulationClockTest" time="0.0"/>
+  <testcase name="pauseFreezesClockAndExposure()" classname="com.taremon.anchorlib.time.SimulationClockTest" time="0.0"/>
+  <testcase name="coalescedDeadlineAlwaysPointsBeyondNow()" classname="com.taremon.anchorlib.time.SimulationClockTest" time="0.001"/>
+  <testcase name="pauseResumeDoesNotAccumulateWorldGap()" classname="com.taremon.anchorlib.time.SimulationClockTest" time="0.0"/>
+  <testcase name="cooldownAtEveryRateUsesLogicalTime()" classname="com.taremon.anchorlib.time.SimulationClockTest" time="0.001"/>
+  <testcase name="newAnchorClockDefaultsToOne()" classname="com.taremon.anchorlib.time.SimulationClockTest" time="0.0"/>
+  <testcase name="newRateHasAuthorityOverObsoletePause()" classname="com.taremon.anchorlib.time.SimulationClockTest" time="0.001"/>
+  <testcase name="exposureReloadPreservesHalfTick()" classname="com.taremon.anchorlib.time.SimulationClockTest" time="0.001"/>
+  <testcase name="unloadingDoesNotCatchUp()" classname="com.taremon.anchorlib.time.SimulationClockTest" time="0.001"/>
+  <testcase name="corruptRateFallsBackSafely()" classname="com.taremon.anchorlib.time.SimulationClockTest" time="0.0"/>
+  <testcase name="doubleSpeedDoublesTicks()" classname="com.taremon.anchorlib.time.SimulationClockTest" time="0.001"/>
+  <testcase name="legacyRunningMapsToOne()" classname="com.taremon.anchorlib.time.SimulationClockTest" time="0.001"/>
+  <testcase name="ecologicalAgeIntegratesDelta()" classname="com.taremon.anchorlib.time.SimulationClockTest" time="0.0"/>
+  <testcase name="halfSpeedResumePreservesFractionWithoutCatchUp()" classname="com.taremon.anchorlib.time.SimulationClockTest" time="0.0"/>
+  <testcase name="tripleSpeedTriplesTicks()" classname="com.taremon.anchorlib.time.SimulationClockTest" time="0.001"/>
+  <testcase name="crossedIntervalsCannotBeSkippedAtTripleSpeed()" classname="com.taremon.anchorlib.time.SimulationClockTest" time="0.0"/>
+  <testcase name="sameWorldTickAdvancesAnchorOnce()" classname="com.taremon.anchorlib.time.SimulationClockTest" time="0.0"/>
+  <testcase name="unassignedFallbackOneSpeedIsSafe()" classname="com.taremon.anchorlib.time.SimulationClockTest" time="0.001"/>
+  <testcase name="oneSpeedPreservesTicks()" classname="com.taremon.anchorlib.time.SimulationClockTest" time="0.001"/>
+  <testcase name="pausedMaintenancePhaseStillExistsAtHalfSpeed()" classname="com.taremon.anchorlib.time.SimulationClockTest" time="0.001"/>
+  <testcase name="playbackRateChangesPreservePosition()" classname="com.taremon.anchorlib.time.SimulationClockTest" time="0.001"/>
+  <testcase name="pathfindingBudgetCannotFollowTripleTime()" classname="com.taremon.anchorlib.time.SimulationClockTest" time="0.0"/>
+  <testcase name="rateRoundTrip()" classname="com.taremon.anchorlib.time.SimulationClockTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

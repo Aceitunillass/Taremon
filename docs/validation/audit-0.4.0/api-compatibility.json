@@ -1,0 +1,49 @@
+{
+  "modules": [
+    {
+      "module": "taremon-shores",
+      "existing_classes": 493,
+      "removed_classes": [],
+      "added_classes": [],
+      "removed_public_signatures": [],
+      "public_signatures_checked": 4641
+    },
+    {
+      "module": "anchorlib-environment",
+      "existing_classes": 199,
+      "removed_classes": [],
+      "added_classes": [],
+      "removed_public_signatures": [],
+      "public_signatures_checked": 1470
+    },
+    {
+      "module": "anchorlib",
+      "existing_classes": 165,
+      "removed_classes": [],
+      "added_classes": [],
+      "removed_public_signatures": [],
+      "public_signatures_checked": 1369
+    },
+    {
+      "module": "anchorlib-psychology",
+      "existing_classes": 21,
+      "removed_classes": [],
+      "added_classes": [],
+      "removed_public_signatures": [],
+      "public_signatures_checked": 184
+    },
+    {
+      "module": "anchorlib-biology",
+      "existing_classes": 92,
+      "removed_classes": [],
+      "added_classes": [
+        "com.taremon.anchorlib.biology.ai.AdaptiveExperience",
+        "com.taremon.anchorlib.biology.ai.AdaptiveExperience$1",
+        "com.taremon.anchorlib.biology.ai.AdaptiveExperience$Experience"
+      ],
+      "removed_public_signatures": [],
+      "public_signatures_checked": 896
+    }
+  ],
+  "compatible": true
+}

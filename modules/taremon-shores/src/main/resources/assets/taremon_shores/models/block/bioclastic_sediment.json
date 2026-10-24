@@ -1,0 +1,9 @@
+{
+  "parent": "taremon_shores:block/geological",
+  "textures": {
+    "side": "taremon_shores:block/bioclastic_sediment",
+    "top": "taremon_shores:block/bioclastic_sediment",
+    "bottom": "taremon_shores:block/bioclastic_sediment",
+    "particle": "taremon_shores:block/bioclastic_sediment"
+  }
+}

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.biology.GrazerDietTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-10-22T19:59:53" hostname="4a294ee7be38" time="0.006">
+  <properties/>
+  <testcase name="hermitDetritusAndAlgaeReplaceLegacyPhytoDiet()" classname="com.taremon.shores.biology.GrazerDietTest" time="0.005"/>
+  <testcase name="babiesUseDetritusWithoutAbioticCaloriesAndEmptyPoolsPayNothing()" classname="com.taremon.shores.biology.GrazerDietTest" time="0.001"/>
+  <testcase name="juvenileDietsDoNotShareTheGastropodDetritusRestriction()" classname="com.taremon.shores.biology.GrazerDietTest" time="0.0"/>
+  <testcase name="settledMolluskUsesAlgaeAndDetritusButNotPhyto()" classname="com.taremon.shores.biology.GrazerDietTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

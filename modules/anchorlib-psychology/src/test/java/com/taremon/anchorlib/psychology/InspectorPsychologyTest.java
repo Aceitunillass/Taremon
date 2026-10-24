@@ -1,0 +1,6 @@
+package com.taremon.anchorlib.psychology;
+import org.junit.jupiter.api.Test;import static org.junit.jupiter.api.Assertions.*;import java.util.*;import com.taremon.anchorlib.biology.extension.BiologyExtensions;import com.taremon.anchorlib.inspection.protocol.InspectorProtocol;
+class InspectorPsychologyTest {
+ @Test void psychologyStaysAbsentUntilRealExperience(){var ps=new PsychologyExtension();var id=new UUID(0,1);assertFalse(ps.inspectorAvailable(id));assertTrue(ps.inspectorPage(id,0,0).data().values().containsKey("Psychology"));assertFalse(ps.inspectorAvailable(id));}
+ @Test void maxMemoriesPageAndInspectionNeverPrunesOrLearns(){var ps=new PsychologyExtension();var id=new UUID(0,2);for(int i=0;i<32;i++)ps.event(id,new BiologyExtensions.Event("FEED","cell:"+i,.01,0));var before=ps.save(id);assertTrue(ps.inspectorAvailable(id));var a=ps.inspectorPage(id,100000,0);var b=ps.inspectorPage(id,100000,1);assertTrue(a.hasNext());assertTrue(b.hasNext());assertFalse(ps.inspectorPage(id,100000,2).hasNext());assertEquals(16,a.ui().getAsJsonObject("Psychology").getAsJsonArray("memories").size());assertEquals(16,b.ui().getAsJsonObject("Psychology").getAsJsonArray("memories").size());assertTrue(InspectorProtocol.bytes(a)<InspectorProtocol.SECTION_TARGET);assertEquals(before,ps.save(id));}
+}

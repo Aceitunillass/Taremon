@@ -1,0 +1,9 @@
+{
+  "parent": "taremon_shores:block/geological",
+  "textures": {
+    "side": "taremon_shores:block/flysch_sandstone",
+    "top": "taremon_shores:block/flysch_sandstone_top",
+    "bottom": "taremon_shores:block/flysch_sandstone_top",
+    "particle": "taremon_shores:block/flysch_sandstone"
+  }
+}

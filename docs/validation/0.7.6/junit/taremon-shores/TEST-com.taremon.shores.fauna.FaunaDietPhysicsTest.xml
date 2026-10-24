@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.fauna.FaunaDietPhysicsTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-10-20T10:17:50" hostname="3b2630a0f42d" time="0.003">
+  <properties/>
+  <testcase name="buoyancyEffortIsCapabilitySpecific()" classname="com.taremon.shores.fauna.FaunaDietPhysicsTest" time="0.001"/>
+  <testcase name="exactAuthorizedDiet()" classname="com.taremon.shores.fauna.FaunaDietPhysicsTest" time="0.0"/>
+  <testcase name="fullReserveReturnsEverythingOnce()" classname="com.taremon.shores.fauna.FaunaDietPhysicsTest" time="0.001"/>
+  <testcase name="shortagesRedistributeAmongAuthorizedFoods()" classname="com.taremon.shores.fauna.FaunaDietPhysicsTest" time="0.001"/>
+  <testcase name="reproductiveSexRemainsPersisted()" classname="com.taremon.shores.fauna.FaunaDietPhysicsTest" time="0.0"/>
+  <testcase name="preyOnlyStarNeverValuesPlankton()" classname="com.taremon.shores.fauna.FaunaDietPhysicsTest" time="0.0"/>
+  <testcase name="weightedMealConservesActualPaidMatter()" classname="com.taremon.shores.fauna.FaunaDietPhysicsTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

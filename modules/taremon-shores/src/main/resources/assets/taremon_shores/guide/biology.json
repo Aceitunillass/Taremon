@@ -1,0 +1,310 @@
+{
+  "clam": {
+    "adult": "A compact filter feeder that can close its valves, retract its soft body and bury in sediment. Exposed cirri collect suspended food; they are not walking legs.",
+    "young": "The juvenile grows a small shell and feeds on phytoplankton and detritus.",
+    "habitat": "Sediment offers burial and protection. Water access and food at the feeding position remain essential.",
+    "feeding": "Adults prefer phytoplankton, with detritus as an alternative.",
+    "fact": "A murex must perforate real shell fragments before it can reach protected tissue."
+  },
+  "mussel": {
+    "adult": "An attached filter feeder with paired valves and an upright posture. It exposes its orange soft tissues and cirri while filtering, then closes for protection.",
+    "young": "The small mussel develops a juvenile shell before its adult attached posture.",
+    "habitat": "A stable attachment surface and suspended food support its adult lifestyle.",
+    "feeding": "Phytoplankton is preferred; detritus is also usable.",
+    "fact": "Standing upright and closing the shell are separate actions."
+  },
+  "oyster": {
+    "adult": "An attached filter feeder sheltered between irregular paired valves. It extends feeding structures temporarily rather than remaining permanently open.",
+    "young": "The juvenile develops its own small shell and uses the young bivalve feeding plan.",
+    "habitat": "A usable attachment site matters because an established oyster cannot swim away from every shortage.",
+    "feeding": "Phytoplankton is preferred, with detritus as an alternative.",
+    "fact": "Opening a shell is not a meal: filtering must remove actual food."
+  },
+  "urchin": {
+    "adult": "A purple spiny grazer whose protective test develops through the shell-growth system. It grazes benthic algae rather than living on adult filter feeding.",
+    "young": "Young urchins use phytoplankton and detritus before the adult grazing repertoire.",
+    "habitat": "Reachable bottom surfaces and algal patches are important.",
+    "feeding": "Adults strongly prefer macroalgae and can use detritus.",
+    "fact": "Its in-game shell-growth guild is Bivalve, but a real sea urchin is an echinoderm."
+  },
+  "razor_limpet": {
+    "adult": "An elongated shelled bottom feeder with a low muscular foot and sensory appendages. It can withdraw and bury its body while retaining a narrow shell profile.",
+    "young": "Its juvenile shell and body have a distinct horizontal presentation.",
+    "habitat": "Sediment and an accessible feeding position support protected burial.",
+    "feeding": "Detritus is preferred over phytoplankton in the adult plan.",
+    "fact": "Unlike clam, its adult diet places more weight on detritus than phytoplankton."
+  },
+  "turban_snail": {
+    "adult": "A crawling sea snail with a coiled protective shell. The head, feelers and muscular foot emerge from its opening; the snail can retract for shelter.",
+    "young": "The young sea snail has a small partly translucent shell and a separate soft body. It uses detritus.",
+    "habitat": "It needs a usable surface and reachable grazing patches.",
+    "feeding": "Adults favour macroalgae and also consume detritus.",
+    "fact": "The soft foot provides locomotion while the coiled shell protects the body; retracting changes how much tissue is exposed."
+  },
+  "murex": {
+    "adult": "A predatory snail with a spined shell. It aligns its mouth against a shelled bivalve, drills at a contact point and feeds through the resulting opening.",
+    "young": "Young murex use detritus while their small detailed shells develop; they are not full adult drilling predators.",
+    "habitat": "Prey must be exposed and reachable. A nearby buried bivalve is not automatically edible.",
+    "feeding": "Adults specialise in physical shelled prey, not a generic local plankton pool.",
+    "fact": "Drilling removes real shell material before protected tissue becomes accessible."
+  },
+  "hermit_crab": {
+    "adult": "A crab that borrows an empty shell. It can inspect shells, exchange homes through a coordinated transition and contest an occupied shell with another hermit.",
+    "young": "The young hermit has a small shell-body arrangement and can use detritus, algae and a small phytoplankton contribution.",
+    "habitat": "Shell room, protection and a usable opening matter; not every nearby shell fits.",
+    "feeding": "Detritus and macroalgae supplement eligible physical food.",
+    "fact": "Changing home preserves shell ownership and identity rather than creating a duplicate."
+  },
+  "chonky_shrimp": {
+    "adult": "A robust territorial shrimp with grasping forelimbs. It can defend its local territory and manipulate a shell through coordinated shell play.",
+    "young": "The chubby juvenile uses zooplankton and detritus, with its own compact body plan.",
+    "habitat": "Water access, usable bottom surfaces and cover influence movement and feeding.",
+    "feeding": "Adults use detritus and eligible physical prey; juveniles also use zooplankton.",
+    "fact": "During shell play, an occupied shell keeps its actual occupant."
+  },
+  "mantis_shrimp": {
+    "adult": "A colourful shrimp with stalked eyes and striking limbs. Digging and refuge defence belong to this morph; its contact-checked strike creates a brief bubble burst.",
+    "young": "The larva is pale and translucent with lightly tinted stalked eyes and visible internal tissue. It uses zooplankton and detritus.",
+    "habitat": "Usable substrate and a defensible refuge support digging and territory or brood defence.",
+    "feeding": "Detritus supplements eligible physical prey. A strike requires close contact and line of sight.",
+    "fact": "Its impact bubbles do not remove water blocks."
+  },
+  "prawn": {
+    "adult": "A slender, peaceful shrimp morph. It can swim and search for small food without the aggressive territorial repertoire of chonky or mantis shrimp.",
+    "young": "The young prawn uses a compact young-shrimp body and feeds on zooplankton and detritus.",
+    "habitat": "Sheltered water and reachable feeding patches provide opportunities and cover.",
+    "feeding": "Adults use detritus, zooplankton and macroalgae.",
+    "fact": "Prawn is excluded from aggressive shrimp shell-play interactions."
+  },
+  "crayfish": {
+    "adult": "A robust clawed freshwater shrimp-group morph. It crawls over submerged surfaces, grasps compatible targets and feeds opportunistically.",
+    "young": "The compact juvenile uses zooplankton and detritus under the young-shrimp plan.",
+    "habitat": "Its freshwater salinity envelope distinguishes it from marine shrimp.",
+    "feeding": "Adults use detritus and macroalgae with a smaller physical-prey preference than mantis shrimp.",
+    "fact": "Sharing a guild does not make all shrimp marine."
+  },
+  "sea_slug": {
+    "adult": "A shell-less soft gastropod with exposed sensory and mantle structures. It can graze or take small suspended food, and has a swimming capability.",
+    "young": "Young sea slugs use the gastropod detritus plan rather than the full adult diet.",
+    "habitat": "Usable feeding surfaces and water conditions matter; it has no carried shell to occupy.",
+    "feeding": "Adults use macroalgae and zooplankton.",
+    "fact": "Its shelter repertoire differs from a shelled sea snail because it has no borrowed shell."
+  },
+  "sea_star": {
+    "adult": "A bottom-moving, arm-bearing predator. Its targets include accessible shelled animals and some attached fauna rather than a generic suspended-food pool.",
+    "young": "The small sea star retains a compact arm-bearing form, distinct from the reef-echinoderm larva.",
+    "habitat": "It needs routes along usable benthic surfaces.",
+    "feeding": "Eligible prey include bivalves, gastropods, hermits, sponges and anemones.",
+    "fact": "Seeing prey inside a crevice does not guarantee the predator can reach it."
+  },
+  "sea_cucumber": {
+    "adult": "A slow benthic consumer with an elongated soft body and oral tentacles. It processes local organic resources instead of drilling shells or chasing large prey.",
+    "young": "The juvenile has a compact tentacled body, distinct from the translucent deep morph.",
+    "habitat": "Bottom access and available organic material are central to its feeding role.",
+    "feeding": "Detritus is preferred, with smaller phytoplankton and zooplankton contributions.",
+    "fact": "The normal and deep cucumber have different resource plans, not just different colours."
+  },
+  "shore_crab": {
+    "adult": "A bottom-moving crab with its own body covering. It walks or crawls among local feeding patches and escapes detected threats.",
+    "young": "The juvenile has a small crab body; ghost and other appearances are inherited variants.",
+    "habitat": "Reachable surfaces, moisture and local shelter shape its opportunities.",
+    "feeding": "Detritus and macroalgae are local resources; physical prey handling is separate.",
+    "fact": "It shares Crab with hermit, but does not occupy a borrowed shell."
+  },
+  "seahorse": {
+    "adult": "A swimming fish with a gripping tail, narrow snout and paternal incubation. It can grip support, hover, suction-feed and hunt eligible small planktonic prey.",
+    "young": "A young seahorse is a small free-swimming fish; paternal incubation belongs to the adult reproductive repertoire.",
+    "habitat": "A loaded usable support lets the tail grip. Connected water and small food near the snout remain important.",
+    "feeding": "Zooplankton is the local food resource; eligible small zooid entities are physical prey.",
+    "fact": "The father incubates the brood. Syngnathid is separate from Crab in mating and hatching."
+  },
+  "forager_fish": {
+    "adult": "An actively swimming opportunistic fish with a mixed diet. It can search local feeding patches and use available alternatives.",
+    "young": "The juvenile retains a small fish body with its own fins and tail.",
+    "habitat": "Connected water and physical body clearance determine where it can forage.",
+    "feeding": "Detritus, macroalgae and zooplankton are local foods; physical prey contributes separately.",
+    "fact": "It is neither the specialised hagfish scavenger nor a whale filter feeder."
+  },
+  "hagfish": {
+    "adult": "An elongated scavenger with facial barbels. It approaches carcass tissue, aligns its mouth and removes real bites through a coordinated feeding sequence. It can enter sediment and produce a slime threat response.",
+    "young": "The juvenile retains an elongated soft body rather than becoming a collective plankton patch.",
+    "habitat": "Connected water, reachable tissue and sediment transitions constrain feeding access.",
+    "feeding": "Carcasses are its characteristic physical food; detritus is an alternative.",
+    "fact": "Swimming around a corpse is not a successful bite until mouth contact is established."
+  },
+  "zooid_copepod": {
+    "adult": "A small mobile planktonic animal represented as an individual. It can micro-feed, swim or drift and develop through paid metamorphosis.",
+    "young": "The immature copepod retains the same identity while its body develops.",
+    "habitat": "Water transport, local phytoplankton and nearby predators influence its opportunities.",
+    "feeding": "Phytoplankton is favoured over detritus.",
+    "fact": "This individual copepod is separate from the collective zooplankton biomass pool."
+  },
+  "zooid_ostracod": {
+    "adult": "A seed-shaped mobile planktonic animal with an enclosed compact silhouette. It micro-feeds and develops through the zooid lifecycle.",
+    "young": "The immature seed shrimp retains an enclosed outline; the age badge distinguishes it from the adult.",
+    "habitat": "Detrital patches and connected water are important to its feeding opportunities.",
+    "feeding": "Detritus is favoured over phytoplankton.",
+    "fact": "Its food preference is the reverse of the copepod's phytoplankton-heavy plan."
+  },
+  "zooid_krill": {
+    "adult": "An elongated shrimp-like planktonic animal that can micro-feed, swim, drift and participate in local zooid shoaling opportunities.",
+    "young": "Immature krill retains the same individual through resource-paid metamorphosis.",
+    "habitat": "It needs connected water to encounter food and other local zooids.",
+    "feeding": "Its mixed plan uses phytoplankton, zooplankton and detritus.",
+    "fact": "A whale can encounter individual krill as physical prey as well as a collective food pool."
+  },
+  "zooid_sea_butterfly": {
+    "adult": "A small swimmer with wing-like appendages and a visible soft internal body. It has its own individual planktonic feeding role.",
+    "young": "The young sea butterfly develops continuously as the same individual.",
+    "habitat": "Connected water and suspended food matter; drift does not imply an active distant destination.",
+    "feeding": "Zooplankton is favoured, with phytoplankton as an alternative.",
+    "fact": "Its lateral swimming appendages give it a different silhouette from krill or seed shrimp."
+  },
+  "blue_whale": {
+    "adult": "A large air-breathing filter feeder. Its mouth cycle draws nearby eligible plankton and small prey into a feeding volume. Whales can touch, play with an associated calf and nurse their own young.",
+    "young": "A dependent calf receives milk from its own mother, reducing her actual reserves.",
+    "habitat": "It needs water clearance and surface access for air even when deep-water conditions otherwise suit it.",
+    "feeding": "Adults use zooplankton and eligible zooid or jellyfish prey. Dependent calves use nursing.",
+    "fact": "Milk and filter feeding transfer finite resources; animations do not create food."
+  },
+  "stingray": {
+    "adult": "A broad winged ray with cephalic lobes, lateral eyes and a slender tail. It swims between benthic feeding opportunities, can bury in sediment and has a close-range tail defence.",
+    "young": "The young ray retains a smaller broad disc, paired lobes and a slender tail.",
+    "habitat": "Water clearance for the disc and a suitable bottom position both matter.",
+    "feeding": "Eligible physical prey include shelled bottom animals, shrimp and exposed hagfish.",
+    "fact": "Its wings need room as well as the central body."
+  },
+  "reef_echinoderm": {
+    "adult": "A modular reef-associated filter feeder. Its adult body develops repeated units and can remain semisessile.",
+    "young": "The larva is an opalescent transparent swimmer with lateral tentacles and visible internal tissue; it consumes zooplankton.",
+    "habitat": "A usable settlement position supports the reef-associated adult.",
+    "feeding": "Zooplankton is its local resource.",
+    "fact": "The mobile young stage is different from the established colonial adult."
+  },
+  "deep_hagfish": {
+    "adult": "An elongated deep morph with an emissive dorsal fin and matching barbels. It retains the hagfish carcass-feeding, sediment-transition and threat-slime repertoire.",
+    "young": "The juvenile retains the elongated deep-morph form and luminous details.",
+    "habitat": "Its reference envelope favours colder, deeper water than the normal hagfish.",
+    "feeding": "Finite carcass tissue and local detritus support its feeding role.",
+    "fact": "Its glow is a visual biological feature, not photosynthesis."
+  },
+  "deep_sea_cucumber": {
+    "adult": "A translucent deep detritivore with visible organs and external appendages. Its defensive light flashes are distinct from the normal cucumber's presentation.",
+    "young": "The young deep cucumber retains a smaller translucent internal-body form.",
+    "habitat": "Cold deep conditions and reachable bottom detritus matter; light is not its food.",
+    "feeding": "The deep morph uses detritus only in its local diet.",
+    "fact": "Bioluminescence does not increase the ecological daylight resource."
+  },
+  "gull": {
+    "adult": "An air-breathing coastal bird that flies, walks and floats. It can acquire prey, scavenge, use a nest and deliver stored food to an associated chick in an aligned feeding scene.",
+    "young": "A dependent chick receives actual food from its own associated parent before the adult hunting repertoire.",
+    "habitat": "It needs usable landing or nest positions and reachable shallow prey.",
+    "feeding": "Adults use eligible small shelled animals, shrimp and carrion; chicks receive parental food.",
+    "fact": "Beak contact in parental feeding transfers real food rather than an animation-only meal."
+  },
+  "anemone": {
+    "adult": "A tentacled semisessile colony. It captures local zooplankton, grows connected units and can relocate through limited crawling.",
+    "young": "The mobile dispersing planula is not a miniature attached adult with a full tentacle crown.",
+    "habitat": "The adult needs a usable settlement and feeding position; young can disperse before attachment.",
+    "feeding": "Adults capture zooplankton through their tentacled feeding repertoire.",
+    "fact": "Colonial and collective are different: an anemone colony is not a scalar plankton pool."
+  },
+  "jellyfish": {
+    "adult": "A swimming cnidarian with a bell and trailing tentacles. It pulses for propulsion and can drift with water flow between pulses.",
+    "young": "The young entry represents a mobile planula, not a tiny mature medusa.",
+    "habitat": "Connected water and suspended prey support its feeding opportunities.",
+    "feeding": "Adult capture uses local zooplankton.",
+    "fact": "A bell pulse and passive current drift are different causes of movement."
+  },
+  "barnacle_colony": {
+    "adult": "An attached crustacean colony with filtering cirri. It settles, filters suspended food and adds repeated colony units.",
+    "young": "The small mobile larva disperses before settlement.",
+    "habitat": "Adult colonies need a stable attachment site.",
+    "feeding": "Adult filtering uses local zooplankton.",
+    "fact": "A real barnacle is a crustacean, even though its game lifecycle shares a cnidarian content grouping."
+  },
+  "boring_sponge": {
+    "adult": "A sessile porous colony that colonises eligible unoccupied shell material. Its successive growth stages erode real shell fragments.",
+    "young": "The propagule disperses before colonisation, rather than walking as a complete adult sponge.",
+    "habitat": "The substrate must satisfy occupancy rules; a shell needed by a hermit is not automatically free.",
+    "feeding": "The guide exposes detritus as its local food resource.",
+    "fact": "Boring changes a physical shell rather than merely placing a decorative texture over it."
+  },
+  "reef_symbiont": {
+    "adult": "A photosynthetic reef-associated symbiont, distinct from free phytoplankton. It contributes a producer role through its symbiotic biomass representation.",
+    "young": "",
+    "habitat": "Local light and abiotic resources govern this producer, not a route towards physical prey.",
+    "feeding": "Light and minerals support its producer role.",
+    "fact": "The symbiont is not a second swimming animal inside the host."
+  },
+  "ulva": {
+    "adult": "A green sheet-like macroalgal producer. The Ulva food icon represents the shared macroalgae resource, including Fucus and Palmaria; their individual morph pages remain distinct.",
+    "young": "A small developing algal patch precedes the mature sheet-like form.",
+    "habitat": "Ulva tolerates the broadest salinity envelope of these three ecotypes and does not require their hard-support mask. Its light response saturates at 0.12.",
+    "feeding": "Light and minerals support growth; respiration continues in darkness.",
+    "fact": "The green food icon does not mean every alga is biologically Ulva."
+  },
+  "fucus": {
+    "adult": "A brown branching macroalgal producer with a separate environmental envelope from Ulva. It adds biomass to the shared grazing resource.",
+    "young": "The propagule develops before its mature branching appearance.",
+    "habitat": "Fucus needs hard or biogenic support and favours the shallowest depth band of these ecotypes. Light response saturates at 0.18.",
+    "feeding": "Light and minerals support production; dark respiration still spends reserves.",
+    "fact": "Food cards use the Ulva symbol for this shared macroalgae pool."
+  },
+  "palmaria": {
+    "adult": "A red lobed macroalgal producer. Its normal red pigmentation is not a dead green alga.",
+    "young": "The small propagule precedes the mature lobed patch.",
+    "habitat": "It needs hard or biogenic support and favours the coolest temperature band of the three ecotypes. Light response saturates at 0.06.",
+    "feeding": "Light and minerals support growth; the shared grazing resource uses the Ulva icon.",
+    "fact": "A healthy red alga should not be diagnosed by comparison with a green species' colour."
+  },
+  "branching_coral_prototype": {
+    "adult": "A branching reef colony with modular growth, distinct from free macroalgae and individual swimming plankton.",
+    "young": "The small form precedes a larger branching colony.",
+    "habitat": "A usable settlement position and the coral habitat envelope support growth.",
+    "feeding": "The current resource links include light and zooplankton.",
+    "fact": "Bright appearance alone does not prove enough ecological light reaches the colony."
+  },
+  "phytoplankton": {
+    "adult": "An aggregated pool of microscopic photosynthetic producers. A patch represents many organisms rather than a separate entity for every cell of biomass.",
+    "young": "",
+    "habitat": "Water, light and abiotic resources govern its local producer role.",
+    "feeding": "It uses light and minerals and supplies finite food for several filter feeders.",
+    "fact": "One patch can contain many microscopic organisms without creating hundreds of entities."
+  },
+  "zooplankton": {
+    "adult": "An aggregated consumer-plankton pool, separate from the individual copepod, ostracod, krill and sea-butterfly entities.",
+    "young": "",
+    "habitat": "Local food in connected water supports this collective representation.",
+    "feeding": "It consumes phytoplankton and detritus and supplies suspended food for larger consumers.",
+    "fact": "Transport changes a cell's biomass without requiring a world-wide search by every microscopic animal."
+  },
+  "codium": {
+    "adult": "Spongy, finger-like green branches form small bushes rooted to stable surfaces. Occupied plots limit further expansion without deleting existing tissue.",
+    "young": "A drifting propagule retains its parental morph and settles only when a suitable illuminated surface has room.",
+    "habitat": "Hard coastal surfaces with marine water and light suit this morph.",
+    "feeding": "Light powers photosynthesis and consumes available abiotic nutrients. In darkness, finite organic reserves pay maintenance; prolonged unsuitable conditions remain harmful.",
+    "fact": "Real Codium fronds feel spongy because their tissues contain a densely interwoven network."
+  },
+  "dictyota": {
+    "adult": "Flattened brown blades divide into forked ribbons, spreading above a shared basal patch. Occupied plots limit further expansion without deleting existing tissue.",
+    "young": "A drifting propagule retains its parental morph and settles only when a suitable illuminated surface has room.",
+    "habitat": "Warm, illuminated shallow rock offers room for its branching blades.",
+    "feeding": "Light powers photosynthesis and consumes available abiotic nutrients. In darkness, finite organic reserves pay maintenance; prolonged unsuitable conditions remain harmful.",
+    "fact": "The repeated fork in the blades is a useful clue when recognising real Dictyota."
+  },
+  "corallina": {
+    "adult": "Short pink articulated branches form compact turf with pale joints and a low attachment mat. Occupied plots limit further expansion without deleting existing tissue.",
+    "young": "A drifting propagule retains its parental morph and settles only when a suitable illuminated surface has room.",
+    "habitat": "Illuminated rocky shallows suit this compact turf.",
+    "feeding": "Light powers photosynthesis and consumes available abiotic nutrients. In darkness, finite organic reserves pay maintenance; prolonged unsuitable conditions remain harmful.",
+    "fact": "Real coralline algae deposit calcium carbonate in much of their tissue; flexible joints let the branches move."
+  },
+  "cladophora": {
+    "adult": "A low green carpet spreads through quarter-block plots, sharing a surface mosaic with taller algae. Occupied plots limit further expansion without deleting existing tissue.",
+    "young": "A drifting propagule retains its parental morph and settles only when a suitable illuminated surface has room.",
+    "habitat": "Shallow illuminated surfaces support its tufted mat. Each plot is one quarter block on each side.",
+    "feeding": "Light powers photosynthesis and consumes available abiotic nutrients. In darkness, finite organic reserves pay maintenance; prolonged unsuitable conditions remain harmful.",
+    "fact": "Cladophora-inspired turf represents intertwined fine filaments, rather than a leaf flattened onto the rock."
+  }
+}

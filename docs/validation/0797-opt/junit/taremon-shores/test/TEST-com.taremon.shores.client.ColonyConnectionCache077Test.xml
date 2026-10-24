@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.client.ColonyConnectionCache077Test" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-10-22T18:58:00" hostname="4a294ee7be38" time="5.313">
+  <properties/>
+  <testcase name="unchangedColonyReusesMeshAndNetworkShapeChangeRebuildsIt()" classname="com.taremon.shores.client.ColonyConnectionCache077Test" time="5.313"/>
+  <system-out><![CDATA[[13:58:00] [Test worker/WARN] [minecraft/DetectedVersion]: Missing version information!
+STOLON077_COMPONENT_ONLY calls=20000 old_ns=12600334 cached_ns=2174989 old_allocated_bytes=4805656 cached_allocated_bytes=0 checksum=39063822999325
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

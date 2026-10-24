@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.client.BiologyShaderMotionTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-10-21T11:52:09" hostname="c6b56f111da3" time="4.059">
+  <properties/>
+  <testcase name="gpuMotionMatchesActualCpuLightingPositionsForBiomassAndEveryCoralFace()" classname="com.taremon.shores.client.BiologyShaderMotionTest" time="4.059"/>
+  <system-out><![CDATA[[13:52:09] [Test worker/WARN] [minecraft/DetectedVersion]: Missing version information!
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

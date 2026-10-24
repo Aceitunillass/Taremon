@@ -1,0 +1,507 @@
+Picked up JAVA_TOOL_OPTIONS: -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=46555 -Dhttp.proxyHost=127.0.0.1 -Dhttp.proxyPort=46555 -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts --add-exports=java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED -javaagent:/workspace/scratch/a20ce4a056b8/toolchain/neoform-compat.jar
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.12/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Invalid Java installation found at '/usr/lib/jvm/java-17-openjdk-amd64' (Common Linux Locations) auto-detected. It will be re-checked in the next build. This might have performance impact if it keeps failing. Run the 'javaToolchains' task for more details.
+> Task :anchorlib:createMinecraftArtifacts UP-TO-DATE
+> Task :anchorlib:compileJava UP-TO-DATE
+> Task :anchorlib:processResources UP-TO-DATE
+> Task :anchorlib:classes UP-TO-DATE
+> Task :anchorlib:compileGameTestJava UP-TO-DATE
+> Task :anchorlib:processGameTestResources UP-TO-DATE
+> Task :anchorlib:gameTestClasses UP-TO-DATE
+> Task :anchorlib:jarJar NO-SOURCE
+> Task :anchorlib:jar UP-TO-DATE
+> Task :anchorlib-biology:createMinecraftArtifacts UP-TO-DATE
+> Task :anchorlib-environment:createMinecraftArtifacts UP-TO-DATE
+> Task :anchorlib-environment:compileJava UP-TO-DATE
+> Task :anchorlib-biology:compileJava UP-TO-DATE
+> Task :anchorlib-biology:processResources UP-TO-DATE
+> Task :anchorlib-biology:classes UP-TO-DATE
+> Task :anchorlib-biology:jarJar NO-SOURCE
+> Task :anchorlib-biology:jar UP-TO-DATE
+> Task :anchorlib-environment:processResources UP-TO-DATE
+> Task :anchorlib-environment:classes UP-TO-DATE
+> Task :anchorlib-environment:jarJar NO-SOURCE
+> Task :anchorlib-environment:jar UP-TO-DATE
+> Task :anchorlib-psychology:createMinecraftArtifacts UP-TO-DATE
+> Task :anchorlib-psychology:compileJava UP-TO-DATE
+> Task :anchorlib-psychology:processResources UP-TO-DATE
+> Task :anchorlib-psychology:classes UP-TO-DATE
+> Task :anchorlib-psychology:jarJar NO-SOURCE
+> Task :anchorlib-psychology:jar UP-TO-DATE
+> Task :taremon-shores:createMinecraftArtifacts UP-TO-DATE
+> Task :taremon-shores:compileJava UP-TO-DATE
+> Task :taremon-shores:processResources UP-TO-DATE
+> Task :taremon-shores:classes UP-TO-DATE
+> Task :taremon-shores:compileGameTestJava
+> Task :taremon-shores:processGameTestResources UP-TO-DATE
+> Task :taremon-shores:gameTestClasses
+> Task :taremon-shores:downloadAssets UP-TO-DATE
+> Task :taremon-shores:writeGameTestServerLegacyClasspath
+> Task :taremon-shores:prepareGameTestServerRun
+
+> Task :taremon-shores:runGameTestServer
+Picked up JAVA_TOOL_OPTIONS: -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=46555 -Dhttp.proxyHost=127.0.0.1 -Dhttp.proxyPort=46555 -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts --add-exports=java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED -javaagent:/workspace/scratch/a20ce4a056b8/toolchain/neoform-compat.jar
+WARN StatusConsoleListener Advanced terminal features are not available in this environment
+[15:03:57] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserverdev, --gameDir, ., --fml.fmlVersion, 4.0.44, --fml.mcVersion, 1.21.1, --fml.neoForgeVersion, 21.1.249, --fml.neoFormVersion, 20240808.144430]
+[15:03:57] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: JVM identified as Eclipse Adoptium OpenJDK 64-Bit Server VM 21.0.12.1+1-LTS
+[15:03:57] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 11.0.5+main.901c6ea8 starting: java version 21.0.12.1 by Eclipse Adoptium; OS Linux arch amd64 version 6.18.55
+[15:03:57] [main/INFO] [ne.ne.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserverdev
+[15:03:57] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=union:/root/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.15.2+mixin.0.8.7/2af2f021d8e02a0220dc27a7a72b4666d66d44ca/sponge-mixin-0.15.2+mixin.0.8.7.jar%2394!/ Service=ModLauncher Env=SERVER
+[15:03:57] [main/INFO] [ne.ne.fm.lo.mo.lo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[15:03:57] [main/INFO] [ne.ne.fm.lo.mo.ModDiscoverer/]: 
+     Mod List:
+		Name Version (Mod Id)
+
+		AnchorLib 2.0.1 (anchorlib)
+		AnchorLib Biology 2.1.0 (anchorlib_biology)
+		AnchorLib Environment 2.0.5 (anchorlib_environment)
+		AnchorLib Psychology 2.0.1 (anchorlib_psychology)
+		GeckoLib 4 4.8.4 (geckolib)
+		Minecraft 1.21.1 (minecraft)
+		NeoForge 21.1.249 (neoforge)
+		Taremon Shores 0.4.0 (taremon_shores)
+[15:03:58] [main/INFO] [mixin/]: Compatibility level set to JAVA_21
+[15:03:58] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserverdev' with arguments [--gameDir, .]
+[15:03:58] [main/WARN] [mixin/]: Reference map 'geckolib.refmap.json' for geckolib.mixins.json could not be read. If this is a development environment you can ignore this message
+[15:03:59] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.3).
+[15:04:05] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, location] and [teleport, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[15:04:05] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, location] and [teleport, targets] with inputs: [0.1 -0.5 .9, 0 0 0]
+[15:04:05] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, destination] and [teleport, targets] with inputs: [Player, 0123, @e, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[15:04:05] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, targets] and [teleport, destination] with inputs: [Player, 0123, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[15:04:05] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, targets, location] and [teleport, targets, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[15:04:05] [modloading-worker-0/INFO] [ne.ne.ne.co.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 21.1.249, for MC 1.21.1
+[15:04:05] [modloading-worker-0/INFO] [co.ta.sh.TaremonShores/]: TAREMON_SHORES_BUILD 0.4.0-20261018-ADAPTIVE
+[15:04:06] [main/ERROR] [minecraft/Settings]: Failed to load properties from file: server.properties
+java.nio.file.NoSuchFileException: server.properties
+	at java.base/sun.nio.fs.UnixException.translateToIOException(UnixException.java:92) ~[?:?] {}
+	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:106) ~[?:?] {}
+	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:111) ~[?:?] {}
+	at java.base/sun.nio.fs.UnixFileSystemProvider.newByteChannel(UnixFileSystemProvider.java:261) ~[?:?] {}
+	at java.base/java.nio.file.Files.newByteChannel(Files.java:380) ~[?:?] {}
+	at java.base/java.nio.file.Files.newByteChannel(Files.java:432) ~[?:?] {}
+	at java.base/java.nio.file.spi.FileSystemProvider.newInputStream(FileSystemProvider.java:420) ~[?:?] {}
+	at java.base/java.nio.file.Files.newInputStream(Files.java:160) ~[?:?] {}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.dedicated.Settings.loadFromFile(Settings.java:38) ~[neoforge-21.1.249.jar%23129!/:?] {re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.dedicated.DedicatedServerProperties.fromFile(DedicatedServerProperties.java:132) ~[neoforge-21.1.249.jar%23129!/:?] {re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.dedicated.DedicatedServerSettings.<init>(DedicatedServerSettings.java:12) ~[neoforge-21.1.249.jar%23129!/:?] {re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.Main.main(Main.java:125) ~[neoforge-21.1.249.jar%23129!/:?] {re:classloading}
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?] {}
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?] {}
+	at MC-BOOTSTRAP/fml_loader@4.0.44/net.neoforged.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:136) ~[loader-4.0.44.jar%23102!/:4.0] {}
+	at MC-BOOTSTRAP/fml_loader@4.0.44/net.neoforged.fml.loading.targets.CommonLaunchHandler.serverService(CommonLaunchHandler.java:128) ~[loader-4.0.44.jar%23102!/:4.0] {}
+	at MC-BOOTSTRAP/fml_loader@4.0.44/net.neoforged.fml.loading.targets.NeoForgeServerDevLaunchHandler.runService(NeoForgeServerDevLaunchHandler.java:23) ~[loader-4.0.44.jar%23102!/:4.0] {}
+	at MC-BOOTSTRAP/fml_loader@4.0.44/net.neoforged.fml.loading.targets.CommonLaunchHandler.lambda$launchService$4(CommonLaunchHandler.java:118) ~[loader-4.0.44.jar%23102!/:4.0] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30) [modlauncher-11.0.5.jar%2382!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53) [modlauncher-11.0.5.jar%2382!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71) [modlauncher-11.0.5.jar%2382!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.run(Launcher.java:103) [modlauncher-11.0.5.jar%2382!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.main(Launcher.java:74) [modlauncher-11.0.5.jar%2382!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26) [modlauncher-11.0.5.jar%2382!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23) [modlauncher-11.0.5.jar%2382!/:?] {}
+	at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.run(BootstrapLauncher.java:210) [bootstraplauncher-2.0.2.jar:?] {}
+	at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:69) [bootstraplauncher-2.0.2.jar:?] {}
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?] {}
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?] {}
+	at net.neoforged.devlaunch.Main.main(Main.java:57) [DevLaunch-1.0.2.jar:?] {}
+[15:04:06] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[15:04:06] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/tmp/taremon-audit040-build/taremon-shores/moddev/artifacts/neoforge-21.1.249.jar%23129!/assets/.mcassetsroot' uses unexpected schema
+[15:04:06] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/tmp/taremon-audit040-build/taremon-shores/moddev/artifacts/neoforge-21.1.249.jar%23129!/data/.mcassetsroot' uses unexpected schema
+[15:04:06] [main/INFO] [ne.ne.ne.ga.GameTestHooks/]: Enabled Gametest Namespaces: [taremon_cleanup_qa, taremon_rework, taremon_reef327_qa, taremon_inspector, taremon_movement019_qa, taremon_anatomy_qa, taremon_adaptive040_qa, taremon_coordinated019_qa, taremon_visual018_qa, taremon_whale_language_qa, taremon_audio_qa, taremon_cnidarian_qa, taremon_barrier3262_qa, taremon_expansion326_qa, taremon_static321_qa, taremon_collision017_qa, taremon_pr01_qa, taremon_survival_qa]
+[15:04:06] [Yggdrasil Key Fetcher/ERROR] [mojang/YggdrasilServicesKeyInfo]: Failed to request yggdrasil public key
+com.mojang.authlib.exceptions.MinecraftClientException: Failed to read from https://api.minecraftservices.com/publickeys due to api.minecraftservices.com
+	at MC-BOOTSTRAP/authlib@6.0.54/com.mojang.authlib.minecraft.client.MinecraftClient.readInputStream(MinecraftClient.java:108) ~[authlib-6.0.54.jar%2377!/:?] {}
+	at MC-BOOTSTRAP/authlib@6.0.54/com.mojang.authlib.minecraft.client.MinecraftClient.get(MinecraftClient.java:57) ~[authlib-6.0.54.jar%2377!/:?] {}
+	at MC-BOOTSTRAP/authlib@6.0.54/com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.fetch(YggdrasilServicesKeyInfo.java:114) ~[authlib-6.0.54.jar%2377!/:?] {}
+	at MC-BOOTSTRAP/authlib@6.0.54/com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo$1.run(YggdrasilServicesKeyInfo.java:89) ~[authlib-6.0.54.jar%2377!/:?] {}
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:572) ~[?:?] {}
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317) ~[?:?] {}
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:304) ~[?:?] {}
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144) ~[?:?] {}
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642) ~[?:?] {}
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}
+Caused by: java.net.UnknownHostException: api.minecraftservices.com
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:567) ~[?:?] {}
+	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:327) ~[?:?] {}
+	at java.base/java.net.Socket.connect(Socket.java:751) ~[?:?] {}
+	at java.base/sun.security.ssl.SSLSocketImpl.connect(SSLSocketImpl.java:304) ~[?:?] {}
+	at java.base/sun.net.NetworkClient.doConnect(NetworkClient.java:178) ~[?:?] {}
+	at java.base/sun.net.www.http.HttpClient.openServer(HttpClient.java:539) ~[?:?] {}
+	at java.base/sun.net.www.http.HttpClient.openServer(HttpClient.java:644) ~[?:?] {}
+	at java.base/sun.net.www.protocol.https.HttpsClient.<init>(HttpsClient.java:265) ~[?:?] {}
+	at java.base/sun.net.www.protocol.https.HttpsClient.New(HttpsClient.java:378) ~[?:?] {}
+	at java.base/sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.getNewHttpClient(AbstractDelegateHttpsURLConnection.java:196) ~[?:?] {}
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.plainConnect0(HttpURLConnection.java:1305) ~[?:?] {}
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.plainConnect(HttpURLConnection.java:1146) ~[?:?] {}
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.connect(HttpURLConnection.java:1075) ~[?:?] {}
+	at java.base/sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.connect(AbstractDelegateHttpsURLConnection.java:181) ~[?:?] {}
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1707) ~[?:?] {}
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.getInputStream(HttpURLConnection.java:1632) ~[?:?] {}
+	at java.base/java.net.HttpURLConnection.getResponseCode(HttpURLConnection.java:531) ~[?:?] {}
+	at java.base/sun.net.www.protocol.https.HttpsURLConnectionImpl.getResponseCode(HttpsURLConnectionImpl.java:307) ~[?:?] {}
+	at MC-BOOTSTRAP/authlib@6.0.54/com.mojang.authlib.minecraft.client.MinecraftClient.readInputStream(MinecraftClient.java:84) ~[authlib-6.0.54.jar%2377!/:?] {}
+	... 9 more
+[15:04:07] [main/INFO] [minecraft/RecipeManager]: Loaded 1301 recipes
+[15:04:07] [main/INFO] [minecraft/AdvancementTree]: Loaded 1400 advancements
+[15:04:08] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[15:04:08] [worldgen/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 2%
+[15:04:08] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 205 ms
+[15:04:08] [Server thread/INFO] [minecraft/GameTestServer]: Started game test server
+[15:04:08] [Server thread/INFO] [ne.ne.ne.se.pe.PermissionAPI/]: Successfully initialized permission handler neoforge:default_handler
+VALIDATION_ONLY_WORLD_TICK_RATE_1000; Anchor simulation rates unchanged
+[15:04:08] [Server thread/INFO] [minecraft/GameTestServer]: 187 tests are now running at position 13493124, -59, -1975426!
+[15:04:14] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (50 tests)...
+[15:04:14] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 6233ms or 6233 ticks behind
+[15:04:14] [Server thread/INFO] [minecraft/GameTestServer]: [                                                                                                                                                                                           ]
+INSPECTOR_QA realAnimal sectionMaxBytes=570
+WAYPOINT_READS baseline=46 optimized=24 identical=true
+INSPECTOR_QA legacyChars=465332 baseBytes=2099 maxSectionBytes=17551
+[15:04:20] [Server thread/INFO] [minecraft/GameTestServer]: [_++++++++++_++_++++++++++_++++_+++++++++++++++                                                                                                                                             ]
+[15:04:22] [Server thread/INFO] [minecraft/GameTestServer]: [_++++++++++_++_++++++++++_++++_+++++++++++++++++_+                                                                                                                                         ]
+[15:04:23] [Server thread/INFO] [minecraft/GameTestServer]: [_++++++++++_++_++++++++++_++++_+++++++++++++++++++                                                                                                                                         ]
+[15:04:24] [Server thread/INFO] [minecraft/GameTestServer]: [_+++++++++++++_++++++++++_++++_+++++++++++++++++++                                                                                                                                         ]
+[15:04:26] [Server thread/INFO] [minecraft/GameTestServer]: [_+++++++++++++_++++++++++_++++_+++++++++++++++++++                                                                                                                                         ]
+[15:04:26] [Server thread/INFO] [minecraft/GameTestServer]: [_+++++++++++++_++++++++++_++++_+++++++++++++++++++                                                                                                                                         ]
+[15:04:26] [Server thread/INFO] [minecraft/GameTestServer]: [_+++++++++++++_++++++++++_++++_+++++++++++++++++++                                                                                                                                         ]
+[15:04:26] [Server thread/INFO] [minecraft/GameTestServer]: [_+++++++++++++_++++++++++_++++_+++++++++++++++++++                                                                                                                                         ]
+[15:04:26] [Server thread/INFO] [minecraft/GameTestServer]: [_+++++++++++++_++++++++++_++++_+++++++++++++++++++                                                                                                                                         ]
+[15:04:27] [Server thread/INFO] [minecraft/GameTestServer]: [_+++++++++++++_++++++++++_++++_+++++++++++++++++++                                                                                                                                         ]
+[15:04:27] [Server thread/ERROR] [minecraft/LogTestReporter]: fishexploresatsurfaceduringordinaryserverticks failed at 13493602, -60, -1975184! ordinary decisions actually propel the animal at the mixed water/air cell: FORAGER_FISH {"Interaction":{"kind":"NONE","clock":0.0,"approachTicks":0.0,"blockedTicks":0.0,"goal":"(0.0, 0.0, 0.0)","committed":false},"Defensive bioluminescence":false,"Food consumed":0.0,"Reserve gain":0.0,"Mineral return":0.0,"Organic reserve":0.2489031999999999,"Respiratory oxygen":6.666666666488297E-7,"Oxygen stress":0.0,"Death cause":"","Local detritus":3.5364829463519274,"Local zooplankton":0.0,"Sediment":0.12,"Structure":0.2,"Handling":0.0,"Prey target":"","Bivalves nearby":0,"Tail attached":false,"Sex":"FEMALE","Pregnancy owner":"none","Gestation":0.0,"Offspring remaining":0,"Failure":"no feasible utility candidate; bounded local reassessment","Sensor passes":10,"Hunger":0.05657142857142859,"Happiness":0.604,"Destination":"","Route travel":0.0,"Visited waypoints":0,"Family colony":{"Family colony":"Not established","Meeting site":"none","Known family members":0,"Nearby family":0,"Next reunion (ticks)":0,"Site change":"No known family","Relocation concern":"","Proposal":"none","Local votes":0},"Atmospheric air":1.0,"Milk dependent":false,"Pending deposition":0.0,"Metamorphosis":1.0,"Underground travel":false,"Burrow phase":0,"Partial burial":0.0,"Reproduction mode":"Attached eggs; paternal fanning"}
+[15:04:27] [Server thread/INFO] [minecraft/GameTestServer]: [_+++++++++++++_++++++++++_++++X+++++++++++++++++++                                                                                                                                         ]
+[15:04:27] [Server thread/ERROR] [minecraft/LogTestReporter]: mantisexploreswithordinarynavigation failed at 13493124, -60, -1975426! ordinary shrimp locomotion actually advances: MANTIS_SHRIMP ASSESS_HABITAT {"mode":"BENTHIC_CRAWL","target":"","routeActive":false,"animation":"sensory_orient","phase":"LOCAL_ACTION","flow":{"susceptibility":0.099,"flowUseSkill":0.55,"compensation":0.55,"alignment":0.0,"speedModifier":1.0,"energyModifier":1.0,"driftX":0.0,"driftY":0.0,"driftZ":0.0},"commitRemaining":0,"abortReason":"Action= | elapsed=215 | energy spent=0.01 | hunger gained=0.00 | last abandonment=none","recovery":" | zone=none | visited=0 | failed routes=0"}
+[15:04:27] [Server thread/INFO] [minecraft/GameTestServer]: [X+++++++++++++_++++++++++_++++X+++++++++++++++++++                                                                                                                                         ]
+[15:04:27] [Server thread/INFO] [minecraft/GameTestServer]: [X+++++++++++++_++++++++++_++++X+++++++++++++++++++                                                                                                                                         ]
+[15:04:27] [Server thread/INFO] [minecraft/GameTestServer]: [X+++++++++++++_++++++++++_++++X+++++++++++++++++++                                                                                                                                         ]
+[15:04:27] [Server thread/INFO] [minecraft/GameTestServer]: [X+++++++++++++_++++++++++_++++X+++++++++++++++++++                                                                                                                                         ]
+[15:04:27] [Server thread/INFO] [minecraft/GameTestServer]: [X+++++++++++++_++++++++++_++++X+++++++++++++++++++                                                                                                                                         ]
+[15:04:27] [Server thread/INFO] [minecraft/GameTestServer]: [X+++++++++++++_++++++++++_++++X+++++++++++++++++++                                                                                                                                         ]
+[15:04:27] [Server thread/INFO] [minecraft/GameTestServer]: [X+++++++++++++_++++++++++_++++X+++++++++++++++++++                                                                                                                                         ]
+[15:04:27] [Server thread/INFO] [minecraft/GameTestServer]: [X+++++++++++++_++++++++++_++++X+++++++++++++++++++                                                                                                                                         ]
+[15:04:27] [Server thread/INFO] [minecraft/GameTestServer]: [X+++++++++++++_++++++++++_++++X+++++++++++++++++++                                                                                                                                         ]
+[15:04:27] [Server thread/INFO] [minecraft/GameTestServer]: [X+++++++++++++_++++++++++_++++X+++++++++++++++++++                                                                                                                                         ]
+[15:04:27] [Server thread/INFO] [minecraft/GameTestServer]: [X+++++++++++++_++++++++++_++++X+++++++++++++++++++                                                                                                                                         ]
+[15:04:27] [Server thread/INFO] [minecraft/GameTestServer]: [X+++++++++++++_++++++++++_++++X+++++++++++++++++++                                                                                                                                         ]
+[15:04:27] [Server thread/INFO] [minecraft/GameTestServer]: [X+++++++++++++_++++++++++_++++X+++++++++++++++++++                                                                                                                                         ]
+[15:04:27] [Server thread/ERROR] [minecraft/LogTestReporter]: largerdeephagfishapproachesandeatsrealcorpsethroughordinaryticks failed at 13493538, -60, -1975356! production perception, decision, propulsion and finite feeding all run: {"Interaction":{"kind":"NONE","clock":0.0,"approachTicks":0.0,"blockedTicks":0.0,"goal":"(0.0, 0.0, 0.0)","committed":false},"Defensive bioluminescence":false,"Food consumed":0.0,"Reserve gain":0.0,"Mineral return":0.0,"Organic reserve":0.24976643151434988,"Respiratory oxygen":2.7171185412733223E-8,"Oxygen stress":0.0,"Death cause":"","Local detritus":3.1381082460577057,"Local zooplankton":0.0,"Sediment":0.12,"Structure":0.2,"Handling":0.0,"Prey target":"cca9b347-981f-35f7-adf4-d2b2c3f1c162","Bivalves nearby":0,"Tail attached":false,"Sex":"MALE","Pregnancy owner":"none","Gestation":0.0,"Offspring remaining":0,"Failure":"","Sensor passes":24,"Hunger":0.967163799999976,"Happiness":0.6,"Destination":"(88128.5, 100.0, 88007.96875)","Route travel":6.216000000773083,"Visited waypoints":2,"Family colony":{"Family colony":"Not established","Meeting site":"none","Known family members":0,"Nearby family":0,"Next reunion (ticks)":0,"Site change":"No known family","Relocation concern":"","Proposal":"none","Local votes":0},"Atmospheric air":1.0,"Milk dependent":false,"Pending deposition":0.0,"Metamorphosis":1.0,"Underground travel":true,"Burrow phase":0,"Partial burial":0.0,"Reproduction mode":"Large filament-anchored eggs in granular sediment"} position=(88127.03127324989, 100.57447768688482, 88003.88644494534) corpse=AABB[88128.12519670329, 100.0, 88006.9375] -> [88128.87480329671, 100.8125, 88009.0]
+[15:04:27] [Server thread/INFO] [minecraft/GameTestServer]: [X+++++++++++++X++++++++++_++++X+++++++++++++++++++                                                                                                                                         ]
+[15:04:28] [Server thread/INFO] [minecraft/GameTestServer]: [X+++++++++++++X++++++++++_++++X+++++++++++++++++++                                                                                                                                         ]
+[15:04:28] [Server thread/INFO] [minecraft/GameTestServer]: [X+++++++++++++X++++++++++_++++X+++++++++++++++++++                                                                                                                                         ]
+QA_SERVER_STACK RUNNABLE
+  java.base@21.0.12.1/java.lang.Throwable.fillInStackTrace(Native Method)
+  java.base@21.0.12.1/java.lang.Throwable.fillInStackTrace(Throwable.java:820)
+  java.base@21.0.12.1/java.lang.Throwable.<init>(Throwable.java:258)
+  java.base@21.0.12.1/java.lang.Exception.<init>(Exception.java:55)
+  java.base@21.0.12.1/java.lang.RuntimeException.<init>(RuntimeException.java:52)
+  java.base@21.0.12.1/java.lang.IllegalArgumentException.<init>(IllegalArgumentException.java:40)
+  TRANSFORMER/anchorlib@2.0.1/com.taremon.anchorlib.environment.CellLayout3D.coordinate(CellLayout3D.java:18)
+  TRANSFORMER/anchorlib@2.0.1/com.taremon.anchorlib.environment.CellLayout3D.keyAt(CellLayout3D.java:23)
+  TRANSFORMER/anchorlib@2.0.1/com.taremon.anchorlib.environment.EnvironmentalGrid3D.containsWorld(EnvironmentalGrid3D.java:10)
+  TRANSFORMER/anchorlib_environment@2.0.5/com.taremon.anchorlib.environmentmodule.field.MarineEnvironment.invalidateBlock(MarineEnvironment.java:820)
+  TRANSFORMER/anchorlib_environment@2.0.5/com.taremon.anchorlib.environmentmodule.field.EnvironmentEvents.changed(EnvironmentEvents.java:30)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.chunk.LevelChunk.handler$zza000$anchorlib_environment$taremon$changed(LevelChunk.java:765)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.chunk.LevelChunk.setBlockState(LevelChunk.java:305)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.Level.setBlock(Level.java:236)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.Level.setBlock(Level.java:212)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.commands.arguments.blocks.BlockInput.place(BlockInput.java:66)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.StructureUtils.clearBlock(StructureUtils.java:268)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.StructureUtils.lambda$clearSpaceForStructure$4(StructureUtils.java:176)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.StructureUtils$$Lambda/0x00007fb064feedb8.accept(Unknown Source)
+  java.base@21.0.12.1/java.util.Iterator.forEachRemaining(Iterator.java:133)
+  java.base@21.0.12.1/java.util.Spliterators$IteratorSpliterator.forEachRemaining(Spliterators.java:1939)
+  java.base@21.0.12.1/java.util.stream.ReferencePipeline$Head.forEach(ReferencePipeline.java:762)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.StructureUtils.clearSpaceForStructure(StructureUtils.java:176)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.StructureUtils.prepareTestStructure(StructureUtils.java:127)
+QA_SERVER_STACK RUNNABLE
+  java.base@21.0.12.1/java.lang.Throwable.fillInStackTrace(Native Method)
+  java.base@21.0.12.1/java.lang.Throwable.fillInStackTrace(Throwable.java:820)
+  java.base@21.0.12.1/java.lang.Throwable.<init>(Throwable.java:258)
+  java.base@21.0.12.1/java.lang.Exception.<init>(Exception.java:55)
+  java.base@21.0.12.1/java.lang.RuntimeException.<init>(RuntimeException.java:52)
+  java.base@21.0.12.1/java.lang.IllegalArgumentException.<init>(IllegalArgumentException.java:40)
+  TRANSFORMER/anchorlib@2.0.1/com.taremon.anchorlib.environment.CellLayout3D.coordinate(CellLayout3D.java:18)
+  TRANSFORMER/anchorlib@2.0.1/com.taremon.anchorlib.environment.CellLayout3D.keyAt(CellLayout3D.java:23)
+  TRANSFORMER/anchorlib@2.0.1/com.taremon.anchorlib.environment.EnvironmentalGrid3D.containsWorld(EnvironmentalGrid3D.java:10)
+  TRANSFORMER/anchorlib_environment@2.0.5/com.taremon.anchorlib.environmentmodule.field.MarineEnvironment.invalidateBlock(MarineEnvironment.java:820)
+  TRANSFORMER/anchorlib_environment@2.0.5/com.taremon.anchorlib.environmentmodule.field.EnvironmentEvents.changed(EnvironmentEvents.java:30)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.chunk.LevelChunk.handler$zza000$anchorlib_environment$taremon$changed(LevelChunk.java:765)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.chunk.LevelChunk.setBlockState(LevelChunk.java:305)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.Level.setBlock(Level.java:236)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.Level.setBlock(Level.java:212)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.Level.setBlockAndUpdate(Level.java:328)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.StructureUtils.lambda$encaseStructure$1(StructureUtils.java:143)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.StructureUtils$$Lambda/0x00007fb064ff1be0.accept(Unknown Source)
+  java.base@21.0.12.1/java.util.Iterator.forEachRemaining(Iterator.java:133)
+  java.base@21.0.12.1/java.util.Spliterators$IteratorSpliterator.forEachRemaining(Spliterators.java:1939)
+  java.base@21.0.12.1/java.util.stream.ReferencePipeline$Head.forEach(ReferencePipeline.java:762)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.StructureUtils.encaseStructure(StructureUtils.java:135)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestInfo.prepareTestStructure(GameTestInfo.java:269)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.StructureGridSpawner.spawnStructure(StructureGridSpawner.java:48)
+QA_SERVER_STACK RUNNABLE
+  java.base@21.0.12.1/java.lang.Throwable.fillInStackTrace(Native Method)
+  java.base@21.0.12.1/java.lang.Throwable.fillInStackTrace(Throwable.java:820)
+  java.base@21.0.12.1/java.lang.Throwable.<init>(Throwable.java:258)
+  java.base@21.0.12.1/java.lang.Exception.<init>(Exception.java:55)
+  java.base@21.0.12.1/java.lang.RuntimeException.<init>(RuntimeException.java:52)
+  java.base@21.0.12.1/java.lang.IllegalArgumentException.<init>(IllegalArgumentException.java:40)
+  TRANSFORMER/anchorlib@2.0.1/com.taremon.anchorlib.environment.CellLayout3D.coordinate(CellLayout3D.java:18)
+  TRANSFORMER/anchorlib@2.0.1/com.taremon.anchorlib.environment.CellLayout3D.keyAt(CellLayout3D.java:23)
+  TRANSFORMER/anchorlib@2.0.1/com.taremon.anchorlib.environment.EnvironmentalGrid3D.containsWorld(EnvironmentalGrid3D.java:10)
+  TRANSFORMER/anchorlib_environment@2.0.5/com.taremon.anchorlib.environmentmodule.field.MarineEnvironment.invalidateBlock(MarineEnvironment.java:820)
+  TRANSFORMER/anchorlib_environment@2.0.5/com.taremon.anchorlib.environmentmodule.field.EnvironmentEvents.changed(EnvironmentEvents.java:30)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.chunk.LevelChunk.handler$zza000$anchorlib_environment$taremon$changed(LevelChunk.java:765)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.chunk.LevelChunk.setBlockState(LevelChunk.java:305)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.Level.setBlock(Level.java:236)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.Level.setBlock(Level.java:212)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.commands.arguments.blocks.BlockInput.place(BlockInput.java:66)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.StructureUtils.clearBlock(StructureUtils.java:268)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.StructureUtils.lambda$clearSpaceForStructure$4(StructureUtils.java:176)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.StructureUtils$$Lambda/0x00007fb064feedb8.accept(Unknown Source)
+  java.base@21.0.12.1/java.util.Iterator.forEachRemaining(Iterator.java:133)
+  java.base@21.0.12.1/java.util.Spliterators$IteratorSpliterator.forEachRemaining(Spliterators.java:1939)
+  java.base@21.0.12.1/java.util.stream.ReferencePipeline$Head.forEach(ReferencePipeline.java:762)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.StructureUtils.clearSpaceForStructure(StructureUtils.java:176)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.StructureUtils.prepareTestStructure(StructureUtils.java:127)
+QA_SERVER_STACK RUNNABLE
+  java.base@21.0.12.1/java.lang.Throwable.fillInStackTrace(Native Method)
+  java.base@21.0.12.1/java.lang.Throwable.fillInStackTrace(Throwable.java:820)
+  java.base@21.0.12.1/java.lang.Throwable.<init>(Throwable.java:258)
+  java.base@21.0.12.1/java.lang.Exception.<init>(Exception.java:55)
+  java.base@21.0.12.1/java.lang.RuntimeException.<init>(RuntimeException.java:52)
+  java.base@21.0.12.1/java.lang.IllegalArgumentException.<init>(IllegalArgumentException.java:40)
+  TRANSFORMER/anchorlib@2.0.1/com.taremon.anchorlib.environment.CellLayout3D.coordinate(CellLayout3D.java:18)
+  TRANSFORMER/anchorlib@2.0.1/com.taremon.anchorlib.environment.CellLayout3D.keyAt(CellLayout3D.java:23)
+  TRANSFORMER/anchorlib@2.0.1/com.taremon.anchorlib.environment.EnvironmentalGrid3D.containsWorld(EnvironmentalGrid3D.java:10)
+  TRANSFORMER/anchorlib_environment@2.0.5/com.taremon.anchorlib.environmentmodule.field.MarineEnvironment.invalidateBlock(MarineEnvironment.java:820)
+  TRANSFORMER/anchorlib_environment@2.0.5/com.taremon.anchorlib.environmentmodule.field.EnvironmentEvents.changed(EnvironmentEvents.java:30)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.chunk.LevelChunk.handler$zza000$anchorlib_environment$taremon$changed(LevelChunk.java:765)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.chunk.LevelChunk.setBlockState(LevelChunk.java:305)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.Level.setBlock(Level.java:236)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.Level.setBlock(Level.java:212)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.commands.arguments.blocks.BlockInput.place(BlockInput.java:66)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.StructureUtils.clearBlock(StructureUtils.java:268)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.StructureUtils.lambda$clearSpaceForStructure$4(StructureUtils.java:176)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.StructureUtils$$Lambda/0x00007fb064feedb8.accept(Unknown Source)
+  java.base@21.0.12.1/java.util.Iterator.forEachRemaining(Iterator.java:133)
+  java.base@21.0.12.1/java.util.Spliterators$IteratorSpliterator.forEachRemaining(Spliterators.java:1939)
+  java.base@21.0.12.1/java.util.stream.ReferencePipeline$Head.forEach(ReferencePipeline.java:762)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.StructureUtils.clearSpaceForStructure(StructureUtils.java:176)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.StructureUtils.prepareTestStructure(StructureUtils.java:127)
+[15:05:48] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:1' (50 tests)...
+QA_SERVER_STACK RUNNABLE
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.util.CrudeIncrementalIntIdentityHashBiMap.grow(CrudeIncrementalIntIdentityHashBiMap.java:80)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.util.CrudeIncrementalIntIdentityHashBiMap.addMapping(CrudeIncrementalIntIdentityHashBiMap.java:102)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.util.CrudeIncrementalIntIdentityHashBiMap.add(CrudeIncrementalIntIdentityHashBiMap.java:63)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.chunk.HashMapPalette.idFor(HashMapPalette.java:41)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.chunk.PalettedContainer.lambda$pack$11(PalettedContainer.java:241)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.chunk.PalettedContainer$$Lambda/0x00007fb065119e88.applyAsInt(Unknown Source)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.chunk.PalettedContainer.swapPalette(PalettedContainer.java:267)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.chunk.PalettedContainer.pack(PalettedContainer.java:241)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.chunk.PalettedContainer.lambda$codec$5(PalettedContainer.java:72)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.chunk.PalettedContainer$$Lambda/0x00007fb065119a20.apply(Unknown Source)
+  MC-BOOTSTRAP/datafixerupper@8.0.16/com.mojang.serialization.Encoder$1.encode(Encoder.java:25)
+  MC-BOOTSTRAP/datafixerupper@8.0.16/com.mojang.serialization.Codec$2.encode(Codec.java:80)
+  MC-BOOTSTRAP/datafixerupper@8.0.16/com.mojang.serialization.Encoder.encodeStart(Encoder.java:14)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.chunk.storage.ChunkSerializer.write(ChunkSerializer.java:333)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ChunkMap.save(ChunkMap.java:763)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ChunkMap.lambda$scheduleUnload$12(ChunkMap.java:517)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ChunkMap$$Lambda/0x00007fb0650eb1e0.run(Unknown Source)
+  java.base@21.0.12.1/java.util.concurrent.CompletableFuture$UniRun.tryFire(CompletableFuture.java:787)
+  java.base@21.0.12.1/java.util.concurrent.CompletableFuture$Completion.run(CompletableFuture.java:482)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ChunkMap.processUnloads(ChunkMap.java:492)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ChunkMap.tick(ChunkMap.java:448)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerChunkCache.tick(ServerChunkCache.java:326)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(ServerLevel.java:379)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1037)
+[15:05:48] [Server thread/ERROR] [minecraft/Util]: Error saving [1 minecraft:writable_book]. Original cause: java.lang.IllegalStateException: String "fishexploresatsurfaceduringordinaryserverticks
+-------------------
+ordinary decisions actually propel the animal at the mixed water/air cell: FORAGER_FISH {"Interaction":{"kind":"NONE","clock":0.0,"approachTicks":0.0,"blockedTicks":0.0,"goal":"(0.0, 0.0, 0.0)","committed":false},"Defensive bioluminescence":false,"Food consumed":0.0,"Reserve gain":0.0,"Mineral return":0.0,"Organic reserve":0.2489031999999999,"Respiratory oxygen":6.666666666488297E-7,"Oxygen stress":0.0,"Death cause":"","Local detritus":3.5364829463519274,"Local zooplankton":0.0,"Sediment":0.12,"Structure":0.2,"Handling":0.0,"Prey target":"","Bivalves nearby":0,"Tail attached":false,"Sex":"FEMALE","Pregnancy owner":"none","Gestation":0.0,"Offspring remaining":0,"Failure":"no feasible utility candidate; bounded local reassessment","Sensor passes":10,"Hunger":0.05657142857142859,"Happiness":0.604,"Destination":"","Route travel":0.0,"Visited waypoints":0,"Family colony":{"Family colony":"Not established","Meeting site":"none","Known family members":0,"Nearby family":0,"Next reunion (ticks)":0,"Site change":"No known family","Relocation concern":"","Proposal":"none","Local votes":0},"Atmospheric air":1.0,"Milk dependent":false,"Pending deposition":0.0,"Metamorphosis":1.0,"Underground travel":false,"Burrow phase":0,"Partial burial":0.0,"Reproduction mode":"Attached eggs; paternal fanning"}" is too long: 1371, expected range [0-1024]
+With components:
+{
+	minecraft:writable_book_content=>WritableBookContent[pages=[Filterable[raw=fishexploresatsurfaceduringordinaryserverticks
+-------------------
+ordinary decisions actually propel the animal at the mixed water/air cell: FORAGER_FISH {"Interaction":{"kind":"NONE","clock":0.0,"approachTicks":0.0,"blockedTicks":0.0,"goal":"(0.0, 0.0, 0.0)","committed":false},"Defensive bioluminescence":false,"Food consumed":0.0,"Reserve gain":0.0,"Mineral return":0.0,"Organic reserve":0.2489031999999999,"Respiratory oxygen":6.666666666488297E-7,"Oxygen stress":0.0,"Death cause":"","Local detritus":3.5364829463519274,"Local zooplankton":0.0,"Sediment":0.12,"Structure":0.2,"Handling":0.0,"Prey target":"","Bivalves nearby":0,"Tail attached":false,"Sex":"FEMALE","Pregnancy owner":"none","Gestation":0.0,"Offspring remaining":0,"Failure":"no feasible utility candidate; bounded local reassessment","Sensor passes":10,"Hunger":0.05657142857142859,"Happiness":0.604,"Destination":"","Route travel":0.0,"Visited waypoints":0,"Family colony":{"Family colony":"Not established","Meeting site":"none","Known family members":0,"Nearby family":0,"Next reunion (ticks)":0,"Site change":"No known family","Relocation concern":"","Proposal":"none","Local votes":0},"Atmospheric air":1.0,"Milk dependent":false,"Pending deposition":0.0,"Metamorphosis":1.0,"Underground travel":false,"Burrow phase":0,"Partial burial":0.0,"Reproduction mode":"Attached eggs; paternal fanning"}, filtered=Optional.empty]]]
+	minecraft:max_stack_size=>1
+	minecraft:lore=>ItemLore[lines=[], styledLines=[]]
+	minecraft:enchantments=>ItemEnchantments{enchantments={}, showInTooltip=true}
+	minecraft:repair_cost=>0
+	minecraft:attribute_modifiers=>ItemAttributeModifiers[modifiers=[], showInTooltip=true]
+	minecraft:rarity=>COMMON
+}
+[15:05:48] [Server thread/ERROR] [minecraft/LevelChunk]: A BlockEntity type net.minecraft.world.level.block.entity.LecternBlockEntity has thrown an exception trying to write state. It will not persist, Report this to the mod author
+java.lang.IllegalStateException: String "fishexploresatsurfaceduringordinaryserverticks
+-------------------
+ordinary decisions actually propel the animal at the mixed water/air cell: FORAGER_FISH {"Interaction":{"kind":"NONE","clock":0.0,"approachTicks":0.0,"blockedTicks":0.0,"goal":"(0.0, 0.0, 0.0)","committed":false},"Defensive bioluminescence":false,"Food consumed":0.0,"Reserve gain":0.0,"Mineral return":0.0,"Organic reserve":0.2489031999999999,"Respiratory oxygen":6.666666666488297E-7,"Oxygen stress":0.0,"Death cause":"","Local detritus":3.5364829463519274,"Local zooplankton":0.0,"Sediment":0.12,"Structure":0.2,"Handling":0.0,"Prey target":"","Bivalves nearby":0,"Tail attached":false,"Sex":"FEMALE","Pregnancy owner":"none","Gestation":0.0,"Offspring remaining":0,"Failure":"no feasible utility candidate; bounded local reassessment","Sensor passes":10,"Hunger":0.05657142857142859,"Happiness":0.604,"Destination":"","Route travel":0.0,"Visited waypoints":0,"Family colony":{"Family colony":"Not established","Meeting site":"none","Known family members":0,"Nearby family":0,"Next reunion (ticks)":0,"Site change":"No known family","Relocation concern":"","Proposal":"none","Local votes":0},"Atmospheric air":1.0,"Milk dependent":false,"Pending deposition":0.0,"Metamorphosis":1.0,"Underground travel":false,"Burrow phase":0,"Partial burial":0.0,"Reproduction mode":"Attached eggs; paternal fanning"}" is too long: 1371, expected range [0-1024]
+	at MC-BOOTSTRAP/datafixerupper@8.0.16/com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287) ~[datafixerupper-8.0.16.jar%2379!/:?] {}
+	at MC-BOOTSTRAP/datafixerupper@8.0.16/com.mojang.serialization.DataResult.getOrThrow(DataResult.java:81) ~[datafixerupper-8.0.16.jar%2379!/:?] {}
+	at TRANSFORMER/neoforge@21.1.249/net.neoforged.neoforge.common.util.DataComponentUtil.wrapEncodingExceptions(DataComponentUtil.java:36) ~[neoforge-21.1.249.jar%23130!/:?] {re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.item.ItemStack.save(ItemStack.java:412) ~[neoforge-21.1.249.jar%23129!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:geckolib.mixins.json:common.ItemStackMixin from mod geckolib,pl:mixin:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.block.entity.LecternBlockEntity.saveAdditional(LecternBlockEntity.java:220) ~[neoforge-21.1.249.jar%23129!/:?] {re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.block.entity.BlockEntity.saveWithoutMetadata(BlockEntity.java:114) ~[neoforge-21.1.249.jar%23129!/:?] {re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.block.entity.BlockEntity.saveWithFullMetadata(BlockEntity.java:101) ~[neoforge-21.1.249.jar%23129!/:?] {re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.chunk.LevelChunk.getBlockEntityNbtForSaving(LevelChunk.java:420) ~[neoforge-21.1.249.jar%23129!/:?] {re:mixin,re:classloading,pl:mixin:APP:anchorlib_environment.mixins.json:StaticTerrainChunkMixin from mod anchorlib_environment,pl:mixin:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.chunk.storage.ChunkSerializer.write(ChunkSerializer.java:360) ~[neoforge-21.1.249.jar%23129!/:?] {re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ChunkMap.save(ChunkMap.java:763) ~[neoforge-21.1.249.jar%23129!/:?] {re:classloading,pl:accesstransformer:B}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ChunkMap.lambda$scheduleUnload$12(ChunkMap.java:517) ~[neoforge-21.1.249.jar%23129!/:?] {re:classloading,pl:accesstransformer:B}
+	at java.base/java.util.concurrent.CompletableFuture$UniRun.tryFire(CompletableFuture.java:787) ~[?:?] {}
+	at java.base/java.util.concurrent.CompletableFuture$Completion.run(CompletableFuture.java:482) ~[?:?] {}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ChunkMap.processUnloads(ChunkMap.java:492) ~[neoforge-21.1.249.jar%23129!/:?] {re:classloading,pl:accesstransformer:B}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ChunkMap.tick(ChunkMap.java:448) ~[neoforge-21.1.249.jar%23129!/:?] {re:classloading,pl:accesstransformer:B}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerChunkCache.tick(ServerChunkCache.java:326) ~[neoforge-21.1.249.jar%23129!/:?] {re:classloading,pl:accesstransformer:B}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(ServerLevel.java:379) ~[neoforge-21.1.249.jar%23129!/:?] {re:classloading,pl:accesstransformer:B,re:mixin,pl:accesstransformer:B}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1037) ~[neoforge-21.1.249.jar%23129!/:?] {re:classloading,pl:accesstransformer:B}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:917) ~[neoforge-21.1.249.jar%23129!/:?] {re:classloading,pl:accesstransformer:B}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestServer.tickServer(GameTestServer.java:168) ~[neoforge-21.1.249.jar%23129!/:?] {re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:707) ~[neoforge-21.1.249.jar%23129!/:?] {re:classloading,pl:accesstransformer:B}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.lambda$spin$2(MinecraftServer.java:267) ~[neoforge-21.1.249.jar%23129!/:?] {re:classloading,pl:accesstransformer:B}
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}
+[15:05:48] [Server thread/ERROR] [minecraft/Util]: Error saving [1 minecraft:writable_book]. Original cause: java.lang.IllegalStateException: String "largerdeephagfishapproachesandeatsrealcorpsethroughordinaryticks
+-------------------
+production perception, decision, propulsion and finite feeding all run: {"Interaction":{"kind":"NONE","clock":0.0,"approachTicks":0.0,"blockedTicks":0.0,"goal":"(0.0, 0.0, 0.0)","committed":false},"Defensive bioluminescence":false,"Food consumed":0.0,"Reserve gain":0.0,"Mineral return":0.0,"Organic reserve":0.24976643151434988,"Respiratory oxygen":2.7171185412733223E-8,"Oxygen stress":0.0,"Death cause":"","Local detritus":3.1381082460577057,"Local zooplankton":0.0,"Sediment":0.12,"Structure":0.2,"Handling":0.0,"Prey target":"cca9b347-981f-35f7-adf4-d2b2c3f1c162","Bivalves nearby":0,"Tail attached":false,"Sex":"MALE","Pregnancy owner":"none","Gestation":0.0,"Offspring remaining":0,"Failure":"","Sensor passes":24,"Hunger":0.967163799999976,"Happiness":0.6,"Destination":"(88128.5, 100.0, 88007.96875)","Route travel":6.216000000773083,"Visited waypoints":2,"Family colony":{"Family colony":"Not established","Meeting site":"none","Known family members":0,"Nearby family":0,"Next reunion (ticks)":0,"Site change":"No known family","Relocation concern":"","Proposal":"none","Local votes":0},"Atmospheric air":1.0,"Milk dependent":false,"Pending deposition":0.0,"Metamorphosis":1.0,"Underground travel":true,"Burrow phase":0,"Partial burial":0.0,"Reproduction mode":"Large filament-anchored eggs in granular sediment"} position=(88127.03127324989, 100.57447768688482, 88003.88644494534) corpse=AABB[88128.12519670329, 100.0, 88006.9375] -> [88128.87480329671, 100.8125, 88009.0]" is too long: 1568, expected range [0-1024]
+With components:
+{
+	minecraft:writable_book_content=>WritableBookContent[pages=[Filterable[raw=largerdeephagfishapproachesandeatsrealcorpsethroughordinaryticks
+-------------------
+production perception, decision, propulsion and finite feeding all run: {"Interaction":{"kind":"NONE","clock":0.0,"approachTicks":0.0,"blockedTicks":0.0,"goal":"(0.0, 0.0, 0.0)","committed":false},"Defensive bioluminescence":false,"Food consumed":0.0,"Reserve gain":0.0,"Mineral return":0.0,"Organic reserve":0.24976643151434988,"Respiratory oxygen":2.7171185412733223E-8,"Oxygen stress":0.0,"Death cause":"","Local detritus":3.1381082460577057,"Local zooplankton":0.0,"Sediment":0.12,"Structure":0.2,"Handling":0.0,"Prey target":"cca9b347-981f-35f7-adf4-d2b2c3f1c162","Bivalves nearby":0,"Tail attached":false,"Sex":"MALE","Pregnancy owner":"none","Gestation":0.0,"Offspring remaining":0,"Failure":"","Sensor passes":24,"Hunger":0.967163799999976,"Happiness":0.6,"Destination":"(88128.5, 100.0, 88007.96875)","Route travel":6.216000000773083,"Visited waypoints":2,"Family colony":{"Family colony":"Not established","Meeting site":"none","Known family members":0,"Nearby family":0,"Next reunion (ticks)":0,"Site change":"No known family","Relocation concern":"","Proposal":"none","Local votes":0},"Atmospheric air":1.0,"Milk dependent":false,"Pending deposition":0.0,"Metamorphosis":1.0,"Underground travel":true,"Burrow phase":0,"Partial burial":0.0,"Reproduction mode":"Large filament-anchored eggs in granular sediment"} position=(88127.03127324989, 100.57447768688482, 88003.88644494534) corpse=AABB[88128.12519670329, 100.0, 88006.9375] -> [88128.87480329671, 100.8125, 88009.0], filtered=Optional.empty]]]
+	minecraft:max_stack_size=>1
+	minecraft:lore=>ItemLore[lines=[], styledLines=[]]
+	minecraft:enchantments=>ItemEnchantments{enchantments={}, showInTooltip=true}
+	minecraft:repair_cost=>0
+	minecraft:attribute_modifiers=>ItemAttributeModifiers[modifiers=[], showInTooltip=true]
+	minecraft:rarity=>COMMON
+}
+[15:05:48] [Server thread/ERROR] [minecraft/LevelChunk]: A BlockEntity type net.minecraft.world.level.block.entity.LecternBlockEntity has thrown an exception trying to write state. It will not persist, Report this to the mod author
+java.lang.IllegalStateException: String "largerdeephagfishapproachesandeatsrealcorpsethroughordinaryticks
+-------------------
+production perception, decision, propulsion and finite feeding all run: {"Interaction":{"kind":"NONE","clock":0.0,"approachTicks":0.0,"blockedTicks":0.0,"goal":"(0.0, 0.0, 0.0)","committed":false},"Defensive bioluminescence":false,"Food consumed":0.0,"Reserve gain":0.0,"Mineral return":0.0,"Organic reserve":0.24976643151434988,"Respiratory oxygen":2.7171185412733223E-8,"Oxygen stress":0.0,"Death cause":"","Local detritus":3.1381082460577057,"Local zooplankton":0.0,"Sediment":0.12,"Structure":0.2,"Handling":0.0,"Prey target":"cca9b347-981f-35f7-adf4-d2b2c3f1c162","Bivalves nearby":0,"Tail attached":false,"Sex":"MALE","Pregnancy owner":"none","Gestation":0.0,"Offspring remaining":0,"Failure":"","Sensor passes":24,"Hunger":0.967163799999976,"Happiness":0.6,"Destination":"(88128.5, 100.0, 88007.96875)","Route travel":6.216000000773083,"Visited waypoints":2,"Family colony":{"Family colony":"Not established","Meeting site":"none","Known family members":0,"Nearby family":0,"Next reunion (ticks)":0,"Site change":"No known family","Relocation concern":"","Proposal":"none","Local votes":0},"Atmospheric air":1.0,"Milk dependent":false,"Pending deposition":0.0,"Metamorphosis":1.0,"Underground travel":true,"Burrow phase":0,"Partial burial":0.0,"Reproduction mode":"Large filament-anchored eggs in granular sediment"} position=(88127.03127324989, 100.57447768688482, 88003.88644494534) corpse=AABB[88128.12519670329, 100.0, 88006.9375] -> [88128.87480329671, 100.8125, 88009.0]" is too long: 1568, expected range [0-1024]
+	at MC-BOOTSTRAP/datafixerupper@8.0.16/com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287) ~[datafixerupper-8.0.16.jar%2379!/:?] {}
+	at MC-BOOTSTRAP/datafixerupper@8.0.16/com.mojang.serialization.DataResult.getOrThrow(DataResult.java:81) ~[datafixerupper-8.0.16.jar%2379!/:?] {}
+	at TRANSFORMER/neoforge@21.1.249/net.neoforged.neoforge.common.util.DataComponentUtil.wrapEncodingExceptions(DataComponentUtil.java:36) ~[neoforge-21.1.249.jar%23130!/:?] {re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.item.ItemStack.save(ItemStack.java:412) ~[neoforge-21.1.249.jar%23129!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:geckolib.mixins.json:common.ItemStackMixin from mod geckolib,pl:mixin:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.block.entity.LecternBlockEntity.saveAdditional(LecternBlockEntity.java:220) ~[neoforge-21.1.249.jar%23129!/:?] {re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.block.entity.BlockEntity.saveWithoutMetadata(BlockEntity.java:114) ~[neoforge-21.1.249.jar%23129!/:?] {re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.block.entity.BlockEntity.saveWithFullMetadata(BlockEntity.java:101) ~[neoforge-21.1.249.jar%23129!/:?] {re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.chunk.LevelChunk.getBlockEntityNbtForSaving(LevelChunk.java:420) ~[neoforge-21.1.249.jar%23129!/:?] {re:mixin,re:classloading,pl:mixin:APP:anchorlib_environment.mixins.json:StaticTerrainChunkMixin from mod anchorlib_environment,pl:mixin:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.chunk.storage.ChunkSerializer.write(ChunkSerializer.java:360) ~[neoforge-21.1.249.jar%23129!/:?] {re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ChunkMap.save(ChunkMap.java:763) ~[neoforge-21.1.249.jar%23129!/:?] {re:classloading,pl:accesstransformer:B}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ChunkMap.lambda$scheduleUnload$12(ChunkMap.java:517) ~[neoforge-21.1.249.jar%23129!/:?] {re:classloading,pl:accesstransformer:B}
+	at java.base/java.util.concurrent.CompletableFuture$UniRun.tryFire(CompletableFuture.java:787) ~[?:?] {}
+	at java.base/java.util.concurrent.CompletableFuture$Completion.run(CompletableFuture.java:482) ~[?:?] {}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ChunkMap.processUnloads(ChunkMap.java:492) ~[neoforge-21.1.249.jar%23129!/:?] {re:classloading,pl:accesstransformer:B}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ChunkMap.tick(ChunkMap.java:448) ~[neoforge-21.1.249.jar%23129!/:?] {re:classloading,pl:accesstransformer:B}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerChunkCache.tick(ServerChunkCache.java:326) ~[neoforge-21.1.249.jar%23129!/:?] {re:classloading,pl:accesstransformer:B}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(ServerLevel.java:379) ~[neoforge-21.1.249.jar%23129!/:?] {re:classloading,pl:accesstransformer:B,re:mixin,pl:accesstransformer:B}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1037) ~[neoforge-21.1.249.jar%23129!/:?] {re:classloading,pl:accesstransformer:B}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:917) ~[neoforge-21.1.249.jar%23129!/:?] {re:classloading,pl:accesstransformer:B}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestServer.tickServer(GameTestServer.java:168) ~[neoforge-21.1.249.jar%23129!/:?] {re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:707) ~[neoforge-21.1.249.jar%23129!/:?] {re:classloading,pl:accesstransformer:B}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.lambda$spin$2(MinecraftServer.java:267) ~[neoforge-21.1.249.jar%23129!/:?] {re:classloading,pl:accesstransformer:B}
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}
+[15:05:48] [Server thread/INFO] [minecraft/GameTestServer]: [X+++++++++++++X+++++++++++++++X+++++++++++++++++++                                                                                                                                         ]
+[15:05:52] [Server thread/ERROR] [minecraft/LogTestReporter]: realsensorfindscadaverandhungryhagfishchoosesitoverfallbackdetritus failed at 13493538, -60, -1974566! Real perception and Utility select the actual corpse, with local detritus also available: EXPLORE [{"circadianPhase":"","circadianAffinity":"NONE","circadianMultiplier":1.0,"preCircadianBenefit":0.95,"postCircadianBenefit":0.95,"action":"EXPLORE","target":"","category":"ENVIRONMENTAL_NEED","need":"ENVIRONMENT","allowed":true,"gate":"loaded local route required","rawBenefit":0.95,"benefit":0.95,"rawUrgency":1.0,"urgency":1.0,"driveAdjustedUrgency":1.0,"deprivationAdjustedUrgency":1.0,"primaryMatch":true,"crisisMode":true,"crisisMatch":false,"expectedBenefit":1.0,"expectedEnergyCost":0.02,"energyCost":0.02,"costSensitivity":1.1,"perceivedEnergyCost":0.022000000000000002,"perceivedCost":0.022000000000000002,"learnedRisk":0.0,"objectiveRisk":0.03,"risk":0.03,"riskTolerance":0.75,"perceivedRisk":0.02625,"distance":0.15,"handling":0.0,"switching":0.0,"utilityProfile":"LOCOMOTION","baseBiologicalScore":0.9457949999999999,"psychDelta":0.0,"ambientJitter":0.0,"finalScore":0.9457949999999999,"score":0.9457949999999999,"threshold":0.4,"startThreshold":0.4,"abortThreshold":0.26500000000000007,"incumbent":false,"commitAge":0,"minimumCommitTicks":24,"switchMargin":0.0525,"targetSwitchMargin":0.0325,"eligible":true,"preflight":"READY","adaptiveDelta":0.0,"adaptiveContext":"HUNGRY","lifeGoalPriority":2,"selectionReason":"incumbent invalid or below abort threshold","continuationLocked":false,"continuationPolicy":"bounded genetic hysteresis; reassess every decision","selected":true,"rejection":""},{"circadianPhase":"","circadianAffinity":"NONE","circadianMultiplier":1.0,"preCircadianBenefit":1.0,"postCircadianBenefit":1.0,"action":"SCAVENGE","target":"cbefe039-7c10-3b5a-8e41-7e9ff1d63f50","category":"IMMEDIATE_NUTRITION","need":"RESOURCE","allowed":true,"gate":"actually perceived or locally electro-sensed compatible prey","rawBenefit":1.0,"benefit":1.0,"rawUrgency":1.0,"urgency":1.0,"driveAdjustedUrgency":1.0,"deprivationAdjustedUrgency":1.0,"primaryMatch":false,"crisisMode":true,"crisisMatch":false,"expectedBenefit":1.0,"expectedEnergyCost":0.04,"energyCost":0.04,"costSensitivity":1.1,"perceivedEnergyCost":0.044000000000000004,"perceivedCost":0.044000000000000004,"learnedRisk":0.0,"objectiveRisk":0.03,"risk":0.03,"riskTolerance":0.75,"perceivedRisk":0.02625,"distance":0.1,"handling":0.08,"switching":0.0,"utilityProfile":"FORAGING","baseBiologicalScore":0.94458,"psychDelta":0.0,"ambientJitter":0.0,"finalScore":0.94458,"score":0.94458,"threshold":0.4,"startThreshold":0.4,"abortThreshold":0.26500000000000007,"incumbent":false,"commitAge":0,"minimumCommitTicks":24,"switchMargin":0.0525,"targetSwitchMargin":0.0325,"eligible":true,"preflight":"PENDING","adaptiveDelta":0.0,"adaptiveContext":"HUNGRY","lifeGoalPriority":1,"selected":false,"rejection":""},{"circadianPhase":"","circadianAffinity":"NONE","circadianMultiplier":1.0,"preCircadianBenefit":0.55,"postCircadianBenefit":0.55,"action":"FORAGE","target":"cell:0","category":"IMMEDIATE_NUTRITION","need":"RESOURCE","allowed":true,"gate":"finite authorized food; species assimilation","rawBenefit":0.55,"benefit":0.55,"rawUrgency":1.0,"urgency":1.0,"driveAdjustedUrgency":1.0,"deprivationAdjustedUrgency":1.0,"primaryMatch":false,"crisisMode":true,"crisisMatch":false,"expectedBenefit":0.55,"expectedEnergyCost":0.025,"energyCost":0.025,"costSensitivity":1.1,"perceivedEnergyCost":0.027500000000000004,"perceivedCost":0.027500000000000004,"learnedRisk":0.0,"objectiveRisk":0.0,"risk":0.0,"riskTolerance":0.75,"perceivedRisk":0.0,"distance":0.0,"handling":0.08,"switching":0.0,"utilityProfile":"FORAGING","baseBiologicalScore":0.538725,"psychDelta":0.0,"ambientJitter":0.0,"finalScore":0.538725,"score":0.538725,"threshold":0.4,"startThreshold":0.4,"abortThreshold":0.26500000000000007,"incumbent":false,"commitAge":0,"minimumCommitTicks":24,"switchMargin":0.0525,"targetSwitchMargin":0.0325,"eligible":true,"preflight":"PENDING","adaptiveDelta":0.0,"adaptiveContext":"HUNGRY","lifeGoalPriority":1,"selected":false,"rejection":""},{"circadianPhase":"","circadianAffinity":"NONE","circadianMultiplier":1.0,"preCircadianBenefit":1.0,"postCircadianBenefit":1.0,"action":"REST","target":"","category":"AMBIENT","need":"ENERGY","allowed":true,"gate":"","rawBenefit":1.0,"benefit":1.0,"rawUrgency":0.0,"urgency":0.0,"driveAdjustedUrgency":0.0,"deprivationAdjustedUrgency":0.0,"primaryMatch":false,"crisisMode":true,"crisisMatch":true,"expectedBenefit":0.0,"expectedEnergyCost":0.001,"energyCost":0.001,"costSensitivity":1.1,"perceivedEnergyCost":0.0011,"perceivedCost":0.0011,"learnedRisk":0.0,"objectiveRisk":0.0,"risk":0.0,"riskTolerance":0.75,"perceivedRisk":0.0,"distance":0.0,"handling":0.0,"switching":0.0,"utilityProfile":"GENERAL","baseBiologicalScore":0.0,"psychDelta":0.0,"ambientJitter":-0.01324285037040901,"finalScore":0.0,"score":0.0,"threshold":0.4,"startThreshold":0.4,"abortThreshold":0.26500000000000007,"incumbent":false,"commitAge":0,"minimumCommitTicks":24,"switchMargin":0.0525,"targetSwitchMargin":0.0325,"eligible":false,"preflight":"PENDING","adaptiveDelta":0.0,"adaptiveContext":"HUNGRY","lifeGoalPriority":4,"selected":false,"rejection":"below threshold"},{"circadianPhase":"","circadianAffinity":"NONE","circadianMultiplier":1.0,"preCircadianBenefit":1.0,"postCircadianBenefit":1.0,"action":"RECOVER","target":"","category":"BIOLOGICAL","need":"CONDITION","allowed":false,"gate":"injury and organic reserve required","rawBenefit":1.0,"benefit":1.0,"rawUrgency":0.0,"urgency":0.0,"driveAdjustedUrgency":0.0,"deprivationAdjustedUrgency":0.0,"primaryMatch":false,"crisisMode":true,"crisisMatch":true,"expectedBenefit":0.0,"expectedEnergyCost":0.02,"energyCost":0.02,"costSensitivity":1.1,"perceivedEnergyCost":0.022000000000000002,"perceivedCost":0.022000000000000002,"learnedRisk":0.0,"objectiveRisk":0.0,"risk":0.0,"riskTolerance":0.75,"perceivedRisk":0.0,"distance":0.0,"handling":0.05,"switching":0.0,"utilityProfile":"GENERAL","baseBiologicalScore":0.0,"psychDelta":0.0,"ambientJitter":0.0,"finalScore":0.0,"score":0.0,"threshold":0.4,"startThreshold":0.4,"abortThreshold":0.26500000000000007,"incumbent":false,"commitAge":0,"minimumCommitTicks":24,"switchMargin":0.0525,"targetSwitchMargin":0.0325,"eligible":false,"preflight":"PENDING","lifeGoalPriority":2,"selected":false,"rejection":"injury and organic reserve required"},{"circadianPhase":"","circadianAffinity":"NONE","circadianMultiplier":1.0,"preCircadianBenefit":1.0,"postCircadianBenefit":1.0,"action":"FLEE","target":"","category":"BIOLOGICAL","need":"SAFETY","allowed":false,"gate":"recent attack; local escape route required","rawBenefit":1.0,"benefit":1.0,"rawUrgency":0.0,"urgency":0.0,"driveAdjustedUrgency":0.0,"deprivationAdjustedUrgency":0.0,"primaryMatch":false,"crisisMode":true,"crisisMatch":false,"expectedBenefit":0.0,"expectedEnergyCost":0.1,"energyCost":0.1,"costSensitivity":1.1,"perceivedEnergyCost":0.11000000000000001,"perceivedCost":0.11000000000000001,"learnedRisk":0.0,"objectiveRisk":0.05,"risk":0.05,"riskTolerance":0.75,"perceivedRisk":0.043750000000000004,"distance":0.0,"handling":0.0,"switching":0.0,"utilityProfile":"SAFETY","baseBiologicalScore":0.0,"psychDelta":0.0,"ambientJitter":0.0,"finalScore":0.0,"score":0.0,"threshold":0.4,"startThreshold":0.4,"abortThreshold":0.26500000000000007,"incumbent":false,"commitAge":0,"minimumCommitTicks":24,"switchMargin":0.0525,"targetSwitchMargin":0.0325,"eligible":false,"preflight":"PENDING","lifeGoalPriority":2,"selected":false,"rejection":"recent attack; local escape route required"},{"circadianPhase":"","circadianAffinity":"NONE","circadianMultiplier":1.0,"preCircadianBenefit":1.0,"postCircadianBenefit":1.0,"action":"HABITAT","target":"","category":"ENVIRONMENTAL_NEED","need":"ENVIRONMENT","allowed":false,"gate":"visible better habitat required","rawBenefit":1.0,"benefit":1.0,"rawUrgency":1.0,"urgency":1.0,"driveAdjustedUrgency":1.0,"deprivationAdjustedUrgency":1.0,"primaryMatch":true,"crisisMode":true,"crisisMatch":false,"expectedBenefit":1.0,"expectedEnergyCost":0.025,"energyCost":0.025,"costSensitivity":1.1,"perceivedEnergyCost":0.027500000000000004,"perceivedCost":0.027500000000000004,"learnedRisk":0.0,"objectiveRisk":0.02,"risk":0.02,"riskTolerance":0.75,"perceivedRisk":0.0175,"distance":0.15,"handling":0.0,"switching":0.0,"utilityProfile":"LOCOMOTION","baseBiologicalScore":0.0,"psychDelta":0.0,"ambientJitter":0.0,"finalScore":0.0,"score":0.0,"threshold":0.4,"startThreshold":0.4,"abortThreshold":0.26500000000000007,"incumbent":false,"commitAge":0,"minimumCommitTicks":24,"switchMargin":0.0525,"targetSwitchMargin":0.0325,"eligible":false,"preflight":"PENDING","lifeGoalPriority":2,"selected":false,"rejection":"visible better habitat required"},{"circadianPhase":"","circadianAffinity":"NONE","circadianMultiplier":1.0,"preCircadianBenefit":0.45,"postCircadianBenefit":0.45,"action":"SOCIAL","target":"","category":"AMBIENT","need":"CONDITION","allowed":false,"gate":"visible guild companion required","rawBenefit":0.45,"benefit":0.45,"rawUrgency":0.0,"urgency":0.0,"driveAdjustedUrgency":0.0,"deprivationAdjustedUrgency":0.0,"primaryMatch":false,"crisisMode":true,"crisisMatch":true,"expectedBenefit":0.0,"expectedEnergyCost":0.01,"energyCost":0.01,"costSensitivity":1.1,"perceivedEnergyCost":0.011000000000000001,"perceivedCost":0.011000000000000001,"learnedRisk":0.0,"objectiveRisk":0.0,"risk":0.0,"riskTolerance":0.75,"perceivedRisk":0.0,"distance":0.0,"handling":0.0,"switching":0.0,"utilityProfile":"GENERAL","baseBiologicalScore":0.0,"psychDelta":0.0,"ambientJitter":0.006573717193678181,"finalScore":0.0,"score":0.0,"threshold":0.4,"startThreshold":0.4,"abortThreshold":0.26500000000000007,"incumbent":false,"commitAge":0,"minimumCommitTicks":24,"switchMargin":0.0525,"targetSwitchMargin":0.0325,"eligible":false,"preflight":"PENDING","lifeGoalPriority":4,"selected":false,"rejection":"visible guild companion required"},{"circadianPhase":"","circadianAffinity":"NONE","circadianMultiplier":1.0,"preCircadianBenefit":1.0,"postCircadianBenefit":1.0,"action":"COURT","target":"","category":"BIOLOGICAL","need":"REPRODUCTION","allowed":false,"gate":"adult paid reproductive reserves and opposite-sex guild mate required","rawBenefit":1.0,"benefit":1.0,"rawUrgency":0.10013401589551026,"urgency":0.10013401589551026,"driveAdjustedUrgency":0.0795499291864397,"deprivationAdjustedUrgency":0.0795499291864397,"primaryMatch":false,"crisisMode":true,"crisisMatch":false,"expectedBenefit":0.0795499291864397,"expectedEnergyCost":0.04,"energyCost":0.04,"costSensitivity":1.1,"perceivedEnergyCost":0.044000000000000004,"perceivedCost":0.044000000000000004,"learnedRisk":0.0,"objectiveRisk":0.02,"risk":0.02,"riskTolerance":0.75,"perceivedRisk":0.0175,"distance":1.0,"handling":0.08,"switching":0.0,"utilityProfile":"REPRODUCTION","baseBiologicalScore":0.0,"psychDelta":0.0,"ambientJitter":0.0,"finalScore":0.0,"score":0.0,"threshold":0.4,"startThreshold":0.4,"abortThreshold":0.26500000000000007,"incumbent":false,"commitAge":0,"minimumCommitTicks":24,"switchMargin":0.0525,"targetSwitchMargin":0.0325,"eligible":false,"preflight":"PENDING","lifeGoalPriority":1,"selected":false,"rejection":"adult paid reproductive reserves and opposite-sex guild mate required"},{"circadianPhase":"","circadianAffinity":"NONE","circadianMultiplier":1.0,"preCircadianBenefit":1.0,"postCircadianBenefit":1.0,"action":"RELEASE_LARVAE","target":"","category":"BIOLOGICAL","need":"REPRODUCTION","allowed":false,"gate":"paid developed brood and habitat required","rawBenefit":1.0,"benefit":1.0,"rawUrgency":0.95,"urgency":0.95,"driveAdjustedUrgency":0.9451396129527674,"deprivationAdjustedUrgency":0.9451396129527674,"primaryMatch":false,"crisisMode":true,"crisisMatch":false,"expectedBenefit":0.9451396129527674,"expectedEnergyCost":0.01,"energyCost":0.01,"costSensitivity":1.1,"perceivedEnergyCost":0.011000000000000001,"perceivedCost":0.011000000000000001,"learnedRisk":0.0,"objectiveRisk":0.0,"risk":0.0,"riskTolerance":0.75,"perceivedRisk":0.0,"distance":0.0,"handling":0.0,"switching":0.0,"utilityProfile":"REPRODUCTION","baseBiologicalScore":0.0,"psychDelta":0.0,"ambientJitter":0.0,"finalScore":0.0,"score":0.0,"threshold":0.4,"startThreshold":0.4,"abortThreshold":0.26500000000000007,"incumbent":false,"commitAge":0,"minimumCommitTicks":24,"switchMargin":0.0525,"targetSwitchMargin":0.0325,"eligible":false,"preflight":"PENDING","lifeGoalPriority":1,"selected":false,"rejection":"paid developed brood and habitat required"},{"circadianPhase":"","circadianAffinity":"NONE","circadianMultiplier":1.0,"preCircadianBenefit":0.7,"postCircadianBenefit":0.7,"action":"BROOD","target":"","category":"BIOLOGICAL","need":"ENERGY","allowed":false,"gate":"gestating or physically carried paid brood required","rawBenefit":0.7,"benefit":0.7,"rawUrgency":0.65,"urgency":0.65,"driveAdjustedUrgency":0.6225936577760293,"deprivationAdjustedUrgency":0.6225936577760293,"primaryMatch":false,"crisisMode":true,"crisisMatch":true,"expectedBenefit":0.5011878945097035,"expectedEnergyCost":0.01,"energyCost":0.01,"costSensitivity":1.1,"perceivedEnergyCost":0.011000000000000001,"perceivedCost":0.011000000000000001,"learnedRisk":0.0,"objectiveRisk":0.0,"risk":0.0,"riskTolerance":0.75,"perceivedRisk":0.0,"distance":0.0,"handling":0.0,"switching":0.0,"utilityProfile":"GENERAL","baseBiologicalScore":0.0,"psychDelta":0.0,"ambientJitter":0.0,"finalScore":0.0,"score":0.0,"threshold":0.4,"startThreshold":0.4,"abortThreshold":0.26500000000000007,"incumbent":false,"commitAge":0,"minimumCommitTicks":24,"switchMargin":0.0525,"targetSwitchMargin":0.0325,"eligible":false,"preflight":"PENDING","lifeGoalPriority":2,"selected":false,"rejection":"gestating or physically carried paid brood required"},{"circadianPhase":"","circadianAffinity":"NONE","circadianMultiplier":1.0,"preCircadianBenefit":1.0,"postCircadianBenefit":1.0,"action":"BURROW_ENTER","target":"","category":"BIOLOGICAL","need":"SAFETY","allowed":false,"gate":"reachable connected granular substrate for the actual narrow body","rawBenefit":1.0,"benefit":1.0,"rawUrgency":0.0,"urgency":0.0,"driveAdjustedUrgency":0.0,"deprivationAdjustedUrgency":0.0,"primaryMatch":false,"crisisMode":true,"crisisMatch":false,"expectedBenefit":0.0,"expectedEnergyCost":0.02,"energyCost":0.02,"costSensitivity":1.1,"perceivedEnergyCost":0.022000000000000002,"perceivedCost":0.022000000000000002,"learnedRisk":0.0,"objectiveRisk":0.0,"risk":0.0,"riskTolerance":0.75,"perceivedRisk":0.0,"distance":0.0,"handling":0.05,"switching":0.0,"utilityProfile":"SAFETY","baseBiologicalScore":0.0,"psychDelta":0.0,"ambientJitter":0.0,"finalScore":0.0,"score":0.0,"threshold":0.4,"startThreshold":0.4,"abortThreshold":0.26500000000000007,"incumbent":false,"commitAge":0,"minimumCommitTicks":24,"switchMargin":0.0525,"targetSwitchMargin":0.0325,"eligible":false,"preflight":"PENDING","lifeGoalPriority":2,"selected":false,"rejection":"reachable connected granular substrate for the actual narrow body"},{"circadianPhase":"","circadianAffinity":"NONE","circadianMultiplier":1.0,"preCircadianBenefit":1.0,"postCircadianBenefit":1.0,"action":"BURIED_TRAVEL","target":"","category":"ENVIRONMENTAL_NEED","need":"ENVIRONMENT","allowed":false,"gate":"validated loaded granular path","rawBenefit":1.0,"benefit":1.0,"rawUrgency":1.0,"urgency":1.0,"driveAdjustedUrgency":1.0,"deprivationAdjustedUrgency":1.0,"primaryMatch":true,"crisisMode":true,"crisisMatch":false,"expectedBenefit":1.0,"expectedEnergyCost":0.03,"energyCost":0.03,"costSensitivity":1.1,"perceivedEnergyCost":0.033,"perceivedCost":0.033,"learnedRisk":0.0,"objectiveRisk":0.0,"risk":0.0,"riskTolerance":0.75,"perceivedRisk":0.0,"distance":0.0,"handling":0.0,"switching":0.0,"utilityProfile":"LOCOMOTION","baseBiologicalScore":0.0,"psychDelta":0.0,"ambientJitter":0.0,"finalScore":0.0,"score":0.0,"threshold":0.4,"startThreshold":0.4,"abortThreshold":0.26500000000000007,"incumbent":false,"commitAge":0,"minimumCommitTicks":24,"switchMargin":0.0525,"targetSwitchMargin":0.0325,"eligible":false,"preflight":"PENDING","lifeGoalPriority":2,"selected":false,"rejection":"validated loaded granular path"},{"circadianPhase":"","circadianAffinity":"NONE","circadianMultiplier":1.0,"preCircadianBenefit":1.0,"postCircadianBenefit":1.0,"action":"EMERGE","target":"","category":"BIOLOGICAL","need":"SAFETY","allowed":false,"gate":"adjacent physically clear exit","rawBenefit":1.0,"benefit":1.0,"rawUrgency":1.0,"urgency":1.0,"driveAdjustedUrgency":1.0,"deprivationAdjustedUrgency":1.0,"primaryMatch":false,"crisisMode":true,"crisisMatch":false,"expectedBenefit":1.0,"expectedEnergyCost":0.02,"energyCost":0.02,"costSensitivity":1.1,"perceivedEnergyCost":0.022000000000000002,"perceivedCost":0.022000000000000002,"learnedRisk":0.0,"objectiveRisk":0.0,"risk":0.0,"riskTolerance":0.75,"perceivedRisk":0.0,"distance":0.0,"handling":0.0,"switching":0.0,"utilityProfile":"SAFETY","baseBiologicalScore":0.0,"psychDelta":0.0,"ambientJitter":0.0,"finalScore":0.0,"score":0.0,"threshold":0.4,"startThreshold":0.4,"abortThreshold":0.26500000000000007,"incumbent":false,"commitAge":0,"minimumCommitTicks":24,"switchMargin":0.0525,"targetSwitchMargin":0.0325,"eligible":false,"preflight":"PENDING","lifeGoalPriority":0,"selected":false,"rejection":"adjacent physically clear exit"},{"circadianPhase":"","circadianAffinity":"NONE","circadianMultiplier":1.0,"preCircadianBenefit":1.0,"postCircadianBenefit":1.0,"action":"THREAT_SLIME","target":"","category":"BIOLOGICAL","need":"SAFETY","allowed":false,"gate":"paid defensive mucus","rawBenefit":1.0,"benefit":1.0,"rawUrgency":0.0,"urgency":0.0,"driveAdjustedUrgency":0.0,"deprivationAdjustedUrgency":0.0,"primaryMatch":false,"crisisMode":true,"crisisMatch":false,"expectedBenefit":0.0,"expectedEnergyCost":0.04,"energyCost":0.04,"costSensitivity":1.1,"perceivedEnergyCost":0.044000000000000004,"perceivedCost":0.044000000000000004,"learnedRisk":0.0,"objectiveRisk":0.0,"risk":0.0,"riskTolerance":0.75,"perceivedRisk":0.0,"distance":0.0,"handling":0.0,"switching":0.0,"utilityProfile":"SAFETY","baseBiologicalScore":0.0,"psychDelta":0.0,"ambientJitter":0.0,"finalScore":0.0,"score":0.0,"threshold":0.4,"startThreshold":0.4,"abortThreshold":0.26500000000000007,"incumbent":false,"commitAge":0,"minimumCommitTicks":24,"switchMargin":0.0525,"targetSwitchMargin":0.0325,"eligible":false,"preflight":"PENDING","lifeGoalPriority":2,"selected":false,"rejection":"paid defensive mucus"}]
+[15:05:55] [Server thread/INFO] [minecraft/GameTestServer]: [X+++++++++++++X+++++++++++++++X++++++++++++++++++++++++++++++_++++_+_++++++_++++++++++X__+++_+++++                                                                                         ]
+[15:05:58] [Server thread/INFO] [minecraft/GameTestServer]: [X+++++++++++++X+++++++++++++++X++++++++++++++++++++++++++++++_++++_+_++++++_++++++++++X__+++_+++++_+                                                                                       ]
+[15:06:00] [Server thread/INFO] [minecraft/GameTestServer]: [X+++++++++++++X+++++++++++++++X++++++++++++++++++++++++++++++_++++_+_++++++_++++++++++X__+++_+++++_+                                                                                       ]
+[15:06:01] [Server thread/INFO] [minecraft/GameTestServer]: [X+++++++++++++X+++++++++++++++X++++++++++++++++++++++++++++++_++++_+_+++++++++++++++++X__+++_+++++_+                                                                                       ]
+[15:06:04] [Server thread/INFO] [minecraft/GameTestServer]: [X+++++++++++++X+++++++++++++++X++++++++++++++++++++++++++++++_++++_+_+++++++++++++++++X__+++_+++++_+                                                                                       ]
+[15:06:05] [Server thread/INFO] [minecraft/GameTestServer]: [X+++++++++++++X+++++++++++++++X++++++++++++++++++++++++++++++_++++_+_+++++++++++++++++X__+++_+++++_+                                                                                       ]
+[15:06:05] [Server thread/INFO] [minecraft/GameTestServer]: [X+++++++++++++X+++++++++++++++X++++++++++++++++++++++++++++++_++++_+_+++++++++++++++++X__+++_+++++_+                                                                                       ]
+[15:06:06] [Server thread/INFO] [minecraft/GameTestServer]: [X+++++++++++++X+++++++++++++++X++++++++++++++++++++++++++++++_++++_+_+++++++++++++++++X__+++_+++++_+                                                                                       ]
+[15:06:06] [Server thread/INFO] [minecraft/GameTestServer]: [X+++++++++++++X+++++++++++++++X++++++++++++++++++++++++++++++_++++_+_+++++++++++++++++X__+++_+++++_+                                                                                       ]
+[15:06:06] [Server thread/INFO] [minecraft/GameTestServer]: [X+++++++++++++X+++++++++++++++X++++++++++++++++++++++++++++++_++++_+++++++++++++++++++X__+++_+++++_+                                                                                       ]
+[15:06:06] [Server thread/ERROR] [minecraft/LogTestReporter]: whaleexploresatsurfaceduringordinaryserverticks failed at 13493607, -60, -1974566! ordinary decisions actually propel the animal at the mixed water/air cell: BLUE_WHALE {"Interaction":{"kind":"NONE","clock":0.0,"approachTicks":0.0,"blockedTicks":0.0,"goal":"(0.0, 0.0, 0.0)","committed":false},"Defensive bioluminescence":false,"Food consumed":0.0,"Reserve gain":0.0,"Mineral return":0.0,"Organic reserve":0.2494513600000001,"Respiratory oxygen":0.0,"Oxygen stress":0.0,"Death cause":"","Local detritus":3.538361364354607,"Local zooplankton":0.0,"Sediment":0.12,"Structure":0.2,"Handling":0.0,"Prey target":"","Bivalves nearby":0,"Tail attached":false,"Sex":"FEMALE","Pregnancy owner":"none","Gestation":0.0,"Offspring remaining":0,"Failure":"no feasible utility candidate; bounded local reassessment","Sensor passes":10,"Hunger":0.055223214285714285,"Happiness":0.6,"Destination":"","Route travel":0.0,"Visited waypoints":0,"Family colony":{"Family colony":"Not established","Meeting site":"none","Known family members":0,"Nearby family":0,"Next reunion (ticks)":0,"Site change":"No known family","Relocation concern":"","Proposal":"none","Local votes":0},"Atmospheric air":0.9651785714285716,"Full air duration (simulation ticks)":5600.0,"Safe air remaining (simulation ticks)":5237.000000000001,"Surface safety budget (simulation ticks)":1400.0,"Milk dependent":false,"Oral inflow":false,"Pending deposition":0.0,"Metamorphosis":1.0,"Underground travel":false,"Burrow phase":0,"Partial burial":0.0,"Reproduction mode":"Placental live birth; reserve-funded lactation"}
+[15:06:06] [Server thread/ERROR] [minecraft/LogTestReporter]: zooidexploresatsurfaceduringordinaryserverticks failed at 13493124, -60, -1974496! ordinary decisions actually propel the animal at the mixed water/air cell: ZOOID_COPEPOD {"Interaction":{"kind":"NONE","clock":0.0,"approachTicks":0.0,"blockedTicks":0.0,"goal":"(0.0, 0.0, 0.0)","committed":false},"Defensive bioluminescence":false,"Food consumed":0.0,"Reserve gain":0.0,"Mineral return":0.0,"Organic reserve":0.2496147999999999,"Respiratory oxygen":2.2222222217926912E-7,"Oxygen stress":0.0,"Death cause":"","Local detritus":3.538361364354607,"Local zooplankton":0.0,"Sediment":0.12,"Structure":0.2,"Handling":0.0,"Prey target":"","Bivalves nearby":0,"Tail attached":false,"Sex":"FEMALE","Pregnancy owner":"none","Gestation":0.0,"Offspring remaining":0,"Failure":"no feasible utility candidate; bounded local reassessment","Sensor passes":10,"Hunger":0.05424285714285717,"Happiness":0.5948,"Destination":"","Route travel":0.0,"Visited waypoints":0,"Family colony":{"Family colony":"Not established","Meeting site":"none","Known family members":0,"Nearby family":0,"Next reunion (ticks)":0,"Site change":"No known family","Relocation concern":"","Proposal":"none","Local votes":0},"Atmospheric air":1.0,"Milk dependent":false,"Same-morph companions":0,"Isolation fear":0.12,"Pending deposition":0.0,"Metamorphosis":1.0,"Underground travel":false,"Burrow phase":0,"Partial burial":0.0,"Reproduction mode":"Carried/released eggs; common planuloid BABY"}
+[15:06:06] [Server thread/INFO] [minecraft/GameTestServer]: [X+++++++++++++X+++++++++++++++X++++++++++++++++++++++++++++++_++++_+++++++++++++++++++XXX+++_+++++_+                                                                                       ]
+[15:06:06] [Server thread/ERROR] [minecraft/LogTestReporter]: chonkyexploreswithordinarynavigation failed at 13493294, -60, -1974738! ordinary shrimp locomotion actually advances: CHONKY_SHRIMP ASSESS_HABITAT {"mode":"AQUATIC","target":"","routeActive":false,"animation":"sensory_orient","phase":"LOCAL_ACTION","flow":{"susceptibility":0.55,"flowUseSkill":0.55,"compensation":0.55,"alignment":0.0,"speedModifier":1.0,"energyModifier":1.0,"driftX":0.0,"driftY":0.0,"driftZ":0.0},"commitRemaining":0,"abortReason":"Action= | elapsed=205 | energy spent=0.01 | hunger gained=0.00 | last abandonment=none","recovery":" | zone=none | visited=0 | failed routes=0"}
+[15:06:06] [Server thread/INFO] [minecraft/GameTestServer]: [X+++++++++++++X+++++++++++++++X++++++++++++++++++++++++++++++_++++X+++++++++++++++++++XXX+++++++++_+                                                                                       ]
+[15:06:06] [Server thread/INFO] [minecraft/GameTestServer]: [X+++++++++++++X+++++++++++++++X++++++++++++++++++++++++++++++_++++X+++++++++++++++++++XXX+++++++++_+                                                                                       ]
+[15:06:06] [Server thread/INFO] [minecraft/GameTestServer]: [X+++++++++++++X+++++++++++++++X++++++++++++++++++++++++++++++_++++X+++++++++++++++++++XXX+++++++++_+                                                                                       ]
+[15:06:06] [Server thread/INFO] [minecraft/GameTestServer]: [X+++++++++++++X+++++++++++++++X++++++++++++++++++++++++++++++_++++X+++++++++++++++++++XXX+++++++++_+                                                                                       ]
+[15:06:06] [Server thread/INFO] [minecraft/GameTestServer]: [X+++++++++++++X+++++++++++++++X++++++++++++++++++++++++++++++_++++X+++++++++++++++++++XXX+++++++++_+                                                                                       ]
+[15:06:06] [Server thread/INFO] [minecraft/GameTestServer]: [X+++++++++++++X+++++++++++++++X++++++++++++++++++++++++++++++_++++X+++++++++++++++++++XXX+++++++++_+                                                                                       ]
+[15:06:06] [Server thread/INFO] [minecraft/GameTestServer]: [X+++++++++++++X+++++++++++++++X++++++++++++++++++++++++++++++_++++X+++++++++++++++++++XXX+++++++++_+                                                                                       ]
+[15:06:06] [Server thread/INFO] [minecraft/GameTestServer]: [X+++++++++++++X+++++++++++++++X++++++++++++++++++++++++++++++_++++X+++++++++++++++++++XXX+++++++++_+                                                                                       ]
+[15:06:06] [Server thread/INFO] [minecraft/GameTestServer]: [X+++++++++++++X+++++++++++++++X++++++++++++++++++++++++++++++_++++X+++++++++++++++++++XXX+++++++++_+                                                                                       ]
+[15:06:06] [Server thread/INFO] [minecraft/GameTestServer]: [X+++++++++++++X+++++++++++++++X++++++++++++++++++++++++++++++_++++X+++++++++++++++++++XXX+++++++++_+                                                                                       ]
+[15:06:07] [Server thread/INFO] [minecraft/GameTestServer]: [X+++++++++++++X+++++++++++++++X++++++++++++++++++++++++++++++_++++X+++++++++++++++++++XXX+++++++++_+                                                                                       ]
+[15:06:07] [Server thread/INFO] [minecraft/GameTestServer]: [X+++++++++++++X+++++++++++++++X++++++++++++++++++++++++++++++_++++X+++++++++++++++++++XXX+++++++++_+                                                                                       ]
+[15:06:07] [Server thread/INFO] [minecraft/GameTestServer]: [X+++++++++++++X+++++++++++++++X++++++++++++++++++++++++++++++_++++X+++++++++++++++++++XXX+++++++++_+                                                                                       ]
+[15:06:07] [Server thread/INFO] [minecraft/GameTestServer]: [X+++++++++++++X+++++++++++++++X++++++++++++++++++++++++++++++_++++X+++++++++++++++++++XXX+++++++++_+                                                                                       ]
+[15:06:07] [Server thread/INFO] [minecraft/GameTestServer]: [X+++++++++++++X+++++++++++++++X++++++++++++++++++++++++++++++_++++X+++++++++++++++++++XXX+++++++++_+                                                                                       ]
+[15:06:07] [Server thread/INFO] [minecraft/GameTestServer]: [X+++++++++++++X+++++++++++++++X++++++++++++++++++++++++++++++_++++X+++++++++++++++++++XXX+++++++++_+                                                                                       ]
+[15:06:07] [Server thread/INFO] [minecraft/GameTestServer]: [X+++++++++++++X+++++++++++++++X++++++++++++++++++++++++++++++_++++X+++++++++++++++++++XXX+++++++++_+                                                                                       ]
+[15:06:07] [Server thread/INFO] [minecraft/GameTestServer]: [X+++++++++++++X+++++++++++++++X+++++++++++++++++++++++++++++++++++X+++++++++++++++++++XXX+++++++++_+                                                                                       ]
+QA_SERVER_STACK RUNNABLE
+  java.base@21.0.12.1/java.lang.Throwable.fillInStackTrace(Native Method)
+  java.base@21.0.12.1/java.lang.Throwable.fillInStackTrace(Throwable.java:820)
+  java.base@21.0.12.1/java.lang.Throwable.<init>(Throwable.java:258)
+  java.base@21.0.12.1/java.lang.Exception.<init>(Exception.java:55)
+  java.base@21.0.12.1/java.lang.RuntimeException.<init>(RuntimeException.java:52)
+  java.base@21.0.12.1/java.lang.IllegalArgumentException.<init>(IllegalArgumentException.java:40)
+  TRANSFORMER/anchorlib@2.0.1/com.taremon.anchorlib.environment.CellLayout3D.coordinate(CellLayout3D.java:18)
+  TRANSFORMER/anchorlib@2.0.1/com.taremon.anchorlib.environment.CellLayout3D.keyAt(CellLayout3D.java:23)
+  TRANSFORMER/anchorlib@2.0.1/com.taremon.anchorlib.environment.EnvironmentalGrid3D.containsWorld(EnvironmentalGrid3D.java:10)
+  TRANSFORMER/anchorlib_environment@2.0.5/com.taremon.anchorlib.environmentmodule.field.MarineEnvironment.invalidateBlock(MarineEnvironment.java:820)
+  TRANSFORMER/anchorlib_environment@2.0.5/com.taremon.anchorlib.environmentmodule.field.EnvironmentEvents.changed(EnvironmentEvents.java:30)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.chunk.LevelChunk.handler$zza000$anchorlib_environment$taremon$changed(LevelChunk.java:765)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.chunk.LevelChunk.setBlockState(LevelChunk.java:305)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.Level.setBlock(Level.java:236)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.Level.setBlock(Level.java:212)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.commands.arguments.blocks.BlockInput.place(BlockInput.java:66)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.StructureUtils.clearBlock(StructureUtils.java:268)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.StructureUtils.lambda$clearSpaceForStructure$4(StructureUtils.java:176)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.StructureUtils$$Lambda/0x00007fb064feedb8.accept(Unknown Source)
+  java.base@21.0.12.1/java.util.Iterator.forEachRemaining(Iterator.java:133)
+  java.base@21.0.12.1/java.util.Spliterators$IteratorSpliterator.forEachRemaining(Spliterators.java:1939)
+  java.base@21.0.12.1/java.util.stream.ReferencePipeline$Head.forEach(ReferencePipeline.java:762)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.StructureUtils.clearSpaceForStructure(StructureUtils.java:176)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.StructureUtils.prepareTestStructure(StructureUtils.java:127)
+QA_SERVER_STACK RUNNABLE
+  java.base@21.0.12.1/java.lang.Throwable.fillInStackTrace(Native Method)
+  java.base@21.0.12.1/java.lang.Throwable.fillInStackTrace(Throwable.java:820)
+  java.base@21.0.12.1/java.lang.Throwable.<init>(Throwable.java:258)
+  java.base@21.0.12.1/java.lang.Exception.<init>(Exception.java:55)
+  java.base@21.0.12.1/java.lang.RuntimeException.<init>(RuntimeException.java:52)
+  java.base@21.0.12.1/java.lang.IllegalArgumentException.<init>(IllegalArgumentException.java:40)
+  TRANSFORMER/anchorlib@2.0.1/com.taremon.anchorlib.environment.CellLayout3D.coordinate(CellLayout3D.java:18)
+  TRANSFORMER/anchorlib@2.0.1/com.taremon.anchorlib.environment.CellLayout3D.keyAt(CellLayout3D.java:23)
+  TRANSFORMER/anchorlib@2.0.1/com.taremon.anchorlib.environment.EnvironmentalGrid3D.containsWorld(EnvironmentalGrid3D.java:10)
+  TRANSFORMER/anchorlib_environment@2.0.5/com.taremon.anchorlib.environmentmodule.field.MarineEnvironment.invalidateBlock(MarineEnvironment.java:820)
+  TRANSFORMER/anchorlib_environment@2.0.5/com.taremon.anchorlib.environmentmodule.field.EnvironmentEvents.changed(EnvironmentEvents.java:30)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.chunk.LevelChunk.handler$zza000$anchorlib_environment$taremon$changed(LevelChunk.java:765)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.chunk.LevelChunk.setBlockState(LevelChunk.java:305)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.Level.setBlock(Level.java:236)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.Level.setBlock(Level.java:212)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.commands.arguments.blocks.BlockInput.place(BlockInput.java:66)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.StructureUtils.clearBlock(StructureUtils.java:268)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.StructureUtils.lambda$clearSpaceForStructure$4(StructureUtils.java:176)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.StructureUtils$$Lambda/0x00007fb064feedb8.accept(Unknown Source)
+  java.base@21.0.12.1/java.util.Iterator.forEachRemaining(Iterator.java:133)
+  java.base@21.0.12.1/java.util.Spliterators$IteratorSpliterator.forEachRemaining(Spliterators.java:1939)
+  java.base@21.0.12.1/java.util.stream.ReferencePipeline$Head.forEach(ReferencePipeline.java:762)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.StructureUtils.clearSpaceForStructure(StructureUtils.java:176)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.StructureUtils.prepareTestStructure(StructureUtils.java:127)
+QA_SERVER_STACK RUNNABLE
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.redstone.CollectingNeighborUpdater$MultiNeighborUpdate.runNext(CollectingNeighborUpdater.java:123)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.redstone.CollectingNeighborUpdater.runUpdates(CollectingNeighborUpdater.java:82)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.redstone.CollectingNeighborUpdater.addAndRun(CollectingNeighborUpdater.java:67)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.redstone.CollectingNeighborUpdater.updateNeighborsAtExceptFromFacing(CollectingNeighborUpdater.java:49)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.updateNeighborsAt(ServerLevel.java:1100)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.blockUpdated(ServerLevel.java:1572)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.StructureUtils.clearBlock(StructureUtils.java:269)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.StructureUtils.lambda$clearSpaceForStructure$4(StructureUtils.java:176)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.StructureUtils$$Lambda/0x00007fb064feedb8.accept(Unknown Source)
+  java.base@21.0.12.1/java.util.Iterator.forEachRemaining(Iterator.java:133)
+  java.base@21.0.12.1/java.util.Spliterators$IteratorSpliterator.forEachRemaining(Spliterators.java:1939)
+  java.base@21.0.12.1/java.util.stream.ReferencePipeline$Head.forEach(ReferencePipeline.java:762)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.StructureUtils.clearSpaceForStructure(StructureUtils.java:176)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.StructureUtils.prepareTestStructure(StructureUtils.java:127)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestInfo.prepareTestStructure(GameTestInfo.java:265)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.StructureGridSpawner.spawnStructure(StructureGridSpawner.java:48)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestRunner.spawn(GameTestRunner.java:163)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestRunner$$Lambda/0x00007fb064fd9738.apply(Unknown Source)
+  java.base@21.0.12.1/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+  java.base@21.0.12.1/java.util.AbstractList$RandomAccessSpliterator.forEachRemaining(AbstractList.java:722)
+  java.base@21.0.12.1/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)
+  java.base@21.0.12.1/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+  java.base@21.0.12.1/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:575)
+  java.base@21.0.12.1/java.util.stream.AbstractPipeline.evaluateToArrayNode(AbstractPipeline.java:260)

@@ -1,0 +1,12 @@
+{
+  "input_archive": "El Kariba(4).rar",
+  "tick_count": "KARIBA078_END activeTicks=400 observed=53 moved=27",
+  "samples": {
+    "clam_retracted": "KARIBA078_ENTITY tick=1200 id=6d01023f-9f6a-40a9-a3d0-3e96ce1cce4e type=clam pos=(9.650000005960464, 107.9502042294512, 7.6680668714306455) initial=(8.571278871659645, 107.872, 7.911405945026839) action=EXPLORE_HABITAT travel=2.0345893631156526",
+    "reef_baby_1": "KARIBA078_ENTITY tick=1200 id=31e29d50-8726-3922-b421-6ec07104302b type=reef_echinoderm pos=(9.927872848170386, 109.10228029316085, 8.211273655267032) initial=(6.941941738241592, 107.00999999999988, 7.941941738241592) action=FLEE travel=6.470686742010806 baby=true",
+    "reef_baby_2": "KARIBA078_ENTITY tick=1200 id=3b1dccd8-4bc3-3b01-970d-6c88aa569ac7 type=reef_echinoderm pos=(8.999580562742947, 108.1035619826497, 8.787983526880696) initial=(7.571789571797533, 107.28729571041252, 5.137299886130204) action=HABITAT travel=4.095667807980009 baby=true",
+    "reef_baby_3": "KARIBA078_ENTITY tick=1200 id=0959d7fb-5d5c-347e-be77-5fc4762949ba type=reef_echinoderm pos=(3.8849439033010142, 106.44357292922307, 28.538738885213373) initial=(6.804155857035611, 107.09913003050043, 29.876462033006515) action=HABITAT travel=3.277361858006878 baby=true",
+    "reef_baby_4": "KARIBA078_ENTITY tick=1200 id=4bfb1474-53ad-3989-b3d1-88ec1c5a9577 type=reef_echinoderm pos=(1.8986932722434025, 104.38266344499725, 27.557595753169167) initial=(2.0150889593536156, 102.88200004754081, 24.23960634711618) action=HABITAT travel=4.356865630012132 baby=true"
+  },
+  "limits": "400 active simulation ticks on a disposable original save copy, after initialization; not a long-term population or visual client test."
+}

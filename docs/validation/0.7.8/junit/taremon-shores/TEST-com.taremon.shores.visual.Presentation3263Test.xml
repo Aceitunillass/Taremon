@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.visual.Presentation3263Test" tests="13" skipped="0" failures="0" errors="0" timestamp="2026-10-20T16:50:59" hostname="cb70a91ba574" time="0.334">
+  <properties/>
+  <testcase name="sleepClosesEyesAndAwakeBlinksAreBrief()" classname="com.taremon.shores.visual.Presentation3263Test" time="0.002"/>
+  <testcase name="jellyNativeSizesBeltsAndCurledArmsReallyVary()" classname="com.taremon.shores.visual.Presentation3263Test" time="0.016"/>
+  <testcase name="butterflyVisceraHaveTheSameAlphaAsEnvelope()" classname="com.taremon.shores.visual.Presentation3263Test" time="0.076"/>
+  <testcase name="zooidBodiesAreSingleCompleteCuboidsNotCulledVoxelShells()" classname="com.taremon.shores.visual.Presentation3263Test" time="0.009"/>
+  <testcase name="coralAndSpongeAreIncludedInTheManifest()" classname="com.taremon.shores.visual.Presentation3263Test" time="0.0"/>
+  <testcase name="individualPhasesAreDeterministicAndDifferent()" classname="com.taremon.shores.visual.Presentation3263Test" time="0.0"/>
+  <testcase name="closedSkinsExistForAllRuntimeEyeBearingVariants()" classname="com.taremon.shores.visual.Presentation3263Test" time="0.009"/>
+  <testcase name="everyExpressionActuallyMovesAndHasARealTrigger()" classname="com.taremon.shores.visual.Presentation3263Test" time="0.002"/>
+  <testcase name="presentationDoesNotReplaceProtectedActions()" classname="com.taremon.shores.visual.Presentation3263Test" time="0.001"/>
+  <testcase name="everySelectedCrabAndJellyPhenotypeResourceExists()" classname="com.taremon.shores.visual.Presentation3263Test" time="0.136"/>
+  <testcase name="exportActualPresentationCurvesForAssetPreviews()" classname="com.taremon.shores.visual.Presentation3263Test" time="0.079"/>
+  <testcase name="allAnimalMorphsHaveTwoNamedContextualExpressions()" classname="com.taremon.shores.visual.Presentation3263Test" time="0.0"/>
+  <testcase name="baleenIsInvisibleAtClosureRegardlessOfFeedingClip()" classname="com.taremon.shores.visual.Presentation3263Test" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

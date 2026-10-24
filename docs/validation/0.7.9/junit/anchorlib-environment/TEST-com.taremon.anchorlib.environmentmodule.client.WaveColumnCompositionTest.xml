@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.anchorlib.environmentmodule.client.WaveColumnCompositionTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-10-20T17:25:52" hostname="cb70a91ba574" time="0.005">
+  <properties/>
+  <testcase name="culledFramesStillComposeTheHighestWaterVolumeWithoutGeneratingGeometry()" classname="com.taremon.anchorlib.environmentmodule.client.WaveColumnCompositionTest" time="0.002"/>
+  <testcase name="overlappingLevelsProduceOneSurfaceAndOneNeighbourHeightRegardlessOfVisitOrder()" classname="com.taremon.anchorlib.environmentmodule.client.WaveColumnCompositionTest" time="0.001"/>
+  <testcase name="equalHeightTieIsStableAndDifferentColumnsRemainIndependent()" classname="com.taremon.anchorlib.environmentmodule.client.WaveColumnCompositionTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

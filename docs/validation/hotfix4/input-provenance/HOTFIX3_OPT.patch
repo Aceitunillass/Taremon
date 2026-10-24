@@ -1,0 +1,397 @@
+--- /dev/null
++++ b/COMPILAR_EN_WINDOWS.bat
+@@ -0,0 +1,25 @@
++@echo off
++setlocal
++cd /d "%~dp0"
++echo ====================================================
++echo TAREMON SHORES HOTFIX3 - BUILD OPTIMIZACIONES
++ echo Requiere Java 21 e Internet para Gradle/NeoForge.
++echo ====================================================
++java -version
++if errorlevel 1 (
++  echo ERROR: No se detecta Java. Instala JDK 21.
++  pause
++  exit /b 1
++)
++call gradlew.bat --no-daemon clean build
++if errorlevel 1 (
++  echo ERROR: La compilacion o las pruebas han fallado.
++  echo No copies archivos a tu carpeta mods.
++  pause
++  exit /b 1
++)
++echo.
++echo EXITO: Gradle ha compilado los modulos y ejecutado las pruebas.
++echo Busca los JAR dentro de cada modules\NOMBRE_DEL_MODULO\build\libs\
++echo Comprueba que sean los JAR normales, no los -sources ni los -javadoc.
++pause
+--- /dev/null
++++ b/OPTIMIZACION_SEGURA.md
+@@ -0,0 +1,41 @@
++# Taremon Shores 0.7.9 HOTFIX3 — propuesta de optimización conservadora
++
++Estado: **SOURCE MODIFICADO, COMPILACIÓN PENDIENTE**. No es un lanzamiento binario ni una validación completa.
++
++## Implementado
++
++- `BiologyStore`: memoriza las instantáneas **ordenadas e inmutables** de propágulos y algas móviles; invalida la instantánea solo cuando se modifica la membresía. Los objetos biológicos no se copian ni congelan: cambios de posición, estado y masa siguen siendo observables por las mismas referencias. Una iteración que ya empezó mantiene su cohorte original, incluidas bajas durante el tick.
++- `SessileReproduction.tick`: utiliza la instantánea anterior sin crear una copia O(P) cada tick; `WORK_BUDGET`, cursor, selección y orden siguen idénticos.
++- `BiologyNetwork.tick`: reutiliza `BiologyCaptureIndex` por Anchor en **un único ciclo de envío**, sin compartir los cursores por jugador y sin retener capturas después del tick.
++- `BiologyClient.receive`: reemplaza el predicado `stream().noneMatch` por el índice `movingCells` ya mantenido en la recepción, conservando el orden original de celdas.
++- `BiologyClient.View.visible`: crea un índice por UUID **solo durante interpolaciones que lo necesitan**. Usa `putIfAbsent` para reproducir `findFirst`, incluido el comportamiento ante UUID duplicado; mismas mezclas de componentes.
++- `BiologyClient.View.receiveTransfers`: calcula una sola vez el conjunto de obstáculos de la escena cuando llegan transferencias; mantiene la validación incluso cuando la lista entrante está vacía.
++- `SpatialEcosystem`: reutiliza valores de luz y profundidad local en una misma llamada a `store.advance`, sin cambiar parámetros.
++- `ArticulatedBody`: reutiliza un conjunto constante de estados para la postura del mejillón, sin cambiar sus miembros.
++
++## Pendiente a propósito: no aplicado sin pruebas de equivalencia
++
++- Doble preparación del reloj Pre/Post: ambas fases podrían observar cambios diferentes dentro del mismo tick; saltarse la segunda requiere un test de equivalencia de eventos, reloj y sol.
++- Cola de celdas sucias y starvation: la corrección alteraría el momento del primer escaneo bajo congestión; primero hay que definir un oráculo temporal de simulación.
++- Renderizador biológico incremental, invalidación por chunk, ola/GeckoLib: requieren perfiles de CPU/GPU, pruebas VBO y capturas comparativas para certificar que ninguna geometría, interpolación, transparencia o luz cambia.
++- Persistencia asíncrona o serialización de estados: no se ha cambiado para no comprometer saves.
++
++## Compilación y verificación recomendadas
++
++Requiere **Java 21**, internet para descargar Gradle 8.12, NeoForge 21.1.249 y GeckoLib 4.8.4. En Windows, ejecutar desde esta carpeta:
++
++```
++gradlew.bat clean test
++
++gradlew.bat build
++```
++
++Artefactos esperados en `modules/<modulo>/build/libs/` para `anchorlib`, `anchorlib-environment`, `anchorlib-biology`, `taremon-shores` (y `anchorlib-psychology` si se desea). No confundir `*-sources.jar` con un JAR funcional del mod.
++
++Prueba específica agregada: `PerformanceParity079Test` (orden de propágulos, invalidación de algas, guardado/carga). Deben ejecutarse también los tests existentes y, por separado, GameTests/client GPU, perfilado spark/JFR y comparativas deterministas de NBT y captura visual. No instalar en un mundo de producción sin probar antes.
++
++## Limitación de este entorno
++
++Gradle 8.12 no está instalado/caché ausente. El wrapper falla con `java.net.UnknownHostException: services.gradle.org`; no se pudieron resolver plugins ni dependencias. Por tanto, **no hay JAR compilado verificable**, y los tests Java adjuntos **aún no han sido ejecutados**. Se analizó la sintaxis de **los 1.072 archivos Java** mediante `JavacTask.parse` de Java 21 y se obtuvieron **0 errores sintácticos**. Esto no prueba resolución de símbolos ni compatibilidad con NeoForge. Todos los archivos del mod se incluyen para permitir compilarlo localmente o en Work con acceso a dependencias.
++
++Incluye `COMPILAR_EN_WINDOWS.bat` para ejecutar `clean build` (compilación + pruebas) por doble clic en un equipo Windows con JDK 21 y conexión a internet.
+--- a/modules/taremon-shores/src/main/java/com/taremon/shores/biology/BiologyNetwork.java
++++ b/modules/taremon-shores/src/main/java/com/taremon/shores/biology/BiologyNetwork.java
+@@ -717,6 +717,7 @@
+ 
+   public static void tick(ServerLevel level) {
+     if (level.getGameTime() % 5 != 0) return;
++    var captureIndices = new HashMap<UUID, BiologyCaptureIndex>();
+     for (var player : level.players()) {
+       var active = viewers.computeIfAbsent(player.getUUID(), id -> new HashMap<>());
+       var anchors =
+@@ -736,7 +737,7 @@
+         var a =
+             anchors.get(Math.floorMod((int) (level.getGameTime() / 5) * 8 + slot, anchors.size()));
+         var cursor = active.computeIfAbsent(a.id, id -> new Cursor(a.geometry));
+-        var captureIndex = new BiologyCaptureIndex(a.biology);
++        var captureIndex = captureIndices.computeIfAbsent(a.id, id -> new BiologyCaptureIndex(a.biology));
+         var cells = new ArrayList<Cell>();
+         var spatial = a.cachedSpatial();
+         var transfers =
+--- a/modules/taremon-shores/src/main/java/com/taremon/shores/biology/BiologyStore.java
++++ b/modules/taremon-shores/src/main/java/com/taremon/shores/biology/BiologyStore.java
+@@ -65,6 +65,10 @@
+ 
+   private final Map<UUID, List<SessileOrganism>> bySkinHost = new HashMap<>();
+   private final Set<SessileOrganism> mobileSkin = new LinkedHashSet<>();
++  // Only membership, not per-organism motion, invalidates these ordered snapshots.
++  // Iterators already held by a simulation tick must continue seeing its original cohort.
++  private List<SessileOrganism> mobileSkinSnapshot;
++  private List<SessilePropagule> propaguleSnapshot;
+   private final UUID anchor;
+   private final Map<Long, CellResources> cells = new LinkedHashMap<>();
+   private final Map<UUID, SessileOrganism> organisms = new LinkedHashMap<>();
+@@ -77,6 +81,12 @@
+ 
+   public Collection<SessilePropagule> propagules() {
+     return Collections.unmodifiableCollection(propagules.values());
++  }
++
++  /** Ordered snapshot shared across ticks until insertion/removal changes the cohort. */
++  public List<SessilePropagule> propaguleSnapshot() {
++    if (propaguleSnapshot == null) propaguleSnapshot = List.copyOf(propagules.values());
++    return propaguleSnapshot;
+   }
+ 
+   public List<SessilePropagule> propagulesAt(long key) {
+@@ -162,12 +172,13 @@
+   }
+ 
+   public List<SessileOrganism> mobileSkin() {
+-    return List.copyOf(mobileSkin);
++    if (mobileSkinSnapshot == null) mobileSkinSnapshot = List.copyOf(mobileSkin);
++    return mobileSkinSnapshot;
+   }
+ 
+   public void skinLanded(SessileOrganism o) {
+     o.falling = false;
+-    if (o.skinHost == null) mobileSkin.remove(o);
++    if (o.skinHost == null && mobileSkin.remove(o)) mobileSkinSnapshot = null;
+   }
+ 
+   private void unindexSkin(SessileOrganism o) {
+@@ -178,12 +189,12 @@
+         if (list.isEmpty()) bySkinHost.remove(o.skinHost);
+       }
+     }
+-    mobileSkin.remove(o);
++    if (mobileSkin.remove(o)) mobileSkinSnapshot = null;
+   }
+ 
+   private void indexSkin(SessileOrganism o) {
+     if (o.skinHost != null) bySkinHost.computeIfAbsent(o.skinHost, k -> new ArrayList<>()).add(o);
+-    if (o.skinHost != null || o.falling) mobileSkin.add(o);
++    if ((o.skinHost != null || o.falling) && mobileSkin.add(o)) mobileSkinSnapshot = null;
+   }
+ 
+   public void attachSkin(SessileOrganism o, UUID host, String socket) {
+@@ -219,6 +230,7 @@
+     o.z = p.z;
+     attachSkin(o, host, socket);
+     propagules.remove(p.id);
++    propaguleSnapshot = null;
+     p.mass = 0;
+     cell(p.cell).revision++;
+     return o;
+@@ -372,6 +384,7 @@
+             o.genetics.genome(), new java.util.Random(p.seed)));
+     p.lastUnits = units;
+     propagules.put(id, p);
++    propaguleSnapshot = null;
+     o.biomass -= cost;
+     o.energy -= .1;
+     o.reproductionProgress = 0;
+@@ -383,6 +396,7 @@
+ 
+   public boolean expire(SessilePropagule p) {
+     if (!propagules.remove(p.id, p)) return false;
++    propaguleSnapshot = null;
+     cell(p.cell).add(CellResources.Resource.DETRITUS, p.mass);
+     p.mass = 0;
+     cell(p.cell).revision++;
+@@ -405,6 +419,7 @@
+     o.y = s.y();
+     o.z = s.z();
+     propagules.remove(p.id);
++    propaguleSnapshot = null;
+     p.mass = 0;
+     AlgalSurfaceLayout.allocate(at(o.cellKey));
+     cell(p.cell).revision++;
+@@ -443,7 +458,9 @@
+     organisms.clear();
+     bySkinHost.clear();
+     mobileSkin.clear();
++    mobileSkinSnapshot = null;
+     propagules.clear();
++    propaguleSnapshot = null;
+     bivalveBroods.clear();
+     byCell.clear();
+     nextNumber = Math.max(1, t.getLong("NextNumber"));
+--- a/modules/taremon-shores/src/main/java/com/taremon/shores/biology/SessileReproduction.java
++++ b/modules/taremon-shores/src/main/java/com/taremon/shores/biology/SessileReproduction.java
+@@ -291,7 +291,7 @@
+   public void tick() {
+     workThisTick = 0;
+     if (a.paused() || a.clock.deltaUnits() == 0) return;
+-    var list = List.copyOf(store.propagules());
++    var list = store.propaguleSnapshot();
+     if (list.isEmpty()) return;
+     for (int n = 0; n < Math.min(WORK_BUDGET, list.size()); n++) {
+       var p = list.get(Math.floorMod(cursor++, list.size()));
+--- a/modules/taremon-shores/src/main/java/com/taremon/shores/biology/SpatialEcosystem.java
++++ b/modules/taremon-shores/src/main/java/com/taremon/shores/biology/SpatialEcosystem.java
+@@ -464,18 +464,18 @@
+               body,
+               grid.layout().centerY(key),
+               temperature.available() ? temperature.value() : .5);
++        var light = env.light(key, false);
++        var waterDepth = env.cachedWaterDepthMetres(key);
+         store.advance(
+             key,
+             ticks,
+             in.aquatic,
+             depth.available() ? depth.value() : Double.NaN,
+             target,
+-            env.light(key, false).available() ? env.light(key, false).value() : 0,
++            light.available() ? light.value() : 0,
+             anchor.solar() == null ? null : anchor.solar().state().phase(),
+             temperature.available() ? temperature.value() : .5,
+-            env.cachedWaterDepthMetres(key).available()
+-                ? env.cachedWaterDepthMetres(key).value()
+-                : Double.NaN);
++            waterDepth.available() ? waterDepth.value() : Double.NaN);
+         reproduction.parent(key, ticks);
+         if (in.aquatic)
+           for (int axis = 0; axis < 3; axis++) {
+--- a/modules/taremon-shores/src/main/java/com/taremon/shores/client/BiologyClient.java
++++ b/modules/taremon-shores/src/main/java/com/taremon/shores/client/BiologyClient.java
+@@ -77,9 +77,16 @@
+ 
+     public void receiveTransfers(
+         List<BiologyNetwork.Transfer> events, BiologyVisuals.Seagrass grass) {
+-      validateTransits(grass);
+-      if (events.isEmpty()) return;
++      // One stable obstacle snapshot serves both transit validation and new routes.
++      // Preserve validation on empty packet batches when transits already exist.
++      if (events.isEmpty()) {
++        validateTransits(grass);
++        return;
++      }
+       var solids = colonies(grass);
++      if (!transits.isEmpty()
++          && transits.values().removeIf(t -> solids.stream().anyMatch(t.corridor::intersects)))
++        renderer.invalidate();
+       for (var event : events) {
+         if (event.sequence() <= lastTransferSequence) continue;
+         lastTransferSequence = event.sequence();
+@@ -150,14 +157,16 @@
+           Math.min(1, Math.max(0, (renderClock - changedAt.getOrDefault(index, renderClock)) / 20));
+       if (f >= 1) return c;
+       var organisms = new ArrayList<BiologyNetwork.Individual>();
++      // Preserve findFirst() semantics if a malformed snapshot repeats an ID,
++      // but index the previous cohort once instead of rescanning it per individual.
++      Map<UUID, BiologyNetwork.Individual> previousById = null;
++      if (before.containsKey(index) && !c.individuals().isEmpty()) {
++        previousById = new HashMap<>();
++        for (var individual : old.individuals()) previousById.putIfAbsent(individual.id(), individual);
++      }
+       for (var o : c.individuals()) {
+-        var prev =
+-            before.containsKey(index)
+-                ? old.individuals().stream()
+-                    .filter(v -> v.id().equals(o.id()))
+-                    .findFirst()
+-                    .orElse(movingPrevious.get(o.id()))
+-                : movingPrevious.get(o.id());
++        var prev = previousById == null ? null : previousById.get(o.id());
++        if (prev == null) prev = movingPrevious.get(o.id());
+         organisms.add(
+             prev == null
+                 ? o
+@@ -278,9 +287,9 @@
+       v.time = s.units() / 2.0;
+       var moving = new HashMap<UUID, BiologyNetwork.Individual>();
+       for (int index : v.cells.keySet()) {
++        if (!v.movingCells.contains(index)) continue;
+         var raw = v.cells.get(index);
+-        if (raw == null
+-            || raw.individuals().stream().noneMatch(o -> o.kind() == 2 || o.kind() == 3)) continue;
++        if (raw == null) continue;
+         var shown = v.visible(index);
+         if (shown != null)
+           for (var individual : shown.individuals())
+--- a/modules/taremon-shores/src/main/java/com/taremon/shores/entity/ArticulatedBody.java
++++ b/modules/taremon-shores/src/main/java/com/taremon/shores/entity/ArticulatedBody.java
+@@ -2016,6 +2016,11 @@
+             : 0);
+   }
+ 
++  private static final Set<String> UPRIGHT_MUSSEL_STATES =
++      Set.of(
++          "FILTERING", "BUILD_SHELL", "REST_FILTERING", "RETRACTING", "RETRACTED",
++          "EMERGING", "FOODLESS_GAPE", "CURIOUS_OPEN");
++
+   private static final Set<String> FILTERING_STATES =
+       Set.of(
+           "FILTERING",
+@@ -2478,16 +2483,7 @@
+             && substrate(blockPosition())
+             && surfaceSupported()
+             && burial() == 0
+-            && Set.of(
+-                    "FILTERING",
+-                    "BUILD_SHELL",
+-                    "REST_FILTERING",
+-                    "RETRACTING",
+-                    "RETRACTED",
+-                    "EMERGING",
+-                    "FOODLESS_GAPE",
+-                    "CURIOUS_OPEN")
+-                .contains(state()));
++            && UPRIGHT_MUSSEL_STATES.contains(state()));
+     if (morph.shrimp())
+       setBoundingBox(
+           com.taremon.shores.biology.ShrimpBodyBounds.at(
+--- /dev/null
++++ b/modules/taremon-shores/src/test/java/com/taremon/shores/biology/PerformanceParity079Test.java
+@@ -0,0 +1,79 @@
++package com.taremon.shores.biology;
++
++import java.util.*;
++import org.junit.jupiter.api.Test;
++import static org.junit.jupiter.api.Assertions.*;
++
++/** Membership-cache regressions; no economics, cursor ordering or lifecycle rules change. */
++class PerformanceParity079Test {
++  private static SessileOrganism ready(BiologyStore store) {
++    var o = store.spawn(0, SessileOrganism.Kind.CORAL);
++    assertNotNull(o);
++    o.maturity = 1;
++    o.biomass = 6;
++    o.reproductionProgress = 6000;
++    return o;
++  }
++
++  @Test
++  void propaguleSnapshotIsStableUntilMembershipChangesAndPreservesInsertionOrder() {
++    var store = new BiologyStore(new UUID(0, 79));
++    var p1 = store.release(ready(store), 0, .5, .5, .5, 10);
++    assertNotNull(p1);
++    var first = store.propaguleSnapshot();
++    assertSame(first, store.propaguleSnapshot());
++    assertEquals(List.of(p1), first);
++
++    // Motion mutates the propagule itself, not membership of its ordered cohort.
++    p1.x += .25;
++    assertSame(first, store.propaguleSnapshot());
++    assertSame(p1, store.propaguleSnapshot().getFirst());
++
++    var p2 = store.release(ready(store), 0, 1, .5, .5, 10);
++    assertNotNull(p2);
++    var second = store.propaguleSnapshot();
++    assertNotSame(first, second);
++    assertEquals(List.of(p1, p2), second);
++    assertEquals(List.of(p1), first); // Original iteration remains isolated from additions.
++    assertThrows(UnsupportedOperationException.class, () -> second.remove(p2));
++
++    assertTrue(store.expire(p1));
++    assertEquals(List.of(p2), store.propaguleSnapshot());
++    assertEquals(List.of(p1, p2), second); // Original iteration also survives removal.
++  }
++
++  @Test
++  void algaeMotionReusesSnapshotButLandingAndReattachmentInvalidateMembership() {
++    var store = new BiologyStore(new UUID(0, 80));
++    var alga = store.spawn(0, SessileOrganism.Kind.MACROALGAE);
++    assertNotNull(alga);
++    store.attachSkin(alga, null, "");
++    var falling = store.mobileSkin();
++    assertEquals(List.of(alga), falling);
++    assertSame(falling, store.mobileSkin());
++
++    alga.y -= .01;
++    assertSame(falling, store.mobileSkin());
++    store.skinLanded(alga);
++    assertTrue(store.mobileSkin().isEmpty());
++    assertEquals(List.of(alga), falling);
++
++    store.attachSkin(alga, null, "");
++    var resumed = store.mobileSkin();
++    assertEquals(List.of(alga), resumed);
++    assertNotSame(falling, resumed);
++  }
++
++  @Test
++  void loadDoesNotRetainThePreviousWorldsTransientSnapshots() {
++    var store = new BiologyStore(new UUID(0, 81));
++    var p = store.release(ready(store), 0, .5, .5, .5, 10);
++    assertNotNull(p);
++    var before = store.propaguleSnapshot();
++    var saved = store.save();
++    store.load(saved, 10);
++    assertEquals(1, store.propaguleSnapshot().size());
++    assertNotSame(before, store.propaguleSnapshot());
++    assertEquals(p.id, store.propaguleSnapshot().getFirst().id);
++  }
++}

@@ -1,0 +1,102 @@
+Picked up JAVA_TOOL_OPTIONS: -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=40621 -Dhttp.proxyHost=127.0.0.1 -Dhttp.proxyPort=40621 -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts -Djava.net.preferIPv4Stack=true --add-exports=java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED -javaagent:/workspace/scratch/a20ce4a056b8/toolchain/agent/host.jar
+Picked up _JAVA_OPTIONS: -Xmx1536m -Xms256m -XX:ActiveProcessorCount=4
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.12/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :anchorlib:createMinecraftArtifacts UP-TO-DATE
+> Task :anchorlib:compileJava UP-TO-DATE
+> Task :anchorlib-biology:createMinecraftArtifacts UP-TO-DATE
+> Task :anchorlib-environment:createMinecraftArtifacts UP-TO-DATE
+> Task :anchorlib-environment:compileJava UP-TO-DATE
+> Task :anchorlib-biology:compileJava UP-TO-DATE
+> Task :anchorlib-biology:processResources UP-TO-DATE
+> Task :anchorlib-biology:classes UP-TO-DATE
+> Task :anchorlib-biology:jarJar NO-SOURCE
+> Task :anchorlib-biology:jar
+> Task :anchorlib:processResources
+> Task :anchorlib:classes
+> Task :anchorlib:jarJar NO-SOURCE
+> Task :anchorlib:jar
+> Task :anchorlib-biology:compileTestJava UP-TO-DATE
+> Task :anchorlib-biology:processTestResources NO-SOURCE
+> Task :anchorlib-biology:testClasses UP-TO-DATE
+> Task :anchorlib-environment:processResources
+> Task :anchorlib-environment:classes
+> Task :anchorlib-environment:jarJar NO-SOURCE
+> Task :anchorlib-environment:jar
+
+> Task :anchorlib-biology:test
+Picked up JAVA_TOOL_OPTIONS: -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=40621 -Dhttp.proxyHost=127.0.0.1 -Dhttp.proxyPort=40621 -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts -Djava.net.preferIPv4Stack=true --add-exports=java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED -javaagent:/workspace/scratch/a20ce4a056b8/toolchain/agent/host.jar
+Picked up _JAVA_OPTIONS: -Xmx1536m -Xms256m -XX:ActiveProcessorCount=4
+
+> Task :anchorlib-psychology:createMinecraftArtifacts
+Picked up JAVA_TOOL_OPTIONS: -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=40621 -Dhttp.proxyHost=127.0.0.1 -Dhttp.proxyPort=40621 -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts -Djava.net.preferIPv4Stack=true --add-exports=java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED -javaagent:/workspace/scratch/a20ce4a056b8/toolchain/agent/host.jar
+Picked up _JAVA_OPTIONS: -Xmx1536m -Xms256m -XX:ActiveProcessorCount=4
+Loaded 131 artifacts from /workspace/scratch/a20ce4a056b8/source/Taremon_0.7.9_HOTFIX4_SOURCE/modules/anchorlib-psychology/build/tmp/createMinecraftArtifacts/nfrt_artifact_manifest.properties
+*** Started working on downloadJson
+ ✓ Completed downloadJson in 0.07s
+*** Started working on downloadClientMappings
+*** Started working on downloadClient
+*** Started working on downloadServer
+ ✓ Completed downloadClientMappings in 0.06s
+ ✓ Completed downloadClient in 0.06s
+ ✓ Completed downloadServer in 0.06s
+*** Started working on stripClient
+ ♻ Used cache of stripClient in 0.00s
+*** Started working on mergeMappings
+ ♻ Used cache of mergeMappings in 0.00s
+*** Started working on extractServer
+ ♻ Used cache of extractServer in 0.00s
+*** Started working on stripServer
+ ♻ Used cache of stripServer in 0.00s
+*** Started working on merge
+ ♻ Used cache of merge in 0.00s
+*** Started working on rename
+ ♻ Used cache of rename in 0.00s
+*** Started working on decompile
+ ♻ Used cache of decompile in 0.00s
+*** Started working on inject
+ ♻ Used cache of inject in 0.00s
+*** Started working on patch
+ ♻ Used cache of patch in 0.00s
+*** Started working on applyNeoforgePatches
+ ♻ Used cache of applyNeoforgePatches in 0.00s
+*** Started working on transformSources
+ ♻ Used cache of transformSources in 0.00s
+*** Started working on recompile
+ ♻ Used cache of recompile in 0.00s
+*** Started working on sourcesWithNeoForge
+ ♻ Used cache of sourcesWithNeoForge in 0.00s
+*** Started working on compiledWithNeoForge
+ ♻ Used cache of compiledWithNeoForge in 0.00s
+*** Started working on sourcesAndCompiledWithNeoForge
+ ♻ Used cache of sourcesAndCompiledWithNeoForge in 0.00s
+Total runtime: 2.12s
+
+
+> Task :anchorlib-psychology:compileJava
+> Task :anchorlib-psychology:processResources
+> Task :anchorlib-psychology:classes
+> Task :anchorlib-psychology:jarJar NO-SOURCE
+> Task :anchorlib-psychology:jar
+> Task :taremon-shores:createMinecraftArtifacts UP-TO-DATE
+> Task :taremon-shores:compileJava UP-TO-DATE
+> Task :taremon-shores:processResources UP-TO-DATE
+> Task :taremon-shores:classes UP-TO-DATE
+> Task :taremon-shores:compileTestJava UP-TO-DATE
+> Task :taremon-shores:processTestResources UP-TO-DATE
+> Task :taremon-shores:testClasses UP-TO-DATE
+
+> Task :taremon-shores:test
+Picked up JAVA_TOOL_OPTIONS: -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=40621 -Dhttp.proxyHost=127.0.0.1 -Dhttp.proxyPort=40621 -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts -Djava.net.preferIPv4Stack=true --add-exports=java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED -javaagent:/workspace/scratch/a20ce4a056b8/toolchain/agent/host.jar
+Picked up _JAVA_OPTIONS: -Xmx1536m -Xms256m -XX:ActiveProcessorCount=4
+
+[Incubating] Problems report is available at: file:///workspace/scratch/a20ce4a056b8/source/Taremon_0.7.9_HOTFIX4_SOURCE/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.12/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 53s
+24 actionable tasks: 11 executed, 13 up-to-date

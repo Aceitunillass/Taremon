@@ -1,0 +1,55 @@
+// Shared test conventions. Production archives never consume gameTest outputs.
+subprojects {
+ sourceSets {
+  gameTest {
+   compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+   runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+  }
+ }
+ configurations.gameTestImplementation.extendsFrom configurations.implementation
+ configurations.gameTestRuntimeOnly.extendsFrom configurations.runtimeOnly
+ neoForge.addModdingDependenciesTo(sourceSets.gameTest)
+ tasks.withType(Test).configureEach {
+  filter {
+   excludeTestsMatching '*BenchmarkTest*'
+   excludeTestsMatching '*.OceanIntegrationTest.realFieldBenchmarkAgainstPreviousVersion'
+   excludeTestsMatching '*.SpatialInvalidationBoundsTest.farInvalidationBenchmarkUsesActualOldGridContainment'
+   excludeTestsMatching '*.BiologyCorrectionTest.exportSpongeScaleMotionAndMeshingMetrics'
+  }
+ }
+}
+
+subprojects {
+ tasks.withType(Test).configureEach {
+  systemProperty 'taremon.baselineJar', rootProject.file('tests/fixtures/visual-baseline.jar').absolutePath
+  def supplied = providers.gradleProperty('clientResources').orElse(providers.environmentVariable('TAREMON_MINECRAFT_CLIENT_JAR'))
+  def cached = new File(gradle.gradleUserHomeDir, 'caches/neoformruntime/artifacts/minecraft_1.21.1_client.jar')
+  if (supplied.isPresent()) systemProperty 'taremon.clientResources', supplied.get()
+  else doFirst {
+   // A fresh cache is populated by createMinecraftArtifacts after Gradle configuration.
+   if (!cached.isFile()) throw new GradleException('Minecraft client resources missing; provide -PclientResources=/path/to/client-resources.jar')
+   systemProperty 'taremon.clientResources', cached.absolutePath
+  }
+ }
+}
+
+subprojects { tasks.withType(org.gradle.language.jvm.tasks.ProcessResources).configureEach { exclude "**/.rsync-tmp/**" } }
+
+// Choose an unused validation directory rather than reusing saved QA arenas.
+subprojects { p ->
+ def qaDirectory = p.providers.gradleProperty('gameTestDirectory')
+ if (p.name == 'taremon-shores' && qaDirectory.isPresent()) p.neoForge.runs.configureEach { run ->
+  if (run.name == 'gameTestServer') run.gameDirectory.set(p.file(qaDirectory.get()))
+ }
+}
+
+// Focus/isolation affect only explicit disposable GameTest runs, never installed gameplay.
+subprojects { p ->
+ if (p.name == 'taremon-shores') p.neoForge.runs.configureEach { run ->
+  if (run.name == 'gameTestServer') {
+   run.systemProperty 'taremon.gameTestCases', p.providers.gradleProperty('gameTestCases').getOrElse('')
+   run.systemProperty 'taremon.gameTestIsolated', p.providers.gradleProperty('gameTestIsolated').getOrElse('false')
+   run.systemProperty 'taremon.qaTickRate', p.providers.gradleProperty('qaTickRate').getOrElse('20')
+  }
+ }
+}

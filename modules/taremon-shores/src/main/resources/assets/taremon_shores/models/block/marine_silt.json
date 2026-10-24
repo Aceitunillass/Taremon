@@ -1,0 +1,9 @@
+{
+  "parent": "taremon_shores:block/geological",
+  "textures": {
+    "side": "taremon_shores:block/marine_silt",
+    "top": "taremon_shores:block/marine_silt",
+    "bottom": "taremon_shores:block/marine_silt",
+    "particle": "taremon_shores:block/marine_silt"
+  }
+}

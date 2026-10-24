@@ -1,0 +1,217 @@
+{
+  "anchorlib:test": {
+    "tests": 200,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "anchorlib-environment:test": {
+    "tests": 165,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 14
+  },
+  "anchorlib-biology:test": {
+    "tests": 153,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "anchorlib-psychology:test": {
+    "tests": 52,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "taremon-shores:test": {
+    "tests": 1075,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 10
+  },
+  "taremon-shores:nativeGraphicsTest": {
+    "tests": 10,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "unique_passed": 1631,
+  "optional_environment_native_not_run": 14,
+  "ordinary_native_shores_run_separately": 10,
+  "skipped_case_details": [
+    {
+      "module": "anchorlib-environment",
+      "class": "com.taremon.anchorlib.environmentmodule.client.NativeGpuParityTest",
+      "name": "actualPersistentWaveWritesNeverProduceStaleBuffers()"
+    },
+    {
+      "module": "anchorlib-environment",
+      "class": "com.taremon.anchorlib.environmentmodule.client.NativeGpuParityTest",
+      "name": "actualCloudShaderAndGlSubmissionMatchWholeAnimatedSequence()"
+    },
+    {
+      "module": "anchorlib-environment",
+      "class": "com.taremon.anchorlib.environmentmodule.client.CoastalGroundRegressionTest",
+      "name": "waveUnderCeilingKeepsItsSurfaceOwnershipForTheWholeAnimation()"
+    },
+    {
+      "module": "anchorlib-environment",
+      "class": "com.taremon.anchorlib.environmentmodule.client.CoastalGroundRegressionTest",
+      "name": "crestAboveOneBlockWallRetainsItsVisibleSide()"
+    },
+    {
+      "module": "anchorlib-environment",
+      "class": "com.taremon.anchorlib.environmentmodule.client.CoastalGroundRegressionTest",
+      "name": "realRendererBuildsAnimatedCoastWithSparseBuffers()"
+    },
+    {
+      "module": "anchorlib-environment",
+      "class": "com.taremon.anchorlib.environmentmodule.client.CoastalGroundRegressionTest",
+      "name": "floatingFilmDoesNotHideSidesBelowOneBlock()"
+    },
+    {
+      "module": "anchorlib-environment",
+      "class": "com.taremon.anchorlib.environmentmodule.client.CoastalGroundRegressionTest",
+      "name": "opaqueInvisibleLightBarrierRetainsTheWholeVisibleWaveWall()"
+    },
+    {
+      "module": "anchorlib-environment",
+      "class": "com.taremon.anchorlib.environmentmodule.client.CoastalGroundRegressionTest",
+      "name": "unevenCoastHasOneCoherentSurfacePerColumn()"
+    },
+    {
+      "module": "anchorlib-environment",
+      "class": "com.taremon.anchorlib.environmentmodule.client.CoastalGroundRegressionTest",
+      "name": "joinsUnmodifiedWaterOutsideTheWaveFootprintWithoutAOnePixelGap()"
+    },
+    {
+      "module": "anchorlib-environment",
+      "class": "com.taremon.anchorlib.environmentmodule.client.CoastalGroundRegressionTest",
+      "name": "vanillaBarrierRetainsTheWholeVisibleWaveWall()"
+    },
+    {
+      "module": "anchorlib-environment",
+      "class": "com.taremon.anchorlib.environmentmodule.client.CoastalGroundRegressionTest",
+      "name": "voidCliffClosesVanillaCornerSeamAndRetainsWarmCaches()"
+    },
+    {
+      "module": "anchorlib-environment",
+      "class": "com.taremon.anchorlib.environmentmodule.client.CoastalGroundRegressionTest",
+      "name": "crestAboveSlabRetainsItsVisibleSide()"
+    },
+    {
+      "module": "anchorlib-environment",
+      "class": "com.taremon.anchorlib.environmentmodule.client.OceanNativeEvidenceTest",
+      "name": "visibleTracersUseConservativeSimulatorVectorsAndRealShader()"
+    },
+    {
+      "module": "anchorlib-environment",
+      "class": "com.taremon.anchorlib.environmentmodule.client.WaterSeam018GraphicsTest",
+      "name": "continuousWaterMatchesTerrainMaterialAtEveryLightLevel()"
+    },
+    {
+      "module": "taremon-shores",
+      "class": "com.taremon.shores.client.CreatureTranslucency077Test",
+      "name": "planulaDrawsOnlyTheFacingSideOfItsDoubleSidedPlanes()"
+    },
+    {
+      "module": "taremon-shores",
+      "class": "com.taremon.shores.client.CreatureTranslucency077Test",
+      "name": "deferredSkinRetainsDepthAgainstLaterWater()"
+    },
+    {
+      "module": "taremon-shores",
+      "class": "com.taremon.shores.client.CreatureTranslucency077Test",
+      "name": "bivalveVolumeCullsBackfacesButItsFootAndCirriStayVisibleFromBothSides()"
+    },
+    {
+      "module": "taremon-shores",
+      "class": "com.taremon.shores.client.CreatureTranslucency077Test",
+      "name": "textureStateIsCachedAndReloadInvalidatesIt()"
+    },
+    {
+      "module": "taremon-shores",
+      "class": "com.taremon.shores.client.OpaqueVegetationRecoveryTest",
+      "name": "opaqueFrondsKeepExactPixelsWithoutCameraIndexResorts()"
+    },
+    {
+      "module": "taremon-shores",
+      "class": "com.taremon.shores.client.Beta3245NativeBiologyParityTest",
+      "name": "completeAnimatedSequencesKeepExactVerticesAndFramebuffersWithFewerCellBuilds()"
+    },
+    {
+      "module": "taremon-shores",
+      "class": "com.taremon.shores.client.BiologyShaderMotionTest",
+      "name": "gpuMotionMatchesActualCpuLightingPositionsForBiomassAndEveryCoralFace()"
+    },
+    {
+      "module": "taremon-shores",
+      "class": "com.taremon.shores.client.NativeCreatureBatchParityTest",
+      "name": "overlappingSkinOrgansAndFixedLayersKeepIdenticalPixels()"
+    },
+    {
+      "module": "taremon-shores",
+      "class": "com.taremon.shores.client.NativeAlgalRender050Test",
+      "name": "realFrondAtlasReusesResidentVbosWhilePropaguleMoves()"
+    },
+    {
+      "module": "taremon-shores",
+      "class": "com.taremon.shores.client.NativeMacroCullingTest",
+      "name": "opaquePagesCullWithoutChangingPixelsAtAllAnchorSides()"
+    }
+  ],
+  "baseline_source_sha256": "4cbb31b3fe31ae498145476f0250462a93d15119e303d3b883e0498d8d918edf",
+  "build_command": "./gradlew -PwithPsychology clean architectureCheck test assemble --no-daemon --stacktrace :taremon-shores:nativeGraphicsTest",
+  "required_suites": {
+    "AlgalSway078Test": {
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "AlgalSurface076Test": {
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "AlgalOpacity077Test": {
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "AlgalPresentation050Test": {
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "Beta3245GeometryParityTest": {
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "PropaguleInterpolationTest": {
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "OpaqueVegetationRecoveryTest": {
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "NativeAlgalRender050Test": {
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "el_kariba_opened_or_modified": false,
+  "hardware_fps_measured": false
+}

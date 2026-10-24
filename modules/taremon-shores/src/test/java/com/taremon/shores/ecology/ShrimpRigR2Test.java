@@ -1,0 +1,32 @@
+package com.taremon.shores.ecology;
+import com.google.gson.*;
+import java.nio.file.*;
+import java.util.*;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+class ShrimpRigR2Test {
+ @Test void actualGeckoLoaderProducesOneQuadPerSheetAndSixPerMovingVolume()throws Exception{
+  Path root=Path.of("src/main/resources/assets/taremon_shores");
+  var resources=(net.minecraft.server.packs.resources.ResourceManager)java.lang.reflect.Proxy.newProxyInstance(getClass().getClassLoader(),new Class[]{net.minecraft.server.packs.resources.ResourceManager.class},(proxy,method,args)->{
+   if(method.getName().equals("getResource")||method.getName().equals("getResourceOrThrow")){var id=(net.minecraft.resources.ResourceLocation)args[0];var file=root.resolve(id.getPath());var resource=new net.minecraft.server.packs.resources.Resource((net.minecraft.server.packs.PackResources)null,()->Files.newInputStream(file));return method.getName().equals("getResource")?Optional.of(resource):resource;}throw new UnsupportedOperationException(method.getName());});
+  for(String morph:List.of("chonky_shrimp","mantis_shrimp","prawn","crayfish"))for(String folder:List.of("","baby/","carcass/","carcass/baby/")){
+   var id=net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("taremon_shores","geo/"+folder+morph+".geo.json");
+   var model=software.bernie.geckolib.loading.FileLoader.loadModelFile(id,resources);var baked=new software.bernie.geckolib.loading.object.BakedModelFactory.Builtin().constructGeoModel(software.bernie.geckolib.loading.object.GeometryTree.fromModel(model));
+   for(var raw:NativeShrimpAssertions.geo(folder,morph).getAsJsonArray("bones")){var b=raw.getAsJsonObject();var actual=baked.getBone(b.get("name").getAsString()).orElseThrow();if(!b.has("cubes"))continue;assertEquals(b.getAsJsonArray("cubes").size(),actual.getCubes().size());for(int i=0;i<actual.getCubes().size();i++){var cube=actual.getCubes().get(i);boolean plane=cube.size().x==0||cube.size().y==0||cube.size().z==0;assertEquals(plane?1:6,Arrays.stream(cube.quads()).filter(Objects::nonNull).count(),morph+folder+actual.getName());}}
+  }
+ }
+ @Test void chonkyEyeShapeAndOpenClosedTexelsAreExactlyThePreR1Eyes()throws Exception{
+  Path reference=Path.of("../../art/reference/shrimp");
+  for(String prefix:List.of("","baby/")){
+   var old=JsonParser.parseString(Files.readString(reference.resolve(prefix.isEmpty()?"geo/chonky_shrimp.geo.json":"baby-chonky-approved/chonky_shrimp.geo.json"))).getAsJsonObject().getAsJsonArray("minecraft:geometry").get(0).getAsJsonObject();var now=NativeShrimpAssertions.geo(prefix,"chonky_shrimp");
+   Map<String,JsonObject> before=new HashMap<>();for(var b:old.getAsJsonArray("bones"))before.put(b.getAsJsonObject().get("name").getAsString(),b.getAsJsonObject());
+   for(var raw:now.getAsJsonArray("bones")){var b=raw.getAsJsonObject();String name=b.get("name").getAsString();if(!name.contains("eye"))continue;var original=before.get(name);assertEquals(original.get("pivot"),b.get("pivot"));assertEquals(original.get("parent"),b.get("parent"));if(!original.has("cubes"))continue;assertEquals(original.getAsJsonArray("cubes").size(),b.getAsJsonArray("cubes").size());for(int i=0;i<original.getAsJsonArray("cubes").size();i++){var a=original.getAsJsonArray("cubes").get(i).getAsJsonObject();var c=b.getAsJsonArray("cubes").get(i).getAsJsonObject();assertEquals(a.get("size"),c.get("size"));if(prefix.isEmpty())assertEquals(a.get("origin"),c.get("origin"));else for(int axis=0;axis<3;axis++)assertEquals(a.getAsJsonArray("origin").get(axis).getAsDouble(),c.getAsJsonArray("origin").get(axis).getAsDouble(),1./32,"Native eye contact clearance stays within one thirty-second pixel of supplied export");for(String suffix:List.of("")){var oldImage=javax.imageio.ImageIO.read(reference.resolve(prefix.isEmpty()?"textures/entity/chonky_shrimp"+suffix+".png":"baby-chonky-approved/chonky_shrimp.png").toFile());try(var in=getClass().getResourceAsStream("/assets/taremon_shores/textures/entity/"+prefix+"chonky_shrimp"+suffix+".png")){var im=javax.imageio.ImageIO.read(in);for(var e:a.getAsJsonObject("uv").entrySet()){var ov=e.getValue().getAsJsonObject();var nv=c.getAsJsonObject("uv").getAsJsonObject(e.getKey());int w=ov.getAsJsonArray("uv_size").get(0).getAsInt(),h=ov.getAsJsonArray("uv_size").get(1).getAsInt();for(int y=0;y<h;y++)for(int x=0;x<w;x++)assertEquals(oldImage.getRGB(ov.getAsJsonArray("uv").get(0).getAsInt()+x,ov.getAsJsonArray("uv").get(1).getAsInt()+y),im.getRGB(nv.getAsJsonArray("uv").get(0).getAsInt()+x,nv.getAsJsonArray("uv").get(1).getAsInt()+y),prefix+name+suffix);}}}}
+   }
+  }
+ }
+ @Test void allFaceDetailsAndNativeOpaqueAtlasPairsExist()throws Exception{
+  for(String morph:List.of("chonky_shrimp","mantis_shrimp","prawn","crayfish"))for(String prefix:List.of("","baby/")){var geo=NativeShrimpAssertions.geo(prefix,morph);Map<String,JsonObject> bones=new HashMap<>();for(var raw:geo.getAsJsonArray("bones")){var b=raw.getAsJsonObject();bones.put(b.get("name").getAsString(),b);}if(!prefix.isEmpty()&&Set.of("chonky_shrimp","prawn","crayfish").contains(morph)){for(String side:List.of("left","right")){assertNotNull(bones.get(side+"_feeler"));assertNotNull(bones.get(side+"_claw"));}}else for(String side:List.of("left","right")){var arm=bones.get(side+"_mouth_arm");assertNotNull(arm);assertFalse(arm.getAsJsonArray("cubes").isEmpty());assertTrue(Set.of("head","mouth_arms").contains(arm.get("parent").getAsString()));}
+   for(String suffix:List.of("","_closed"))try(var in=getClass().getResourceAsStream("/assets/taremon_shores/textures/entity/"+prefix+morph+suffix+".png")){var image=javax.imageio.ImageIO.read(in);for(var b:bones.values())if(b.has("cubes"))for(var raw:b.getAsJsonArray("cubes"))for(var e:raw.getAsJsonObject().getAsJsonObject("uv").entrySet()){var uv=e.getValue().getAsJsonObject();int u=uv.getAsJsonArray("uv").get(0).getAsInt(),v=uv.getAsJsonArray("uv").get(1).getAsInt(),w=uv.getAsJsonArray("uv_size").get(0).getAsInt(),h=uv.getAsJsonArray("uv_size").get(1).getAsInt();for(int y=0;y<h;y++)for(int x=0;x<w;x++){int alpha=image.getRGB(u+x,v+y)>>>24;if(morph.equals("mantis_shrimp")&&prefix.equals("baby/")&&!com.taremon.shores.client.JuvenileMaterials.opaqueBone(b.get("name").getAsString()))assertTrue(alpha>=64&&alpha<255,"deliberate larval skin translucency");else assertEquals(255,alpha,morph+prefix+suffix);}}}
+  }
+ }
+}

@@ -1,0 +1,21 @@
+// Explicit, repeatable performance work. This never changes the normal unit-test selection.
+subprojects { p ->
+ if (p.name in ['anchorlib-environment', 'taremon-shores']) {
+  tasks.register('auditBenchmarks', Test) {
+   dependsOn testClasses
+   testClassesDirs = sourceSets.test.output.classesDirs
+   classpath = sourceSets.test.runtimeClasspath
+   useJUnitPlatform()
+   maxHeapSize = '2G'
+   filter.setExcludePatterns([] as String[])
+   if (p.name == 'taremon-shores') {
+    include '**/CubeBiologyBenchmarkTest.class', '**/Beta3245SettlementParityBenchmarkTest.class', '**/Beta3245FeedingParityBenchmarkTest.class'
+   } else include '**/StaticWaveQueriesBenchmarkTest.class'
+   if (providers.gradleProperty('auditJfr').isPresent()) {
+    def recording = layout.buildDirectory.file('validation/audit-performance.jfr').get().asFile
+    doFirst { recording.parentFile.mkdirs() }
+    jvmArgs "-XX:StartFlightRecording=filename=${recording.absolutePath},settings=profile,dumponexit=true"
+   }
+  }
+ }
+}

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.anchorlib.environment.AnchorGeometryTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-10-20T17:24:18" hostname="cb70a91ba574" time="0.867">
+  <properties/>
+  <testcase name="everyCubeIndexIsUniqueReversibleAndInBounds()" classname="com.taremon.anchorlib.environment.AnchorGeometryTest" time="0.025"/>
+  <testcase name="overlapUsesRealShapesAndTouchingIsAllowed()" classname="com.taremon.anchorlib.environment.AnchorGeometryTest" time="0.039"/>
+  <testcase name="nbtAndWirePersistGeometryAndMissingFieldIsLegacy()" classname="com.taremon.anchorlib.environment.AnchorGeometryTest" time="0.795"/>
+  <testcase name="legacyIndicesAndBoundsNeverChange()" classname="com.taremon.anchorlib.environment.AnchorGeometryTest" time="0.003"/>
+  <testcase name="allEightCornersUseTheFull93BlocksAtOrigin96()" classname="com.taremon.anchorlib.environment.AnchorGeometryTest" time="0.0"/>
+  <system-out><![CDATA[WARN StatusConsoleListener Advanced terminal features are not available in this environment
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

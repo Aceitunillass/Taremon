@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.anchorlib.environmentmodule.WaterWindowOptimizationTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-10-20T13:22:10" hostname="cb70a91ba574" time="0.321">
+  <properties/>
+  <testcase name="completeWaterLookupHasMeasuredOriginalAndOptimizedCosts()" classname="com.taremon.anchorlib.environmentmodule.WaterWindowOptimizationTest" time="0.113"/>
+  <testcase name="everyPrecomputedWindowEqualsOriginalDominantComponentAndTieRules()" classname="com.taremon.anchorlib.environmentmodule.WaterWindowOptimizationTest" time="0.182"/>
+  <testcase name="mergedCanopyExactlyCoversCubeAndLegacyTileFootprints()" classname="com.taremon.anchorlib.environmentmodule.WaterWindowOptimizationTest" time="0.018"/>
+  <system-out><![CDATA[WATER_WINDOW_LOOKUP queries=200000 original_ns=75962017 optimized_ns=6433957
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

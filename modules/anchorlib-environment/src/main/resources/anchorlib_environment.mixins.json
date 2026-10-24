@@ -1,0 +1,30 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.taremon.anchorlib.environmentmodule.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "StaticTerrainChunkMixin",
+    "StaticTerrainBlockItemMixin",
+    "StaticTerrainBucketMixin",
+    "StaticTerrainLevelMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "client": [
+    "LocalSkyMixin",
+    "LocalCloudColorMixin",
+    "LocalSunLightmapMixin",
+    "LocalSunFogMixin",
+    "LocalWeatherMixin",
+    "WaveCameraMixin",
+    "WaveFluidSurfaceMixin",
+    "WaveScreenEffectMixin",
+    "WaveViewAreaAccessor",
+    "WaveSectionAccessor",
+    "WaveFogVisionMixin",
+    "EnvironmentWindowMixin",
+    "EnvironmentMinecraftMixin"
+  ]
+}

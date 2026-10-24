@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.audio.SpeechProtocol018Test" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-10-20T16:49:43" hostname="cb70a91ba574" time="0.183">
+  <properties/>
+  <testcase name="whaleWordCarriesTheActualInspectorLabel()" classname="com.taremon.shores.audio.SpeechProtocol018Test" time="0.146"/>
+  <testcase name="animalCaptionKeepsSpeakerIdentityAndMessage()" classname="com.taremon.shores.audio.SpeechProtocol018Test" time="0.007"/>
+  <testcase name="largestOpticsPacketFitsClientPayloadLimitAndKeepsUnknownWater()" classname="com.taremon.shores.audio.SpeechProtocol018Test" time="0.023"/>
+  <testcase name="readinessProgressCodecDoesNotLoseItsStageOrEpoch()" classname="com.taremon.shores.audio.SpeechProtocol018Test" time="0.005"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

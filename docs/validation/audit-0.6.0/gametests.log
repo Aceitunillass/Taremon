@@ -1,0 +1,568 @@
+Picked up JAVA_TOOL_OPTIONS: -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=35403 -Dhttp.proxyHost=127.0.0.1 -Dhttp.proxyPort=35403 -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts --add-exports=java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED -javaagent:/workspace/scratch/a20ce4a056b8/toolchain/neoform-compat.jar
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.12/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Invalid Java installation found at '/usr/lib/jvm/java-17-openjdk-amd64' (Common Linux Locations) auto-detected. It will be re-checked in the next build. This might have performance impact if it keeps failing. Run the 'javaToolchains' task for more details.
+> Task :anchorlib:createMinecraftArtifacts UP-TO-DATE
+> Task :anchorlib:compileJava UP-TO-DATE
+> Task :anchorlib:processResources UP-TO-DATE
+> Task :anchorlib:classes UP-TO-DATE
+> Task :anchorlib:compileGameTestJava UP-TO-DATE
+> Task :anchorlib:processGameTestResources UP-TO-DATE
+> Task :anchorlib:gameTestClasses UP-TO-DATE
+> Task :anchorlib:jarJar NO-SOURCE
+> Task :anchorlib:jar UP-TO-DATE
+> Task :anchorlib-biology:createMinecraftArtifacts UP-TO-DATE
+> Task :anchorlib-environment:createMinecraftArtifacts UP-TO-DATE
+> Task :anchorlib-environment:compileJava UP-TO-DATE
+> Task :anchorlib-biology:compileJava UP-TO-DATE
+> Task :anchorlib-biology:processResources UP-TO-DATE
+> Task :anchorlib-biology:classes UP-TO-DATE
+> Task :anchorlib-biology:jarJar NO-SOURCE
+> Task :anchorlib-biology:jar UP-TO-DATE
+> Task :anchorlib-environment:processResources UP-TO-DATE
+> Task :anchorlib-environment:classes UP-TO-DATE
+> Task :anchorlib-environment:jarJar NO-SOURCE
+> Task :anchorlib-environment:jar UP-TO-DATE
+> Task :anchorlib-psychology:createMinecraftArtifacts UP-TO-DATE
+> Task :anchorlib-psychology:compileJava UP-TO-DATE
+> Task :anchorlib-psychology:processResources UP-TO-DATE
+> Task :anchorlib-psychology:classes UP-TO-DATE
+> Task :anchorlib-psychology:jarJar NO-SOURCE
+> Task :anchorlib-psychology:jar UP-TO-DATE
+> Task :taremon-shores:createMinecraftArtifacts UP-TO-DATE
+> Task :taremon-shores:compileJava UP-TO-DATE
+> Task :taremon-shores:processResources UP-TO-DATE
+> Task :taremon-shores:classes UP-TO-DATE
+> Task :taremon-shores:compileGameTestJava
+> Task :taremon-shores:processGameTestResources UP-TO-DATE
+> Task :taremon-shores:gameTestClasses
+> Task :taremon-shores:downloadAssets UP-TO-DATE
+> Task :taremon-shores:writeGameTestServerLegacyClasspath UP-TO-DATE
+> Task :taremon-shores:prepareGameTestServerRun UP-TO-DATE
+
+> Task :taremon-shores:runGameTestServer
+Picked up JAVA_TOOL_OPTIONS: -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=35403 -Dhttp.proxyHost=127.0.0.1 -Dhttp.proxyPort=35403 -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts --add-exports=java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED -javaagent:/workspace/scratch/a20ce4a056b8/toolchain/neoform-compat.jar
+WARN StatusConsoleListener Advanced terminal features are not available in this environment
+[18:47:14] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserverdev, --gameDir, ., --fml.fmlVersion, 4.0.44, --fml.mcVersion, 1.21.1, --fml.neoForgeVersion, 21.1.249, --fml.neoFormVersion, 20240808.144430]
+[18:47:14] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: JVM identified as Eclipse Adoptium OpenJDK 64-Bit Server VM 21.0.12.1+1-LTS
+[18:47:14] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 11.0.5+main.901c6ea8 starting: java version 21.0.12.1 by Eclipse Adoptium; OS Linux arch amd64 version 6.18.55
+[18:47:14] [main/INFO] [ne.ne.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserverdev
+[18:47:14] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=union:/root/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.15.2+mixin.0.8.7/2af2f021d8e02a0220dc27a7a72b4666d66d44ca/sponge-mixin-0.15.2+mixin.0.8.7.jar%2394!/ Service=ModLauncher Env=SERVER
+[18:47:15] [main/INFO] [ne.ne.fm.lo.mo.lo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[18:47:15] [main/INFO] [ne.ne.fm.lo.mo.ModDiscoverer/]: 
+     Mod List:
+		Name Version (Mod Id)
+
+		AnchorLib 2.0.2 (anchorlib)
+		AnchorLib Biology 2.3.0 (anchorlib_biology)
+		AnchorLib Environment 2.0.6 (anchorlib_environment)
+		AnchorLib Psychology 2.0.1 (anchorlib_psychology)
+		GeckoLib 4 4.8.4 (geckolib)
+		Minecraft 1.21.1 (minecraft)
+		NeoForge 21.1.249 (neoforge)
+		Taremon Shores 0.6.0 (taremon_shores)
+[18:47:15] [main/INFO] [mixin/]: Compatibility level set to JAVA_21
+[18:47:15] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserverdev' with arguments [--gameDir, .]
+[18:47:15] [main/WARN] [mixin/]: Reference map 'geckolib.refmap.json' for geckolib.mixins.json could not be read. If this is a development environment you can ignore this message
+[18:47:16] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.3).
+[18:47:22] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, location] and [teleport, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[18:47:22] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, location] and [teleport, targets] with inputs: [0.1 -0.5 .9, 0 0 0]
+[18:47:22] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, destination] and [teleport, targets] with inputs: [Player, 0123, @e, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[18:47:22] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, targets] and [teleport, destination] with inputs: [Player, 0123, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[18:47:22] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, targets, location] and [teleport, targets, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[18:47:22] [modloading-worker-0/INFO] [ne.ne.ne.co.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 21.1.249, for MC 1.21.1
+[18:47:22] [modloading-worker-0/INFO] [co.ta.sh.TaremonShores/]: TAREMON_SHORES_BUILD 0.6.0-20261018-EXPERIENCE
+[18:47:22] [main/ERROR] [minecraft/Settings]: Failed to load properties from file: server.properties
+java.nio.file.NoSuchFileException: server.properties
+	at java.base/sun.nio.fs.UnixException.translateToIOException(UnixException.java:92) ~[?:?] {}
+	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:106) ~[?:?] {}
+	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:111) ~[?:?] {}
+	at java.base/sun.nio.fs.UnixFileSystemProvider.newByteChannel(UnixFileSystemProvider.java:261) ~[?:?] {}
+	at java.base/java.nio.file.Files.newByteChannel(Files.java:380) ~[?:?] {}
+	at java.base/java.nio.file.Files.newByteChannel(Files.java:432) ~[?:?] {}
+	at java.base/java.nio.file.spi.FileSystemProvider.newInputStream(FileSystemProvider.java:420) ~[?:?] {}
+	at java.base/java.nio.file.Files.newInputStream(Files.java:160) ~[?:?] {}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.dedicated.Settings.loadFromFile(Settings.java:38) ~[neoforge-21.1.249.jar%23129!/:?] {re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.dedicated.DedicatedServerProperties.fromFile(DedicatedServerProperties.java:132) ~[neoforge-21.1.249.jar%23129!/:?] {re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.dedicated.DedicatedServerSettings.<init>(DedicatedServerSettings.java:12) ~[neoforge-21.1.249.jar%23129!/:?] {re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.Main.main(Main.java:125) ~[neoforge-21.1.249.jar%23129!/:?] {re:classloading}
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?] {}
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?] {}
+	at MC-BOOTSTRAP/fml_loader@4.0.44/net.neoforged.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:136) ~[loader-4.0.44.jar%23102!/:4.0] {}
+	at MC-BOOTSTRAP/fml_loader@4.0.44/net.neoforged.fml.loading.targets.CommonLaunchHandler.serverService(CommonLaunchHandler.java:128) ~[loader-4.0.44.jar%23102!/:4.0] {}
+	at MC-BOOTSTRAP/fml_loader@4.0.44/net.neoforged.fml.loading.targets.NeoForgeServerDevLaunchHandler.runService(NeoForgeServerDevLaunchHandler.java:23) ~[loader-4.0.44.jar%23102!/:4.0] {}
+	at MC-BOOTSTRAP/fml_loader@4.0.44/net.neoforged.fml.loading.targets.CommonLaunchHandler.lambda$launchService$4(CommonLaunchHandler.java:118) ~[loader-4.0.44.jar%23102!/:4.0] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30) [modlauncher-11.0.5.jar%2382!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53) [modlauncher-11.0.5.jar%2382!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71) [modlauncher-11.0.5.jar%2382!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.run(Launcher.java:103) [modlauncher-11.0.5.jar%2382!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.main(Launcher.java:74) [modlauncher-11.0.5.jar%2382!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26) [modlauncher-11.0.5.jar%2382!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23) [modlauncher-11.0.5.jar%2382!/:?] {}
+	at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.run(BootstrapLauncher.java:210) [bootstraplauncher-2.0.2.jar:?] {}
+	at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:69) [bootstraplauncher-2.0.2.jar:?] {}
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?] {}
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?] {}
+	at net.neoforged.devlaunch.Main.main(Main.java:57) [DevLaunch-1.0.2.jar:?] {}
+[18:47:22] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[18:47:23] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/tmp/taremon-audit060-build/taremon-shores/moddev/artifacts/neoforge-21.1.249.jar%23129!/assets/.mcassetsroot' uses unexpected schema
+[18:47:23] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/tmp/taremon-audit060-build/taremon-shores/moddev/artifacts/neoforge-21.1.249.jar%23129!/data/.mcassetsroot' uses unexpected schema
+[18:47:23] [main/INFO] [ne.ne.ne.ga.GameTestHooks/]: Enabled Gametest Namespaces: [taremon_collision017_qa, taremon_inspector, taremon_expansion326_qa, taremon_whale_language_qa, taremon_movement019_qa, taremon_coordinated019_qa, taremon_survival_qa, taremon_adaptive040_qa, taremon_visual018_qa, taremon_cleanup_qa, taremon_ocean325_qa, taremon_ecological050_qa, taremon_anatomy_qa, taremon_pr01_qa, taremon_audio_qa, taremon_reef327_qa, taremon_unified051_qa, taremon_static321_qa, taremon_cnidarian_qa, taremon_fauna, taremon_barrier3262_qa, taremon_rework]
+[18:47:23] [Yggdrasil Key Fetcher/ERROR] [mojang/YggdrasilServicesKeyInfo]: Failed to request yggdrasil public key
+com.mojang.authlib.exceptions.MinecraftClientException: Failed to read from https://api.minecraftservices.com/publickeys due to api.minecraftservices.com
+	at MC-BOOTSTRAP/authlib@6.0.54/com.mojang.authlib.minecraft.client.MinecraftClient.readInputStream(MinecraftClient.java:108) ~[authlib-6.0.54.jar%2377!/:?] {}
+	at MC-BOOTSTRAP/authlib@6.0.54/com.mojang.authlib.minecraft.client.MinecraftClient.get(MinecraftClient.java:57) ~[authlib-6.0.54.jar%2377!/:?] {}
+	at MC-BOOTSTRAP/authlib@6.0.54/com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.fetch(YggdrasilServicesKeyInfo.java:114) ~[authlib-6.0.54.jar%2377!/:?] {}
+	at MC-BOOTSTRAP/authlib@6.0.54/com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo$1.run(YggdrasilServicesKeyInfo.java:89) ~[authlib-6.0.54.jar%2377!/:?] {}
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:572) ~[?:?] {}
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317) ~[?:?] {}
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:304) ~[?:?] {}
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144) ~[?:?] {}
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642) ~[?:?] {}
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}
+Caused by: java.net.UnknownHostException: api.minecraftservices.com
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:567) ~[?:?] {}
+	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:327) ~[?:?] {}
+	at java.base/java.net.Socket.connect(Socket.java:751) ~[?:?] {}
+	at java.base/sun.security.ssl.SSLSocketImpl.connect(SSLSocketImpl.java:304) ~[?:?] {}
+	at java.base/sun.net.NetworkClient.doConnect(NetworkClient.java:178) ~[?:?] {}
+	at java.base/sun.net.www.http.HttpClient.openServer(HttpClient.java:539) ~[?:?] {}
+	at java.base/sun.net.www.http.HttpClient.openServer(HttpClient.java:644) ~[?:?] {}
+	at java.base/sun.net.www.protocol.https.HttpsClient.<init>(HttpsClient.java:265) ~[?:?] {}
+	at java.base/sun.net.www.protocol.https.HttpsClient.New(HttpsClient.java:378) ~[?:?] {}
+	at java.base/sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.getNewHttpClient(AbstractDelegateHttpsURLConnection.java:196) ~[?:?] {}
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.plainConnect0(HttpURLConnection.java:1305) ~[?:?] {}
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.plainConnect(HttpURLConnection.java:1146) ~[?:?] {}
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.connect(HttpURLConnection.java:1075) ~[?:?] {}
+	at java.base/sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.connect(AbstractDelegateHttpsURLConnection.java:181) ~[?:?] {}
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1707) ~[?:?] {}
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.getInputStream(HttpURLConnection.java:1632) ~[?:?] {}
+	at java.base/java.net.HttpURLConnection.getResponseCode(HttpURLConnection.java:531) ~[?:?] {}
+	at java.base/sun.net.www.protocol.https.HttpsURLConnectionImpl.getResponseCode(HttpsURLConnectionImpl.java:307) ~[?:?] {}
+	at MC-BOOTSTRAP/authlib@6.0.54/com.mojang.authlib.minecraft.client.MinecraftClient.readInputStream(MinecraftClient.java:84) ~[authlib-6.0.54.jar%2377!/:?] {}
+	... 9 more
+[18:47:24] [main/INFO] [minecraft/RecipeManager]: Loaded 1301 recipes
+[18:47:24] [main/INFO] [minecraft/AdvancementTree]: Loaded 1400 advancements
+[18:47:25] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[18:47:25] [worldgen/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 2%
+[18:47:25] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 202 ms
+[18:47:25] [Server thread/INFO] [minecraft/GameTestServer]: Started game test server
+[18:47:25] [Server thread/INFO] [ne.ne.ne.se.pe.PermissionAPI/]: Successfully initialized permission handler neoforge:default_handler
+VALIDATION_ONLY_WORLD_TICK_RATE_1000; Anchor simulation rates unchanged
+[18:47:25] [Server thread/INFO] [minecraft/GameTestServer]: 220 tests are now running at position 3482922, -59, 419805!
+[18:47:26] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'food_web:0' (1 tests)...
+[18:47:26] [Server thread/INFO] [minecraft/GameTestServer]: [                                                                                                                                                                                                                            ]
+[18:47:26] [Server thread/INFO] [minecraft/GameTestServer]: [                                                                                                                                                                                                                            ]
+[18:47:26] [Server thread/INFO] [minecraft/GameTestServer]: [_                                                                                                                                                                                                                           ]
+[18:47:26] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 1023ms or 1023 ticks behind
+[18:47:26] [Server thread/INFO] [minecraft/GameTestServer]: [_                                                                                                                                                                                                                           ]
+[18:47:26] [Server thread/INFO] [minecraft/GameTestServer]: [_                                                                                                                                                                                                                           ]
+[18:47:26] [Server thread/INFO] [minecraft/GameTestServer]: [_                                                                                                                                                                                                                           ]
+[18:47:27] [Server thread/INFO] [minecraft/GameTestServer]: [_                                                                                                                                                                                                                           ]
+[18:47:27] [Server thread/INFO] [minecraft/GameTestServer]: [_                                                                                                                                                                                                                           ]
+[18:47:27] [Server thread/INFO] [minecraft/GameTestServer]: [_                                                                                                                                                                                                                           ]
+[18:47:27] [Server thread/INFO] [minecraft/GameTestServer]: [_                                                                                                                                                                                                                           ]
+[18:47:27] [Server thread/INFO] [minecraft/GameTestServer]: [_                                                                                                                                                                                                                           ]
+[18:47:27] [Server thread/INFO] [minecraft/GameTestServer]: [_                                                                                                                                                                                                                           ]
+[18:47:27] [Server thread/INFO] [minecraft/GameTestServer]: [_                                                                                                                                                                                                                           ]
+[18:47:27] [Server thread/INFO] [minecraft/GameTestServer]: [_                                                                                                                                                                                                                           ]
+[18:47:27] [Server thread/INFO] [minecraft/GameTestServer]: [_                                                                                                                                                                                                                           ]
+[18:47:27] [Server thread/INFO] [minecraft/GameTestServer]: [_                                                                                                                                                                                                                           ]
+[18:47:27] [Server thread/INFO] [minecraft/GameTestServer]: [_                                                                                                                                                                                                                           ]
+[18:47:27] [Server thread/INFO] [minecraft/GameTestServer]: [_                                                                                                                                                                                                                           ]
+[18:47:27] [Server thread/INFO] [minecraft/GameTestServer]: [_                                                                                                                                                                                                                           ]
+[18:47:27] [Server thread/INFO] [minecraft/GameTestServer]: [_                                                                                                                                                                                                                           ]
+[18:47:27] [Server thread/INFO] [minecraft/GameTestServer]: [_                                                                                                                                                                                                                           ]
+[18:47:27] [Server thread/INFO] [minecraft/GameTestServer]: [_                                                                                                                                                                                                                           ]
+[18:47:27] [Server thread/INFO] [minecraft/GameTestServer]: [_                                                                                                                                                                                                                           ]
+[18:47:27] [Server thread/INFO] [minecraft/GameTestServer]: [_                                                                                                                                                                                                                           ]
+[18:47:27] [Server thread/INFO] [minecraft/GameTestServer]: [_                                                                                                                                                                                                                           ]
+[18:47:27] [Server thread/INFO] [minecraft/GameTestServer]: [_                                                                                                                                                                                                                           ]
+[18:47:27] [Server thread/INFO] [minecraft/GameTestServer]: [_                                                                                                                                                                                                                           ]
+[18:47:27] [Server thread/INFO] [minecraft/GameTestServer]: [_                                                                                                                                                                                                                           ]
+[18:47:27] [Server thread/INFO] [minecraft/GameTestServer]: [_                                                                                                                                                                                                                           ]
+[18:47:27] [Server thread/INFO] [minecraft/GameTestServer]: [_                                                                                                                                                                                                                           ]
+[18:47:27] [Server thread/INFO] [minecraft/GameTestServer]: [_                                                                                                                                                                                                                           ]
+[18:47:27] [Server thread/INFO] [minecraft/GameTestServer]: [_                                                                                                                                                                                                                           ]
+[18:47:27] [Server thread/INFO] [minecraft/GameTestServer]: [_                                                                                                                                                                                                                           ]
+[18:47:27] [Server thread/INFO] [minecraft/GameTestServer]: [_                                                                                                                                                                                                                           ]
+[18:47:27] [Server thread/INFO] [minecraft/GameTestServer]: [_                                                                                                                                                                                                                           ]
+[18:47:27] [Server thread/INFO] [minecraft/GameTestServer]: [_                                                                                                                                                                                                                           ]
+[18:47:27] [Server thread/INFO] [minecraft/GameTestServer]: [_                                                                                                                                                                                                                           ]
+[18:47:27] [Server thread/INFO] [minecraft/GameTestServer]: [_                                                                                                                                                                                                                           ]
+[18:47:27] [Server thread/INFO] [minecraft/GameTestServer]: [_                                                                                                                                                                                                                           ]
+[18:47:27] [Server thread/INFO] [minecraft/GameTestServer]: [_                                                                                                                                                                                                                           ]
+[18:47:27] [Server thread/INFO] [minecraft/GameTestServer]: [_                                                                                                                                                                                                                           ]
+[18:47:27] [Server thread/INFO] [minecraft/GameTestServer]: [_                                                                                                                                                                                                                           ]
+[18:47:27] [Server thread/INFO] [minecraft/GameTestServer]: [_                                                                                                                                                                                                                           ]
+[18:47:27] [Server thread/INFO] [minecraft/GameTestServer]: [_                                                                                                                                                                                                                           ]
+[18:47:27] [Server thread/INFO] [minecraft/GameTestServer]: [_                                                                                                                                                                                                                           ]
+[18:47:27] [Server thread/INFO] [minecraft/GameTestServer]: [_                                                                                                                                                                                                                           ]
+[18:47:27] [Server thread/INFO] [minecraft/GameTestServer]: [_                                                                                                                                                                                                                           ]
+[18:47:27] [Server thread/INFO] [minecraft/GameTestServer]: [_                                                                                                                                                                                                                           ]
+[18:47:27] [Server thread/INFO] [minecraft/GameTestServer]: [_                                                                                                                                                                                                                           ]
+[18:47:27] [Server thread/INFO] [minecraft/GameTestServer]: [_                                                                                                                                                                                                                           ]
+[18:47:27] [Server thread/INFO] [minecraft/GameTestServer]: [_                                                                                                                                                                                                                           ]
+[18:47:27] [Server thread/INFO] [minecraft/GameTestServer]: [_                                                                                                                                                                                                                           ]
+[18:47:27] [Server thread/INFO] [minecraft/GameTestServer]: [_                                                                                                                                                                                                                           ]
+[18:47:27] [Server thread/INFO] [minecraft/GameTestServer]: [_                                                                                                                                                                                                                           ]
+[18:47:27] [Server thread/INFO] [minecraft/GameTestServer]: [_                                                                                                                                                                                                                           ]
+[18:47:27] [Server thread/INFO] [minecraft/GameTestServer]: [_                                                                                                                                                                                                                           ]
+[18:47:27] [Server thread/INFO] [minecraft/GameTestServer]: [_                                                                                                                                                                                                                           ]
+[18:47:27] [Server thread/INFO] [minecraft/GameTestServer]: [_                                                                                                                                                                                                                           ]
+[18:47:27] [Server thread/INFO] [minecraft/GameTestServer]: [_                                                                                                                                                                                                                           ]
+[18:47:27] [Server thread/INFO] [minecraft/GameTestServer]: [_                                                                                                                                                                                                                           ]
+[18:47:27] [Server thread/INFO] [minecraft/GameTestServer]: [_                                                                                                                                                                                                                           ]
+[18:47:27] [Server thread/INFO] [minecraft/GameTestServer]: [_                                                                                                                                                                                                                           ]
+[18:47:27] [Server thread/INFO] [minecraft/GameTestServer]: [_                                                                                                                                                                                                                           ]
+[18:47:33] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (50 tests)...
+[18:47:33] [Server thread/INFO] [minecraft/GameTestServer]: [+                                                                                                                                                                                                                           ]
+INSPECTOR_QA realAnimal sectionMaxBytes=568
+WAYPOINT_READS baseline=46 optimized=24 identical=true
+[18:47:37] [Server thread/INFO] [minecraft/GameTestServer]: [+_++++++++++++++++_++_+++++++++++_++++_++_+++++++                                                                                                                                                                           ]
+[18:47:39] [Server thread/INFO] [minecraft/GameTestServer]: [+_++++++++++++++++_++_+++++++++++_++++_++++++++++++                                                                                                                                                                         ]
+[18:47:41] [Server thread/INFO] [minecraft/GameTestServer]: [+_++++++++++++++++_++_+++++++++++_++++_++++++++++++                                                                                                                                                                         ]
+[18:47:42] [Server thread/INFO] [minecraft/GameTestServer]: [+_+++++++++++++++++++_+++++++++++_++++_++++++++++++                                                                                                                                                                         ]
+[18:47:44] [Server thread/INFO] [minecraft/GameTestServer]: [+_+++++++++++++++++++_+++++++++++_++++_++++++++++++                                                                                                                                                                         ]
+[18:47:45] [Server thread/INFO] [minecraft/GameTestServer]: [+_+++++++++++++++++++_+++++++++++_++++_++++++++++++                                                                                                                                                                         ]
+[18:47:45] [Server thread/INFO] [minecraft/GameTestServer]: [+_+++++++++++++++++++_+++++++++++_++++_++++++++++++                                                                                                                                                                         ]
+QA_SERVER_STACK RUNNABLE
+  MC-BOOTSTRAP/com.google.gson@2.10.1/com.google.gson.internal.LinkedTreeMap.rebalance(LinkedTreeMap.java:334)
+  MC-BOOTSTRAP/com.google.gson@2.10.1/com.google.gson.internal.LinkedTreeMap.find(LinkedTreeMap.java:198)
+  MC-BOOTSTRAP/com.google.gson@2.10.1/com.google.gson.internal.LinkedTreeMap.put(LinkedTreeMap.java:117)
+  MC-BOOTSTRAP/com.google.gson@2.10.1/com.google.gson.JsonObject.add(JsonObject.java:69)
+  MC-BOOTSTRAP/com.google.gson@2.10.1/com.google.gson.JsonObject.addProperty(JsonObject.java:103)
+  TRANSFORMER/taremon_shores@0.6.0/com.taremon.shores.ecology.HabitatProfiles$Result$$Lambda/0x00007f436d045a98.accept(Unknown Source)
+  java.base@21.0.12.1/java.util.LinkedHashMap.forEach(LinkedHashMap.java:986)
+  java.base@21.0.12.1/java.util.Collections$UnmodifiableMap.forEach(Collections.java:1708)
+  TRANSFORMER/taremon_shores@0.6.0/com.taremon.shores.ecology.HabitatProfiles$Result.inspect(HabitatProfiles.java:195)
+  TRANSFORMER/taremon_shores@0.6.0/com.taremon.shores.fauna.MetabolicBody.biologicalSuitability(MetabolicBody.java:2208)
+  TRANSFORMER/anchorlib_biology@2.3.0/com.taremon.anchorlib.biology.organism.BiologicalOrganism.biologicalSnapshot(BiologicalOrganism.java:148)
+  TRANSFORMER/anchorlib_biology@2.3.0/com.taremon.anchorlib.biology.ai.IntentRegistry.decide(IntentRegistry.java:27)
+  TRANSFORMER/taremon_shores@0.6.0/com.taremon.shores.fauna.MetabolicBody.choose(MetabolicBody.java:961)
+  TRANSFORMER/taremon_shores@0.6.0/com.taremon.shores.fauna.ForagingBody.choose(ForagingBody.java:354)
+  TRANSFORMER/taremon_shores@0.6.0/com.taremon.shores.fauna.MetabolicBody.tick(MetabolicBody.java:432)
+  TRANSFORMER/taremon_shores@0.6.0/com.taremon.shores.fauna.ForagingBody.tick(ForagingBody.java:1840)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tickNonPassenger(ServerLevel.java:774)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel$$Lambda/0x00007f436d021400.accept(Unknown Source)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.Level.guardEntityTick(Level.java:576)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.lambda$tick$2(ServerLevel.java:420)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel$$Lambda/0x00007f436cfda450.accept(Unknown Source)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.entity.EntityTickList.forEach(EntityTickList.java:53)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(ServerLevel.java:400)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1037)
+[18:47:45] [Server thread/INFO] [minecraft/GameTestServer]: [+_+++++++++++++++++++_+++++++++++_++++_++++++++++++                                                                                                                                                                         ]
+[18:47:45] [Server thread/INFO] [minecraft/GameTestServer]: [+_+++++++++++++++++++_+++++++++++_++++_++++++++++++                                                                                                                                                                         ]
+[18:47:46] [Server thread/INFO] [minecraft/GameTestServer]: [+_+++++++++++++++++++_+++++++++++_++++_++++++++++++                                                                                                                                                                         ]
+[18:47:46] [Server thread/INFO] [minecraft/GameTestServer]: [+_+++++++++++++++++++_+++++++++++_+++++++++++++++++                                                                                                                                                                         ]
+[18:47:46] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++_+++++++++++_+++++++++++++++++                                                                                                                                                                         ]
+[18:47:46] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++_+++++++++++_+++++++++++++++++                                                                                                                                                                         ]
+[18:47:46] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++_+++++++++++_+++++++++++++++++                                                                                                                                                                         ]
+[18:47:46] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++_+++++++++++_+++++++++++++++++                                                                                                                                                                         ]
+[18:47:46] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++_+++++++++++_+++++++++++++++++                                                                                                                                                                         ]
+[18:47:46] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++_+++++++++++_+++++++++++++++++                                                                                                                                                                         ]
+[18:47:46] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++_+++++++++++_+++++++++++++++++                                                                                                                                                                         ]
+[18:47:46] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++_+++++++++++_+++++++++++++++++                                                                                                                                                                         ]
+[18:47:46] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++_+++++++++++_+++++++++++++++++                                                                                                                                                                         ]
+[18:47:46] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++_+++++++++++_+++++++++++++++++                                                                                                                                                                         ]
+[18:47:46] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++_+++++++++++_+++++++++++++++++                                                                                                                                                                         ]
+[18:47:46] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++_+++++++++++_+++++++++++++++++                                                                                                                                                                         ]
+[18:47:47] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++_+++++++++++_+++++++++++++++++                                                                                                                                                                         ]
+[18:47:47] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++_+++++++++++++++++                                                                                                                                                                         ]
+[18:47:47] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++_+++++++++++++++++                                                                                                                                                                         ]
+[18:47:47] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++_+++++++++++++++++                                                                                                                                                                         ]
+[18:47:47] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++_+++++++++++++++++                                                                                                                                                                         ]
+QA_SERVER_STACK RUNNABLE
+  java.base@21.0.12.1/java.lang.Throwable.fillInStackTrace(Native Method)
+  java.base@21.0.12.1/java.lang.Throwable.fillInStackTrace(Throwable.java:820)
+  java.base@21.0.12.1/java.lang.Throwable.<init>(Throwable.java:258)
+  java.base@21.0.12.1/java.lang.Exception.<init>(Exception.java:55)
+  java.base@21.0.12.1/java.lang.RuntimeException.<init>(RuntimeException.java:52)
+  java.base@21.0.12.1/java.lang.IllegalArgumentException.<init>(IllegalArgumentException.java:40)
+  TRANSFORMER/anchorlib@2.0.2/com.taremon.anchorlib.environment.CellLayout3D.coordinate(CellLayout3D.java:18)
+  TRANSFORMER/anchorlib@2.0.2/com.taremon.anchorlib.environment.CellLayout3D.keyAt(CellLayout3D.java:23)
+  TRANSFORMER/anchorlib@2.0.2/com.taremon.anchorlib.environment.EnvironmentalGrid3D.containsWorld(EnvironmentalGrid3D.java:10)
+  TRANSFORMER/anchorlib_environment@2.0.6/com.taremon.anchorlib.environmentmodule.field.MarineEnvironment.invalidateBlock(MarineEnvironment.java:820)
+  TRANSFORMER/anchorlib_environment@2.0.6/com.taremon.anchorlib.environmentmodule.field.EnvironmentEvents.changed(EnvironmentEvents.java:30)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.chunk.LevelChunk.handler$zza000$anchorlib_environment$taremon$changed(LevelChunk.java:765)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.chunk.LevelChunk.setBlockState(LevelChunk.java:305)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.Level.setBlock(Level.java:236)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.Level.setBlock(Level.java:212)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.commands.arguments.blocks.BlockInput.place(BlockInput.java:66)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.StructureUtils.clearBlock(StructureUtils.java:268)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.StructureUtils.lambda$clearSpaceForStructure$4(StructureUtils.java:176)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.StructureUtils$$Lambda/0x00007f436cfed4d0.accept(Unknown Source)
+  java.base@21.0.12.1/java.util.Iterator.forEachRemaining(Iterator.java:133)
+  java.base@21.0.12.1/java.util.Spliterators$IteratorSpliterator.forEachRemaining(Spliterators.java:1939)
+  java.base@21.0.12.1/java.util.stream.ReferencePipeline$Head.forEach(ReferencePipeline.java:762)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.StructureUtils.clearSpaceForStructure(StructureUtils.java:176)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.StructureUtils.prepareTestStructure(StructureUtils.java:127)
+[18:48:14] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:1' (50 tests)...
+[18:48:15] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++                                                                                                                                                                         ]
+INSPECTOR_QA legacyChars=465557 baseBytes=2097 maxSectionBytes=17921
+[18:48:22] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++_++++_+++++++++++++++__++++_+_++++++++__++++++                                                                                                                         ]
+[18:48:23] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++++++++++++++__++++_+_++++++++__++++++++                                                                                                                       ]
+[18:48:25] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++++++++++++++__++++_+_++++++++_+++++++++                                                                                                                       ]
+QA_SERVER_STACK RUNNABLE
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.material.FlowingFluid.isSourceBlockOfThisType(FlowingFluid.java:341)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.material.FlowingFluid.canPassThrough(FlowingFluid.java:335)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.material.FlowingFluid.getSlopeDistance(FlowingFluid.java:294)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.material.FlowingFluid.getSlopeDistance(FlowingFluid.java:305)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.material.FlowingFluid.getSlopeDistance(FlowingFluid.java:305)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.material.FlowingFluid.getSlopeDistance(FlowingFluid.java:305)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.material.FlowingFluid.getSpread(FlowingFluid.java:386)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.material.FlowingFluid.spreadToSides(FlowingFluid.java:144)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.material.FlowingFluid.spread(FlowingFluid.java:132)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.material.FlowingFluid.tick(FlowingFluid.java:461)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.material.FluidState.tick(FluidState.java:76)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tickFluid(ServerLevel.java:755)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel$$Lambda/0x00007f436cfd2408.accept(Unknown Source)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.world.ticks.LevelTicks.runCollectedTicks(LevelTicks.java:191)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.world.ticks.LevelTicks.tick(LevelTicks.java:90)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(ServerLevel.java:369)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1037)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:917)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestServer.tickServer(GameTestServer.java:168)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:707)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.lambda$spin$2(MinecraftServer.java:267)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer$$Lambda/0x00007f436ce2f4a8.run(Unknown Source)
+  java.base@21.0.12.1/java.lang.Thread.runWith(Thread.java:1596)
+  java.base@21.0.12.1/java.lang.Thread.run(Thread.java:1583)
+[18:48:26] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++++++++++++++__++++_+_++++++++_+++++++++                                                                                                                       ]
+[18:48:28] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++++++++++++++__++++_+_++++++++_+++++++++                                                                                                                       ]
+[18:48:29] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++++++++++++++__++++_+_++++++++_+++++++++                                                                                                                       ]
+[18:48:29] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++++++++++++++__++++_+_++++++++_+++++++++                                                                                                                       ]
+[18:48:29] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++++++++++++++__++++_+_++++++++_+++++++++                                                                                                                       ]
+[18:48:29] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++++++++++++++__++++_+_++++++++_+++++++++                                                                                                                       ]
+[18:48:29] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++++++++++++++__++++_++++++++++_+++++++++                                                                                                                       ]
+[18:48:29] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++++++++++++++__++++_++++++++++++++++++++                                                                                                                       ]
+[18:48:30] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++++++++++++++__+++++++++++++++++++++++++                                                                                                                       ]
+[18:48:30] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++++++++++++++__+++++++++++++++++++++++++                                                                                                                       ]
+[18:48:30] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++++++++++++++__+++++++++++++++++++++++++                                                                                                                       ]
+[18:48:30] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++++++++++++++__+++++++++++++++++++++++++                                                                                                                       ]
+UNIFIED_051_LIVE_COVERAGE [CLAM, MUSSEL, OYSTER, URCHIN, RAZOR_LIMPET, TURBAN_SNAIL, MUREX, HERMIT_CRAB, CHONKY_SHRIMP, SEA_SLUG, MANTIS_SHRIMP, PRAWN, CRAYFISH, SEA_STAR, SEA_CUCUMBER, SHORE_CRAB, SEAHORSE, FORAGER_FISH, HAGFISH, ZOOID_COPEPOD, ZOOID_OSTRACOD, ZOOID_KRILL, ZOOID_SEA_BUTTERFLY, BLUE_WHALE, STINGRAY, REEF_ECHINODERM, DEEP_HAGFISH, DEEP_SEA_CUCUMBER, GULL, CNIDARIAN_ANEMONE, CNIDARIAN_JELLYFISH, CNIDARIAN_BARNACLE_COLONY, SPONGE]
+[18:48:30] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++__+++++++++++++++++++++++++                                                                                                                       ]
+[18:48:30] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++__+++++++++++++++++++++++++                                                                                                                       ]
+[18:48:30] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++__+++++++++++++++++++++++++                                                                                                                       ]
+[18:48:30] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++++++++++++++++++++                                                                                                                       ]
+[18:48:30] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++++++++++++++++++++                                                                                                                       ]
+[18:48:30] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++++++++++++++++++++                                                                                                                       ]
+[18:48:30] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++++++++++++++++++++                                                                                                                       ]
+[18:48:30] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++++++++++++++++++++                                                                                                                       ]
+[18:48:31] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++++++++++++++++++++                                                                                                                       ]
+[18:48:31] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++++++++++++++++++++                                                                                                                       ]
+[18:48:31] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++++++++++++++++++++                                                                                                                       ]
+[18:48:31] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++++++++++++++++++++                                                                                                                       ]
+QA_SERVER_STACK RUNNABLE
+  java.base@21.0.12.1/java.lang.Throwable.fillInStackTrace(Native Method)
+  java.base@21.0.12.1/java.lang.Throwable.fillInStackTrace(Throwable.java:820)
+  java.base@21.0.12.1/java.lang.Throwable.<init>(Throwable.java:258)
+  java.base@21.0.12.1/java.lang.Exception.<init>(Exception.java:55)
+  java.base@21.0.12.1/java.lang.RuntimeException.<init>(RuntimeException.java:52)
+  java.base@21.0.12.1/java.lang.IllegalArgumentException.<init>(IllegalArgumentException.java:40)
+  TRANSFORMER/anchorlib@2.0.2/com.taremon.anchorlib.environment.CellLayout3D.coordinate(CellLayout3D.java:18)
+  TRANSFORMER/anchorlib@2.0.2/com.taremon.anchorlib.environment.CellLayout3D.keyAt(CellLayout3D.java:23)
+  TRANSFORMER/anchorlib@2.0.2/com.taremon.anchorlib.environment.EnvironmentalGrid3D.containsWorld(EnvironmentalGrid3D.java:10)
+  TRANSFORMER/anchorlib_environment@2.0.6/com.taremon.anchorlib.environmentmodule.field.MarineEnvironment.invalidateBlock(MarineEnvironment.java:820)
+  TRANSFORMER/anchorlib_environment@2.0.6/com.taremon.anchorlib.environmentmodule.field.EnvironmentEvents.changed(EnvironmentEvents.java:30)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.chunk.LevelChunk.handler$zza000$anchorlib_environment$taremon$changed(LevelChunk.java:765)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.chunk.LevelChunk.setBlockState(LevelChunk.java:305)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.Level.setBlock(Level.java:236)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.Level.setBlock(Level.java:212)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.commands.arguments.blocks.BlockInput.place(BlockInput.java:66)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.StructureUtils.clearBlock(StructureUtils.java:268)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.StructureUtils.lambda$clearSpaceForStructure$4(StructureUtils.java:176)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.StructureUtils$$Lambda/0x00007f436cfed4d0.accept(Unknown Source)
+  java.base@21.0.12.1/java.util.Iterator.forEachRemaining(Iterator.java:133)
+  java.base@21.0.12.1/java.util.Spliterators$IteratorSpliterator.forEachRemaining(Spliterators.java:1939)
+  java.base@21.0.12.1/java.util.stream.ReferencePipeline$Head.forEach(ReferencePipeline.java:762)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.StructureUtils.clearSpaceForStructure(StructureUtils.java:176)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.StructureUtils.prepareTestStructure(StructureUtils.java:127)
+[18:48:53] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:2' (50 tests)...
+[18:48:54] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++                                                                                                                       ]
+[18:49:03] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++__+++_++++++__+_++_+++_++++__++++++++_+++                                                                        ]
+QA_SERVER_STACK RUNNABLE
+  java.base@21.0.12.1/java.lang.Throwable.fillInStackTrace(Native Method)
+  java.base@21.0.12.1/java.lang.Throwable.fillInStackTrace(Throwable.java:820)
+  java.base@21.0.12.1/java.lang.Throwable.<init>(Throwable.java:258)
+  java.base@21.0.12.1/java.lang.Exception.<init>(Exception.java:55)
+  java.base@21.0.12.1/java.lang.RuntimeException.<init>(RuntimeException.java:52)
+  java.base@21.0.12.1/java.lang.IllegalArgumentException.<init>(IllegalArgumentException.java:40)
+  TRANSFORMER/anchorlib@2.0.2/com.taremon.anchorlib.environment.CellLayout3D.coordinate(CellLayout3D.java:18)
+  TRANSFORMER/anchorlib@2.0.2/com.taremon.anchorlib.environment.CellLayout3D.keyAt(CellLayout3D.java:23)
+  TRANSFORMER/anchorlib@2.0.2/com.taremon.anchorlib.environment.EnvironmentalGrid3D.containsWorld(EnvironmentalGrid3D.java:10)
+  TRANSFORMER/anchorlib_environment@2.0.6/com.taremon.anchorlib.environmentmodule.field.MarineEnvironment.invalidateBlock(MarineEnvironment.java:820)
+  TRANSFORMER/anchorlib_environment@2.0.6/com.taremon.anchorlib.environmentmodule.field.EnvironmentEvents.changed(EnvironmentEvents.java:30)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.chunk.LevelChunk.handler$zza000$anchorlib_environment$taremon$changed(LevelChunk.java:765)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.chunk.LevelChunk.setBlockState(LevelChunk.java:305)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.Level.setBlock(Level.java:236)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.Level.setBlock(Level.java:212)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.material.FlowingFluid.tick(FlowingFluid.java:455)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.material.FluidState.tick(FluidState.java:76)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tickFluid(ServerLevel.java:755)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel$$Lambda/0x00007f436cfd2408.accept(Unknown Source)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.world.ticks.LevelTicks.runCollectedTicks(LevelTicks.java:191)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.world.ticks.LevelTicks.tick(LevelTicks.java:90)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(ServerLevel.java:369)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1037)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:917)
+[18:49:09] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++__+++_+++++++_+_++_+++_++++__++++++++_++++++                                                                     ]
+[18:49:12] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++__+++_+++++++_+_++_+++_++++__++++++++_++++++                                                                     ]
+[18:49:14] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++__+++_+++++++_++++_+++_++++__++++++++_++++++                                                                     ]
+[18:49:15] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++__+++_+++++++_++++_+++_++++__++++++++_++++++                                                                     ]
+[18:49:17] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++__+++_+++++++_++++_+++_++++__++++++++_++++++                                                                     ]
+[18:49:17] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++__+++_+++++++_++++_+++_++++__++++++++_++++++                                                                     ]
+[18:49:17] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++__+++_+++++++_++++_+++_++++__++++++++_++++++                                                                     ]
+[18:49:17] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++__+++_+++++++_++++_++++++++__++++++++_++++++                                                                     ]
+[18:49:18] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++__+++_+++++++_++++_+++++++++_++++++++_++++++                                                                     ]
+[18:49:18] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_+++++++_++++_+++++++++_++++++++_++++++                                                                     ]
+[18:49:18] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++++++++_++++++++_++++++                                                                     ]
+[18:49:18] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++++++++_++++++++_++++++                                                                     ]
+[18:49:18] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++++++++_++++++++_++++++                                                                     ]
+[18:49:18] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++++++++_++++++++_++++++                                                                     ]
+[18:49:18] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++++++++_++++++++_++++++                                                                     ]
+[18:49:18] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++++++++_++++++++_++++++                                                                     ]
+[18:49:18] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++++++++_++++++++_++++++                                                                     ]
+[18:49:18] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++++++++_++++++++_++++++                                                                     ]
+[18:49:18] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++++++++_++++++++_++++++                                                                     ]
+[18:49:19] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++++++++_++++++++_++++++                                                                     ]
+[18:49:19] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++++++++_++++++++_++++++                                                                     ]
+[18:49:19] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++++++++_++++++++_++++++                                                                     ]
+[18:49:19] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++++++++_++++++++_++++++                                                                     ]
+[18:49:19] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++++++++_+++++++++++++++                                                                     ]
+[18:49:19] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++++++++_+++++++++++++++                                                                     ]
+[18:49:19] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++++++++_+++++++++++++++                                                                     ]
+[18:49:19] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++++++++_+++++++++++++++                                                                     ]
+QA_SERVER_STACK RUNNABLE
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.block.Block.updateFromNeighbourShapes(Block.java:161)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.commands.arguments.blocks.BlockInput.place(BlockInput.java:61)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.StructureUtils.clearBlock(StructureUtils.java:268)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.StructureUtils.lambda$clearSpaceForStructure$4(StructureUtils.java:176)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.StructureUtils$$Lambda/0x00007f436cfed4d0.accept(Unknown Source)
+  java.base@21.0.12.1/java.util.Iterator.forEachRemaining(Iterator.java:133)
+  java.base@21.0.12.1/java.util.Spliterators$IteratorSpliterator.forEachRemaining(Spliterators.java:1939)
+  java.base@21.0.12.1/java.util.stream.ReferencePipeline$Head.forEach(ReferencePipeline.java:762)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.StructureUtils.clearSpaceForStructure(StructureUtils.java:176)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.StructureUtils.prepareTestStructure(StructureUtils.java:127)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestInfo.prepareTestStructure(GameTestInfo.java:265)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.StructureGridSpawner.spawnStructure(StructureGridSpawner.java:48)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestRunner.spawn(GameTestRunner.java:163)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestRunner$$Lambda/0x00007f436cfe04e0.apply(Unknown Source)
+  java.base@21.0.12.1/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+  java.base@21.0.12.1/java.util.AbstractList$RandomAccessSpliterator.forEachRemaining(AbstractList.java:722)
+  java.base@21.0.12.1/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)
+  java.base@21.0.12.1/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+  java.base@21.0.12.1/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:575)
+  java.base@21.0.12.1/java.util.stream.AbstractPipeline.evaluateToArrayNode(AbstractPipeline.java:260)
+  java.base@21.0.12.1/java.util.stream.ReferencePipeline.toArray(ReferencePipeline.java:616)
+  java.base@21.0.12.1/java.util.stream.ReferencePipeline.toArray(ReferencePipeline.java:622)
+  java.base@21.0.12.1/java.util.stream.ReferencePipeline.toList(ReferencePipeline.java:627)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestRunner.createStructuresForBatch(GameTestRunner.java:158)
+[18:49:43] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:3' (48 tests)...
+[18:49:44] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++                                                                     ]
+QA_SERVER_STACK TIMED_WAITING
+  java.base@21.0.12.1/jdk.internal.misc.Unsafe.park(Native Method)
+  java.base@21.0.12.1/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:269)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.waitForTasks(BlockableEventLoop.java:143)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.managedBlock(BlockableEventLoop.java:133)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerChunkCache$MainThreadExecutor.managedBlock(ServerChunkCache.java:533)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerChunkCache.getChunk(ServerChunkCache.java:159)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.Level.getChunk(Level.java:202)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.LevelReader.getChunk(LevelReader.java:130)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.Level.getChunk(Level.java:196)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.setChunkForced(ServerLevel.java:1402)
+  TRANSFORMER/taremon_shores@0.6.0/com.taremon.shores.test.Movement019GameTests.arena(Movement019GameTests.java:30)
+  TRANSFORMER/taremon_shores@0.6.0/com.taremon.shores.test.AbyssalR3GameTests.emergedAnimalsFallOntoDryGroundThroughOrdinaryTicks(AbyssalR3GameTests.java:19)
+  java.base@21.0.12.1/java.lang.invoke.LambdaForm$DMH/0x00007f436c005000.invokeStatic(LambdaForm$DMH)
+  java.base@21.0.12.1/java.lang.invoke.LambdaForm$MH/0x00007f436c005c00.invoke(LambdaForm$MH)
+  java.base@21.0.12.1/java.lang.invoke.Invokers$Holder.invokeExact_MT(Invokers$Holder)
+  java.base@21.0.12.1/jdk.internal.reflect.DirectMethodHandleAccessor.invokeImpl(DirectMethodHandleAccessor.java:154)
+  java.base@21.0.12.1/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+  java.base@21.0.12.1/java.lang.reflect.Method.invoke(Method.java:580)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestRegistry.lambda$turnMethodIntoConsumer$5(GameTestRegistry.java:157)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestRegistry$$Lambda/0x00007f436ce2ac30.accept(Unknown Source)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.TestFunction.run(TestFunction.java:40)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestInfo.startTest(GameTestInfo.java:162)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestInfo.tickInternal(GameTestInfo.java:124)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestInfo.tick(GameTestInfo.java:107)
+[18:49:53] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_+__++_++++++++++++_++_++++++++++++_+                      ]
+[18:49:56] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++__++_+++++++++++++++_++++++++++++_++                     ]
+[18:49:58] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++__+++++++++++++++++++++++++++++++_++                     ]
+[18:49:59] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_+++++++++++++++++++++++++++++++++++                     ]
+[18:50:00] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_+++++++++++++++++++++++++++++++++++                     ]
+[18:50:01] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_+++++++++++++++++++++++++++++++++++                     ]
+[18:50:01] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_+++++++++++++++++++++++++++++++++++                     ]
+[18:50:01] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_+++++++++++++++++++++++++++++++++++                     ]
+[18:50:01] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_+++++++++++++++++++++++++++++++++++                     ]
+[18:50:01] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_+++++++++++++++++++++++++++++++++++                     ]
+[18:50:01] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_+++++++++++++++++++++++++++++++++++                     ]
+[18:50:01] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_+++++++++++++++++++++++++++++++++++                     ]
+[18:50:01] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_+++++++++++++++++++++++++++++++++++                     ]
+[18:50:01] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_+++++++++++++++++++++++++++++++++++                     ]
+[18:50:01] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_+++++++++++++++++++++++++++++++++++                     ]
+[18:50:01] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_+++++++++++++++++++++++++++++++++++                     ]
+[18:50:01] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_+++++++++++++++++++++++++++++++++++                     ]
+[18:50:01] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_+++++++++++++++++++++++++++++++++++                     ]
+[18:50:01] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_+++++++++++++++++++++++++++++++++++                     ]
+[18:50:01] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_+++++++++++++++++++++++++++++++++++                     ]
+[18:50:01] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_+++++++++++++++++++++++++++++++++++                     ]
+[18:50:01] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_+++++++++++++++++++++++++++++++++++                     ]
+[18:50:01] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_+++++++++++++++++++++++++++++++++++                     ]
+[18:50:01] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_+++++++++++++++++++++++++++++++++++                     ]
+[18:50:01] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_+++++++++++++++++++++++++++++++++++                     ]
+[18:50:01] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_+++++++++++++++++++++++++++++++++++                     ]
+[18:50:01] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_+++++++++++++++++++++++++++++++++++                     ]
+[18:50:02] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'mass:0' (1 tests)...
+[18:50:02] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++                     ]
+[18:50:03] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++                     ]
+[18:50:03] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_                    ]
+[18:50:03] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_                    ]
+QA_SERVER_STACK RUNNABLE
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.block.Block.updateFromNeighbourShapes(Block.java:161)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.commands.arguments.blocks.BlockInput.place(BlockInput.java:61)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.StructureUtils.clearBlock(StructureUtils.java:268)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.StructureUtils.lambda$clearSpaceForStructure$4(StructureUtils.java:176)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.StructureUtils$$Lambda/0x00007f436cfed4d0.accept(Unknown Source)
+  java.base@21.0.12.1/java.util.Iterator.forEachRemaining(Iterator.java:133)
+  java.base@21.0.12.1/java.util.Spliterators$IteratorSpliterator.forEachRemaining(Spliterators.java:1939)
+  java.base@21.0.12.1/java.util.stream.ReferencePipeline$Head.forEach(ReferencePipeline.java:762)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.StructureUtils.clearSpaceForStructure(StructureUtils.java:176)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.StructureUtils.prepareTestStructure(StructureUtils.java:127)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestInfo.prepareTestStructure(GameTestInfo.java:265)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.StructureGridSpawner.spawnStructure(StructureGridSpawner.java:48)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestRunner.spawn(GameTestRunner.java:163)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestRunner$$Lambda/0x00007f436cfe04e0.apply(Unknown Source)
+  java.base@21.0.12.1/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+  java.base@21.0.12.1/java.util.AbstractList$RandomAccessSpliterator.forEachRemaining(AbstractList.java:722)
+  java.base@21.0.12.1/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)
+  java.base@21.0.12.1/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+  java.base@21.0.12.1/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:575)
+  java.base@21.0.12.1/java.util.stream.AbstractPipeline.evaluateToArrayNode(AbstractPipeline.java:260)
+  java.base@21.0.12.1/java.util.stream.ReferencePipeline.toArray(ReferencePipeline.java:616)
+  java.base@21.0.12.1/java.util.stream.ReferencePipeline.toArray(ReferencePipeline.java:622)
+  java.base@21.0.12.1/java.util.stream.ReferencePipeline.toList(ReferencePipeline.java:627)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestRunner.createStructuresForBatch(GameTestRunner.java:158)
+[18:50:11] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'cnidarian:0' (19 tests)...
+[18:50:11] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++                    ]
+[18:50:11] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++  ]
+[18:50:12] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'observation_boundary:0' (1 tests)...
+[18:50:12] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ ]
+[18:50:12] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ ]
+[18:50:12] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++]
+[18:50:12] [Server thread/INFO] [minecraft/GameTestServer]: ========= 220 GAME TESTS COMPLETE IN 2.779 min ======================
+[18:50:12] [Server thread/INFO] [minecraft/GameTestServer]: All 220 required tests passed :)
+[18:50:12] [Server thread/INFO] [minecraft/GameTestServer]: ====================================================
+[18:50:12] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[18:50:12] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[18:50:12] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[18:50:13] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Test Level]'/minecraft:overworld
+[18:50:17] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Test Level]'/minecraft:the_nether
+[18:50:17] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Test Level]'/minecraft:the_end
+[18:50:17] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[18:50:17] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[18:50:17] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[18:50:17] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[18:50:17] [Server thread/INFO] [minecraft/GameTestServer]: Game test server shutting down
+
+BUILD SUCCESSFUL in 3m 18s
+27 actionable tasks: 2 executed, 25 up-to-date

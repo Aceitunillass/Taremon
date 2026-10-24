@@ -1,0 +1,42 @@
+{
+  "weather.rain": {
+    "replace": true,
+    "subtitle": "subtitles.taremon_shores.ambience.rain_soft",
+    "sounds": [
+      {
+        "name": "taremon_shores:ambience/rain_soft",
+        "stream": true
+      }
+    ]
+  },
+  "weather.rain.above": {
+    "replace": true,
+    "subtitle": "subtitles.taremon_shores.ambience.rain_soft",
+    "sounds": [
+      {
+        "name": "taremon_shores:ambience/rain_soft",
+        "stream": true
+      }
+    ]
+  },
+  "entity.lightning_bolt.thunder": {
+    "replace": true,
+    "subtitle": "subtitles.taremon_shores.ambience.thunder",
+    "sounds": [
+      {
+        "name": "taremon_shores:ambience/thunder",
+        "stream": false
+      }
+    ]
+  },
+  "ambient.underwater.enter": {
+    "replace": true,
+    "subtitle": "subtitles.taremon_shores.ambience.diving_entry",
+    "sounds": [
+      {
+        "name": "taremon_shores:ambience/diving_entry",
+        "stream": false
+      }
+    ]
+  }
+}

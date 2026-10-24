@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.anchorlib.environmentmodule.client.SparseWaveParityTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-10-20T17:25:26" hostname="cb70a91ba574" time="24.413">
+  <properties/>
+  <testcase name="removalGrowthAndAddressReuseNeverLeaveOldGeometryInTheIndexStream()" classname="com.taremon.anchorlib.environmentmodule.client.SparseWaveParityTest" time="0.024"/>
+  <testcase name="sparseAddressesPreservePackedGeometryAndTransparentOrderingAcrossAnimatedLayouts()" classname="com.taremon.anchorlib.environmentmodule.client.SparseWaveParityTest" time="24.388"/>
+  <system-out><![CDATA[SPARSE_WAVE_INDEXED_VERTEX_PARITY=148948596; actual wave emitter, stable native byte cache, sparse arena and native sorter; not Minecraft FPS.
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

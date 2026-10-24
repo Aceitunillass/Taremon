@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.ecology.AnimalLifeHistoryTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-10-19T06:34:41" hostname="8fa19fbc06c0" time="0.013">
+  <properties/>
+  <testcase name="weightedDrawIsNotArgmaxAndNeverSelectsZero()" classname="com.taremon.shores.ecology.AnimalLifeHistoryTest" time="0.013"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

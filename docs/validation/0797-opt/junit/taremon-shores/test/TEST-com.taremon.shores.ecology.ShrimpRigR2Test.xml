@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.ecology.ShrimpRigR2Test" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-10-22T18:58:09" hostname="4a294ee7be38" time="0.093">
+  <properties/>
+  <testcase name="chonkyEyeShapeAndOpenClosedTexelsAreExactlyThePreR1Eyes()" classname="com.taremon.shores.ecology.ShrimpRigR2Test" time="0.018"/>
+  <testcase name="allFaceDetailsAndNativeOpaqueAtlasPairsExist()" classname="com.taremon.shores.ecology.ShrimpRigR2Test" time="0.032"/>
+  <testcase name="actualGeckoLoaderProducesOneQuadPerSheetAndSixPerMovingVolume()" classname="com.taremon.shores.ecology.ShrimpRigR2Test" time="0.042"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "taremon_shores:block/travertine_slab"
+    },
+    "type=top": {
+      "model": "taremon_shores:block/travertine_slab_top"
+    },
+    "type=double": {
+      "model": "taremon_shores:block/travertine"
+    }
+  }
+}

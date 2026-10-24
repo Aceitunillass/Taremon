@@ -1,0 +1,31 @@
+{
+  "graphical_minecraft_launched": false,
+  "ambient_light": 0,
+  "environment_fog_far": 1.25,
+  "emission_full_strength_distance": 12,
+  "emission_fade_end": 32,
+  "checks": [
+    {
+      "model": "deep_hagfish_p0",
+      "old_max_at_4": 0,
+      "new_max_at_4": 255,
+      "new_max_at_12": 255,
+      "new_max_at_24": 130,
+      "solid_occlusion_passed": true,
+      "fade_at_40_passed": true,
+      "four_angles_passed": true,
+      "six_animated_masks_passed": true
+    },
+    {
+      "model": "deep_sea_cucumber",
+      "old_max_at_4": 0,
+      "new_max_at_4": 255,
+      "new_max_at_12": 255,
+      "new_max_at_24": 102,
+      "solid_occlusion_passed": true,
+      "fade_at_40_passed": true,
+      "four_angles_passed": true,
+      "six_animated_masks_passed": true
+    }
+  ]
+}

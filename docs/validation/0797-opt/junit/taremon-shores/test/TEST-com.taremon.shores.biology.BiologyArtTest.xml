@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.biology.BiologyArtTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-10-22T18:57:52" hostname="4a294ee7be38" time="0.372">
+  <properties/>
+  <testcase name="coralUsesConnectedSpongeScaleUnitsWithMonotonicGrowth()" classname="com.taremon.shores.biology.BiologyArtTest" time="0.06"/>
+  <testcase name="faceShadingPreservesAlpha()" classname="com.taremon.shores.biology.BiologyArtTest" time="0.003"/>
+  <testcase name="exportProductionFacesForArtReview()" classname="com.taremon.shores.biology.BiologyArtTest" time="0.237"/>
+  <testcase name="solidZooAndPhytoFacesRemainOneMinecraftPixel()" classname="com.taremon.shores.biology.BiologyArtTest" time="0.004"/>
+  <testcase name="fourMicrofaunaKeepSolidBodiesSmallEyesAndDistinctSilhouettes()" classname="com.taremon.shores.biology.BiologyArtTest" time="0.011"/>
+  <testcase name="adjacentTranslucentPixelsStillRemoveInternalFaces()" classname="com.taremon.shores.biology.BiologyArtTest" time="0.001"/>
+  <testcase name="algaeConditionKeepsItsNativePlotGeometry()" classname="com.taremon.shores.biology.BiologyArtTest" time="0.002"/>
+  <testcase name="animatedPlanktonStaysInsideItsAquaticCell()" classname="com.taremon.shores.biology.BiologyArtTest" time="0.0"/>
+  <testcase name="fullAquaticCellsKeepSixMicrofaunaSeparatedThroughoutMotion()" classname="com.taremon.shores.biology.BiologyArtTest" time="0.04"/>
+  <testcase name="algalMassAddsNativePlotsInsteadOfScalingTheirTexels()" classname="com.taremon.shores.biology.BiologyArtTest" time="0.005"/>
+  <testcase name="fineDetailsAreZeroThicknessQuadsAndSeaButterflyFlaps()" classname="com.taremon.shores.biology.BiologyArtTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

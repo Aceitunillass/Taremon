@@ -1,0 +1,31 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:sand",
+    "minecraft:gravel",
+    "minecraft:stone",
+    "minecraft:cobblestone",
+    "minecraft:deepslate",
+    "minecraft:cobbled_deepslate",
+    "minecraft:tuff",
+    "minecraft:andesite",
+    "minecraft:diorite",
+    "minecraft:granite",
+    "minecraft:mossy_cobblestone",
+    "minecraft:mossy_stone_bricks",
+    "taremon_shores:flysch_sandstone",
+    "taremon_shores:flysch_sandstone_slab",
+    "taremon_shores:laminated_shale",
+    "taremon_shores:laminated_shale_slab",
+    "taremon_shores:bedded_limestone",
+    "taremon_shores:bedded_limestone_slab",
+    "taremon_shores:tectonic_breccia",
+    "taremon_shores:tectonic_breccia_slab",
+    "taremon_shores:volcanic_tuff",
+    "taremon_shores:volcanic_tuff_slab",
+    "taremon_shores:hyaloclastite",
+    "taremon_shores:hyaloclastite_slab",
+    "taremon_shores:hydrothermal_sulfide_deposit",
+    "taremon_shores:hydrothermal_sulfide_deposit_slab"
+  ]
+}

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.anchorlib.biology.genetics.PopulationUtilityTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-10-19T11:41:25" hostname="25fd4afe8598" time="0.065">
+  <properties/>
+  <testcase name="aggregateHardGateOverridesEveryGenomeAndAllScoresStayNormalized()" classname="com.taremon.anchorlib.biology.genetics.PopulationUtilityTest" time="0.065"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

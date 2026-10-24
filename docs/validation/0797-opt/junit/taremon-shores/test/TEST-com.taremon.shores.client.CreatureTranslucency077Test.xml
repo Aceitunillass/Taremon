@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.client.CreatureTranslucency077Test" tests="4" skipped="4" failures="0" errors="0" timestamp="2026-10-22T18:58:06" hostname="4a294ee7be38" time="0.0">
+  <properties/>
+  <testcase name="planulaDrawsOnlyTheFacingSideOfItsDoubleSidedPlanes()" classname="com.taremon.shores.client.CreatureTranslucency077Test" time="0.0">
+    <skipped/>
+  </testcase>
+  <testcase name="deferredSkinRetainsDepthAgainstLaterWater()" classname="com.taremon.shores.client.CreatureTranslucency077Test" time="0.0">
+    <skipped/>
+  </testcase>
+  <testcase name="bivalveVolumeCullsBackfacesButItsFootAndCirriStayVisibleFromBothSides()" classname="com.taremon.shores.client.CreatureTranslucency077Test" time="0.0">
+    <skipped/>
+  </testcase>
+  <testcase name="textureStateIsCachedAndReloadInvalidatesIt()" classname="com.taremon.shores.client.CreatureTranslucency077Test" time="0.0">
+    <skipped/>
+  </testcase>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,37 @@
+{
+  "release": "0.7.9.7 OPT",
+  "build": "0.7.9.7-OPT-20261022",
+  "base": "Taremon_0.7.9.6_OPT_TESTFIX_SOURCE(1).zip",
+  "files": [
+    {
+      "name": "AnchorLib-2.0.10.jar",
+      "bytes": 349799,
+      "sha256": "0c60fff8ca62c2d6eca4085c9af27c3a974b4a1d4f5c0f750139ce12bbb88540"
+    },
+    {
+      "name": "AnchorLibEnvironment-2.0.10.jar",
+      "bytes": 459741,
+      "sha256": "3349fd79bc90695c7372a17d784fc0f71496acc8c3b9ae2ab82c6dd1a6c0f7f9"
+    },
+    {
+      "name": "AnchorLibBiology-2.3.10.jar",
+      "bytes": 220195,
+      "sha256": "b1ccaf72c6ae2b6999cbedc12d16de575a216c94a0f6898fc570b4696280f4c3"
+    },
+    {
+      "name": "TAREMON_SHORES_0_7_9_7.jar",
+      "bytes": 35525937,
+      "sha256": "8a02a2f33971e4add531f079b72035d897960971c78771811a4f309a4bac2a47"
+    },
+    {
+      "name": "AnchorLibPsychology-2.0.2.jar",
+      "bytes": 60626,
+      "sha256": "db4095a2c367b2b8301df88fac575ff839bbbb1829bffc177901dddd43d37dc6"
+    },
+    {
+      "name": "geckolib-neoforge-1.21.1-4.8.4.jar",
+      "bytes": 622582,
+      "sha256": "a1b6ce25e8627aa7e748672eedb6b71af68e0993462313649c259f38e42bcac9"
+    }
+  ]
+}

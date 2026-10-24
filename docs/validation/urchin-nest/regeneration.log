@@ -1,0 +1,42 @@
+/workspace/scratch/a20ce4a056b8/work/TAREMON_SHORES_PRERELEASE_0_2_0_SOURCE/tools/assets/shrimp.py:230: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  opaque=[p for p in patch.getdata() if p[3]];fill=opaque[0] if opaque else (193,153,127,255)
+/workspace/scratch/a20ce4a056b8/work/TAREMON_SHORES_PRERELEASE_0_2_0_SOURCE/tools/assets/shrimp.py:231: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  patch.putdata([(*p[:3],255) if p[3] else (*fill[:3],255) for p in patch.getdata()]);patches.append(patch)
+/workspace/scratch/a20ce4a056b8/work/TAREMON_SHORES_PRERELEASE_0_2_0_SOURCE/tools/assets/shrimp.py:270: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  dead=images[1].copy();dead.putdata([((r*3+280)//5,(gg*3+260)//5,(bb*3+250)//5,a) for r,gg,bb,a in dead.getdata()]);dead.save(A/'textures/entity/carcass'/f'{p}.png')
+8 rigs rebuilt: restored Chonky eyes, attached face details, one quad per native planar appendage, species-specific atlases
+/workspace/scratch/a20ce4a056b8/work/TAREMON_SHORES_PRERELEASE_0_2_0_SOURCE/tools/assets/baby_shrimp_reference.py:50: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  dead=closed.copy();dead.putdata([((r*3+280)//5,(g*3+260)//5,(b*3+250)//5,a) for r,g,b,a in dead.getdata()]);dead.save(A/'textures/entity/carcass/baby'/f'{key}.png')
+Approved baby Chonky restored; prawn/crayfish derive its 4-pixel body, planar eyes and tail
+/workspace/scratch/a20ce4a056b8/work/TAREMON_SHORES_PRERELEASE_0_2_0_SOURCE/tools/assets/juvenile_anatomy.py:48: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  dead=closed.copy();dead.putdata([((r*3+280)//5,(g*3+260)//5,(b*3+250)//5,a) for r,g,b,a in dead.getdata()]);dead.save(A/'textures/entity/carcass/baby'/f'{self.key}.png')
+Compact Chonky-derived mantis and unchanged six-lobed snail authored
+8 native body envelopes regenerated from model coordinates
+/workspace/scratch/a20ce4a056b8/work/TAREMON_SHORES_PRERELEASE_0_2_0_SOURCE/tools/assets/abyssal.py:107: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  dead=im.copy();dead.putdata([(int(r*.65),int(g*.6),int(b*.6),a) for r,g,b,a in dead.getdata()]);dead.save(A/'textures/entity/carcass'/(tex+'.png'))
+Abyssal adult/baby anatomy, lifecycle atlases, six spatial emission masks generated
+Native descriptors 645
+/workspace/scratch/a20ce4a056b8/work/TAREMON_SHORES_PRERELEASE_0_2_0_SOURCE/tools/assets/native_anatomy.py:52: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  colors=[p for p in tile.getdata() if p[3]>0]
+/workspace/scratch/a20ce4a056b8/work/TAREMON_SHORES_PRERELEASE_0_2_0_SOURCE/tools/assets/native_anatomy.py:141: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  colors=[q for q in tile.getdata() if q[3]]
+/workspace/scratch/a20ce4a056b8/work/TAREMON_SHORES_PRERELEASE_0_2_0_SOURCE/tools/assets/native_anatomy.py:143: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  tile.putdata([(*q[:3],255) if q[3] else (*fill,255) for q in tile.getdata()])
+Native anatomy: 342 models plus oyster/urchin atlas aliases; per-face palettes preserved
+Added native soft abdomen to 26 live/dead hermit phenotypes
+Separated oral tentacle roots; opaque eye sheets clear the translucent carapace
+Reef juveniles: native tiny opalescent body and six feeding tentacles
+Dedicated wounded carcasses 486 anatomical remains 43
+Native descriptors 645
+Urchin native hollow test: 360 fragments; oyster joined hinge: 792
+baby_clam_shell 52 fragments, 8 native relief sheets
+baby_mussel_shell 42 fragments, 8 native relief sheets
+baby_oyster_shell 34 fragments, 6 native relief sheets
+baby_razor_limpet_shell 48 fragments, 8 native relief sheets
+baby_sea_urchin 92 fragments, 4 native relief sheets
+baby_murex_shell 117 fragments, 8 native relief sheets
+baby_mollusk_shell 144 fragments, 8 native relief sheets
+baby_turban_snail_shell 202 fragments, 0 native relief sheets
+33 mini juvenile eggs
+sea_urchin 360 unchanged construction fragments; 114 rooted flat spines
+baby_sea_urchin 2108 unchanged construction fragments; 304 rooted flat spines

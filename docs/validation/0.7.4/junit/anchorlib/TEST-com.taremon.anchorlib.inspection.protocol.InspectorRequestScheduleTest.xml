@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.anchorlib.inspection.protocol.InspectorRequestScheduleTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-10-19T19:49:07" hostname="b958eef29ca6" time="0.011">
+  <properties/>
+  <testcase name="foregroundWinsAndOnlyOneRequestCanBeOutstanding()" classname="com.taremon.anchorlib.inspection.protocol.InspectorRequestScheduleTest" time="0.004"/>
+  <testcase name="clearDiscardsOldSubjectAndInFlightState()" classname="com.taremon.anchorlib.inspection.protocol.InspectorRequestScheduleTest" time="0.001"/>
+  <testcase name="staticCachedGenomeDoesNotPoll()" classname="com.taremon.anchorlib.inspection.protocol.InspectorRequestScheduleTest" time="0.001"/>
+  <testcase name="switchingToUncachedMenuTakesNextAvailableSlot()" classname="com.taremon.anchorlib.inspection.protocol.InspectorRequestScheduleTest" time="0.0"/>
+  <testcase name="allAnchorPagesWarmWithoutStarvingActivePage()" classname="com.taremon.anchorlib.inspection.protocol.InspectorRequestScheduleTest" time="0.001"/>
+  <testcase name="droppedWarmRequestIsRetriedInsteadOfDiscarded()" classname="com.taremon.anchorlib.inspection.protocol.InspectorRequestScheduleTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "taremon_shores:block/shell_hash",
+    "top": "taremon_shores:block/shell_hash",
+    "side": "taremon_shores:block/shell_hash"
+  }
+}

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.inspection.PatternHistoryTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-10-22T20:00:06" hostname="4a294ee7be38" time="0.007">
+  <properties/>
+  <testcase name="ownExperienceAndTeachingAreClearWithoutInventingConsecutiveTrials()" classname="com.taremon.shores.inspection.PatternHistoryTest" time="0.006"/>
+  <testcase name="sharedSentenceUsesEnglishNamesStepsPurposeAndValue()" classname="com.taremon.shores.inspection.PatternHistoryTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

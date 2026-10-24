@@ -1,0 +1,572 @@
+[
+  {
+    "path": "RELEASE_0_7_8.md",
+    "new": true,
+    "sha256": "d8cc7b26bee3e26d4bd025c6e28be9a6374c96f39917bcea478b76446f37fa81"
+  },
+  {
+    "path": "README.md",
+    "new": false,
+    "sha256": "024c6f66f71a847f2f80d4f9a6e870e434ceb3ce7c16c89925531eac816c1f90"
+  },
+  {
+    "path": "modules/anchorlib/build.gradle",
+    "new": false,
+    "sha256": "b7cf3bd2083a05bf6f2580f50cfcba814beec8c538b9fabb9c7ba63f579f9ba6"
+  },
+  {
+    "path": "modules/taremon-shores/build.gradle",
+    "new": false,
+    "sha256": "95c54791a1c0edbdeb9d62ecc1bbda812dc2d1c6d2e913fcfcba740831fccad4"
+  },
+  {
+    "path": "modules/anchorlib-biology/build.gradle",
+    "new": false,
+    "sha256": "f7617df5fdc4378635be466cbff2d65609bb27ba9088e4929504d3944a21b2aa"
+  },
+  {
+    "path": "modules/anchorlib/src/main/resources/META-INF/neoforge.mods.toml",
+    "new": false,
+    "sha256": "38b1e20cb5279a13c3e930a9fb9a4665c1020177e7f17a8c826908daedb5e43c"
+  },
+  {
+    "path": "modules/anchorlib/src/main/java/com/taremon/anchorlib/inspection/client/InspectorWorkspaceScreen.java",
+    "new": false,
+    "sha256": "dc5da409829febab01750730fecaf5b8ddb3f30b5661279648cab20172f8389c"
+  },
+  {
+    "path": "modules/taremon-shores/src/test/resources/pr01/native-solid-faces.json",
+    "new": false,
+    "sha256": "836d04f3dc165b63bbb11d621200ac141897921d7d9821e9a8c5c568ca72a91d"
+  },
+  {
+    "path": "modules/taremon-shores/src/test/java/com/taremon/shores/biology/AlgalSway078Test.java",
+    "new": true,
+    "sha256": "385b60d2fe0584ed2863a5428d3a541613c90d3c669519a4fc88f20c05fb7a6e"
+  },
+  {
+    "path": "modules/taremon-shores/src/test/java/com/taremon/shores/biology/BiologyCorrectionTest.java",
+    "new": false,
+    "sha256": "8239cbe68e066bd455513fd197bc66cc0b942cc99843dd33bd6b6dc19bd5e283"
+  },
+  {
+    "path": "modules/taremon-shores/src/test/java/com/taremon/shores/client/CreatureTranslucency077Test.java",
+    "new": false,
+    "sha256": "20b11952e181cde539caf6eaa3d195b0db7c48c74e0bbde51506bb38b423d6ca"
+  },
+  {
+    "path": "modules/taremon-shores/src/gameTest/resources/data/taremon_visual078_qa/structure/empty.nbt",
+    "new": true,
+    "sha256": "76ea3ef93b7ff242675a8e6e6d66da5332bc388ef4ea1cb98620819345ae846e"
+  },
+  {
+    "path": "modules/taremon-shores/src/gameTest/java/com/taremon/shores/test/SurfaceJuvenileGameTests.java",
+    "new": false,
+    "sha256": "c72b7450342730e4213be46b55a849024ba69e72cae801b9540f072a2098f275"
+  },
+  {
+    "path": "modules/taremon-shores/src/gameTest/java/com/taremon/shores/test/CollisionPopulation017GameTests.java",
+    "new": false,
+    "sha256": "407ec937f4105ff2f6402115c58e87a893644824b85227efc82fc61580fea26a"
+  },
+  {
+    "path": "modules/taremon-shores/src/gameTest/java/com/taremon/shores/test/Ecological050GameTests.java",
+    "new": false,
+    "sha256": "f190ebc1e80f02c8dd15bb3f8504d341e1902a861c10653fa8736ccfb7aff75d"
+  },
+  {
+    "path": "modules/taremon-shores/src/gameTest/java/com/taremon/shores/test/FaunaContractGameTests.java",
+    "new": false,
+    "sha256": "88f570c763d198c73f0615a13b202172be7b12d92f2884e53b726bf63b19788b"
+  },
+  {
+    "path": "modules/taremon-shores/src/gameTest/java/com/taremon/shores/test/ActionMotionGameTests.java",
+    "new": false,
+    "sha256": "2c075e0bb39ffc1d207483ccfa3c00743e3cedaa2e6826525df0a2bdab94d4b7"
+  },
+  {
+    "path": "modules/taremon-shores/src/gameTest/java/com/taremon/shores/test/JuvenileAndShellGameTests.java",
+    "new": false,
+    "sha256": "7fc13523600283db5cc0523b3198f2104cb738506d50202ab3b6785845333950"
+  },
+  {
+    "path": "modules/taremon-shores/src/gameTest/java/com/taremon/shores/test/Kariba078Replay.java",
+    "new": true,
+    "sha256": "9ca68c0dd45f83b00fc308bf4ce5ea9e6cd6d5a722cef60e97b6f6ba82e3f0f0"
+  },
+  {
+    "path": "modules/taremon-shores/src/gameTest/java/com/taremon/shores/test/Expansion326GameTests.java",
+    "new": false,
+    "sha256": "2d74d7c9bbe1e5951bf812492c7f88cc4729aa4912dc0196cde5506dcc840323"
+  },
+  {
+    "path": "modules/taremon-shores/src/gameTest/java/com/taremon/shores/test/Hotfix3271GameTests.java",
+    "new": false,
+    "sha256": "7604d86140d01b6df681f0a5acfdf708900b118254518a309228cc9d64b20ee7"
+  },
+  {
+    "path": "modules/taremon-shores/src/gameTest/java/com/taremon/shores/test/WhaleBreathing011GameTests.java",
+    "new": false,
+    "sha256": "a05ab39250b4e715bb4e35feb40be9e0801ff799917a36ce5547af288b453dde"
+  },
+  {
+    "path": "modules/taremon-shores/src/gameTest/java/com/taremon/shores/test/NativeAnatomyGameTests.java",
+    "new": false,
+    "sha256": "f68a2239dfdcbcda1aea1003613a5836c711f4e936ef2c456e149f307e23a9e8"
+  },
+  {
+    "path": "modules/taremon-shores/src/gameTest/java/com/taremon/shores/test/Feeding019GameTests.java",
+    "new": false,
+    "sha256": "83bf9aa9955e2ce83dbb13a88190078faf894e6f87a567b47d43d6083db8a25f"
+  },
+  {
+    "path": "modules/taremon-shores/src/gameTest/java/com/taremon/shores/test/Prerelease01GameTests.java",
+    "new": false,
+    "sha256": "f5009b7674e8fc54876bef0825c15b5cc7bc916ce430a6a5b1297f69a4ca96d2"
+  },
+  {
+    "path": "modules/taremon-shores/src/gameTest/java/com/taremon/shores/test/Guide070GameTests.java",
+    "new": false,
+    "sha256": "d8afca34bf56e5e449b939312b415fb4648837616c838665d19b666883835236"
+  },
+  {
+    "path": "modules/taremon-shores/src/gameTest/java/com/taremon/shores/test/VisualMotion078GameTests.java",
+    "new": true,
+    "sha256": "c3a107f4a0710716ae3fac1c199c7ed34ebd4a77c699aea99da391519523aeda"
+  },
+  {
+    "path": "modules/taremon-shores/src/gameTest/java/com/taremon/shores/test/Beta311GameTests.java",
+    "new": false,
+    "sha256": "8b9a0cf77ff85e8be2ead9c1b2fc0e9cd976f5c8ded6a1ce60c46b4f2c64ba5d"
+  },
+  {
+    "path": "modules/taremon-shores/src/gameTest/java/com/taremon/shores/test/Reef327GameTests.java",
+    "new": false,
+    "sha256": "f8a6f5aa34d438678a6a1bae57de887602aafaca4b1bb4269feed43fc9479bc3"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/resources/taremon_shores.mixins.json",
+    "new": false,
+    "sha256": "3a3d2800a5d149b9e57008897f093c50e929fdc8121053d34141cd67938910bc"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/resources/META-INF/neoforge.mods.toml",
+    "new": false,
+    "sha256": "3f837e9c934fa4c22c3bfb764d408f0e50af2f7bd926f2d7bfbc4104c4036e1f"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/resources/assets/taremon_shores/geo/barnacle_colony_p21.geo.json",
+    "new": false,
+    "sha256": "8357cc95039c9f2433e8807b923b51a5ee5d189445b790cd114c69257b85ebb8"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/resources/assets/taremon_shores/geo/barnacle_colony_p22.geo.json",
+    "new": false,
+    "sha256": "82b0fefd8e9897d6f31f0de9cc40b54ee2057c27f5a25cb2fa435f39378969cd"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/resources/assets/taremon_shores/geo/barnacle_colony_p12.geo.json",
+    "new": false,
+    "sha256": "c03f1d2dc3e17f6a5fecf02d2a33eff4a1f09e767c52d2bebfac21a7ee1a557e"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/resources/assets/taremon_shores/geo/barnacle_colony_p10.geo.json",
+    "new": false,
+    "sha256": "c432de660dd8f2c7224c10640693146c4debceea80c0766ebb15caac93a8dbb3"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/resources/assets/taremon_shores/geo/barnacle_colony_p11.geo.json",
+    "new": false,
+    "sha256": "8bfccfe21513dd6f4dd001e0f950c074199c61e228f18cf96504a22581901043"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/resources/assets/taremon_shores/geo/barnacle_colony_p25.geo.json",
+    "new": false,
+    "sha256": "c408cba31cc0acbc240987388aab83b543a3743698dda9b85b7e282030026842"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/resources/assets/taremon_shores/geo/barnacle_colony_p20.geo.json",
+    "new": false,
+    "sha256": "6f9eeb27806a4d63ac203a2a4ff0798652726bb4cc0a0be48871836af5199f51"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/resources/assets/taremon_shores/geo/barnacle_colony_p23.geo.json",
+    "new": false,
+    "sha256": "7c860f1688352d4a7e06a1e9a9f5d76de4ffc23b373093b83fe171284b7afefd"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/resources/assets/taremon_shores/geo/barnacle_colony_p19.geo.json",
+    "new": false,
+    "sha256": "3fc208a3859cb454efc596f4ce6090edee2f1fb6e35262d4e24e90ba7e19786c"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/resources/assets/taremon_shores/geo/barnacle_colony_p17.geo.json",
+    "new": false,
+    "sha256": "111449de43e362e7cecd8538ce6a95763bbf6dece7f635941a61a7ab92c2f30a"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/resources/assets/taremon_shores/geo/barnacle_colony_p4.geo.json",
+    "new": false,
+    "sha256": "90f1f1ed3b512618f90c1da2cbc594901ae5d69effdab3cd696723b632ccf320"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/resources/assets/taremon_shores/geo/barnacle_colony_p16.geo.json",
+    "new": false,
+    "sha256": "4b4f71f4974d07cc7b5e766d4a779d923ae14f859a291cc09a880e8e9033d462"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/resources/assets/taremon_shores/geo/barnacle_colony_p9.geo.json",
+    "new": false,
+    "sha256": "8ab1c553ed6553c13506ca64ffb3168bdb46fc95b5094c5d6d908adad610af81"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/resources/assets/taremon_shores/geo/barnacle_colony_p13.geo.json",
+    "new": false,
+    "sha256": "ce646d59355554cba96a4ba483698c9b40cb8fcfdeea18932cbaf6e6f2475dbb"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/resources/assets/taremon_shores/geo/barnacle_colony_p7.geo.json",
+    "new": false,
+    "sha256": "3f07b33012338f45f8737f4c3e630e4921e97c0e5c788d66c88e77b8d124ac59"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/resources/assets/taremon_shores/geo/barnacle_colony_p15.geo.json",
+    "new": false,
+    "sha256": "0c48f06b2694734422bded25e88a3b3c5746ad3dfbbb5445263d0f825491527b"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/resources/assets/taremon_shores/geo/barnacle_colony_p5.geo.json",
+    "new": false,
+    "sha256": "d81c80d16e33e4cea7353d77f28e84264deb2e2dd6394164c964908468d6d8d3"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/resources/assets/taremon_shores/geo/barnacle_colony_p6.geo.json",
+    "new": false,
+    "sha256": "c7805ad540bd3cf4e6c5bc1759e0a7d5eb5d080a5816f73b59a4e34d0d7efdf4"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/resources/assets/taremon_shores/geo/barnacle_colony_p2.geo.json",
+    "new": false,
+    "sha256": "e7b6c57a5f2f4f5f36b98ecb8e5d1ee5802593193955bf86076b5862c68fdb43"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/resources/assets/taremon_shores/geo/barnacle_colony_p14.geo.json",
+    "new": false,
+    "sha256": "9b7e450dfde81c141f9b42180efeefa7d3f5d4f30d1841c1ef0e71977e74eb2e"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/resources/assets/taremon_shores/geo/barnacle_colony_p0.geo.json",
+    "new": false,
+    "sha256": "5fef5541e24ee017d6c939aaee184bfe57368be2392f66e35dc298adb513354e"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/resources/assets/taremon_shores/geo/barnacle_colony_p8.geo.json",
+    "new": false,
+    "sha256": "498aee36a4ee6331153fb3413df32eab8890ceb314a9948b06bfe60ac3b5f4fb"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/resources/assets/taremon_shores/geo/barnacle_colony_p3.geo.json",
+    "new": false,
+    "sha256": "358278db03413862f01c67a31b957c644aadb586e036d3ea4d5f3c0ad695462a"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/resources/assets/taremon_shores/geo/barnacle_colony_p24.geo.json",
+    "new": false,
+    "sha256": "a24536a5489b9cc41cf9f62e3686dce99fad0dbc17e532fd460ddba8efdd9ee7"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/resources/assets/taremon_shores/geo/barnacle_colony_p1.geo.json",
+    "new": false,
+    "sha256": "07324d791797a9997adf964c985665960fc072728f67a1760e08e76cc5770669"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/resources/assets/taremon_shores/geo/barnacle_colony_p18.geo.json",
+    "new": false,
+    "sha256": "acf6f441036e1fec10e90e64b083ed5575574b0ef7df25e733a909632ce6acbc"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/resources/assets/taremon_shores/shaders/core/biology.vsh",
+    "new": false,
+    "sha256": "8a5131a7f272f746e21601270c6a14e05e133a5382c15caab83be97f1be325b9"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/resources/assets/taremon_shores/textures/entity/barnacle_colony_p19.png",
+    "new": false,
+    "sha256": "a3dfce934a05c59f38dfdf658c18ea8bb649813748d4d01a3c5865e40ebf64a9"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/resources/assets/taremon_shores/textures/entity/barnacle_colony_p5.png",
+    "new": false,
+    "sha256": "46d232b239ec6553196880dbcdde03eb196d44d6cc20b18ced8ed4199879aeb1"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/resources/assets/taremon_shores/textures/entity/barnacle_colony_p15.png",
+    "new": false,
+    "sha256": "ebb4590e85f93ce6d6abb15ad6c71c20bb8061482611f11828ad46e0761ff0cb"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/resources/assets/taremon_shores/textures/entity/barnacle_colony_p6.png",
+    "new": false,
+    "sha256": "b3c4b45e649fcbdc580a006afd16096157fb260893960507cdc04f67356df909"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/resources/assets/taremon_shores/textures/entity/barnacle_colony_p18.png",
+    "new": false,
+    "sha256": "2000b6ee9ca2fcf5a2c5ca2e65e8171c7ffb3f4c59da5d13535a9caccf16cca0"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/resources/assets/taremon_shores/textures/entity/barnacle_colony_p25.png",
+    "new": false,
+    "sha256": "3de0eccdfa8c716ca538f163bc82b0233335f26608f50be9b0163dd7ebf1ff88"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/resources/assets/taremon_shores/textures/entity/barnacle_colony_p14.png",
+    "new": false,
+    "sha256": "454d8d67e34817cd46952ae2fbb533c1178fd11b5914addc71e989467faa9fff"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/resources/assets/taremon_shores/textures/entity/barnacle_colony_p16.png",
+    "new": false,
+    "sha256": "0588c88b1e4b3d95af94e9f2085ff94df5e80cd43740e81ff0b5661556a4f0be"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/resources/assets/taremon_shores/textures/entity/barnacle_colony_p22.png",
+    "new": false,
+    "sha256": "c24ff6852c0f6d652b264d15d5527a37ee3d3a712452caf1cd57b84ec0606c6a"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/resources/assets/taremon_shores/textures/entity/barnacle_colony_p0.png",
+    "new": false,
+    "sha256": "a3b4cfcc5f0bb8bcd1935966617047e9e22c2385e52a97dddde4c426593eb8d3"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/resources/assets/taremon_shores/textures/entity/barnacle_colony_p12.png",
+    "new": false,
+    "sha256": "c4e6855427d9120af1e3146e845933fb27609a2ee9e90797398a3ce259f63492"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/resources/assets/taremon_shores/textures/entity/barnacle_colony_p1.png",
+    "new": false,
+    "sha256": "c1747cd76593538e3feb7011e2b3453ca2cd0e9463a765ebd911b6c8eeca57d8"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/resources/assets/taremon_shores/textures/entity/barnacle_colony_p10.png",
+    "new": false,
+    "sha256": "a2b747976254089a999a963e549f896d447c477c1b98dd12e5e0c8d364a75873"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/resources/assets/taremon_shores/textures/entity/barnacle_colony_p4.png",
+    "new": false,
+    "sha256": "edbe1e9cfcb86215dfbae740116077f8eeecaed8367f6c151ac26a776f26a3ff"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/resources/assets/taremon_shores/textures/entity/barnacle_colony_p11.png",
+    "new": false,
+    "sha256": "1b1aede11c5f42f3a66816c9a8c63140a4c9fb45a874e93b6510f8c51510585c"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/resources/assets/taremon_shores/textures/entity/barnacle_colony_p9.png",
+    "new": false,
+    "sha256": "1a53e3ff9fd80915098b7762203853661e47e7e3d4997838f3da4e42b0668ee0"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/resources/assets/taremon_shores/textures/entity/barnacle_colony_p7.png",
+    "new": false,
+    "sha256": "cb9a05e502703f9696a02a2fa040afb6404242e93aeeb330226806a3cbf38b27"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/resources/assets/taremon_shores/textures/entity/barnacle_colony_p13.png",
+    "new": false,
+    "sha256": "921f99636d6944472ebad0d1363fc1ef3b911d12aa64980020b5bb0ed5cd7750"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/resources/assets/taremon_shores/textures/entity/barnacle_colony_p23.png",
+    "new": false,
+    "sha256": "53e8ed0e539e3fa87814108f8844f0ce1565ed14a5256edfb56cc5bc6b2da09a"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/resources/assets/taremon_shores/textures/entity/barnacle_colony_p24.png",
+    "new": false,
+    "sha256": "a57b31f0881849b484a8be81e42fa45466c4e4d36acc64d8f1c6c5b910289b6b"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/resources/assets/taremon_shores/textures/entity/barnacle_colony_p20.png",
+    "new": false,
+    "sha256": "d8718d8eb326c67b94fe6dd30bc470301937e6740203eb9f0529c8ececad5845"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/resources/assets/taremon_shores/textures/entity/barnacle_colony_p3.png",
+    "new": false,
+    "sha256": "c80dcf70efadf2904b70e8e6f9ee6ab8b01ae6a181638e3612338e715d35bddf"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/resources/assets/taremon_shores/textures/entity/barnacle_colony_p17.png",
+    "new": false,
+    "sha256": "a93810b140c122a4d385748b33f1321e40e0e12b5abe32c2a1d989cdc8f346e5"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/resources/assets/taremon_shores/textures/entity/barnacle_colony_p8.png",
+    "new": false,
+    "sha256": "4d8f2a8b0816bafdb916b4418c453470a7749fec075fb2f6a13083c43a558521"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/resources/assets/taremon_shores/textures/entity/barnacle_colony_p2.png",
+    "new": false,
+    "sha256": "916da107f8e00bcee7c99cacc2ebfd5cd85922f9b45c6e42713b47a0891a7f43"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/resources/assets/taremon_shores/textures/entity/barnacle_colony_p21.png",
+    "new": false,
+    "sha256": "244624c706a1fa3b046ffb65c7688f57ce348de0c8ae71f7ae2924c45a31ac54"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/resources/assets/taremon_shores/textures/gui/guide/sprites.png",
+    "new": false,
+    "sha256": "1399ceab29fde4855722800ce519f4b70cd63b1cb07adbc1e7d6e10171d6a63f"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/resources/assets/taremon_shores/textures/gui/guide/phenotypes.png",
+    "new": false,
+    "sha256": "de4162ebbf0a482858062e6d9358d4ac4f67eb642cb5418dcff4144f1e52a8dc"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/resources/assets/taremon_shores/textures/gui/guide/barnacle_colony.png",
+    "new": false,
+    "sha256": "b7cfe6ee512551fd783161aee8b270cf5ff1c5a6b546ae30927e77baf660e690"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/java/com/taremon/shores/TaremonShores.java",
+    "new": false,
+    "sha256": "5277f815240479586f9f9001c862b0b97067b5ec7456597f68fd9e0268a6a21e"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/java/com/taremon/shores/reef/ReefEchinodermEntity.java",
+    "new": false,
+    "sha256": "cd71c37757745c9f8244b8c5c6458c748f807ec0dfbedcc830769f364f95cac9"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/java/com/taremon/shores/biology/BodyClearance.java",
+    "new": false,
+    "sha256": "e3a9e73509b853ddbe923b6239e56e2fdcda3c2f99ee8c06eb28151e4d86cec8"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/java/com/taremon/shores/biology/BiologyMotion.java",
+    "new": false,
+    "sha256": "c39983dffdb05fe73e140d7c187fa7ab8bbe962eb3c8d84161d5e635232eddae"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/java/com/taremon/shores/biology/CompoundCollisionBody.java",
+    "new": true,
+    "sha256": "02dc0ada984ebe88994efcb720ab5f42e6f2c4d862e0595758e8d01394a1474a"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/java/com/taremon/shores/biology/OrganismObstacles.java",
+    "new": false,
+    "sha256": "8af92ca46cb4460a6face094a91c3ac6364941847b747ec443f7fdea837ac198"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/java/com/taremon/shores/mixin/BiologicalCollisionMixin.java",
+    "new": true,
+    "sha256": "3a32734af09d19b327dc6f6596ad76abd2c047b9d7574a78125df8626c72d8c5"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/java/com/taremon/shores/client/CreatureTranslucency.java",
+    "new": false,
+    "sha256": "f8f5c6294aa73574d3a51a7368bd790fd738b488b793209018eb4c31789e7b92"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/java/com/taremon/shores/client/ShellRenderer.java",
+    "new": false,
+    "sha256": "c57b66af981898754b55232d07d3d1d20c2218a886ec7cc4041824bd0709a94d"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/java/com/taremon/shores/client/ShoreClient.java",
+    "new": false,
+    "sha256": "442497c75bbd1746ee4f122dce19de942b2b5c876e719f3f921c4bb7fe347796"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/java/com/taremon/shores/client/CarcassRenderer.java",
+    "new": false,
+    "sha256": "4123ceebcc5660a51aa58a1fffae4a86b3c78e494b9cde8a0a8d0cd80db167d8"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/java/com/taremon/shores/client/CnidarianRenderer.java",
+    "new": false,
+    "sha256": "3ff3c13d4cabeb12a1e556d4e50f31e993bc182e8397940cdfaca84a01cae4e4"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/java/com/taremon/shores/client/ReefRenderer.java",
+    "new": false,
+    "sha256": "b300ae907524ead5d454d6eb05f17cbb6219d5b9c4baa214bc9f901e2e39fc50"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/java/com/taremon/shores/client/TranslucentCreaturePass.java",
+    "new": true,
+    "sha256": "228cad642968cc874a72d37c5cb44bd6eaf0c463fb506e069e4df7ec5e368b95"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/java/com/taremon/shores/client/FaunaRenderer.java",
+    "new": false,
+    "sha256": "6a875e8dc2565a02b455141d75ca8b347f2aa1acba82b402ec9b5d04e9f0cc01"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/java/com/taremon/shores/client/CreatureRenderer.java",
+    "new": false,
+    "sha256": "35f7938e8c55649e683cb27fa9009ec05b205f352a4258c2dee0a09c50430dd1"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/java/com/taremon/shores/client/ReefSymbiontRenderer.java",
+    "new": false,
+    "sha256": "6df729439b8098f1b26c599aa2bc823617b1a8934447d44b928f1f4713da0242"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/java/com/taremon/shores/entity/ArticulatedBody.java",
+    "new": false,
+    "sha256": "1e43cdcaf974ed0b58407d64735fbf98c7504c9c9ad332a79397ee4ff6f4b5ad"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/java/com/taremon/shores/entity/ModularBody.java",
+    "new": false,
+    "sha256": "8405c5e8cabe5a3045881287b22e38f6eafd22f5c8a493f380328e3dbb2ad890"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/java/com/taremon/shores/fauna/ForagingBody.java",
+    "new": false,
+    "sha256": "05f86d9975fbdec32f9bf8f7266192e9167b28f43eacad0570ba60f30aa0cddc"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/java/com/taremon/shores/fauna/BenthicBody.java",
+    "new": false,
+    "sha256": "e84e5e595b6cd51a77751c02dea211eac77c86fe28b9ad2d6d579ec2d628b526"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/java/com/taremon/shores/fauna/MetabolicBody.java",
+    "new": false,
+    "sha256": "a1ddb31f734d2ab0ca9375ffb979254ef299009a047aaf68fe2fb50cebc21445"
+  },
+  {
+    "path": "modules/anchorlib-biology/src/main/resources/META-INF/neoforge.mods.toml",
+    "new": false,
+    "sha256": "256520680977ad6051fd4e2c8df7e1cb9011bf4774bcf08b5f7446bf2ac23db8"
+  },
+  {
+    "path": "modules/anchorlib-biology/src/main/java/com/taremon/anchorlib/biology/inspection/MindProvider.java",
+    "new": false,
+    "sha256": "b3fd601010c73e63d9da40227adc31a6980cae979f4251b7d32c62b6a60837ef"
+  },
+  {
+    "path": "tools/graphics/translucency078_qa.py",
+    "new": true,
+    "sha256": "d469a8c66da773619f546c4059d29717ff9ae9c5dd51b36519d355e7b3940eea"
+  },
+  {
+    "path": "tools/assets/barnacle_phenotypes.py",
+    "new": false,
+    "sha256": "d1c5d082bdd57df6720b92f3bbeab7b7886a4f494e17cf225fc672a0eb105927"
+  },
+  {
+    "path": "tests/fixtures/runtime-resource-contract.json",
+    "new": false,
+    "sha256": "17e33aeafd40df9c93e4d6b164a682950264c839c213b6b1d2ff0ad5c483d22b"
+  }
+]

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.reef.ReefAssetsTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-10-20T15:48:57" hostname="cb70a91ba574" time="0.583">
+  <properties/>
+  <testcase name="allNativeVariantsKeepOneTexelPerVoxelAndRealAnatomicalDifferences()" classname="com.taremon.shores.reef.ReefAssetsTest" time="0.058"/>
+  <testcase name="captureRetractionRecoveryAndCurrentSequencesAreActuallyDistinct()" classname="com.taremon.shores.reef.ReefAssetsTest" time="0.057"/>
+  <testcase name="everyProductionAnimationTrackNamesAnExistingAttachedBone()" classname="com.taremon.shores.reef.ReefAssetsTest" time="0.422"/>
+  <testcase name="corpseVariantsRetainSpeciesBonesWithWoundsAndOwnSkin()" classname="com.taremon.shores.reef.ReefAssetsTest" time="0.044"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

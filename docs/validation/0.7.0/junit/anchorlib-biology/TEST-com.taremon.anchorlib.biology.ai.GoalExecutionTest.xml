@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.anchorlib.biology.ai.GoalExecutionTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-10-19T06:33:04" hostname="8fa19fbc06c0" time="0.005">
+  <properties/>
+  <testcase name="stalledApproachFailsButProgressAndInterruptsRemainPossible()" classname="com.taremon.anchorlib.biology.ai.GoalExecutionTest" time="0.002"/>
+  <testcase name="lostTargetCannotRunAnEffector()" classname="com.taremon.anchorlib.biology.ai.GoalExecutionTest" time="0.001"/>
+  <testcase name="pauseDoesNotExpireApproachAndHandlingHasNoArbitraryDeadline()" classname="com.taremon.anchorlib.biology.ai.GoalExecutionTest" time="0.001"/>
+  <testcase name="motorFailureCannotBeReportedAsCompletedAnimation()" classname="com.taremon.anchorlib.biology.ai.GoalExecutionTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

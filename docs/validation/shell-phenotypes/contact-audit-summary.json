@@ -1,0 +1,9 @@
+{
+  "pose_frames": 100,
+  "assembled_shells_checked": 300,
+  "body_shell_coplanar_overlaps": 0,
+  "unexpected_body_joint_overlaps": 0,
+  "expected_fully_occluded_body_abdomen_interfaces": 100,
+  "native_scale": 1,
+  "native_cube_dimensions_preserved": true
+}

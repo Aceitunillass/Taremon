@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.biology.LarvalAnatomyTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-10-22T18:57:57" hostname="4a294ee7be38" time="0.267">
+  <properties/>
+  <testcase name="juvenileMaterialsDoNotChangeAnyAdultsOrOtherBabies()" classname="com.taremon.shores.biology.LarvalAnatomyTest" time="0.001"/>
+  <testcase name="originalMantisIsKeptOnlyAsAnAuthoringReference()" classname="com.taremon.shores.biology.LarvalAnatomyTest" time="0.001"/>
+  <testcase name="translucentLarvaeHaveOpaqueInteriorAndNativeOneToOneUvs()" classname="com.taremon.shores.biology.LarvalAnatomyTest" time="0.005"/>
+  <testcase name="larvaeStopActiveLobesAndArmsAtRest()" classname="com.taremon.shores.biology.LarvalAnatomyTest" time="0.0"/>
+  <testcase name="shellDetailDoesNotChangeGrowthIdsVolumesOrCavities()" classname="com.taremon.shores.biology.LarvalAnatomyTest" time="0.25"/>
+  <testcase name="mantisUsesApprovedBabyChonkyCoreAndColouredEyes()" classname="com.taremon.shores.biology.LarvalAnatomyTest" time="0.006"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

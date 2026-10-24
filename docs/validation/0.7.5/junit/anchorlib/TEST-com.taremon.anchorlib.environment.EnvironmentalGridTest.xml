@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.anchorlib.environment.EnvironmentalGridTest" tests="13" skipped="0" failures="0" errors="0" timestamp="2026-10-20T08:20:37" hostname="e3220f57d1b3" time="0.047">
+  <properties/>
+  <testcase name="explicitStateMaterializationIsReusedAndBounded()" classname="com.taremon.anchorlib.environment.EnvironmentalGridTest" time="0.011"/>
+  <testcase name="configurableSizeIsNotUniversallyFour()" classname="com.taremon.anchorlib.environment.EnvironmentalGridTest" time="0.001"/>
+  <testcase name="worldAndAnchorContextsKeepStoresIndependent()" classname="com.taremon.anchorlib.environment.EnvironmentalGridTest" time="0.004"/>
+  <testcase name="traversalHasNoIntegerOverflowAtMaximumCoordinate()" classname="com.taremon.anchorlib.environment.EnvironmentalGridTest" time="0.001"/>
+  <testcase name="positiveCoordinatesAndExactBoundaries()" classname="com.taremon.anchorlib.environment.EnvironmentalGridTest" time="0.001"/>
+  <testcase name="genericLayerHasNoWorldScansOrContentDependency()" classname="com.taremon.anchorlib.environment.EnvironmentalGridTest" time="0.005"/>
+  <testcase name="packedCoordinatesRoundTripAllSignsAndExtremes()" classname="com.taremon.anchorlib.environment.EnvironmentalGridTest" time="0.001"/>
+  <testcase name="readOnlyLookupNeverCreatesState()" classname="com.taremon.anchorlib.environment.EnvironmentalGridTest" time="0.005"/>
+  <testcase name="everyPointInColumnHasOneIdentityAndYIsNotAnInput()" classname="com.taremon.anchorlib.environment.EnvironmentalGridTest" time="0.001"/>
+  <testcase name="dirtyChangesAndRemovalAreBoundedPersistenceHooks()" classname="com.taremon.anchorlib.environment.EnvironmentalGridTest" time="0.002"/>
+  <testcase name="removalTombstonesCannotGrowWithoutBound()" classname="com.taremon.anchorlib.environment.EnvironmentalGridTest" time="0.002"/>
+  <testcase name="localQueryLimitsExaminedCandidatesNotOnlyMatches()" classname="com.taremon.anchorlib.environment.EnvironmentalGridTest" time="0.001"/>
+  <testcase name="negativeCoordinatesUseFloorDivision()" classname="com.taremon.anchorlib.environment.EnvironmentalGridTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

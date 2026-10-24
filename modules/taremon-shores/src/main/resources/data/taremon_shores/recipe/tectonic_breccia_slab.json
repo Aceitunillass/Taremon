@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "taremon_shores:tectonic_breccia"
+    }
+  },
+  "result": {
+    "id": "taremon_shores:tectonic_breccia_slab",
+    "count": 6
+  }
+}

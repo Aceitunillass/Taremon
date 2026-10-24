@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.biology.TransportValidationParityTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-10-20T17:26:34" hostname="cb70a91ba574" time="0.094">
+  <properties/>
+  <testcase name="cacheIsNotUsedAcrossAnOperationBoundary()" classname="com.taremon.shores.biology.TransportValidationParityTest" time="0.015"/>
+  <testcase name="changingTopologyPauseAndAccelerationKeepAllTransfersAndBitsIdentical()" classname="com.taremon.shores.biology.TransportValidationParityTest" time="0.079"/>
+  <system-out><![CDATA[TRANSPORT_VALIDATION before_water=122947 after_water=11820 before_edge=52781 after_edge=28030
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

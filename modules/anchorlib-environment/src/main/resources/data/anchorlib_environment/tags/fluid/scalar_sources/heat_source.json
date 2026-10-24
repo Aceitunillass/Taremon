@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:lava",
+    {
+      "id": "#taremon_shores:scalar_sources/heat_source",
+      "required": false
+    }
+  ]
+}

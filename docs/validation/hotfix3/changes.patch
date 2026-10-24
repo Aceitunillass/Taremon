@@ -1,0 +1,632 @@
+--- a/modules/taremon-shores/build.gradle
++++ b/modules/taremon-shores/build.gradle
+@@ -1,7 +1,7 @@
+ 
+-version='0.7.9-hotfix.2'
++version='0.7.9-hotfix.3'
+ group='com.taremon.shores'
+-base { archivesName='TAREMON_SHORES_PRERELEASE_0_7_9_HOTFIX_2' }
++base { archivesName='TAREMON_SHORES_PRERELEASE_0_7_9_HOTFIX_3' }
+ java.toolchain.languageVersion=JavaLanguageVersion.of(21)
+ repositories { mavenCentral(); maven { url='https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' } }
+ neoForge { runs { client { client() }; server { server(); programArgument '--nogui' }; gameTestServer { type='gameTestServer'; systemProperty 'neoforge.enabledGameTestNamespaces',providers.gradleProperty('gameTestNamespaces').getOrElse(file('../../tests/gametest-namespaces.txt').text.trim()) } }; mods { anchorlib_environment { sourceSet project(':anchorlib-environment').sourceSets.main }; anchorlib_biology { sourceSet project(':anchorlib-biology').sourceSets.main }; anchorlib { sourceSet project(':anchorlib').sourceSets.main; if (providers.gradleProperty('gameTests').isPresent()) sourceSet project(':anchorlib').sourceSets.gameTest }; taremon_shores { sourceSet sourceSets.main; if (providers.gradleProperty('gameTests').isPresent()) sourceSet sourceSets.gameTest } } }
+@@ -41,4 +41,4 @@
+ 
+ tasks.register('writeValidationClasspath') { doLast { layout.buildDirectory.dir('validation').get().asFile.mkdirs();layout.buildDirectory.file('validation/test-classpath.txt').get().asFile.text=sourceSets.test.runtimeClasspath.asPath } }
+ 
+-jar { manifest { attributes('Taremon-Build': '0.7.9-HOTFIX2-20261021', 'Taremon-Assets': '20261020-AUDIT') } }
++jar { manifest { attributes('Taremon-Build': '0.7.9-HOTFIX3-20261021', 'Taremon-Assets': '20261020-AUDIT') } }
+--- a/modules/taremon-shores/src/gameTest/java/com/taremon/shores/test/Reef327GameTests.java
++++ b/modules/taremon-shores/src/gameTest/java/com/taremon/shores/test/Reef327GameTests.java
+@@ -431,6 +431,10 @@
+   @GameTest(template = "empty", templateNamespace = "taremon_reef327_qa", timeoutTicks = 30)
+   public static void actualSymbiontTickUsesCachedEffectiveLightAndContinuousRespiration(
+       GameTestHelper h) {
++    symbiontCycle(h, false);
++  }
++
++  static void symbiontCycle(GameTestHelper h, boolean naturalAssociation) {
+     var a = arena(h);
+     var r = reef(h, a);
+     final double[] output = {1};
+@@ -488,13 +492,17 @@
+     sym.setPos(r.position());
+     sym.initialize(a, .2);
+     h.getLevel().addFreshEntity(sym);
+-    h.assertTrue(r.acquire(sym), "Contact population association");
++    if (!naturalAssociation) h.assertTrue(r.acquire(sym), "Contact population association");
+     var c = cell(h, a, r);
+     r.metabolism.reserve = 0;
+     a.clock.restore(2, 6000);
+     a.clock.advance(h.getLevel().getGameTime() + 1, true);
+     double before = c.mass() + sym.state.mass;
+     sym.tick();
++    if (naturalAssociation) {
++      h.assertTrue(r.getUUID().equals(sym.host), "Healthy free symbiont must be allowed to associate at real contact");
++      sym.tick(); // The newly linked host receives the following paid production pass.
++    }
+     h.assertTrue(
+         sym.state.flux.growth > 0
+             && r.metabolism.reserve > 0
+@@ -511,6 +519,8 @@
+                     - r.metabolism.reserve)
+             < 1e-10,
+         "Whole production path, including paid population division, closes the matter ledger");
++    h.assertTrue(r.getUUID().equals(sym.host) && sym.getUUID().equals(r.symbiontId),
++        "Real local association keeps both host/population identities");
+     output[0] = 0;
+     double oxygen = c.oxygen;
+     sym.tick();
+--- a/modules/taremon-shores/src/gameTest/java/com/taremon/shores/test/ValidationTickSpeed.java
++++ b/modules/taremon-shores/src/gameTest/java/com/taremon/shores/test/ValidationTickSpeed.java
+@@ -3,5 +3,5 @@
+ /** Disposable GameTest clock acceleration only; excluded from all production JARs. */
+ @EventBusSubscriber(modid="taremon_shores")
+ public final class ValidationTickSpeed {
+- @SubscribeEvent public static void started(ServerStartedEvent event){if(Boolean.getBoolean("neoforge.gameTestServer")){event.getServer().tickRateManager().setTickRate(1000);System.out.println("VALIDATION_ONLY_WORLD_TICK_RATE_1000; Anchor simulation rates unchanged");var watchdog=new Thread(()->{for(int i=0;i<8;i++){try{Thread.sleep(20000);}catch(InterruptedException ex){return;}Thread.getAllStackTraces().forEach((t,stack)->{if(t.getName().equals("Server thread")){System.out.println("QA_SERVER_STACK "+t.getState());for(int j=0;j<Math.min(24,stack.length);j++)System.out.println("  "+stack[j]);}});}},"QA-only-stack-watchdog");watchdog.setDaemon(true);watchdog.start();}}
++ @SubscribeEvent public static void started(ServerStartedEvent event){if(Boolean.getBoolean("neoforge.gameTestServer")){int rate=Math.max(20,Math.min(1000,Integer.getInteger("taremon.qaTickRate",20)));event.getServer().tickRateManager().setTickRate(rate);System.out.println("VALIDATION_ONLY_WORLD_TICK_RATE_"+rate+"; Anchor simulation rates unchanged");var watchdog=new Thread(()->{for(int i=0;i<8;i++){try{Thread.sleep(20000);}catch(InterruptedException ex){return;}Thread.getAllStackTraces().forEach((t,stack)->{if(t.getName().equals("Server thread")){System.out.println("QA_SERVER_STACK "+t.getState());for(int j=0;j<Math.min(24,stack.length);j++)System.out.println("  "+stack[j]);}});}},"QA-only-stack-watchdog");watchdog.setDaemon(true);watchdog.start();}}
+ }
+--- a/modules/taremon-shores/src/main/java/com/taremon/shores/TaremonShores.java
++++ b/modules/taremon-shores/src/main/java/com/taremon/shores/TaremonShores.java
+@@ -6,7 +6,7 @@
+ @Mod(TaremonShores.MOD_ID)
+ public final class TaremonShores {
+   public static final String MOD_ID = "taremon_shores";
+-  public static final String BUILD_ID = "0.7.9-HOTFIX2-20261021";
++  public static final String BUILD_ID = "0.7.9-HOTFIX3-20261021";
+ 
+   public TaremonShores(IEventBus bus, net.neoforged.fml.ModContainer container) {
+     org.slf4j.LoggerFactory.getLogger(TaremonShores.class)
+--- a/modules/taremon-shores/src/main/java/com/taremon/shores/biology/AnimalBehavior.java
++++ b/modules/taremon-shores/src/main/java/com/taremon/shores/biology/AnimalBehavior.java
+@@ -16,21 +16,34 @@
+       double reach,
+       Runnable motor,
+       Consumer<String> recover) {
++    // A missing waypoint means the motor has not found an approach, not that contact
++    // has already happened. Keep the shared progress watchdog alive for entity goals.
++    Entity targetEntity = null;
++    var targetKey = animal.decisionState().commitment.target();
++    if (targetKey instanceof TargetKey.EntityTarget target
++        && body.level() instanceof ServerLevel level) targetEntity = level.getEntity(target.id());
++    double distance = destination == null ? 0 : body.position().distanceTo(destination);
++    if (destination == null && targetEntity != null) {
++      var a = body.getBoundingBox();
++      var b = targetEntity.getBoundingBox();
++      double dx = Math.max(0, Math.max(a.minX - b.maxX, b.minX - a.maxX)),
++          dy = Math.max(0, Math.max(a.minY - b.maxY, b.minY - a.maxY)),
++          dz = Math.max(0, Math.max(a.minZ - b.maxZ, b.minZ - a.maxZ));
++      distance = Math.sqrt(dx * dx + dy * dy + dz * dz);
++    }
++    final Entity observedTarget = targetEntity;
+     return animal
+         .decisionState()
+         .brain
+         .pulse(
+             animal.ecologicalId(),
+             (long) animal.ecologicalTime(),
+-            destination == null ? 0 : Math.max(0, body.position().distanceTo(destination) - reach),
++            Math.max(0, distance - reach),
+             () -> {
+               if (!body.isAlive()) return "BODY_LOST";
+               var key = animal.decisionState().commitment.target();
+-              if (key instanceof TargetKey.EntityTarget target
+-                  && body.level() instanceof ServerLevel level) {
+-                var entity = level.getEntity(target.id());
+-                if (entity == null || !entity.isAlive()) return "TARGET_LOST";
+-              }
++              if (key instanceof TargetKey.EntityTarget && body.level() instanceof ServerLevel
++                  && (observedTarget == null || !observedTarget.isAlive())) return "TARGET_LOST";
+               if (destination != null
+                   && !body.level().hasChunkAt(net.minecraft.core.BlockPos.containing(destination)))
+                 return "DESTINATION_UNLOADED";
+--- a/modules/taremon-shores/src/main/java/com/taremon/shores/biology/AtmosphericOxygen.java
++++ b/modules/taremon-shores/src/main/java/com/taremon/shores/biology/AtmosphericOxygen.java
+@@ -44,6 +44,11 @@
+     if (a == null) return new Sample(null, true);
+     if (!exposed(l, a, mouth)) return new Sample(null, false);
+     var origin = BlockPos.containing(mouth);
++    // The heightmap is a loaded-column lookup, not a scan of the Anchor. An open
++    // atmosphere is a boundary reservoir even when its first sampled cell is depleted.
++    if (l.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING,
++        origin.getX(), origin.getZ()) <= origin.getY()) return new Sample(null, true);
++    CellResources local = null;
+     for (int dy = 0; dy <= 6; dy++) {
+       var p = origin.above(dy);
+       if (!l.hasChunkAt(p)) break;
+@@ -55,10 +60,10 @@
+       long key = a.grid(l.dimension().location().toString()).cellAt(point.x, point.y, point.z);
+       var in = a.spatial(l).request(key);
+       var c = a.biology.cached(key);
+-      if (c != null && in != null && in.loaded && !in.dirty && c.airKnown && c.airVolume > 0)
+-        return new Sample(c, false);
++      if (local == null && c != null && in != null && in.loaded && !in.dirty
++          && c.airKnown && c.airVolume > 0) local = c;
+     }
+-    return new Sample(null, false);
++    return new Sample(local, false);
+   }
+ 
+   public static double inhale(ServerLevel l, EcosystemData.Anchor a, Vec3 mouth, double wanted) {
+--- a/modules/taremon-shores/src/main/java/com/taremon/shores/biology/BiologyMotion.java
++++ b/modules/taremon-shores/src/main/java/com/taremon/shores/biology/BiologyMotion.java
+@@ -96,6 +96,30 @@
+           Math.sin(time * .051 * pace + phase * 1.7) * .06 * move
+               + (action == 1 ? Math.sin(time * .11 + phase) * .02 : 0);
+       p[2] += Math.cos(time * .067 * pace + phase) * .075 * move;
++    } else if (type >= 109 && type <= 120) {
++      // Coral petals have their own codes: 97 is the aggregate-particle drift.
++      int face = (type - 109) / 2;
++      boolean healthy = (type - 109) % 2 == 0;
++      double X = p[0], Y = p[1], Z = p[2];
++      switch (face) {
++        case 0 -> Y = -p[1];
++        case 2 -> { Y = -p[2]; Z = p[1]; }
++        case 3 -> { Y = p[2]; Z = p[1]; }
++        case 4 -> { X = p[1]; Y = -p[0]; }
++        case 5 -> { X = p[1]; Y = p[0]; }
++      }
++      double petalAngle = (healthy ? .25 + .65 * Math.pow(Math.sin(time * .14 + phase), 2)
++          : 1.25 + .20 * Math.sin(time * .045 + phase)) * Math.signum(X);
++      double c = Math.cos(petalAngle), s = Math.sin(petalAngle), rx = X * c - Y * s;
++      Y = X * s + Y * c; X = rx;
++      p = new double[] {X, Y, Z};
++      switch (face) {
++        case 0 -> p[1] = -Y;
++        case 2 -> { p[1] = Z; p[2] = -Y; }
++        case 3 -> { p[1] = Z; p[2] = Y; }
++        case 4 -> { p[0] = -Y; p[1] = X; }
++        case 5 -> { p[0] = Y; p[1] = X; }
++      }
+     } else if (type == 97) {
+       p[0] += Math.sin(time * .073 * pace + phase) * .075 * move;
+       p[1] +=
+--- a/modules/taremon-shores/src/main/java/com/taremon/shores/biology/CoralExpressions.java
++++ b/modules/taremon-shores/src/main/java/com/taremon/shores/biology/CoralExpressions.java
+@@ -25,7 +25,7 @@
+       int phase = Math.floorMod((int) o.seed() + i * 37, 255) - 127;
+       var motion =
+           new BiologyVisuals.Motion(
+-              97 + o.face() * 2 + (o.condition() > .45 ? 0 : 1),
++              109 + o.face() * 2 + (o.condition() > .45 ? 0 : 1),
+               phase,
+               0,
+               center[0],
+--- a/modules/taremon-shores/src/main/java/com/taremon/shores/client/BiologyLighting.java
++++ b/modules/taremon-shores/src/main/java/com/taremon/shores/client/BiologyLighting.java
+@@ -74,6 +74,18 @@
+   }
+ 
+   public int request(float x, float y, float z, BiologyVisuals.Motion m) {
++    if (m.type() >= 1 && m.type() <= 6) {
++      var face = net.minecraft.core.Direction.from3DDataValue(m.type() - 1);
++      float height = (x - m.x()) * face.getStepX() + (y - m.y()) * face.getStepY()
++          + (z - m.z()) * face.getStepZ();
++      if (Math.abs(height) < 1e-5f) {
++        // Only the probe moves: a frond's zero-height root lies exactly on its
++        // support plane. floor() otherwise samples the solid on DOWN/NORTH/WEST.
++        x += face.getStepX() / 1024f;
++        y += face.getStepY() / 1024f;
++        z += face.getStepZ() / 1024f;
++      }
++    }
+     var key = new Key((int) Math.floor(x), (int) Math.floor(y), (int) Math.floor(z));
+     var p = probes.get(key);
+     if (p == null && probes.size() < MAX_PROBES) {
+--- a/modules/taremon-shores/src/main/java/com/taremon/shores/entity/ArticulatedBody.java
++++ b/modules/taremon-shores/src/main/java/com/taremon/shores/entity/ArticulatedBody.java
+@@ -5202,7 +5202,7 @@
+                   if (paid > 0) {
+                     metabolism.ingest(a.biology.cell(localFeedingCell()), paid, .65);
+                     lifeHistory.ingest(paid * .65);
+-                    hunger = Math.max(0, hunger - (int) (paid * 800));
++                    satiateTissue(paid);
+                     energy = Math.max(0, energy - 1);
+                     a.biology.cell(localFeedingCell()).revision++;
+                     a.livingHabitat.invalidate();
+@@ -5307,7 +5307,7 @@
+                               * (morph == ShoreMorph.SEA_SLUG
+                                   ? .75
+                                   : com.taremon.shores.biology.LocalFeeding.preyEfficiency(morph)));
+-                      hunger = Math.max(0, hunger - (int) (paid * 800));
++                      satiateTissue(paid);
+                       pipelineSuccess(paid);
+                       setState("FEED", "feed", "Eat real finite carcass mass");
+                     }
+@@ -6158,13 +6158,17 @@
+                 : (morph == ShoreMorph.SEA_SLUG
+                     ? .75
+                     : com.taremon.shores.biology.LocalFeeding.preyEfficiency(morph))));
++    satiateTissue(food);
++    log("TISSUE_FEED paid mass=" + food);
++    EcosystemData.get((ServerLevel) level()).setDirty();
++  }
++
++  private void satiateTissue(double food) {
+     nutritionCredit += food * 8 * TestBalance.HUNGER_UNITS_PER_FILTER_FOOD;
+     int credit = (int) Math.floor(nutritionCredit);
+     nutritionCredit -= credit;
+     hunger = EcologyMath.clamp(hunger - credit);
+     if (hunger < 1000) starvationTicks = 0;
+-    log("TISSUE_FEED paid mass=" + food + " hunger=" + credit);
+-    EcosystemData.get((ServerLevel) level()).setDirty();
+   }
+ 
+   private void attack(ArticulatedBody c, String purpose, long now) {
+--- a/modules/taremon-shores/src/main/java/com/taremon/shores/entity/FlightBody.java
++++ b/modules/taremon-shores/src/main/java/com/taremon/shores/entity/FlightBody.java
+@@ -200,7 +200,7 @@
+   }
+ 
+   private int delta, starvation;
+-  private double hungerPhysiologyCredit, airHypoxiaStress;
++  private double hungerPhysiologyCredit, foodNutritionCredit, airHypoxiaStress;
+   private boolean deathCredited;
+   private final com.taremon.anchorlib.biology.organism.HydrationState hydration =
+       new com.taremon.anchorlib.biology.organism.HydrationState();
+@@ -1596,7 +1596,7 @@
+                 found,
+                 getUUID(),
+                 age,
+-                v -> v.getUUID().toString().equals(biologicalTarget()) ? 0 : 1,
++                this::sensoryPriority,
+                 this::distanceToSqr,
+                 v -> com.taremon.shores.biology.AnimalPerception.sees(this, v, 12));
+         entitySenseAt = age + 40;
+@@ -3090,6 +3090,15 @@
+     return prey.getUUID().equals(preyId) && action().equals("EAT") && distanceToSqr(prey) < 2.25;
+   }
+ 
++  private int sensoryPriority(Entity other) {
++    if (other.getUUID().toString().equals(biologicalTarget()) || other == getLastHurtByMob())
++      return 0;
++    // Food competes for focal attention, not for the rotating background slots.
++    // Visibility and access are still checked by the bounded perception/Utility pass.
++    if (manageablePrey(other)) return 1;
++    return other instanceof FlightBody ? 2 : 3;
++  }
++
+   public void ingestPreyTissue(double paid) {
+     if (!(paid > 0)) return;
+     var nest = nest();
+@@ -3115,7 +3124,10 @@
+         paid);
+     life.ingest(paid);
+     hydration.food(paid);
+-    hunger = EcologyMath.clamp(hunger - (int) Math.floor(paid * 800));
++    foodNutritionCredit += paid * 800;
++    int satiation = (int) Math.floor(foodNutritionCredit);
++    foodNutritionCredit -= satiation;
++    hunger = EcologyMath.clamp(hunger - satiation);
+     energy = EcologyMath.clamp(energy + Math.min(30, (int) (paid * 100)));
+   }
+ 
+@@ -3357,6 +3369,7 @@
+     life.save(t);
+     metabolism.save(t);
+     t.putDouble("HungerPhysiologyCredit", hungerPhysiologyCredit);
++    t.putDouble("FoodNutritionCredit", foodNutritionCredit);
+     t.putDouble("AirHypoxiaStress", airHypoxiaStress);
+     reproduction.save(t);
+     uuid(t, "Ecosystem", ecosystemId);
+@@ -3445,6 +3458,7 @@
+     life.load(t);
+     metabolism.load(t);
+     hungerPhysiologyCredit = CellResources.clamp(t.getDouble("HungerPhysiologyCredit"));
++    foodNutritionCredit = CellResources.clamp(t.getDouble("FoodNutritionCredit"));
+     airHypoxiaStress = CellResources.safe(t.getDouble("AirHypoxiaStress"));
+     reproduction.load(t);
+     ecosystemId = id(t, "Ecosystem");
+--- a/modules/taremon-shores/src/main/java/com/taremon/shores/reef/ReefSymbiontEntity.java
++++ b/modules/taremon-shores/src/main/java/com/taremon/shores/reef/ReefSymbiontEntity.java
+@@ -304,8 +304,8 @@
+             0,
+             0,
+             0,
+-            contact != null && (state.behavior.hunger > .35 || light < .12 || c.abiotic < .1),
+-            "optional local association; independent life remains viable"));
++            contact != null,
++            "optional local contact with a compatible unoccupied host; independent life remains viable"));
+     decision = populationGenetics().choose(candidates, activity, Objects.toString(host, ""));
+     decisions.accept(decision.chosen(), clock.now());
+     activity = decisions.commitment.action();
+--- a/modules/taremon-shores/src/main/resources/META-INF/neoforge.mods.toml
++++ b/modules/taremon-shores/src/main/resources/META-INF/neoforge.mods.toml
+@@ -4,7 +4,7 @@
+ 
+ [[mods]]
+ modId="taremon_shores"
+-version="0.7.9-hotfix.2"
++version="0.7.9-hotfix.3"
+ displayName="Taremon Shores"
+ authors="Oliver"
+ logoFile="icon.png"
+--- a/modules/taremon-shores/src/main/resources/assets/taremon_shores/shaders/core/biology.vsh
++++ b/modules/taremon-shores/src/main/resources/assets/taremon_shores/shaders/core/biology.vsh
+@@ -28,7 +28,7 @@
+  vegetation=type>=1&&type<=6?1:0;
+  if(vegetation==1){int face=type-1;vec3 q=p;if(face==0)q.y=-p.y;if(face==2)q=vec3(p.x,-p.z,p.y);if(face==3)q=vec3(p.x,p.z,p.y);if(face==4)q=vec3(p.y,-p.x,p.z);if(face==5)q=vec3(p.y,p.x,p.z);float h=clamp(q.y,0.0,1.0);q.x+=sin(t*.055+phase)*.09*h*h*clamp((.5-abs(q.x))/.09,0.0,1.0);q.z+=cos(t*.047+phase)*.065*h*h*clamp((.5-abs(q.z))/.065,0.0,1.0);p=q;if(face==0)p.y=-q.y;if(face==2)p=vec3(q.x,q.z,-q.y);if(face==3)p=vec3(q.x,q.z,q.y);if(face==4)p=vec3(-q.y,q.x,q.z);if(face==5)p=vec3(q.y,q.x,q.z);}
+  else if(type==7){float a=t*.09*pace+phase,c=cos(a),s=sin(a);vec2 q=p.xy-vec2(.03125);p.xy=vec2(c*q.x-s*q.y,s*q.x+c*q.y)+vec2(.03125);p+=vec3(sin(t*.073*pace+phase)*.075*move,sin(t*.051*pace+phase*1.7)*.06*move+(action==1?sin(t*.11+phase)*.02:0.0),cos(t*.067*pace+phase)*.075*move);}
+- else if(type>=97&&type<=108){int face=(type-97)/2;bool healthy=((type-97)%2)==0;vec3 q=p;if(face==0)q.y=-p.y;if(face==2)q=vec3(p.x,-p.z,p.y);if(face==3)q=vec3(p.x,p.z,p.y);if(face==4)q=vec3(p.y,-p.x,p.z);if(face==5)q=vec3(p.y,p.x,p.z);float angle=(healthy?(.25+.65*pow(sin(t*.14+phase),2.0)):(1.25+.20*sin(t*.045+phase)))*sign(q.x);float c=cos(angle),s=sin(angle);q=vec3(q.x*c-q.y*s,q.x*s+q.y*c,q.z);p=q;if(face==0)p.y=-q.y;if(face==2)p=vec3(q.x,q.z,-q.y);if(face==3)p=vec3(q.x,q.z,q.y);if(face==4)p=vec3(-q.y,q.x,q.z);if(face==5)p=vec3(q.y,q.x,q.z);}
++ else if(type>=109&&type<=120){int face=(type-109)/2;bool healthy=((type-109)%2)==0;vec3 q=p;if(face==0)q.y=-p.y;if(face==2)q=vec3(p.x,-p.z,p.y);if(face==3)q=vec3(p.x,p.z,p.y);if(face==4)q=vec3(p.y,-p.x,p.z);if(face==5)q=vec3(p.y,p.x,p.z);float angle=(healthy?(.25+.65*pow(sin(t*.14+phase),2.0)):(1.25+.20*sin(t*.045+phase)))*sign(q.x);float c=cos(angle),s=sin(angle);q=vec3(q.x*c-q.y*s,q.x*s+q.y*c,q.z);p=q;if(face==0)p.y=-q.y;if(face==2)p=vec3(q.x,q.z,-q.y);if(face==3)p=vec3(q.x,q.z,q.y);if(face==4)p=vec3(-q.y,q.x,q.z);if(face==5)p=vec3(q.y,q.x,q.z);}
+ 
+  else if(type==97){p+=vec3(sin(t*.073*pace+phase)*.075*move,sin(t*.051*pace+phase*1.7)*.06*move+(action==1?sin(t*.11+phase)*.02:0.0),cos(t*.067*pace+phase)*.075*move);}
+  else if(type==96){float a=t*.045+phase,c=cos(a),s=sin(a);vec2 q=p.xy;p.xy=vec2(c*q.x-s*q.y,s*q.x+c*q.y);p+=vec3(sin(t*.043+phase)*.04,sin(t*.051+phase)*.04,cos(t*.047+phase)*.04);}
+--- /dev/null
++++ b/modules/taremon-shores/src/gameTest/java/com/taremon/shores/test/EcologyRecoveryGameTests.java
+@@ -0,0 +1,176 @@
++package com.taremon.shores.test;
++
++import com.taremon.anchorlib.ai.*;
++import com.taremon.anchorlib.biology.ai.GoalExecution;
++import com.taremon.anchorlib.biology.organism.BiologicalOrganism;
++import com.taremon.anchorlib.time.SimulationTime;
++import com.taremon.shores.ShoreContent;
++import com.taremon.shores.biology.*;
++import com.taremon.shores.ecology.ShoreMorph;
++import com.taremon.shores.fauna.FaunaMorph;
++import net.minecraft.gametest.framework.*;
++import net.minecraft.world.level.block.Blocks;
++import net.minecraft.world.phys.Vec3;
++import net.neoforged.neoforge.gametest.*;
++
++@GameTestHolder("taremon_save6_qa")
++@PrefixGameTestTemplate(false)
++public final class EcologyRecoveryGameTests {
++  @GameTest(template = "empty", timeoutTicks = 30)
++  public static void healthyFreeSymbiontsCanChooseAnActualNearbyHost(GameTestHelper h) {
++    Reef327GameTests.symbiontCycle(h, true);
++  }
++
++  @GameTest(template = "empty", timeoutTicks = 30)
++  public static void gullActuallyFindsAndUsesAnObservedFreshwaterBank(GameTestHelper h) {
++    var a = Reef327GameTests.arena(h);
++    var p = a.pos.above(5);
++    for (int x = -3; x <= 3; x++) for (int z = -3; z <= 3; z++)
++      h.getLevel().setBlock(p.offset(x, -1, z), Blocks.STONE.defaultBlockState(), 2);
++    var water = p.east(2);
++    h.getLevel().setBlock(water, Blocks.WATER.defaultBlockState(), 2);
++    var cell = a.biology.cell(a.grid(h.getLevel().dimension().location().toString())
++        .cellAt(water.getX() + .5, water.getY() + .5, water.getZ() + .5));
++    cell.known = cell.aquatic = true; cell.salinity = 0;
++    var gull = ShoreContent.GULL.get().create(h.getLevel());
++    gull.ecosystemId = a.id; gull.setPos(Vec3.atBottomCenterOf(p)); gull.setYRot(-90);
++    gull.hydrationState().water = .1; h.getLevel().addFreshEntity(gull); a.participants.register(gull);
++    for (int n = 0; n < 42; n++) Reef327GameTests.call(gull, "senseDrinkingWater", new Class[] {
++      net.minecraft.server.level.ServerLevel.class, com.taremon.shores.ecology.EcosystemData.Anchor.class
++    }, h.getLevel(), a);
++    h.assertTrue(water.equals(Prerelease01GameTests.get(gull, "drinkingWater")),
++        "Bounded local vision must find the actual freshwater source");
++    var bank = (Vec3) Prerelease01GameTests.get(gull, "drinkingPerch");
++    h.assertTrue(bank != null, "Observed source has an accessible dry bank");
++    gull.setPos(bank); Reef327GameTests.field(gull, "intent", "DRINK");
++    gull.state("DRINK", "QA observed freshwater contact");
++    Reef327GameTests.field(gull, "delta", 20);
++    Reef327GameTests.call(gull, "tickHydration", new Class[] {
++      net.minecraft.server.level.ServerLevel.class, com.taremon.shores.ecology.EcosystemData.Anchor.class
++    }, h.getLevel(), a);
++    h.assertTrue(gull.hydrationState().water > .17, "Real bank contact must restore water");
++    Reef327GameTests.done(h, a);
++  }
++
++  @GameTest(template = "empty", timeoutTicks = 30)
++  public static void fractionalNutritionSurvivesReload(GameTestHelper h) {
++    var a = Reef327GameTests.arena(h);
++    var gull = ShoreContent.GULL.get().create(h.getLevel());
++    gull.ecosystemId = a.id; gull.setPos(Vec3.atCenterOf(a.pos)); gull.hunger = 1000;
++    Reef327GameTests.call(gull, "ingestOwn", new Class[] {double.class}, .00075);
++    var copy = ShoreContent.GULL.get().create(h.getLevel());
++    copy.load(gull.saveWithoutId(new net.minecraft.nbt.CompoundTag()));
++    Reef327GameTests.call(copy, "ingestOwn", new Class[] {double.class}, .00075);
++    h.assertTrue(copy.hunger == 999, "Two fractional bites across reload must count once");
++    Reef327GameTests.done(h, a);
++  }
++
++  @GameTest(template = "empty", timeoutTicks = 30)
++  public static void edibleFoodKeepsAttentionInAClutteredLocalEcosystem(GameTestHelper h) {
++    var a = Reef327GameTests.arena(h);
++    var at = Vec3.atBottomCenterOf(a.pos.above(5));
++    var gull = ShoreContent.GULL.get().create(h.getLevel());
++    gull.ecosystemId = a.id; gull.setPos(at); gull.setYRot(0);
++    gull.setUUID(new java.util.UUID(0, 0));
++    gull.hunger = 950; gull.energy = 900;
++    h.getLevel().addFreshEntity(gull); a.participants.register(gull);
++    var meal = Feeding019GameTests.corpse(h, a, at.add(0, 0, 5));
++    for (int n = 0; n < 40; n++) {
++      var sym = ShoreContent.REEF_SYMBIONT.get().create(h.getLevel());
++      sym.setPos(at.add((n % 5 - 2) * .12, 0, .5 + (n / 5) * .1));
++      sym.initialize(a, .01); h.getLevel().addFreshEntity(sym); a.participants.register(sym);
++    }
++    var proposals = (java.util.List<com.taremon.anchorlib.biology.ai.NormalizedUtility.Candidate>)
++        Reef327GameTests.call(gull, "senseGull", new Class[] {
++          net.minecraft.server.level.ServerLevel.class, com.taremon.shores.ecology.EcosystemData.Anchor.class
++        }, h.getLevel(), a);
++    h.assertTrue(proposals.stream().anyMatch(c -> c.action().equals("HUNT") && c.allowed()
++        && c.target().equals(meal.getUUID().toString())),
++        "Visible edible food must keep a focal slot among forty non-food organisms");
++    gull.setPos(at.add(0, 0, 4.5));
++    Reef327GameTests.field(gull, "preyId", meal.getUUID());
++    double before = meal.mass(); int hunger = gull.hunger;
++    Reef327GameTests.call(gull, "hunt", new Class[] {
++      net.minecraft.server.level.ServerLevel.class, com.taremon.shores.ecology.EcosystemData.Anchor.class, boolean.class
++    }, h.getLevel(), a, false);
++    h.assertTrue(meal.mass() < before && gull.hunger < hunger,
++        "The observed meal must transfer finite tissue, rather than only show an eating pose");
++    Reef327GameTests.done(h, a);
++  }
++
++  @GameTest(template = "empty", timeoutTicks = 30)
++  public static void repeatedSmallMealsActuallyReduceGullHunger(GameTestHelper h) {
++    var a = Reef327GameTests.arena(h);
++    var gull = ShoreContent.GULL.get().create(h.getLevel());
++    gull.ecosystemId = a.id; gull.setPos(Vec3.atCenterOf(a.pos));
++    gull.hunger = 1000; h.getLevel().addFreshEntity(gull); a.participants.register(gull);
++    for (int n = 0; n < 1000; n++)
++      Reef327GameTests.call(gull, "ingestOwn", new Class[] {double.class}, .0005);
++    h.assertTrue(Math.abs(gull.hunger - 600) <= 1,
++        "Half a unit of paid tissue has the same nutrition in small bites: " + gull.hunger);
++    Reef327GameTests.done(h, a);
++  }
++
++  @GameTest(template = "empty", timeoutTicks = 30)
++  public static void missingMotorWaypointStillDetectsAnUnreachableEntity(GameTestHelper h) {
++    var a = Reef327GameTests.arena(h);
++    var at = Coordinated019GameTests.center(a);
++    var prey = Coordinated019GameTests.creature(h, a, ShoreMorph.PRAWN, at.add(7, 0, 0));
++    var gull = ShoreContent.GULL.get().create(h.getLevel());
++    gull.ecosystemId = a.id; gull.setPos(at); h.getLevel().addFreshEntity(gull); a.participants.register(gull);
++    var shrimp = Coordinated019GameTests.creature(h, a, ShoreMorph.CHONKY_SHRIMP, at);
++    var hag = Coordinated019GameTests.expansion(h, a, FaunaMorph.HAGFISH, at);
++    for (var body : java.util.List.of(gull, shrimp, hag)) {
++      var animal = (BiologicalOrganism) body;
++      var state = animal.decisionState();
++      state.commitment = new UtilityEngine.Commitment("HUNT", new TargetKey.EntityTarget(prey.getUUID()), 0, 1);
++      AnimalBehavior.pulse(body, animal, null, .25, () -> {}, why -> {});
++      String clockName = body == gull ? "clock" : body == shrimp ? "simulationTime" : "simulation";
++      var clock = (SimulationTime) Prerelease01GameTests.get(body, clockName);
++      clock.restore(400);
++      AnimalBehavior.pulse(body, animal, null, .25, () -> {}, why -> {});
++      clock.restore(800);
++      var result = AnimalBehavior.pulse(body, animal, null, .25, () -> {}, why -> {});
++      h.assertTrue(result == GoalExecution.Status.FAILURE,
++          "Distant entity with no motor waypoint must not count as contact: " + body.getType() + " time=" + animal.ecologicalTime() + " phase=" + state.brain.phase() + " outcome=" + state.lastOutcome + " body=" + body.getBoundingBox() + " prey=" + prey.getBoundingBox());
++      h.assertTrue(state.lastOutcome != null && state.lastOutcome.kind() == ActionOutcome.Kind.FAIL_ROUTE,
++          "Shared route failure must enter individual failure memory");
++      body.discard();
++    }
++    Reef327GameTests.done(h, a);
++  }
++
++  @GameTest(template = "empty", timeoutTicks = 30)
++  public static void airOpenToTheSkyIsNotAnExhaustedSealedCell(GameTestHelper h) {
++    var a = Reef327GameTests.arena(h);
++    var p = a.pos.above(5);
++    TerrainFixture.ready(h.getLevel(), a);
++    var c = a.biology.cell(a.grid(h.getLevel().dimension().location().toString())
++        .cellAt(p.getX() + .5, p.getY() + .5, p.getZ() + .5));
++    c.airKnown = true; c.airVolume = 27; c.airOxygen = 0; Reef327GameTests.field(c, "initialAirApplied", true);
++    h.assertTrue(h.getLevel().canSeeSky(p), "Fixture must actually be open to the sky");
++    h.assertTrue(AtmosphericOxygen.inhale(h.getLevel(), a, Vec3.atCenterOf(p), .5) == .5,
++        "A previously depleted local cell cannot remove the exterior atmosphere");
++    Reef327GameTests.done(h, a);
++  }
++
++  @GameTest(template = "empty", timeoutTicks = 30)
++  public static void sealedAirStillRequiresRealFiniteOxygen(GameTestHelper h) {
++    var a = Reef327GameTests.arena(h);
++    var p = a.pos.above(5);
++    h.getLevel().setBlock(p.above(), Blocks.STONE.defaultBlockState(), 2);
++    h.assertTrue(h.getLevel().getBlockState(p.above()).is(Blocks.STONE), "Roof actually placed");
++    h.assertTrue(h.getLevel().getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, p.getX(), p.getZ()) > p.getY(), "Roof blocks the heightmap column");
++    TerrainFixture.ready(h.getLevel(), a);
++    long key = a.grid(h.getLevel().dimension().location().toString())
++        .cellAt(p.getX() + .5, p.getY() + .5, p.getZ() + .5);
++    a.spatial(h.getLevel()).request(key);
++    var c = a.biology.cell(key);
++    c.airKnown = true; c.airVolume = 1; c.airOxygen = .001; Reef327GameTests.field(c, "initialAirApplied", true);
++    double first = AtmosphericOxygen.inhale(h.getLevel(), a, Vec3.atCenterOf(p), .5);
++    double second = AtmosphericOxygen.inhale(h.getLevel(), a, Vec3.atCenterOf(p), .5);
++    h.assertTrue(Math.abs(first - .1) < 1e-9 && second == 0,
++        "A roofed finite cell must not receive invented oxygen: " + first + ", " + second);
++    Reef327GameTests.done(h, a);
++  }
++}
+--- /dev/null
++++ b/modules/taremon-shores/src/test/java/com/taremon/shores/client/BiologyShaderMotionTest.java
+@@ -0,0 +1,58 @@
++package com.taremon.shores.client;
++
++import com.taremon.shores.biology.*;
++import java.nio.file.*;
++import java.nio.charset.StandardCharsets;
++import org.junit.jupiter.api.*;
++import static org.junit.jupiter.api.Assertions.*;
++import org.lwjgl.opengl.*;
++
++@org.junit.jupiter.api.condition.EnabledIfSystemProperty(named="taremon.nativeGraphics", matches="true")
++class BiologyShaderMotionTest {
++  final OffscreenBiologySupport graphics = new OffscreenBiologySupport();
++  @BeforeEach void start() throws Exception { graphics.start(); }
++  @AfterEach void stop() throws Exception { graphics.stop(); }
++
++  @Test void gpuMotionMatchesActualCpuLightingPositionsForBiomassAndEveryCoralFace() throws Exception {
++    String source = Files.readString(Path.of("src/main/resources/assets/taremon_shores/shaders/core/biology.vsh"));
++    String fog = new String(graphics.assets.getInputStream(graphics.assets.getEntry(
++        "assets/minecraft/shaders/include/fog.glsl")).readAllBytes(), StandardCharsets.UTF_8);
++    source = source.replace("#moj_import <fog.glsl>", fog.replaceAll("(?m)^#version.*$", ""))
++        .replace("in vec3 Position;", "out vec3 capturedPosition;\nin vec3 Position;")
++        .replace("vec4 cameraPosition=", "capturedPosition=pivot+p;vec4 cameraPosition=");
++    int shader = GL20.glCreateShader(GL20.GL_VERTEX_SHADER), program = GL20.glCreateProgram();
++    int vao = GL30.glGenVertexArrays(), buffer = GL15.glGenBuffers();
++    try {
++      GL20.glShaderSource(shader, source); GL20.glCompileShader(shader);
++      assertEquals(GL11.GL_TRUE, GL20.glGetShaderi(shader, GL20.GL_COMPILE_STATUS), GL20.glGetShaderInfoLog(shader));
++      GL20.glAttachShader(program, shader);
++      GL30.glTransformFeedbackVaryings(program, new CharSequence[] {"capturedPosition"}, GL30.GL_INTERLEAVED_ATTRIBS);
++      GL20.glLinkProgram(program);
++      assertEquals(GL11.GL_TRUE, GL20.glGetProgrami(program, GL20.GL_LINK_STATUS), GL20.glGetProgramInfoLog(program));
++      GL20.glUseProgram(program); GL30.glBindVertexArray(vao);
++      GL15.glBindBuffer(GL30.GL_TRANSFORM_FEEDBACK_BUFFER, buffer);
++      GL15.glBufferData(GL30.GL_TRANSFORM_FEEDBACK_BUFFER, 12, GL15.GL_STREAM_READ);
++      GL30.glBindBufferBase(GL30.GL_TRANSFORM_FEEDBACK_BUFFER, 0, buffer);
++      GL11.glEnable(GL30.GL_RASTERIZER_DISCARD);
++      int[] types = {97, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120};
++      for (int type : types) for (int time : new int[] {0, 17, 149}) {
++        var m = new BiologyVisuals.Motion(type, 42, 0, 1, 2, 3);
++        float x = 1.0625f, y = 2.03125f, z = 3.03125f;
++        GL20.glVertexAttrib3f(GL20.glGetAttribLocation(program,"Position"), x, y, z);
++        GL20.glVertexAttrib3f(GL20.glGetAttribLocation(program,"Normal"), type/127f, m.phaseCode()/127f, 0);
++        GL30.glVertexAttribI2i(GL20.glGetAttribLocation(program,"UV1"), m.pivot() & 65535, m.pivot() >>> 16);
++        GL20.glUniform1f(GL20.glGetUniformLocation(program,"BioTime"), time);
++        GL30.glBeginTransformFeedback(GL11.GL_POINTS); GL11.glDrawArrays(GL11.GL_POINTS,0,1); GL30.glEndTransformFeedback();
++        float[] actual = new float[3]; GL15.glGetBufferSubData(GL30.GL_TRANSFORM_FEEDBACK_BUFFER,0,actual);
++        double[] expected = BiologyMotion.position(x,y,z,m,time);
++        for (int axis=0;axis<3;axis++) assertEquals(expected[axis],actual[axis],2e-5,
++            "Production GPU/lighting mismatch type="+type+" time="+time+" axis="+axis);
++      }
++      assertEquals(GL11.GL_NO_ERROR, GL11.glGetError());
++    } finally {
++      GL11.glDisable(GL30.GL_RASTERIZER_DISCARD); GL20.glUseProgram(0);
++      GL15.glDeleteBuffers(buffer); GL30.glDeleteVertexArrays(vao);
++      GL20.glDeleteProgram(program); GL20.glDeleteShader(shader);
++    }
++  }
++}
+--- /dev/null
++++ b/modules/taremon-shores/src/test/java/com/taremon/shores/client/AlgalAttachmentLightingTest.java
+@@ -0,0 +1,35 @@
++package com.taremon.shores.client;
++
++import com.taremon.shores.biology.BiologyVisuals;
++import net.minecraft.core.*;
++import org.junit.jupiter.api.Test;
++import static org.junit.jupiter.api.Assertions.*;
++
++class AlgalAttachmentLightingTest {
++  @Test void rootsOnEveryFaceSampleTheExposedSideOfTheirSupportingBlock() {
++    for (var face : Direction.values()) {
++      float x = .5f + face.getStepX() * .5f,
++          y = .5f + face.getStepY() * .5f,
++          z = .5f + face.getStepZ() * .5f;
++      var motion = new BiologyVisuals.Motion(face.ordinal() + 1, 0, 0, x, y, z);
++      var lighting = new BiologyLighting();
++      lighting.begin(); lighting.request(x, y, z, motion); lighting.end();
++      lighting.refresh(point -> {
++        assertEquals(BlockPos.ZERO.relative(face), BlockPos.containing(point[0], point[1], point[2]),
++            "An attached frond root must not take the opaque support's light: " + face);
++        return 0x00A000A0;
++      }, 1);
++      assertTrue(lighting.ready());
++    }
++  }
++
++  @Test void freeSwimmingProbesKeepTheirActualPositions() {
++    var lighting = new BiologyLighting();
++    lighting.begin();
++    lighting.request(0, 0, 0, new BiologyVisuals.Motion(7, 0, 0, 0, 0, 0));
++    lighting.end();
++    lighting.refresh(point -> {
++      assertArrayEquals(new float[] {0, 0, 0}, point); return 0;
++    }, 1);
++  }
++}

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.biology.MacroalgaeNight076Test" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-10-20T09:47:43" hostname="3b2630a0f42d" time="0.055">
+  <properties/>
+  <testcase name="controlledHealthyNightDoesNotKillAnImmersedMarineColony()" classname="com.taremon.shores.biology.MacroalgaeNight076Test" time="0.042"/>
+  <testcase name="replaySeparatesDarknessFromEmersionAndOxygenShortage()" classname="com.taremon.shores.biology.MacroalgaeNight076Test" time="0.012"/>
+  <system-out><![CDATA[ALGAE076_NIGHT morph=ULVA health=1.00000000 energy=0.74405601 biomass=0.93239382 oxygen=0.89989984
+ALGAE076_NIGHT morph=FUCUS health=1.00000000 energy=0.74405601 biomass=0.93239382 oxygen=0.89989984
+ALGAE076_NIGHT morph=PALMARIA health=1.00000000 energy=0.74405601 biomass=0.93239382 oxygen=0.89989984
+ALGAE076_DIAGNOSIS scenario=marine-night health=1.00000000 energy=0.68811201 biomass=0.86935824
+ALGAE076_DIAGNOSIS scenario=air-night health=0.00000000 energy=0.39920000 biomass=0.90405417
+ALGAE076_DIAGNOSIS scenario=anoxic-night health=0.95618870 energy=0.16580000 biomass=0.96637697
+ALGAE076_DIAGNOSIS scenario=fresh-night health=0.95618870 energy=0.68811201 biomass=0.86398378
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

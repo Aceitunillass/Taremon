@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.anchorlib.biology.lifecycle.AnimalLifeHistoryTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-10-20T08:33:30" hostname="e3220f57d1b3" time="0.002">
+  <properties/>
+  <testcase name="babiesCannotReproduceRegardlessOfFertility()" classname="com.taremon.anchorlib.biology.lifecycle.AnimalLifeHistoryTest" time="0.0"/>
+  <testcase name="maturationRequiresTimeAndPaidNutritionAndStressDelays()" classname="com.taremon.anchorlib.biology.lifecycle.AnimalLifeHistoryTest" time="0.0"/>
+  <testcase name="babiesAndSexSurviveNbtAndLegacyAdultsRemainAdults()" classname="com.taremon.anchorlib.biology.lifecycle.AnimalLifeHistoryTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

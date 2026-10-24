@@ -1,0 +1,9 @@
+{
+  "parent": "taremon_shores:block/geological_slab",
+  "textures": {
+    "side": "taremon_shores:block/volcanic_tuff",
+    "top": "taremon_shores:block/volcanic_tuff",
+    "bottom": "taremon_shores:block/volcanic_tuff",
+    "particle": "taremon_shores:block/volcanic_tuff"
+  }
+}

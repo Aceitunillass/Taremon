@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.biology.Beta39BiologyTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-10-20T15:48:18" hostname="cb70a91ba574" time="0.033">
+  <properties/>
+  <testcase name="populationInspectorProgressUsesActualMassScaleWithoutChangingStocks()" classname="com.taremon.shores.biology.Beta39BiologyTest" time="0.007"/>
+  <testcase name="partialHypoxiaIsContinuousAndGenomeToleranceStillApplies()" classname="com.taremon.shores.biology.Beta39BiologyTest" time="0.013"/>
+  <testcase name="exhaustedAnoxicAlgaeCanRecoverWithoutFreeMatter()" classname="com.taremon.shores.biology.Beta39BiologyTest" time="0.002"/>
+  <testcase name="newWaterStartsOxygenatedButReloadNeverRefillsIt()" classname="com.taremon.shores.biology.Beta39BiologyTest" time="0.0"/>
+  <testcase name="exhaustionCannotPhotosynthesizeInDarknessOrWithoutNutrients()" classname="com.taremon.shores.biology.Beta39BiologyTest" time="0.001"/>
+  <testcase name="exhaustedAnoxicPhytoCanWakeOnlyOnPaidLightAndMinerals()" classname="com.taremon.shores.biology.Beta39BiologyTest" time="0.002"/>
+  <testcase name="waterLightFallsContinuouslyAtEveryDepthWithoutSpecialCells()" classname="com.taremon.shores.biology.Beta39BiologyTest" time="0.002"/>
+  <testcase name="deepAtmosphericSourceCannotEraseExistingOxygen()" classname="com.taremon.shores.biology.Beta39BiologyTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

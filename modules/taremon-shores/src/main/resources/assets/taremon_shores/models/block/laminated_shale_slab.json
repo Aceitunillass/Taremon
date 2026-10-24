@@ -1,0 +1,9 @@
+{
+  "parent": "taremon_shores:block/geological_slab",
+  "textures": {
+    "side": "taremon_shores:block/laminated_shale",
+    "top": "taremon_shores:block/laminated_shale_top",
+    "bottom": "taremon_shores:block/laminated_shale_top",
+    "particle": "taremon_shores:block/laminated_shale"
+  }
+}

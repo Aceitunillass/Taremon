@@ -1,0 +1,9 @@
+version='2.3.11'
+base { archivesName='AnchorLibBiology' }
+neoForge { mods { anchorlib_biology { sourceSet sourceSets.main } } }
+dependencies { api project(':anchorlib'); api project(':anchorlib-environment') }
+sourceSets.test.compileClasspath += sourceSets.main.compileClasspath
+sourceSets.test.runtimeClasspath += sourceSets.main.compileClasspath
+
+// Optional cold-loader comparison against an explicitly supplied original Biology JAR.
+test { if (providers.gradleProperty('genomeInitBaselineJar').isPresent()) systemProperty 'taremon.genomeInitBaselineJar', providers.gradleProperty('genomeInitBaselineJar').get() }

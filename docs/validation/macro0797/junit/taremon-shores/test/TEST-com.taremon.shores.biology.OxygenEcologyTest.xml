@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.biology.OxygenEcologyTest" tests="21" skipped="0" failures="0" errors="0" timestamp="2026-10-22T19:59:54" hostname="4a294ee7be38" time="0.031">
+  <properties/>
+  <testcase name="sessileProducerRespirationAndCoralFeedingArePaid()" classname="com.taremon.shores.biology.OxygenEcologyTest" time="0.001"/>
+  <testcase name="malformedSavedOxygenAndMassAreFinite()" classname="com.taremon.shores.biology.OxygenEcologyTest" time="0.001"/>
+  <testcase name="remineralizationUsesCalibratedFiniteRateAndConservesMatter()" classname="com.taremon.shores.biology.OxygenEcologyTest" time="0.001"/>
+  <testcase name="detritusDietIsMuchLessEffectiveThanPhyto()" classname="com.taremon.shores.biology.OxygenEcologyTest" time="0.002"/>
+  <testcase name="noMineralsMeansNoFreePhotosyntheticOxygen()" classname="com.taremon.shores.biology.OxygenEcologyTest" time="0.0"/>
+  <testcase name="shallowHasHigherBasalOxygenThanDeepEvenAtTheSurface()" classname="com.taremon.shores.biology.OxygenEcologyTest" time="0.0"/>
+  <testcase name="genericInfrastructureDoesNotGainBiologySemantics()" classname="com.taremon.shores.biology.OxygenEcologyTest" time="0.012"/>
+  <testcase name="hypoxiaSuppressesIntakeAndWellbeingBeforeExtinction()" classname="com.taremon.shores.biology.OxygenEcologyTest" time="0.001"/>
+  <testcase name="pausedExchangeIsExactAndDryCellsDoNotReceiveOxygen()" classname="com.taremon.shores.biology.OxygenEcologyTest" time="0.0"/>
+  <testcase name="oxygenExchangeConservesInventoryAcrossDifferentVolumes()" classname="com.taremon.shores.biology.OxygenEcologyTest" time="0.0"/>
+  <testcase name="denseBloomCannotSaturateOrConsumeOxygenInOneUpdate()" classname="com.taremon.shores.biology.OxygenEcologyTest" time="0.0"/>
+  <testcase name="metabolicUpdatesAtEquivalentTimeMatchAcrossClockRates()" classname="com.taremon.shores.biology.OxygenEcologyTest" time="0.0"/>
+  <testcase name="colderAndLessSalineHasHigherCapacityWithModerateSalinityEffect()" classname="com.taremon.shores.biology.OxygenEcologyTest" time="0.001"/>
+  <testcase name="extendedDarknessCannotCreatePerpetualEnergyOrBiomass()" classname="com.taremon.shores.biology.OxygenEcologyTest" time="0.004"/>
+  <testcase name="atmosphereIsGradualAndPauseDoesNotInitializeOrChangeState()" classname="com.taremon.shores.biology.OxygenEcologyTest" time="0.0"/>
+  <testcase name="photosynthesisActuallyConsumesMineralsAndProducesOxygen()" classname="com.taremon.shores.biology.OxygenEcologyTest" time="0.001"/>
+  <testcase name="closedCaveDoesNotReceiveFreeAtmosphericOxygen()" classname="com.taremon.shores.biology.OxygenEcologyTest" time="0.0"/>
+  <testcase name="exportOxygenCurvesFromProductionIntegrator()" classname="com.taremon.shores.biology.OxygenEcologyTest" time="0.004"/>
+  <testcase name="maximumLegalLegacyPoolsMergeWithoutDestroyingMass()" classname="com.taremon.shores.biology.OxygenEcologyTest" time="0.001"/>
+  <testcase name="oldNutrientsMergeExactlyOnceAndNoLegacyPoolIsSaved()" classname="com.taremon.shores.biology.OxygenEcologyTest" time="0.0"/>
+  <testcase name="darkRespirationPaysOrganicReservesAndOxygenAndReturnsMinerals()" classname="com.taremon.shores.biology.OxygenEcologyTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,6 @@
+{
+  "neutral_models": 87,
+  "total_pose_samples": 738,
+  "same_facing_coplanar_overlaps": [],
+  "limits": "Representative poses, not every continuous pose or a full gameplay run. Opposite planula UV faces are covered by native GL culling tests."
+}

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.ecology.BivalveBehaviorTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-10-22T18:58:06" hostname="4a294ee7be38" time="0.003">
+  <properties/>
+  <testcase name="severeFoodShortageRequiresBothThresholds()" classname="com.taremon.shores.ecology.BivalveBehaviorTest" time="0.001"/>
+  <testcase name="escapeClapsHaveVisibleAmplitudeForEveryBivalve()" classname="com.taremon.shores.ecology.BivalveBehaviorTest" time="0.001"/>
+  <testcase name="normalEscapeRetainsShellEvenAfterDamage()" classname="com.taremon.shores.ecology.BivalveBehaviorTest" time="0.0"/>
+  <testcase name="filteringOpensMusselSlightlyAndRestClosesAllValves()" classname="com.taremon.shores.ecology.BivalveBehaviorTest" time="0.0"/>
+  <testcase name="dangerClosesEvenHungryShell()" classname="com.taremon.shores.ecology.BivalveBehaviorTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

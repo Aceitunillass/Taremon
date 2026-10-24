@@ -1,0 +1,9 @@
+{
+  "parent": "taremon_shores:block/geological_slab_top",
+  "textures": {
+    "side": "taremon_shores:block/tectonic_breccia",
+    "top": "taremon_shores:block/tectonic_breccia",
+    "bottom": "taremon_shores:block/tectonic_breccia",
+    "particle": "taremon_shores:block/tectonic_breccia"
+  }
+}

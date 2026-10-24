@@ -1,0 +1,6 @@
+package com.taremon.anchorlib.environmentmodule.client;
+import com.taremon.anchorlib.environment.*;import com.taremon.anchorlib.environmentmodule.sky.*;import net.minecraft.core.BlockPos;import org.junit.jupiter.api.Test;import static org.junit.jupiter.api.Assertions.*;
+class WaveAnchorBoundsTest {
+ @Test void current75And93VolumesHaveExactlyTheirDeclaredHorizontalFootprints(){for(var g:new AnchorGeometry[]{AnchorGeometry.CUBE_75,AnchorGeometry.CUBE_93}){var p=new LocalSkyProfile(1,.5,.5,g.sideBlocks()/2.,12,5600,0,0,true,g);var c=new LocalClimateView(1,64,0,1,5600,.5,1,0,-1,0,0);var b=WaveAnchorBounds.of(p,c);int n=0;for(int x=-100;x<=100;x++)for(int z=-100;z<=100;z++)if(b.contains(new BlockPos(x,64,z)))n++;assertEquals(g.sideBlocks()*g.sideBlocks(),n);assertEquals(64+g.maxBlockExclusive(),b.clipTop(999));for(double y=64;y<b.ceiling();y+=.125)assertEquals(y,b.clipTop(y));assertFalse(b.contains(new BlockPos(g.maxBlockExclusive(),64,0)));assertFalse(b.contains(new BlockPos(0,(int)b.ceiling(),0)));}}
+ @Test void missingMetadataCannotAccidentallyRenderTheGlobalOcean(){var p=new LocalSkyProfile(1,.5,.5,40,12,5600,0,0,true,AnchorGeometry.CUBE_75);assertNull(WaveAnchorBounds.of(p,null));var c=new LocalClimateView(1,64,0,1,5600,.5,1,0,-1,0,0);assertNull(WaveAnchorBounds.of(new LocalSkyProfile(1,.5,.5,40,12,5600,0,0,false),c));}
+}

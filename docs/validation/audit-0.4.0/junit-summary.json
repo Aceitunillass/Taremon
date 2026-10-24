@@ -1,0 +1,40 @@
+{
+  "modules": {
+    "taremon-shores": {
+      "tests": 939,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "anchorlib-environment": {
+      "tests": 159,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "anchorlib": {
+      "tests": 164,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "anchorlib-psychology": {
+      "tests": 50,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "anchorlib-biology": {
+      "tests": 107,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "total": {
+    "tests": 1419,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  }
+}

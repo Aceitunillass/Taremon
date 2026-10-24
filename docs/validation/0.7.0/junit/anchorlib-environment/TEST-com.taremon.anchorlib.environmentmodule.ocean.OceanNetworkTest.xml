@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.anchorlib.environmentmodule.ocean.OceanNetworkTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-10-19T06:34:04" hostname="8fa19fbc06c0" time="0.067">
+  <properties/>
+  <testcase name="codecRejectsInvalidTopologySizeAndExcessSamples()" classname="com.taremon.anchorlib.environmentmodule.ocean.OceanNetworkTest" time="0.047"/>
+  <testcase name="codecRetainsOwnedSnapshotAndMeasuresRealPayloads()" classname="com.taremon.anchorlib.environmentmodule.ocean.OceanNetworkTest" time="0.019"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

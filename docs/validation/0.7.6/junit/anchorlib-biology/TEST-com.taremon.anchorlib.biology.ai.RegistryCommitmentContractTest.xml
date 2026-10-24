@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.anchorlib.biology.ai.RegistryCommitmentContractTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-10-20T10:06:04" hostname="3b2630a0f42d" time="0.013">
+  <properties/>
+  <testcase name="noEligibleActionReleasesStaleRestCommitment()" classname="com.taremon.anchorlib.biology.ai.RegistryCommitmentContractTest" time="0.002"/>
+  <testcase name="unavailableProposalsCannotStarveAvailableActivityOfBudget()" classname="com.taremon.anchorlib.biology.ai.RegistryCommitmentContractTest" time="0.002"/>
+  <testcase name="loadingLegacyDecisionReplacesFailuresFromPreviousState()" classname="com.taremon.anchorlib.biology.ai.RegistryCommitmentContractTest" time="0.0"/>
+  <testcase name="incumbentIsReservedBeforeThreePerActionCap()" classname="com.taremon.anchorlib.biology.ai.RegistryCommitmentContractTest" time="0.001"/>
+  <testcase name="failedExecutionDoesNotLeaveUnstartedNewCommitment()" classname="com.taremon.anchorlib.biology.ai.RegistryCommitmentContractTest" time="0.001"/>
+  <testcase name="hardInterruptCannotBeDiscardedByEarlierProviders()" classname="com.taremon.anchorlib.biology.ai.RegistryCommitmentContractTest" time="0.002"/>
+  <testcase name="failedTargetIsNotRetriedByAnotherActionInTheSameCycle()" classname="com.taremon.anchorlib.biology.ai.RegistryCommitmentContractTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

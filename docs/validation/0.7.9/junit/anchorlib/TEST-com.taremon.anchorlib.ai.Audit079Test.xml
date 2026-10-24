@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.anchorlib.ai.Audit079Test" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-10-20T17:24:17" hostname="cb70a91ba574" time="0.298">
+  <properties/>
+  <testcase name="boundedNearestSelectionMatchesFullSortIncludingLexicalUuidTies()" classname="com.taremon.anchorlib.ai.Audit079Test" time="0.191"/>
+  <testcase name="allocationFreeJitterIsBitIdenticalToPriorRandom()" classname="com.taremon.anchorlib.ai.Audit079Test" time="0.033"/>
+  <testcase name="rollbackDoesNotKeepAFutureFailureBlocked()" classname="com.taremon.anchorlib.ai.Audit079Test" time="0.004"/>
+  <testcase name="aFutureCommitmentCannotLockAnAnimalAfterClockRollback()" classname="com.taremon.anchorlib.ai.Audit079Test" time="0.007"/>
+  <testcase name="ineligibleBiologicalOptionsCannotWinEvenWithHighScoresOrInterruptFlags()" classname="com.taremon.anchorlib.ai.Audit079Test" time="0.001"/>
+  <testcase name="malformedFailureCounterCannotWrapIntoShortCooldown()" classname="com.taremon.anchorlib.ai.Audit079Test" time="0.056"/>
+  <testcase name="nonfiniteInterruptCannotWin()" classname="com.taremon.anchorlib.ai.Audit079Test" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

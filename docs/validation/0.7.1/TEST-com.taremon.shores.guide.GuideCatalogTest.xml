@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.guide.GuideCatalogTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-10-19T06:59:10" hostname="8fa19fbc06c0" time="0.624">
+  <properties/>
+  <testcase name="guildNamesAndRelativesUseConsistentGroups()" classname="com.taremon.shores.guide.GuideCatalogTest" time="0.072"/>
+  <testcase name="expandedArticlesHaveNoBrokenNestedLinksAndUseActualCapabilities()" classname="com.taremon.shores.guide.GuideCatalogTest" time="0.046"/>
+  <testcase name="resourceDietsFollowStageSpecificPlans()" classname="com.taremon.shores.guide.GuideCatalogTest" time="0.006"/>
+  <testcase name="toleranceUsesActualSolverProfile()" classname="com.taremon.shores.guide.GuideCatalogTest" time="0.001"/>
+  <testcase name="referencesResolve()" classname="com.taremon.shores.guide.GuideCatalogTest" time="0.001"/>
+  <testcase name="discoveriesArePerPlayerAndSurviveSave()" classname="com.taremon.shores.guide.GuideCatalogTest" time="0.493"/>
+  <testcase name="registryAndSpritesCoverEveryMorph()" classname="com.taremon.shores.guide.GuideCatalogTest" time="0.0"/>
+  <testcase name="readingDoesNotUnlockAndPhenotypesShareBaseSprite()" classname="com.taremon.shores.guide.GuideCatalogTest" time="0.001"/>
+  <system-out><![CDATA[WARN StatusConsoleListener Advanced terminal features are not available in this environment
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

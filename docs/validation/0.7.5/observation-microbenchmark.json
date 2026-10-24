@@ -1,0 +1,9 @@
+{
+  "population": 120,
+  "limit": 32,
+  "iterations": 300,
+  "oldElapsedNs": 1909609,
+  "newElapsedNs": 2735695,
+  "oldAllocatedBytes": 717632,
+  "newAllocatedBytes": 182432
+}

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.anchorlib.biology.organism.WellbeingProgressTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-10-20T08:33:30" hostname="e3220f57d1b3" time="0.006">
+  <properties/>
+  <testcase name="recoveringNeedsGivesSmallPositiveCredit()" classname="com.taremon.anchorlib.biology.organism.WellbeingProgressTest" time="0.001"/>
+  <testcase name="contactCreditIsBoundedBySimulationTime()" classname="com.taremon.anchorlib.biology.organism.WellbeingProgressTest" time="0.001"/>
+  <testcase name="eventsHaveOnePercentBonusAndClamp()" classname="com.taremon.anchorlib.biology.organism.WellbeingProgressTest" time="0.0"/>
+  <testcase name="initialSnapshotIsNotRewarded()" classname="com.taremon.anchorlib.biology.organism.WellbeingProgressTest" time="0.001"/>
+  <testcase name="fractionalRewardsEventuallyReachIntegerStats()" classname="com.taremon.anchorlib.biology.organism.WellbeingProgressTest" time="0.0"/>
+  <testcase name="deterioratingNeedsDoNotCreateRewards()" classname="com.taremon.anchorlib.biology.organism.WellbeingProgressTest" time="0.0"/>
+  <testcase name="habitatOscillationCannotFarmHappiness()" classname="com.taremon.anchorlib.biology.organism.WellbeingProgressTest" time="0.0"/>
+  <testcase name="happinessBonusNeverFeedsItself()" classname="com.taremon.anchorlib.biology.organism.WellbeingProgressTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

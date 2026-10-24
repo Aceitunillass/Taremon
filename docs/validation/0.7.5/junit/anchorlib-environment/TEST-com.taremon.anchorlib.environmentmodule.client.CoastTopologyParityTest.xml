@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.anchorlib.environmentmodule.client.CoastTopologyParityTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-10-20T08:33:54" hostname="e3220f57d1b3" time="2.464">
+  <properties/>
+  <testcase name="allReachValuesAndTerrainInvalidationPreserveOriginalContributions()" classname="com.taremon.anchorlib.environmentmodule.client.CoastTopologyParityTest" time="2.443"/>
+  <testcase name="visibilityBoundsIncludeDrainingFilmAndDoNotDependOnWorldDepth()" classname="com.taremon.anchorlib.environmentmodule.client.CoastTopologyParityTest" time="0.004"/>
+  <testcase name="sharedMotionKeepsExactDoubleArithmeticAndPausedValues()" classname="com.taremon.anchorlib.environmentmodule.client.CoastTopologyParityTest" time="0.005"/>
+  <testcase name="pathsGrowOnlyToTheCurrentlyRequiredReachWithoutDelayingAnyContribution()" classname="com.taremon.anchorlib.environmentmodule.client.CoastTopologyParityTest" time="0.006"/>
+  <testcase name="dynamicCollisionShapesNeverBecomeStalePaths()" classname="com.taremon.anchorlib.environmentmodule.client.CoastTopologyParityTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,249 @@
+{
+  "version": "1.0",
+  "limite": 20,
+  "unidad": "12 sonidos previamente aprobados",
+  "palabras": {
+    "CONTACTO": {
+      "id": "CONTACTO",
+      "significado_juego": "Estoy llamando / ¿hay alguien?",
+      "unidades": [
+        "D1",
+        "A1"
+      ],
+      "contexto": "contacto",
+      "pausas_internas_s": [
+        0.2
+      ]
+    },
+    "AQUI": {
+      "id": "AQUI",
+      "significado_juego": "Estoy aquí",
+      "unidades": [
+        "D1",
+        "B2"
+      ],
+      "contexto": "ubicacion",
+      "pausas_internas_s": [
+        0.2
+      ]
+    },
+    "TE_OIGO": {
+      "id": "TE_OIGO",
+      "significado_juego": "He detectado tu llamada",
+      "unidades": [
+        "D2",
+        "D3"
+      ],
+      "contexto": "respuesta",
+      "pausas_internas_s": [
+        0.2
+      ]
+    },
+    "CERCA": {
+      "id": "CERCA",
+      "significado_juego": "Estoy cerca",
+      "unidades": [
+        "D3",
+        "A2"
+      ],
+      "contexto": "ubicacion",
+      "pausas_internas_s": [
+        0.2
+      ]
+    },
+    "LEJOS": {
+      "id": "LEJOS",
+      "significado_juego": "Estoy lejos",
+      "unidades": [
+        "B2",
+        "A3"
+      ],
+      "contexto": "ubicacion",
+      "pausas_internas_s": [
+        0.2
+      ]
+    },
+    "VEN": {
+      "id": "VEN",
+      "significado_juego": "Acércate",
+      "unidades": [
+        "D2",
+        "S3"
+      ],
+      "contexto": "coordinacion",
+      "pausas_internas_s": [
+        0.2
+      ]
+    },
+    "SIGUEME": {
+      "id": "SIGUEME",
+      "significado_juego": "Nada conmigo",
+      "unidades": [
+        "D2",
+        "B1"
+      ],
+      "contexto": "coordinacion",
+      "pausas_internas_s": [
+        0.2
+      ]
+    },
+    "ESPERA": {
+      "id": "ESPERA",
+      "significado_juego": "Detente o reduce la velocidad",
+      "unidades": [
+        "A2",
+        "D1"
+      ],
+      "contexto": "coordinacion",
+      "pausas_internas_s": [
+        0.2
+      ]
+    },
+    "CALMA": {
+      "id": "CALMA",
+      "significado_juego": "No hay amenaza inmediata",
+      "unidades": [
+        "A1",
+        "B2"
+      ],
+      "contexto": "emocion",
+      "pausas_internas_s": [
+        0.2
+      ]
+    },
+    "ALERTA": {
+      "id": "ALERTA",
+      "significado_juego": "Algo ha llamado mi atención",
+      "unidades": [
+        "A3",
+        "D2"
+      ],
+      "contexto": "alerta",
+      "pausas_internas_s": [
+        0.2
+      ]
+    },
+    "PELIGRO": {
+      "id": "PELIGRO",
+      "significado_juego": "Amenaza detectada",
+      "unidades": [
+        "A3",
+        "D3",
+        "A3"
+      ],
+      "contexto": "alerta",
+      "pausas_internas_s": [
+        0.2,
+        0.25
+      ]
+    },
+    "CRIA": {
+      "id": "CRIA",
+      "significado_juego": "Llamada juvenil / separación",
+      "unidades": [
+        "S2",
+        "D1"
+      ],
+      "contexto": "juvenil",
+      "pausas_internas_s": [
+        0.2
+      ]
+    },
+    "FAMILIA": {
+      "id": "FAMILIA",
+      "significado_juego": "Vínculo / contacto familiar",
+      "unidades": [
+        "D3",
+        "S3"
+      ],
+      "contexto": "social",
+      "pausas_internas_s": [
+        0.2
+      ]
+    },
+    "BUSCAR": {
+      "id": "BUSCAR",
+      "significado_juego": "Exploro / ¿dónde estás?",
+      "unidades": [
+        "S1",
+        "D2"
+      ],
+      "contexto": "busqueda",
+      "pausas_internas_s": [
+        0.2
+      ]
+    },
+    "ALIMENTO": {
+      "id": "ALIMENTO",
+      "significado_juego": "Zona de alimentación",
+      "unidades": [
+        "S1",
+        "B1"
+      ],
+      "contexto": "alimentacion",
+      "pausas_internas_s": [
+        0.2
+      ]
+    },
+    "JUNTOS": {
+      "id": "JUNTOS",
+      "significado_juego": "Mantengamos la proximidad",
+      "unidades": [
+        "S3",
+        "B3"
+      ],
+      "contexto": "social",
+      "pausas_internas_s": [
+        0.2
+      ]
+    },
+    "DESCANSO": {
+      "id": "DESCANSO",
+      "significado_juego": "Calma / pausa",
+      "unidades": [
+        "B2",
+        "A2"
+      ],
+      "contexto": "actividad",
+      "pausas_internas_s": [
+        0.2
+      ]
+    },
+    "VIAJE": {
+      "id": "VIAJE",
+      "significado_juego": "Desplazamiento largo",
+      "unidades": [
+        "B1",
+        "A3"
+      ],
+      "contexto": "actividad",
+      "pausas_internas_s": [
+        0.2
+      ]
+    },
+    "CANTO": {
+      "id": "CANTO",
+      "significado_juego": "Inicio o continuación del patrón",
+      "unidades": [
+        "A1",
+        "B1"
+      ],
+      "contexto": "cancion",
+      "pausas_internas_s": [
+        0.2
+      ]
+    },
+    "DESPEDIDA": {
+      "id": "DESPEDIDA",
+      "significado_juego": "Fin del intercambio",
+      "unidades": [
+        "B3",
+        "A2"
+      ],
+      "contexto": "social",
+      "pausas_internas_s": [
+        0.2
+      ]
+    }
+  }
+}

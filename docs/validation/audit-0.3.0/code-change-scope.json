@@ -1,0 +1,30 @@
+{
+  "baseline_java_files": 578,
+  "current_java_files": 581,
+  "semantic_changes": [
+    "modules/anchorlib-biology/src/main/java/com/taremon/anchorlib/biology/ai/BiologicalDecisionState.java",
+    "modules/anchorlib-biology/src/main/java/com/taremon/anchorlib/biology/ai/IntentRegistry.java",
+    "modules/anchorlib-biology/src/main/java/com/taremon/anchorlib/biology/genetics/PopulationGenetics.java",
+    "modules/anchorlib-environment/src/main/java/com/taremon/anchorlib/environmentmodule/client/EnvironmentClient.java",
+    "modules/anchorlib-environment/src/main/java/com/taremon/anchorlib/environmentmodule/client/LocalSkyController.java",
+    "modules/anchorlib-environment/src/main/java/com/taremon/anchorlib/environmentmodule/client/OceanClient.java",
+    "modules/anchorlib-psychology/src/main/java/com/taremon/anchorlib/psychology/PsychologyExtension.java",
+    "modules/anchorlib/src/main/java/com/taremon/anchorlib/stats/Normalized.java",
+    "modules/taremon-shores/src/main/java/com/taremon/shores/TaremonShores.java",
+    "modules/taremon-shores/src/main/java/com/taremon/shores/client/BiologyClient.java",
+    "modules/taremon-shores/src/main/java/com/taremon/shores/client/BiologyRenderer.java",
+    "modules/taremon-shores/src/main/java/com/taremon/shores/client/InspectorClientData.java",
+    "modules/taremon-shores/src/main/java/com/taremon/shores/client/InspectorLocate.java",
+    "modules/taremon-shores/src/main/java/com/taremon/shores/client/ShellRenderer.java",
+    "modules/taremon-shores/src/main/java/com/taremon/shores/client/ShoreClient.java",
+    "modules/taremon-shores/src/main/java/com/taremon/shores/entity/ShellEntity.java",
+    "modules/taremon-shores/src/main/java/com/taremon/shores/genetics/ShellPhenotypes.java"
+  ],
+  "new_files": [
+    "modules/anchorlib/src/main/java/com/taremon/anchorlib/client/ClientWorldScope.java",
+    "modules/taremon-shores/src/main/java/com/taremon/shores/ecology/ShellGrowthMetadata.java",
+    "modules/taremon-shores/src/main/java/com/taremon/shores/ecology/ShellKinds.java"
+  ],
+  "format_only_files": 561,
+  "method": "Java tokens excluding whitespace and comments; complete source compilation validates syntax."
+}

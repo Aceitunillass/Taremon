@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.anchorlib.inspection.workspace.SubjectNameRepair062Test" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-10-20T08:20:38" hostname="e3220f57d1b3" time="0.04">
+  <properties/>
+  <testcase name="remainsAndBroodsCannotInflateLivingCounts()" classname="com.taremon.anchorlib.inspection.workspace.SubjectNameRepair062Test" time="0.039"/>
+  <testcase name="repairSavedGenericNamesOnceWithoutCollision()" classname="com.taremon.anchorlib.inspection.workspace.SubjectNameRepair062Test" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

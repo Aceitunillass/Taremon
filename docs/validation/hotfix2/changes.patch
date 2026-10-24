@@ -1,0 +1,231 @@
+--- hotfix1/modules/taremon-shores/build.gradle
++++ hotfix2/modules/taremon-shores/build.gradle
+@@ -1,7 +1,7 @@
+ 
+-version='0.7.9-hotfix.1'
++version='0.7.9-hotfix.2'
+ group='com.taremon.shores'
+-base { archivesName='TAREMON_SHORES_PRERELEASE_0_7_9_HOTFIX_1' }
++base { archivesName='TAREMON_SHORES_PRERELEASE_0_7_9_HOTFIX_2' }
+ java.toolchain.languageVersion=JavaLanguageVersion.of(21)
+ repositories { mavenCentral(); maven { url='https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' } }
+ neoForge { runs { client { client() }; server { server(); programArgument '--nogui' }; gameTestServer { type='gameTestServer'; systemProperty 'neoforge.enabledGameTestNamespaces',providers.gradleProperty('gameTestNamespaces').getOrElse(file('../../tests/gametest-namespaces.txt').text.trim()) } }; mods { anchorlib_environment { sourceSet project(':anchorlib-environment').sourceSets.main }; anchorlib_biology { sourceSet project(':anchorlib-biology').sourceSets.main }; anchorlib { sourceSet project(':anchorlib').sourceSets.main; if (providers.gradleProperty('gameTests').isPresent()) sourceSet project(':anchorlib').sourceSets.gameTest }; taremon_shores { sourceSet sourceSets.main; if (providers.gradleProperty('gameTests').isPresent()) sourceSet sourceSets.gameTest } } }
+@@ -41,4 +41,4 @@
+ 
+ tasks.register('writeValidationClasspath') { doLast { layout.buildDirectory.dir('validation').get().asFile.mkdirs();layout.buildDirectory.file('validation/test-classpath.txt').get().asFile.text=sourceSets.test.runtimeClasspath.asPath } }
+ 
+-jar { manifest { attributes('Taremon-Build': '0.7.9-HOTFIX1-20261020', 'Taremon-Assets': '20261020-AUDIT') } }
++jar { manifest { attributes('Taremon-Build': '0.7.9-HOTFIX2-20261021', 'Taremon-Assets': '20261020-AUDIT') } }
+--- hotfix1/modules/taremon-shores/src/gameTest/java/com/taremon/shores/test/CollisionPopulation017GameTests.java
++++ hotfix2/modules/taremon-shores/src/gameTest/java/com/taremon/shores/test/CollisionPopulation017GameTests.java
+@@ -129,7 +129,7 @@
+     h.getLevel().addFreshEntity(fish);
+     a.participants.register(fish);
+     h.assertTrue(
+-        ((Vec3) Reef327GameTests.call(fish, "separation", new Class[] {int.class}, 2)).lengthSqr()
++        ((Vec3) Reef327GameTests.call(fish, "separation", new Class[] {double.class}, 2.)).lengthSqr()
+             == 0,
+         "Independent swimmer separation ignores the hidden surface box");
+     done(h, a);
+--- hotfix1/modules/taremon-shores/src/gameTest/java/com/taremon/shores/test/Save6RegressionGameTests.java
++++ hotfix2/modules/taremon-shores/src/gameTest/java/com/taremon/shores/test/Save6RegressionGameTests.java
+@@ -155,4 +155,60 @@
+   public static void whaleConsumesMedusaeAtTripleAnchorSpeed(GameTestHelper h) {
+     Feeding019GameTests.entrainment(h, true, 3);
+   }
++  @GameTest(template = "empty", timeoutTicks = 30)
++  public static void adultShellBuildersCanBeginWithSafeIntermediateNeeds(GameTestHelper h) {
++    var a = Reef327GameTests.arena(h);
++    for (var morph : java.util.List.of(
++        com.taremon.shores.ecology.ShoreMorph.TURBAN_SNAIL,
++        com.taremon.shores.ecology.ShoreMorph.MUREX)) {
++      var c = Coordinated019GameTests.creature(h, a, morph, Coordinated019GameTests.center(a));
++      c.hunger = 300;
++      c.energy = 600;
++      c.shelllessTicks = 0;
++      var local = Reef327GameTests.cell(h, a, c);
++      double minerals = local.abiotic;
++      Reef327GameTests.call(c, "needs", new Class[] {});
++      var shell = c.shell();
++      h.assertTrue(shell != null && shell.step() > 0,
++          "Shell-building adult must start before hunger 150/energy 850 or a hidden delay: " + morph);
++      h.assertTrue(local.abiotic < minerals,
++          "Construction must consume real local minerals: " + morph);
++      h.assertTrue(c.energy < 600, "Shell growth must still cost energy");
++      shell.discard(); c.discard();
++    }
++    Reef327GameTests.done(h, a);
++  }
++
++  @GameTest(template = "empty", timeoutTicks = 30)
++  public static void constructionStillWaitsForFoodAndActualMinerals(GameTestHelper h) {
++    var a = Reef327GameTests.arena(h);
++    var c = Coordinated019GameTests.creature(h, a,
++        com.taremon.shores.ecology.ShoreMorph.TURBAN_SNAIL, Coordinated019GameTests.center(a));
++    var local = Reef327GameTests.cell(h, a, c);
++    c.hunger = 600; c.energy = 900; c.shelllessTicks = 0;
++    Reef327GameTests.call(c, "needs", new Class[] {});
++    h.assertTrue(c.shell() == null, "A hungry adult must eat before funding construction");
++    c.hunger = 300; c.energy = 600; local.abiotic = 0;
++    Reef327GameTests.call(c, "needs", new Class[] {});
++    h.assertTrue(c.shell() == null || c.shell().step() == 0,
++        "Relaxing a gate must not create shell minerals");
++    Reef327GameTests.done(h, a);
++  }
++  @GameTest(template = "empty", timeoutTicks = 30)
++  public static void aQuarterBlockReefAttachedToAWallMustNotSuffocate(GameTestHelper h) {
++    var a = Reef327GameTests.arena(h);
++    var support = a.pos.above();
++    h.getLevel().setBlock(support, net.minecraft.world.level.block.Blocks.STONE.defaultBlockState(), 2);
++    for (var face : net.minecraft.core.Direction.values()) {
++      var reef = (com.taremon.shores.reef.ReefEchinodermEntity)
++          com.taremon.shores.ShoreContent.FAUNA.get(com.taremon.shores.fauna.FaunaMorph.REEF_ECHINODERM).get().create(h.getLevel());
++      reef.ecosystemId = a.id;
++      h.assertTrue(reef.settle(h.getLevel(), support, face), "Valid surface contact: " + face);
++      h.getLevel().addFreshEntity(reef);
++      h.assertTrue(h.getLevel().noCollision(reef, reef.getBoundingBox()), "Actual body is clear: " + face);
++      h.assertTrue(!reef.isInWall(), "A valid attachment must not use the registry placeholder as flesh: " + face);
++      reef.discard();
++    }
++    Reef327GameTests.done(h, a);
++  }
+ }
+--- hotfix1/modules/taremon-shores/src/main/java/com/taremon/shores/TaremonShores.java
++++ hotfix2/modules/taremon-shores/src/main/java/com/taremon/shores/TaremonShores.java
+@@ -6,7 +6,7 @@
+ @Mod(TaremonShores.MOD_ID)
+ public final class TaremonShores {
+   public static final String MOD_ID = "taremon_shores";
+-  public static final String BUILD_ID = "0.7.9-HOTFIX1-20261020";
++  public static final String BUILD_ID = "0.7.9-HOTFIX2-20261021";
+ 
+   public TaremonShores(IEventBus bus, net.neoforged.fml.ModContainer container) {
+     org.slf4j.LoggerFactory.getLogger(TaremonShores.class)
+--- hotfix1/modules/taremon-shores/src/main/java/com/taremon/shores/biology/BodyClearance.java
++++ hotfix2/modules/taremon-shores/src/main/java/com/taremon/shores/biology/BodyClearance.java
+@@ -65,15 +65,17 @@
+     var body = e.getBoundingBox().deflate(1e-6);
+     double eyeY = Math.max(body.minY + 1e-6, Math.min(body.maxY - 1e-6, e.getEyeY()));
+     var eyes = new AABB(body.minX, eyeY - 5e-7, body.minZ, body.maxX, eyeY + 5e-7, body.maxZ);
+-    var eyeShape = net.minecraft.world.phys.shapes.Shapes.create(eyes);
++    net.minecraft.world.phys.shapes.VoxelShape eyeShape = null;
+     for (var p :
+         BlockPos.betweenClosed(
+             net.minecraft.core.BlockPos.containing(eyes.minX, eyes.minY, eyes.minZ),
+             net.minecraft.core.BlockPos.containing(eyes.maxX, eyes.maxY, eyes.maxZ))) {
+       if (!e.level().hasChunkAt(p) || permitted.test(p)) continue;
+       var state = e.level().getBlockState(p);
+-      if (state.isSuffocating(e.level(), p)
+-          && net.minecraft.world.phys.shapes.Shapes.joinIsNotEmpty(
++      if (!state.isSuffocating(e.level(), p)) continue;
++      // Open water and air never need a VoxelShape allocation or shape intersection.
++      if (eyeShape == null) eyeShape = net.minecraft.world.phys.shapes.Shapes.create(eyes);
++      if (net.minecraft.world.phys.shapes.Shapes.joinIsNotEmpty(
+               state.getCollisionShape(e.level(), p).move(p.getX(), p.getY(), p.getZ()),
+               eyeShape,
+               net.minecraft.world.phys.shapes.BooleanOp.AND)) return true;
+--- hotfix1/modules/taremon-shores/src/main/java/com/taremon/shores/client/BiologyRenderer.java
++++ hotfix2/modules/taremon-shores/src/main/java/com/taremon/shores/client/BiologyRenderer.java
+@@ -303,7 +303,10 @@
+           uploadedVertexBytes += data.vertexBuffer().remaining();
+           int bytes = data.drawState().indexCount() * data.drawState().indexType().bytes;
+           try (var indices = new ByteBufferBuilder(bytes)) {
+-            var sort = data.sortQuads(indices, VertexSorting.byDistance(camera));
++            // Fully opaque resident fronds already write depth. Sorting them on each camera
++            // move only rebuilds/uploads indices; preserve sorting for every other material.
++            var sort = group == groups.get(3) ? null
++                : data.sortQuads(indices, VertexSorting.byDistance(camera));
+             var buffer = new VertexBuffer(VertexBuffer.Usage.DYNAMIC);
+             var mesh =
+                 new Mesh(buffer, sort, bytes, anchored, List.copyOf(faces), lights, materialEpoch);
+--- hotfix1/modules/taremon-shores/src/main/java/com/taremon/shores/entity/ArticulatedBody.java
++++ hotfix2/modules/taremon-shores/src/main/java/com/taremon/shores/entity/ArticulatedBody.java
+@@ -1222,9 +1222,7 @@
+ 
+   @Override
+   public boolean isInWall() {
+-    return morph != null && morph.shrimp()
+-        ? com.taremon.shores.biology.BodyClearance.suffocating(this, p -> false)
+-        : super.isInWall();
++    return com.taremon.shores.biology.BodyClearance.suffocating(this, p -> false);
+   }
+ 
+   @Override
+@@ -1991,11 +1989,9 @@
+       if (energy < TestBalance.GROWTH_ENERGY) return "Recovering energy before construction";
+       return "Accumulating paid filtering time: " + Math.round(shellGrowthTicks) + " / 80";
+     }
+-    if (morph == ShoreMorph.TURBAN_SNAIL && shellId == null && shelllessTicks < 24000)
+-      return "Initial construction delay: " + (24000 - shelllessTicks) + " ticks remaining";
+-    if (hunger > (morph == ShoreMorph.TURBAN_SNAIL ? 150 : 500))
++    if (hunger >= TestBalance.GROWTH_HUNGER)
+       return "Needs food before construction";
+-    if (energy < (morph == ShoreMorph.TURBAN_SNAIL ? 850 : 300))
++    if (energy < TestBalance.GROWTH_ENERGY)
+       return "Needs energy before construction";
+     return "Construction progresses during safe needs cycles";
+   }
+@@ -2240,7 +2236,7 @@
+       ShellEntity s = shell();
+       shellTarget = s == null ? 1.0 : Math.max(0, (700 - s.quality()) / 700.0);
+     } else if (morph.guild == ShoreGuilds.GASTROPOD && !morph.shell.isEmpty() && shell() == null)
+-      shellTarget = morph == ShoreMorph.TURBAN_SNAIL && shelllessTicks < 24000 ? .05 : .65;
++      shellTarget = .65;
+     boolean nearbyPeers =
+         a != null
+             && level()
+@@ -2818,9 +2814,10 @@
+     }
+     if (morph.guild == ShoreGuilds.GASTROPOD
+         && !morph.shell.isEmpty()
+-        && hunger <= (morph == ShoreMorph.TURBAN_SNAIL ? 150 : 500)
+-        && energy >= (morph == ShoreMorph.TURBAN_SNAIL ? 850 : 300)
+-        && (morph != ShoreMorph.TURBAN_SNAIL || shellId != null || shelllessTicks >= 24000)
++        // Shell-building capability uses the same funded construction contract as other builders.
++        // A hidden age delay or an unreachable reserve threshold must not strand a naked adult.
++        && ConstructionRules.canBuild(hunger, energy)
++        && !threatActive()
+         && !Set.of(
+                 "FLEE",
+                 "DRILLING",
+--- hotfix1/modules/taremon-shores/src/main/java/com/taremon/shores/entity/FlightBody.java
++++ hotfix2/modules/taremon-shores/src/main/java/com/taremon/shores/entity/FlightBody.java
+@@ -866,6 +866,12 @@
+       }
+       super.travel(input);
+     }
++  }
++
++  /** Native physical bounds, rather than the registry placeholder, determine wall damage. */
++  @Override
++  public boolean isInWall() {
++    return com.taremon.shores.biology.BodyClearance.suffocating(this, p -> false);
+   }
+ 
+   @Override
+--- hotfix1/modules/taremon-shores/src/main/java/com/taremon/shores/fauna/MetabolicBody.java
++++ hotfix2/modules/taremon-shores/src/main/java/com/taremon/shores/fauna/MetabolicBody.java
+@@ -364,6 +364,12 @@
+ 
+   protected EcosystemData.Anchor anchor() {
+     return level() instanceof ServerLevel l ? EcosystemData.get(l).anchors.get(ecosystemId) : null;
++  }
++
++  /** Native physical bounds, rather than the registry placeholder, determine wall damage. */
++  @Override
++  public boolean isInWall() {
++    return com.taremon.shores.biology.BodyClearance.suffocating(this, p -> false);
+   }
+ 
+   @Override
+--- hotfix1/modules/taremon-shores/src/main/resources/META-INF/neoforge.mods.toml
++++ hotfix2/modules/taremon-shores/src/main/resources/META-INF/neoforge.mods.toml
+@@ -4,7 +4,7 @@
+ 
+ [[mods]]
+ modId="taremon_shores"
+-version="0.7.9-hotfix.1"
++version="0.7.9-hotfix.2"
+ displayName="Taremon Shores"
+ authors="Oliver"
+ logoFile="icon.png"

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.biology.PlanktonBehaviorTest" tests="16" skipped="0" failures="0" errors="0" timestamp="2026-10-20T17:26:32" hostname="cb70a91ba574" time="0.049">
+  <properties/>
+  <testcase name="zooSeeksRealPhytoAndNeverTreatsNutrientsAsAnimalFood()" classname="com.taremon.shores.biology.PlanktonBehaviorTest" time="0.001"/>
+  <testcase name="completeGrazingRemovesOnlyEatenAlgaeWithoutMintingDeadMass()" classname="com.taremon.shores.biology.PlanktonBehaviorTest" time="0.004"/>
+  <testcase name="restingHasHysteresisAndMovementUsesReserves()" classname="com.taremon.shores.biology.PlanktonBehaviorTest" time="0.001"/>
+  <testcase name="filtersConsumeOnlyPhytoAndDetritus()" classname="com.taremon.shores.biology.PlanktonBehaviorTest" time="0.001"/>
+  <testcase name="pauseFreezesHungerReservesHealthAndPredationMemory()" classname="com.taremon.shores.biology.PlanktonBehaviorTest" time="0.001"/>
+  <testcase name="starvationOnlyChargesTimeAfterReachingMaximum()" classname="com.taremon.shores.biology.PlanktonBehaviorTest" time="0.001"/>
+  <testcase name="grazersCannotBorrowRemoteOrAbioticBiomass()" classname="com.taremon.shores.biology.PlanktonBehaviorTest" time="0.004"/>
+  <testcase name="herbivoreAndHermitPayCorrectedDietsAndLeaveOtherPools()" classname="com.taremon.shores.biology.PlanktonBehaviorTest" time="0.003"/>
+  <testcase name="severePredationOverridesRestAndSelectsLowerRiskEvenWithoutFood()" classname="com.taremon.shores.biology.PlanktonBehaviorTest" time="0.001"/>
+  <testcase name="newIntroductionCanRepopulateAnExtinctAggregate()" classname="com.taremon.shores.biology.PlanktonBehaviorTest" time="0.003"/>
+  <testcase name="eatingDebitsFoodReducesHungerAndCreatesPressureInThePrey()" classname="com.taremon.shores.biology.PlanktonBehaviorTest" time="0.005"/>
+  <testcase name="behavioralStateSurvivesSaveAndLegacyTagsDefaultSafely()" classname="com.taremon.shores.biology.PlanktonBehaviorTest" time="0.0"/>
+  <testcase name="darknessCannotSatisfyPhytoHungerButPaidPhotosynthesisCan()" classname="com.taremon.shores.biology.PlanktonBehaviorTest" time="0.0"/>
+  <testcase name="phytoSeeksLightInsteadOfDarkNutrientRichHabitat()" classname="com.taremon.shores.biology.PlanktonBehaviorTest" time="0.001"/>
+  <testcase name="migrationConservesMassAndBlendsImmigrantPhysiology()" classname="com.taremon.shores.biology.PlanktonBehaviorTest" time="0.004"/>
+  <testcase name="hungerAtMaximumDepletesActualBiomassAndCreditsDetritus()" classname="com.taremon.shores.biology.PlanktonBehaviorTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

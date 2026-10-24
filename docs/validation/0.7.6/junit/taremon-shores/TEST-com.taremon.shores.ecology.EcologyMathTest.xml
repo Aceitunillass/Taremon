@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.ecology.EcologyMathTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-10-20T10:17:48" hostname="3b2630a0f42d" time="0.005">
+  <properties/>
+  <testcase name="guildBandsMatchCanonicalBoundaries()" classname="com.taremon.shores.ecology.EcologyMathTest" time="0.001"/>
+  <testcase name="bakedWorldMeshDoesNotChangeVoxelSizeWithOwner()" classname="com.taremon.shores.ecology.EcologyMathTest" time="0.0"/>
+  <testcase name="overlapUsesBothAxes()" classname="com.taremon.shores.ecology.EcologyMathTest" time="0.0"/>
+  <testcase name="emptyBudgetPaysNothing()" classname="com.taremon.shores.ecology.EcologyMathTest" time="0.0"/>
+  <testcase name="cylinderIncludesCapsAndExcludesCorners()" classname="com.taremon.shores.ecology.EcologyMathTest" time="0.0"/>
+  <testcase name="criticalThresholdsExcludeChonkyAttrition()" classname="com.taremon.shores.ecology.EcologyMathTest" time="0.001"/>
+  <testcase name="fractionalRationsConservePaidBudgetAcrossWindows()" classname="com.taremon.shores.ecology.EcologyMathTest" time="0.001"/>
+  <testcase name="shortageIsProportionalAndCannotCreateFood()" classname="com.taremon.shores.ecology.EcologyMathTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

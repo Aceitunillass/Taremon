@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.ecology.CnidarianVisualHotfixTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-10-22T18:58:07" hostname="4a294ee7be38" time="0.012">
+  <properties/>
+  <testcase name="neutralStrandsAreVerticalSinglePlanesWithNativeTexels()" classname="com.taremon.shores.ecology.CnidarianVisualHotfixTest" time="0.002"/>
+  <testcase name="polypAndAnemoneHaveShadedOpaqueBodyAndVariedAppendages()" classname="com.taremon.shores.ecology.CnidarianVisualHotfixTest" time="0.008"/>
+  <testcase name="neutralStrandsNeverShareCoplanarArea()" classname="com.taremon.shores.ecology.CnidarianVisualHotfixTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

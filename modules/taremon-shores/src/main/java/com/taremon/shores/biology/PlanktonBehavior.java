@@ -1,0 +1,229 @@
+package com.taremon.shores.biology;
+
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
+
+/** One behavioral state per aggregate, never an AI or entity per visible particle. */
+public final class PlanktonBehavior implements com.taremon.anchorlib.biology.organism.Creature {
+  private boolean zooplankton;
+
+  public PlanktonMorph morph() {
+    return zooplankton ? PlanktonMorph.ZOOPLANKTON : PlanktonMorph.PHYTOPLANKTON;
+  }
+
+  public PlanktonBehavior() {
+    this(false);
+  }
+
+  public PlanktonBehavior(boolean zoo) {
+    zooplankton = zoo;
+  }
+
+  public com.taremon.anchorlib.biology.organism.CreatureCapabilities capabilities() {
+    return morph().traits();
+  }
+
+  public enum Activity {
+    IDLE,
+    SEEK_LIGHT,
+    SEEK_FOOD,
+    FEED,
+    REST,
+    FLEE
+  }
+
+  public double hunger = .3, energy = .9, happiness = .8, pressure;
+
+  /** Exposure of this update only; mass loss is paid by CellResources, never a second HP pool. */
+  public com.taremon.anchorlib.environmentmodule.sky.SolarClimate.Phase circadianPhase;
+
+  public double activityFactor(boolean zoo) {
+    return zoo && pressure < .2 && activity != Activity.FLEE
+        ? CircadianProfiles.zooActivity(circadianPhase)
+        : 1;
+  }
+
+  public double movementFactor(boolean zoo) {
+    return activityFactor(zoo);
+  }
+
+  public double starvingTicks;
+  public boolean resting;
+  public Activity activity = Activity.IDLE;
+  public long migrationTarget;
+
+  public void consumed(double mass, double before) {
+    if (mass > 0 && before > 0) pressure = 1 - (1 - pressure) * Math.exp(-4 * mass / before);
+  }
+
+  public void relaxThreat(double ticks) {
+    double before = pressure;
+    pressure *= Math.exp(-BiologyRates.get("plankton_threat_decay") * ticks);
+    happiness = CellResources.clamp(happiness + Math.max(0, before - pressure) * .015 * 1.01);
+  }
+
+  public void advance(
+      boolean zoo, double ticks, boolean wet, double light, double intake, double biomass) {
+    advance(zoo, ticks, wet, light, intake, biomass, 0, 1);
+  }
+
+  public void advance(
+      boolean zoo,
+      double ticks,
+      boolean wet,
+      double light,
+      double intake,
+      double biomass,
+      double respiratoryRecovery,
+      double aerobic) {
+    zooplankton = zoo;
+    starvingTicks = 0;
+    if (!(ticks > 0) || !Double.isFinite(ticks)) return;
+    if (!(biomass > 0)) {
+      activity = Activity.IDLE;
+      return;
+    }
+    double fed = biomass > 0 ? Math.max(0, intake) / biomass : 0;
+    double previousEnergy = energy, previousHappiness = happiness;
+    double previousHunger = hunger, change = BiologyRates.get("plankton_hunger") - fed * 25 / ticks;
+    hunger = CellResources.clamp(hunger + change * ticks);
+    energy =
+        CellResources.clamp(
+            energy
+                + -(resting || !zoo && energy <= .18 ? .25 : 1)
+                    * (zoo && pressure < .2 ? CircadianProfiles.zooActivity(circadianPhase) : 1)
+                    * BiologyRates.get("plankton_activity_cost")
+                    * ticks
+                + respiratoryRecovery);
+    // Reserve replenishment requires actual assimilation; darkness/empty food cannot pay it.
+    energy = CellResources.clamp(energy + fed * .8 - (zoo ? 1 - aerobic : 0) * .00015 * ticks);
+    starvingTicks =
+        hunger >= 1 ? (change > 0 ? Math.max(0, ticks - (1 - previousHunger) / change) : ticks) : 0;
+    double comfort =
+        wet ? CellResources.clamp((1 - hunger) * .4 + energy * .3 + (1 - pressure) * .3) : 0;
+    comfort *= .3 + .7 * aerobic;
+    happiness += (comfort - happiness) * (-Math.expm1(-.0005 * ticks));
+    happiness =
+        CellResources.clamp(
+            happiness
+                + Math.max(0, previousHunger - hunger) * .02
+                + Math.max(0, energy - previousEnergy) * .01
+                + Math.max(0, happiness - previousHappiness) * .01);
+    select(zoo, wet, light, fed > 0);
+  }
+
+  private void select(boolean zoo, boolean wet, double light, boolean feeding) {
+    if (energy <= .18) resting = !(!zoo && wet && light >= .12 && feeding);
+    else if (energy >= .8) resting = false;
+    activity =
+        !wet
+            ? Activity.IDLE
+            : pressure >= .2
+                ? Activity.FLEE
+                : resting
+                    ? Activity.REST
+                    : !zoo && light < .12
+                        ? Activity.SEEK_LIGHT
+                        : feeding ? Activity.FEED : Activity.SEEK_FOOD;
+  }
+
+  public boolean mayMove() {
+    return activity == Activity.FLEE || !resting && energy > .18;
+  }
+
+  public void moved(double fraction) {
+    energy =
+        CellResources.clamp(
+            energy - CellResources.clamp(fraction) * BiologyRates.get("plankton_move_cost"));
+    if (energy <= .18) {
+      resting = true;
+      if (activity != Activity.FLEE) activity = Activity.REST;
+    }
+  }
+
+  public void blend(PlanktonBehavior from, double weight) {
+    hunger += (from.hunger - hunger) * weight;
+    energy += (from.energy - energy) * weight;
+    happiness += (from.happiness - happiness) * weight;
+    pressure += (from.pressure - pressure) * weight;
+    resting = energy <= .18 || energy < .8 && (resting || from.resting);
+    activity = pressure >= .2 ? Activity.FLEE : resting ? Activity.REST : from.activity;
+  }
+
+  public static double light(double depth) {
+    return Double.isFinite(depth) ? 1 - CellResources.clamp(depth) : 0;
+  }
+
+  public static double risk(CellResources c, boolean zoo) {
+    return zoo
+        ? c.zooBehavior.pressure
+        : CellResources.clamp(
+            .65 * CellResources.normalize(c.zoo) + .35 * c.phytoBehavior.pressure);
+  }
+
+  public static double score(CellResources c, boolean zoo, double light) {
+    double supply =
+        zoo
+            ? CellResources.normalize(c.phyto / (1 + c.zoo * .1))
+            : Math.max(0, light)
+                * (.2 + .8 * CellResources.normalize(c.abiotic / (1 + c.phyto * .1)));
+    return supply - risk(c, zoo) * .6 + .25 * OxygenEcology.aerobic(c.oxygen);
+  }
+
+  public static boolean preferable(
+      CellResources current,
+      CellResources candidate,
+      boolean zoo,
+      double currentLight,
+      double candidateLight) {
+    var behavior = zoo ? current.zooBehavior : current.phytoBehavior;
+    if (!behavior.mayMove()) return false;
+    if (behavior.activity == Activity.FLEE && risk(candidate, zoo) < risk(current, zoo) - .04)
+      return true;
+    return score(candidate, zoo, candidateLight) > score(current, zoo, currentLight) + .035;
+  }
+
+  public CompoundTag save() {
+    var t = new CompoundTag();
+    t.putDouble("Hunger", hunger);
+    t.putDouble("Energy", energy);
+    t.putDouble("Happiness", happiness);
+    t.putDouble("Pressure", pressure);
+    t.putBoolean("Resting", resting);
+    t.putString("Activity", activity.name());
+    t.putLong("MigrationTarget", migrationTarget);
+    return t;
+  }
+
+  public void load(CompoundTag t) {
+    hunger = read(t, "Hunger", .3);
+    energy = read(t, "Energy", .9);
+    happiness = read(t, "Happiness", .8);
+    pressure = read(t, "Pressure", 0);
+    resting = t.getBoolean("Resting");
+    migrationTarget = t.getLong("MigrationTarget");
+    try {
+      activity = Activity.valueOf(t.getString("Activity"));
+    } catch (IllegalArgumentException ignored) {
+      activity = Activity.IDLE;
+    }
+  }
+
+  public void reset() {
+    hunger = .3;
+    energy = .9;
+    happiness = .8;
+    starvingTicks = 0;
+    pressure = 0;
+    migrationTarget = 0;
+    resting = false;
+    activity = Activity.IDLE;
+  }
+
+  private static double read(CompoundTag t, String key, double fallback) {
+    double v = t.getDouble(key);
+    return t.contains(key, Tag.TAG_ANY_NUMERIC) && Double.isFinite(v)
+        ? CellResources.clamp(v)
+        : fallback;
+  }
+}

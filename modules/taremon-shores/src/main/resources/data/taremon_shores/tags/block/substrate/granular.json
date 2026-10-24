@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    "taremon_shores:carbonate_sand",
+    "taremon_shores:carbonate_sand_slab",
+    "taremon_shores:shell_sand",
+    "taremon_shores:shell_sand_slab",
+    "taremon_shores:pumice_sand",
+    "taremon_shores:pumice_sand_slab",
+    "taremon_shores:pumice_gravel",
+    "taremon_shores:pumice_gravel_slab",
+    "taremon_shores:shell_hash",
+    "taremon_shores:shell_hash_slab",
+    "taremon_shores:sandy_mud",
+    "taremon_shores:sandy_mud_slab",
+    "taremon_shores:bioclastic_sediment",
+    "taremon_shores:bioclastic_sediment_slab",
+    "taremon_shores:marine_silt",
+    "taremon_shores:marine_silt_slab"
+  ]
+}

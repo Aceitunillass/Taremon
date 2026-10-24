@@ -1,0 +1,15 @@
+{
+  "renderer": "llvmpipe (LLVM 20.1.2, 256 bits)\n128 resident algae, actual 78-sprite atlas; one moving propagule. Same new art in control/current; isolates batching/cache, not laptop FPS.\n",
+  "frames": 40,
+  "median": {
+    "control_cpu_ns": 1971283.5,
+    "current_cpu_ns": 1218514.0,
+    "control_allocated": 1682992.0,
+    "current_allocated": 772808.0,
+    "control_vertex_bytes": 122688.0,
+    "current_vertex_bytes": 12096.0,
+    "control_gpu_ns": 133857.5,
+    "current_gpu_ns": 115901.5
+  },
+  "comparison": "Same 0.6.0 art in both paths: resident cache versus immediate emission, not 0.5.1-vs-0.6.0 FPS."
+}

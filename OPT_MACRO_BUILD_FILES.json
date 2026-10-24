@@ -1,0 +1,33 @@
+{
+  "build": "0.7.9.7-OPT-MACRO-20261022",
+  "minecraft": "1.21.1",
+  "neoforge": "21.1.249",
+  "java": 21,
+  "jars": [
+    {
+      "name": "AnchorLib-2.0.10.jar",
+      "size": 349799,
+      "sha256": "0c60fff8ca62c2d6eca4085c9af27c3a974b4a1d4f5c0f750139ce12bbb88540"
+    },
+    {
+      "name": "AnchorLibEnvironment-2.0.10.jar",
+      "size": 459741,
+      "sha256": "3349fd79bc90695c7372a17d784fc0f71496acc8c3b9ae2ab82c6dd1a6c0f7f9"
+    },
+    {
+      "name": "AnchorLibBiology-2.3.10.jar",
+      "size": 220195,
+      "sha256": "b1ccaf72c6ae2b6999cbedc12d16de575a216c94a0f6898fc570b4696280f4c3"
+    },
+    {
+      "name": "AnchorLibPsychology-2.0.2.jar",
+      "size": 60626,
+      "sha256": "db4095a2c367b2b8301df88fac575ff839bbbb1829bffc177901dddd43d37dc6"
+    },
+    {
+      "name": "TAREMON_SHORES_0_7_9_7.jar",
+      "size": 35539933,
+      "sha256": "fbce484df0bf059dad0f21f6de3527ff55e06089d05d7d7c862e13e60459fa26"
+    }
+  ]
+}

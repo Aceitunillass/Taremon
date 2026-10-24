@@ -1,0 +1,69 @@
+Picked up JAVA_TOOL_OPTIONS: -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=46431 -Dhttp.proxyHost=127.0.0.1 -Dhttp.proxyPort=46431 -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts --add-exports=java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED -javaagent:/workspace/scratch/a20ce4a056b8/toolchain/neoform-compat.jar
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.12/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Invalid Java installation found at '/usr/lib/jvm/java-17-openjdk-amd64' (Common Linux Locations) auto-detected. It will be re-checked in the next build. This might have performance impact if it keeps failing. Run the 'javaToolchains' task for more details.
+> Task :anchorlib:createMinecraftArtifacts UP-TO-DATE
+> Task :anchorlib:compileJava UP-TO-DATE
+> Task :anchorlib:processResources UP-TO-DATE
+> Task :anchorlib:classes UP-TO-DATE
+> Task :anchorlib:jarJar NO-SOURCE
+> Task :anchorlib:jar UP-TO-DATE
+> Task :anchorlib-biology:createMinecraftArtifacts UP-TO-DATE
+> Task :anchorlib-environment:createMinecraftArtifacts UP-TO-DATE
+> Task :anchorlib-environment:compileJava UP-TO-DATE
+> Task :anchorlib-biology:compileJava UP-TO-DATE
+> Task :anchorlib-biology:processResources UP-TO-DATE
+> Task :anchorlib-biology:classes UP-TO-DATE
+> Task :anchorlib-biology:jarJar NO-SOURCE
+> Task :anchorlib-biology:jar UP-TO-DATE
+> Task :anchorlib-environment:processResources UP-TO-DATE
+> Task :anchorlib-environment:classes UP-TO-DATE
+> Task :anchorlib-environment:jarJar NO-SOURCE
+> Task :anchorlib-environment:jar UP-TO-DATE
+> Task :anchorlib-psychology:createMinecraftArtifacts UP-TO-DATE
+> Task :anchorlib-psychology:compileJava UP-TO-DATE
+> Task :anchorlib-psychology:processResources UP-TO-DATE
+> Task :anchorlib-psychology:classes UP-TO-DATE
+> Task :anchorlib-psychology:jarJar NO-SOURCE
+> Task :anchorlib-psychology:jar UP-TO-DATE
+> Task :taremon-shores:createMinecraftArtifacts UP-TO-DATE
+
+> Task :taremon-shores:compileJava
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: /workspace/scratch/a20ce4a056b8/work/TAREMON_SHORES_PRERELEASE_0_5_0_SOURCE/modules/taremon-shores/src/main/java/com/taremon/shores/client/ShoreClient.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+
+> Task :taremon-shores:processResources UP-TO-DATE
+> Task :taremon-shores:classes
+
+> Task :taremon-shores:compileTestJava
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :taremon-shores:processTestResources UP-TO-DATE
+> Task :taremon-shores:testClasses
+
+> Task :taremon-shores:test
+Picked up JAVA_TOOL_OPTIONS: -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=46431 -Dhttp.proxyHost=127.0.0.1 -Dhttp.proxyPort=46431 -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts --add-exports=java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED -javaagent:/workspace/scratch/a20ce4a056b8/toolchain/neoform-compat.jar
+
+NativeAlgalRender050Test > realFrondAtlasReusesResidentVbosWhilePropaguleMoves() FAILED
+    java.lang.IllegalArgumentException at NativeAlgalRender050Test.java:37
+
+21 tests completed, 1 failed
+
+> Task :taremon-shores:test FAILED
+
+[Incubating] Problems report is available at: file:///tmp/taremon-audit050-build/taremon-ecosystems/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':taremon-shores:test'.
+> There were failing tests. See the report at: file:///tmp/taremon-audit050-build/taremon-shores/reports/tests/test/index.html
+
+* Try:
+> Run with --scan to get full insights.
+
+BUILD FAILED in 42s
+22 actionable tasks: 3 executed, 19 up-to-date

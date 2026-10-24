@@ -1,0 +1,124 @@
+[
+  {
+    "renderer": "CarcassRenderer.java",
+    "shared_skin_pass": true,
+    "deferred_world_submission": true,
+    "material_declarations": [
+      "var opaque = RenderType.entityCutoutNoCull(getTextureLocation(e));",
+      "return CreatureTranslucency.culledSkin(texture);",
+      "? RenderType.entityCutoutNoCull(texture)",
+      "? CreatureTranslucency.skin(texture)",
+      "? CreatureTranslucency.skin(texture)",
+      ": RenderType.entityCutoutNoCull(texture);"
+    ]
+  },
+  {
+    "renderer": "CnidarianRenderer.java",
+    "shared_skin_pass": true,
+    "deferred_world_submission": true,
+    "material_declarations": [
+      "if (model.asset(e).equals(\"cnidarian_planula\")) return CreatureTranslucency.culledSkin(t);",
+      "return translucent ? CreatureTranslucency.skin(t) : RenderType.entityCutoutNoCull(t);",
+      "var out = b.getBuffer(RenderType.entityCutoutNoCull(texture));",
+      "var out = buffers.getBuffer(RenderType.entityCutoutNoCull(texture));"
+    ]
+  },
+  {
+    "renderer": "CreatureRenderer.java",
+    "shared_skin_pass": true,
+    "deferred_world_submission": true,
+    "material_declarations": [
+      "? RenderType.entityCutout(texture)",
+      ": RenderType.entityCutoutNoCull(texture);",
+      "var opaque = RenderType.entityCutoutNoCull(getTextureLocation(e));",
+      "? CreatureTranslucency.skin(t)",
+      ": RenderType.entityCutoutNoCull(t);"
+    ]
+  },
+  {
+    "renderer": "EggClutchRenderer.java",
+    "shared_skin_pass": false,
+    "deferred_world_submission": false,
+    "material_declarations": [
+      "var vertex = buffers.getBuffer(RenderType.entityCutoutNoCull(getTextureLocation(entity)));"
+    ]
+  },
+  {
+    "renderer": "FaunaLarvaRenderer.java",
+    "shared_skin_pass": false,
+    "deferred_world_submission": false,
+    "material_declarations": [
+      "return net.minecraft.client.renderer.RenderType.entityCutoutNoCull(t);"
+    ]
+  },
+  {
+    "renderer": "FaunaRenderer.java",
+    "shared_skin_pass": true,
+    "deferred_world_submission": true,
+    "material_declarations": [
+      "var opaque = RenderType.entityCutoutNoCull(getTextureLocation(e));",
+      "? CreatureTranslucency.skin(t)",
+      "? CreatureTranslucency.skin(t)",
+      ": RenderType.entityCutoutNoCull(t);"
+    ]
+  },
+  {
+    "renderer": "GullNestRenderer.java",
+    "shared_skin_pass": false,
+    "deferred_world_submission": false,
+    "material_declarations": [
+      "var out = b.getBuffer(RenderType.entityCutoutNoCull(TEXTURE));",
+      "var eggOut = b.getBuffer(RenderType.entityCutoutNoCull(WHITE));"
+    ]
+  },
+  {
+    "renderer": "GullRenderer.java",
+    "shared_skin_pass": false,
+    "deferred_world_submission": false,
+    "material_declarations": [
+      "return RenderType.entityCutoutNoCull(t);"
+    ]
+  },
+  {
+    "renderer": "PorousBodyRenderer.java",
+    "shared_skin_pass": false,
+    "deferred_world_submission": false,
+    "material_declarations": [
+      "VertexConsumer vertices = buffers.getBuffer(RenderType.entityCutoutNoCull(TEXTURE));"
+    ]
+  },
+  {
+    "renderer": "ReefRenderer.java",
+    "shared_skin_pass": true,
+    "deferred_world_submission": true,
+    "material_declarations": [
+      "return e.baby() ? CreatureTranslucency.skin(t) : RenderType.entityCutoutNoCull(t);",
+      "var opaque = RenderType.entityCutoutNoCull(getTextureLocation(e));"
+    ]
+  },
+  {
+    "renderer": "ReefSymbiontRenderer.java",
+    "shared_skin_pass": true,
+    "deferred_world_submission": true,
+    "material_declarations": [
+      "var out = b.getBuffer(CreatureTranslucency.skin(getTextureLocation(e)));"
+    ]
+  },
+  {
+    "renderer": "ShellRenderer.java",
+    "shared_skin_pass": true,
+    "deferred_world_submission": true,
+    "material_declarations": [
+      "? CreatureTranslucency.skin(getTextureLocation(s))",
+      ": RenderType.entityCutoutNoCull("
+    ]
+  },
+  {
+    "renderer": "SkinAlgaeRenderer.java",
+    "shared_skin_pass": false,
+    "deferred_world_submission": false,
+    "material_declarations": [
+      "var out = buffers.getBuffer(RenderType.entityCutoutNoCull(InventoryMenu.BLOCK_ATLAS));"
+    ]
+  }
+]

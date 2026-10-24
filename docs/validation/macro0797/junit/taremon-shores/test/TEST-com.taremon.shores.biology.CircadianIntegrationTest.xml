@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.biology.CircadianIntegrationTest" tests="15" skipped="0" failures="0" errors="0" timestamp="2026-10-22T19:59:53" hostname="4a294ee7be38" time="0.03">
+  <properties/>
+  <testcase name="criticalShellCannotBePenalized()" classname="com.taremon.shores.biology.CircadianIntegrationTest" time="0.001"/>
+  <testcase name="musselAndChonkyHaveExactBiases()" classname="com.taremon.shores.biology.CircadianIntegrationTest" time="0.0"/>
+  <testcase name="planktonVerticalBiasAndActivityHaveExactDirection()" classname="com.taremon.shores.biology.CircadianIntegrationTest" time="0.0"/>
+  <testcase name="murexPhenotypesShareOneMorphProfile()" classname="com.taremon.shores.biology.CircadianIntegrationTest" time="0.0"/>
+  <testcase name="darkNightRespirationConsumesOxygenAndPreservesMatter()" classname="com.taremon.shores.biology.CircadianIntegrationTest" time="0.0"/>
+  <testcase name="planktonFleeAndHysteresisIgnoreClock()" classname="com.taremon.shores.biology.CircadianIntegrationTest" time="0.001"/>
+  <testcase name="temperatureOffsetIsFinalAdditiveAndLightLeavesLegacyDepthIntact()" classname="com.taremon.shores.biology.CircadianIntegrationTest" time="0.006"/>
+  <testcase name="reproductionHabitatAndNoSunRemainMild()" classname="com.taremon.shores.biology.CircadianIntegrationTest" time="0.002"/>
+  <testcase name="murexRealScoresAndTraceChangeDayNight()" classname="com.taremon.shores.biology.CircadianIntegrationTest" time="0.002"/>
+  <testcase name="debugWeatherPersistenceClampsAndReset()" classname="com.taremon.shores.biology.CircadianIntegrationTest" time="0.0"/>
+  <testcase name="readinessActsOnExistingPhotosynthesis()" classname="com.taremon.shores.biology.CircadianIntegrationTest" time="0.0"/>
+  <testcase name="recoverGateRemainsPhysicalAndIndependent()" classname="com.taremon.shores.biology.CircadianIntegrationTest" time="0.001"/>
+  <testcase name="candidateCopyOperationsRetainTraceMetadata()" classname="com.taremon.shores.biology.CircadianIntegrationTest" time="0.0"/>
+  <testcase name="crisesAndEmergencyActionsRemainNeutral()" classname="com.taremon.shores.biology.CircadianIntegrationTest" time="0.001"/>
+  <testcase name="mindUsesExistingFinalScoreAndCircadianContribution()" classname="com.taremon.shores.biology.CircadianIntegrationTest" time="0.012"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

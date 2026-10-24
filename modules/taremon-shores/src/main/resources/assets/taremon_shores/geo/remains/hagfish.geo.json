@@ -1,0 +1,188 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.remains.hagfish",
+        "texture_width": 64,
+        "texture_height": 64,
+        "visible_bounds_width": 10,
+        "visible_bounds_height": 4,
+        "visible_bounds_offset": [
+          0,
+          1,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "part_0",
+          "parent": "root",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -1,
+                1,
+                -25
+              ],
+              "size": [
+                3,
+                1,
+                5
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    1,
+                    1
+                  ],
+                  "uv_size": [
+                    3,
+                    1
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    5,
+                    1
+                  ],
+                  "uv_size": [
+                    3,
+                    1
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    9,
+                    1
+                  ],
+                  "uv_size": [
+                    5,
+                    1
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    15,
+                    1
+                  ],
+                  "uv_size": [
+                    5,
+                    1
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    21,
+                    1
+                  ],
+                  "uv_size": [
+                    3,
+                    5
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    25,
+                    1
+                  ],
+                  "uv_size": [
+                    3,
+                    5
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                0,
+                2,
+                -20
+              ],
+              "size": [
+                1,
+                1,
+                45
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    29,
+                    1
+                  ],
+                  "uv_size": [
+                    1,
+                    1
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    31,
+                    1
+                  ],
+                  "uv_size": [
+                    1,
+                    1
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    1,
+                    7
+                  ],
+                  "uv_size": [
+                    45,
+                    1
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    1,
+                    9
+                  ],
+                  "uv_size": [
+                    45,
+                    1
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    47,
+                    9
+                  ],
+                  "uv_size": [
+                    1,
+                    45
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    49,
+                    9
+                  ],
+                  "uv_size": [
+                    1,
+                    45
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "moisture_source": {
+    "minecraft:water": 1.0,
+    "minecraft:flowing_water": 1.0
+  },
+  "heat_source": {
+    "minecraft:magma_block": 0.7,
+    "minecraft:lava": 1.0,
+    "minecraft:flowing_lava": 1.0,
+    "minecraft:basalt": 0.06,
+    "minecraft:smooth_basalt": 0.06
+  },
+  "cold_source": {
+    "minecraft:ice": 0.7,
+    "minecraft:packed_ice": 0.85,
+    "minecraft:blue_ice": 1.0,
+    "minecraft:snow_block": 0.55,
+    "minecraft:powder_snow": 0.6
+  },
+  "salinity_source": {}
+}

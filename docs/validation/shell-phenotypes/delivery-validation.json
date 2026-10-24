@@ -1,0 +1,32 @@
+{
+  "production_jar_resource_bytes_matched": 5809,
+  "install_jars": 6,
+  "build": "0.2.0-20261018-SHELLS",
+  "junit": {
+    "tests": 1400,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "gametests": {
+    "required": 71,
+    "passed": 71,
+    "failed": 0,
+    "fresh_independent_run_directory": true,
+    "namespaces": [
+      "taremon_coordinated019_qa",
+      "taremon_reef327_qa"
+    ],
+    "earlier_standard_directory_retries": [
+      "1 setup failure",
+      "1 arena setup and 1 ordinary feeding scenario failure"
+    ],
+    "production_ai_or_current_code_changed": false
+  },
+  "idempotence": {
+    "generators": 15,
+    "compared_resources": 5768,
+    "byte_differences": [],
+    "ok": true
+  }
+}

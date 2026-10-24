@@ -1,0 +1,760 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.cnidarian_jellyfish",
+        "texture_width": 256,
+        "texture_height": 256,
+        "visible_bounds_width": 1,
+        "visible_bounds_height": 1,
+        "visible_bounds_offset": [
+          0,
+          0,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [
+            0,
+            14,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "bell",
+          "pivot": [
+            0,
+            14,
+            0
+          ],
+          "parent": "root",
+          "cubes": [
+            {
+              "origin": [
+                -4.0,
+                14,
+                -4.0
+              ],
+              "size": [
+                8,
+                3,
+                8
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    1,
+                    1
+                  ],
+                  "uv_size": [
+                    8,
+                    3
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    10,
+                    1
+                  ],
+                  "uv_size": [
+                    8,
+                    3
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    19,
+                    1
+                  ],
+                  "uv_size": [
+                    8,
+                    3
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    28,
+                    1
+                  ],
+                  "uv_size": [
+                    8,
+                    3
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    37,
+                    1
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    46,
+                    1
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "belt",
+          "pivot": [
+            0,
+            14,
+            0
+          ],
+          "parent": "root",
+          "cubes": [
+            {
+              "origin": [
+                -2,
+                12,
+                -2
+              ],
+              "size": [
+                4,
+                2,
+                4
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    55,
+                    1
+                  ],
+                  "uv_size": [
+                    4,
+                    2
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    60,
+                    1
+                  ],
+                  "uv_size": [
+                    4,
+                    2
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    65,
+                    1
+                  ],
+                  "uv_size": [
+                    4,
+                    2
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    70,
+                    1
+                  ],
+                  "uv_size": [
+                    4,
+                    2
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    80,
+                    1
+                  ],
+                  "uv_size": [
+                    4,
+                    4
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "oral_root",
+          "pivot": [
+            0,
+            14,
+            0
+          ],
+          "parent": "belt",
+          "cubes": []
+        },
+        {
+          "name": "oral_0",
+          "pivot": [
+            2.5,
+            14,
+            -0.9609375
+          ],
+          "parent": "oral_root",
+          "cubes": [
+            {
+              "origin": [
+                2,
+                4,
+                -0.9609375
+              ],
+              "size": [
+                1,
+                10,
+                0
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    85,
+                    1
+                  ],
+                  "uv_size": [
+                    1,
+                    10
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "oral_1",
+          "pivot": [
+            1.046875,
+            14,
+            -1.5
+          ],
+          "parent": "oral_root",
+          "cubes": [
+            {
+              "origin": [
+                1.046875,
+                5,
+                -2
+              ],
+              "size": [
+                0,
+                9,
+                1
+              ],
+              "uv": {
+                "east": {
+                  "uv": [
+                    91,
+                    1
+                  ],
+                  "uv_size": [
+                    1,
+                    9
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "oral_2",
+          "pivot": [
+            -1.5,
+            15,
+            -0.9453125
+          ],
+          "parent": "oral_root",
+          "cubes": [
+            {
+              "origin": [
+                -2,
+                7,
+                -0.9453125
+              ],
+              "size": [
+                1,
+                8,
+                0
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    93,
+                    1
+                  ],
+                  "uv_size": [
+                    1,
+                    8
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "oral_3",
+          "pivot": [
+            -1.9375,
+            14,
+            0.5
+          ],
+          "parent": "oral_root",
+          "cubes": [
+            {
+              "origin": [
+                -1.9375,
+                4,
+                0
+              ],
+              "size": [
+                0,
+                10,
+                1
+              ],
+              "uv": {
+                "east": {
+                  "uv": [
+                    99,
+                    1
+                  ],
+                  "uv_size": [
+                    1,
+                    10
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "oral_4",
+          "pivot": [
+            -1.5,
+            14,
+            1.0703125
+          ],
+          "parent": "oral_root",
+          "cubes": [
+            {
+              "origin": [
+                -2,
+                5,
+                1.0703125
+              ],
+              "size": [
+                1,
+                9,
+                0
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    101,
+                    1
+                  ],
+                  "uv_size": [
+                    1,
+                    9
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "oral_5",
+          "pivot": [
+            0.078125,
+            15,
+            1.5
+          ],
+          "parent": "oral_root",
+          "cubes": [
+            {
+              "origin": [
+                0.078125,
+                7,
+                1
+              ],
+              "size": [
+                0,
+                8,
+                1
+              ],
+              "uv": {
+                "east": {
+                  "uv": [
+                    107,
+                    1
+                  ],
+                  "uv_size": [
+                    1,
+                    8
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "oral_6",
+          "pivot": [
+            0.5,
+            15,
+            1.0859375
+          ],
+          "parent": "oral_root",
+          "cubes": [
+            {
+              "origin": [
+                0,
+                5,
+                1.0859375
+              ],
+              "size": [
+                1,
+                10,
+                0
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    109,
+                    1
+                  ],
+                  "uv_size": [
+                    1,
+                    10
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "oral_7",
+          "pivot": [
+            2.09375,
+            14,
+            0.5
+          ],
+          "parent": "oral_root",
+          "cubes": [
+            {
+              "origin": [
+                2.09375,
+                5,
+                0
+              ],
+              "size": [
+                0,
+                9,
+                1
+              ],
+              "uv": {
+                "east": {
+                  "uv": [
+                    115,
+                    1
+                  ],
+                  "uv_size": [
+                    1,
+                    9
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "cirrus_0",
+          "pivot": [
+            3.1015625,
+            15,
+            -0.5
+          ],
+          "parent": "oral_root",
+          "cubes": [
+            {
+              "origin": [
+                3.1015625,
+                5,
+                -1
+              ],
+              "size": [
+                0,
+                10,
+                1
+              ],
+              "uv": {
+                "east": {
+                  "uv": [
+                    119,
+                    1
+                  ],
+                  "uv_size": [
+                    1,
+                    10
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "cirrus_1",
+          "pivot": [
+            0.5,
+            14,
+            -2.890625
+          ],
+          "parent": "oral_root",
+          "cubes": [
+            {
+              "origin": [
+                0,
+                5,
+                -2.890625
+              ],
+              "size": [
+                1,
+                9,
+                0
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    121,
+                    1
+                  ],
+                  "uv_size": [
+                    1,
+                    9
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "cirrus_2",
+          "pivot": [
+            -1.5,
+            15,
+            -2.8828125
+          ],
+          "parent": "oral_root",
+          "cubes": [
+            {
+              "origin": [
+                -2,
+                7,
+                -2.8828125
+              ],
+              "size": [
+                1,
+                8,
+                0
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    125,
+                    1
+                  ],
+                  "uv_size": [
+                    1,
+                    8
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "cirrus_3",
+          "pivot": [
+            -2.875,
+            15,
+            -0.5
+          ],
+          "parent": "oral_root",
+          "cubes": [
+            {
+              "origin": [
+                -2.875,
+                5,
+                -1
+              ],
+              "size": [
+                0,
+                10,
+                1
+              ],
+              "uv": {
+                "east": {
+                  "uv": [
+                    131,
+                    1
+                  ],
+                  "uv_size": [
+                    1,
+                    10
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "cirrus_4",
+          "pivot": [
+            -2.8671875,
+            15,
+            1.5
+          ],
+          "parent": "oral_root",
+          "cubes": [
+            {
+              "origin": [
+                -2.8671875,
+                6,
+                1
+              ],
+              "size": [
+                0,
+                9,
+                1
+              ],
+              "uv": {
+                "east": {
+                  "uv": [
+                    135,
+                    1
+                  ],
+                  "uv_size": [
+                    1,
+                    9
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "cirrus_5",
+          "pivot": [
+            -1.5,
+            15,
+            3.140625
+          ],
+          "parent": "oral_root",
+          "cubes": [
+            {
+              "origin": [
+                -2,
+                7,
+                3.140625
+              ],
+              "size": [
+                1,
+                8,
+                0
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    137,
+                    1
+                  ],
+                  "uv_size": [
+                    1,
+                    8
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "cirrus_6",
+          "pivot": [
+            0.5,
+            15,
+            3.1484375
+          ],
+          "parent": "oral_root",
+          "cubes": [
+            {
+              "origin": [
+                0,
+                5,
+                3.1484375
+              ],
+              "size": [
+                1,
+                10,
+                0
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    141,
+                    1
+                  ],
+                  "uv_size": [
+                    1,
+                    10
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "cirrus_7",
+          "pivot": [
+            3.15625,
+            14,
+            1.5
+          ],
+          "parent": "oral_root",
+          "cubes": [
+            {
+              "origin": [
+                3.15625,
+                5,
+                1
+              ],
+              "size": [
+                0,
+                9,
+                1
+              ],
+              "uv": {
+                "east": {
+                  "uv": [
+                    147,
+                    1
+                  ],
+                  "uv_size": [
+                    1,
+                    9
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

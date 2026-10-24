@@ -1,0 +1,12 @@
+allprojects { p ->
+ p.afterEvaluate { if(p.name=='taremon-shores') {
+  def directory=p.providers.gradleProperty('auditClientDirectory')
+  if(!directory.isPresent())throw new GradleException('Supply a disposable auditClientDirectory containing saves/KaribaCopy.')
+  p.sourceSets.gameTest.java.srcDir(p.rootProject.file('tools/validation/client/java'))
+  p.neoForge.runs.client {
+   gameDirectory.set(p.file(directory.get()))
+   systemProperty 'taremon.clientAudit062','true'
+   programArguments.addAll('--quickPlaySingleplayer','KaribaCopy','--width','1280','--height','800')
+  }
+ } }
+}

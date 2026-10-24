@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.client.CreatureBatchBoundaryTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-10-22T18:58:06" hostname="4a294ee7be38" time="0.002">
+  <properties/>
+  <testcase name="fixedLayersKeepTheirVanillaFlushAfterTheSharedLayer()" classname="com.taremon.shores.client.CreatureBatchBoundaryTest" time="0.001"/>
+  <testcase name="anEmptyFixedSetDoesNotReceiveAnotherFullFlush()" classname="com.taremon.shores.client.CreatureBatchBoundaryTest" time="0.0"/>
+  <testcase name="aThirdPartySubclassKeepsItsOriginalEndBatchContract()" classname="com.taremon.shores.client.CreatureBatchBoundaryTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

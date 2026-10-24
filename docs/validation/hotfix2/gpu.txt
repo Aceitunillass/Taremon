@@ -1,0 +1,2 @@
+llvmpipe (LLVM 20.1.2, 256 bits)
+128 resident algae, actual 78-sprite atlas; one moving propagule. Identical hotfix.1 geometry versus opaque-index optimization. Framebuffer equality on 60 camera positions; not laptop FPS.

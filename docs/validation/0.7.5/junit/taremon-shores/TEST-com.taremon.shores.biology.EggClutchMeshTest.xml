@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.biology.EggClutchMeshTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-10-20T08:36:11" hostname="e3220f57d1b3" time="0.223">
+  <properties/>
+  <testcase name="exportProductionMeshForOffscreenPreview()" classname="com.taremon.shores.biology.EggClutchMeshTest" time="0.022"/>
+  <testcase name="realBroodsRemainVolumetricStableAndBounded()" classname="com.taremon.shores.biology.EggClutchMeshTest" time="0.194"/>
+  <testcase name="maturationChangesEmbryosWithoutChangingTheShape()" classname="com.taremon.shores.biology.EggClutchMeshTest" time="0.005"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

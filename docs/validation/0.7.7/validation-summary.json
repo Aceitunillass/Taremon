@@ -1,0 +1,62 @@
+{
+  "build": "0.7.7-20261020-VISUAL-MOTION",
+  "junit": {
+    "modules": {
+      "anchorlib": {
+        "tests": 193,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "anchorlib-environment": {
+        "tests": 165,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "anchorlib-biology": {
+        "tests": 132,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "anchorlib-psychology": {
+        "tests": 52,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "taremon-shores": {
+        "tests": 1024,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "total": {
+      "tests": 1566,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "gametest": {
+    "required": 3,
+    "passed": 3,
+    "failed": 0,
+    "shutdown": "stalled in vanilla ChunkMap.scheduleUnload after all tests passed; interrupted with SIGINT, exit 130",
+    "world": "disposable generated QA world, not user save",
+    "world_tick_rate": 1000,
+    "anchor_rates": "pause and 0.5x checked explicitly"
+  },
+  "graphics": "EGL OpenGL state checks; not a manual gameplay run or FPS benchmark",
+  "video": {
+    "duration_seconds": 196.766633,
+    "width": 1918,
+    "height": 1078,
+    "fps": 30,
+    "sampling": "one-second contact sheets plus selected full-resolution views; not every frame",
+    "sha256": "17ec9a2018c05496af74404570a07b6a6022285a27ece0739754052ef869e6b7"
+  },
+  "art_assets_changed": 0
+}

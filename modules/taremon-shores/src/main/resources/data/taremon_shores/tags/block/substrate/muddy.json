@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    "taremon_shores:marl",
+    "taremon_shores:marl_slab",
+    "taremon_shores:organic_marsh_mud",
+    "taremon_shores:organic_marsh_mud_slab",
+    "taremon_shores:calcareous_ooze",
+    "taremon_shores:calcareous_ooze_slab",
+    "taremon_shores:sandy_mud",
+    "taremon_shores:sandy_mud_slab",
+    "taremon_shores:marine_clay",
+    "taremon_shores:marine_clay_slab",
+    "taremon_shores:marine_silt",
+    "taremon_shores:marine_silt_slab"
+  ]
+}

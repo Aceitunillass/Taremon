@@ -1,0 +1,30 @@
+{
+  "geometry": {
+    "0": {
+      "cpuNsPerPlantMedian": 7468.1985,
+      "allocatedBytesPerPlantMedian": 23160.0,
+      "quadsPerPlant": 240.0
+    },
+    "1": {
+      "cpuNsPerPlantMedian": 1858.0915,
+      "allocatedBytesPerPlantMedian": 1336.0,
+      "quadsPerPlant": 4.0
+    }
+  },
+  "render": {
+    "control": {
+      "cpu_ns": 1648045.5,
+      "allocated": 1589976.0,
+      "vertex_bytes": 85824.0,
+      "gpu_ns": 81856.5
+    },
+    "current": {
+      "cpu_ns": 1018923.5,
+      "allocated": 687864.0,
+      "vertex_bytes": 12096.0,
+      "gpu_ns": 87111.5
+    }
+  },
+  "gpu": "llvmpipe (LLVM 20.1.2, 256 bits)\n128 resident algae, actual 78-sprite atlas; one moving propagule. Same new art in control/current; isolates batching/cache, not laptop FPS.\n",
+  "notes": "Geometry: old 0.4 emitter vs new, 2 warmups + 5 samples of 2000 plants, two derived morphs. Native render: same NEW art in original full rebuild and current renderer, 128 algae + 1 moving propagule, 20 warmup + 40 frames. GPU is software, not player FPS."
+}

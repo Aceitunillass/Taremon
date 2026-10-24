@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.ecology.CnidarianTest" tests="16" skipped="0" failures="0" errors="0" timestamp="2026-10-22T18:58:07" hostname="4a294ee7be38" time="0.029">
+  <properties/>
+  <testcase name="sandSupportsAnemoneNotJellyPolyp()" classname="com.taremon.shores.ecology.CnidarianTest" time="0.002"/>
+  <testcase name="captureConsumesOnlyPaidZooAndConservesMass()" classname="com.taremon.shores.ecology.CnidarianTest" time="0.006"/>
+  <testcase name="fullReserveReturnsAllConsumedMass()" classname="com.taremon.shores.ecology.CnidarianTest" time="0.001"/>
+  <testcase name="lightIsWeakNotEnergySource()" classname="com.taremon.shores.ecology.CnidarianTest" time="0.004"/>
+  <testcase name="normalizedDebugIsActualDecision()" classname="com.taremon.shores.ecology.CnidarianTest" time="0.001"/>
+  <testcase name="strobilationUsesChangeEitherDirectionAndBoundedFallback()" classname="com.taremon.shores.ecology.CnidarianTest" time="0.0"/>
+  <testcase name="cycleReloadPreservesMassNodesParentsPhysiologicalCooldowns()" classname="com.taremon.shores.ecology.CnidarianTest" time="0.001"/>
+  <testcase name="colonyRejectsOverlapsAndWorldObstacles()" classname="com.taremon.shores.ecology.CnidarianTest" time="0.003"/>
+  <testcase name="morphsShareOneGuildOutsideLegacyDecline()" classname="com.taremon.shores.ecology.CnidarianTest" time="0.0"/>
+  <testcase name="maximumTwelveAndReloadCannotAcceptOverlap()" classname="com.taremon.shores.ecology.CnidarianTest" time="0.007"/>
+  <testcase name="respirationConservesMatterAndCannotOverdrawOxygen()" classname="com.taremon.shores.ecology.CnidarianTest" time="0.001"/>
+  <testcase name="habitatHasHardGatesAndMinimumFactor()" classname="com.taremon.shores.ecology.CnidarianTest" time="0.0"/>
+  <testcase name="criticalUtilityNeverReceivesCircadianPenalty()" classname="com.taremon.shores.ecology.CnidarianTest" time="0.0"/>
+  <testcase name="feedingGatesNeverSpendStock()" classname="com.taremon.shores.ecology.CnidarianTest" time="0.001"/>
+  <testcase name="simulationRateScalesDtWithoutMultiplyingWorldCadence()" classname="com.taremon.shores.ecology.CnidarianTest" time="0.0"/>
+  <testcase name="noFoodNoFreeOrganicGrowth()" classname="com.taremon.shores.ecology.CnidarianTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

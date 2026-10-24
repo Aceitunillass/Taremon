@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "taremon_shores:hyaloclastite"
+    }
+  },
+  "result": {
+    "id": "taremon_shores:hyaloclastite_slab",
+    "count": 6
+  }
+}

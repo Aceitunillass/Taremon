@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.anchorlib.biology.ai.AssociativeLearningTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-10-20T08:33:29" hostname="e3220f57d1b3" time="0.027">
+  <properties/>
+  <testcase name="observedPlacesLearnDifferentOutcomesAndReverseWhenRewardsChange()" classname="com.taremon.anchorlib.biology.ai.AssociativeLearningTest" time="0.002"/>
+  <testcase name="paidSuccessIsNotCountedAgainAsPositivePhysiology()" classname="com.taremon.anchorlib.biology.ai.AssociativeLearningTest" time="0.001"/>
+  <testcase name="physiologyCannotCreditANewCommitmentForAnotherActionsInterval()" classname="com.taremon.anchorlib.biology.ai.AssociativeLearningTest" time="0.001"/>
+  <testcase name="capabilitiesAreComposableAndGateMechanicsBeforeAnyLearning()" classname="com.taremon.anchorlib.biology.ai.AssociativeLearningTest" time="0.0"/>
+  <testcase name="damagedSuccessfulMealCanBeAnUnfavourableExperience()" classname="com.taremon.anchorlib.biology.ai.AssociativeLearningTest" time="0.001"/>
+  <testcase name="boundedInspectorOmitsIdentityAndNormalizesPreferences()" classname="com.taremon.anchorlib.biology.ai.AssociativeLearningTest" time="0.016"/>
+  <testcase name="repeatedClockCannotCorruptTheNextPhysiologicalBaseline()" classname="com.taremon.anchorlib.biology.ai.AssociativeLearningTest" time="0.001"/>
+  <testcase name="anchorLocalCellIdentitiesDoNotTransferPlaceMemoriesBetweenAnchors()" classname="com.taremon.anchorlib.biology.ai.AssociativeLearningTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

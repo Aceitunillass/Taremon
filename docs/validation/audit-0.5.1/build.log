@@ -1,0 +1,79 @@
+Picked up JAVA_TOOL_OPTIONS: -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=34109 -Dhttp.proxyHost=127.0.0.1 -Dhttp.proxyPort=34109 -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts --add-exports=java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED -javaagent:/workspace/scratch/a20ce4a056b8/toolchain/neoform-compat.jar
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.12/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Invalid Java installation found at '/usr/lib/jvm/java-17-openjdk-amd64' (Common Linux Locations) auto-detected. It will be re-checked in the next build. This might have performance impact if it keeps failing. Run the 'javaToolchains' task for more details.
+> Task :architectureCheck
+> Task :anchorlib:createMinecraftArtifacts UP-TO-DATE
+> Task :anchorlib:compileJava UP-TO-DATE
+> Task :anchorlib:processResources UP-TO-DATE
+> Task :anchorlib:classes UP-TO-DATE
+> Task :anchorlib:jarJar NO-SOURCE
+> Task :anchorlib:jar UP-TO-DATE
+> Task :anchorlib:compileTestJava UP-TO-DATE
+> Task :anchorlib:processTestResources UP-TO-DATE
+> Task :anchorlib:testClasses UP-TO-DATE
+> Task :anchorlib:test UP-TO-DATE
+> Task :anchorlib-biology:createMinecraftArtifacts UP-TO-DATE
+> Task :anchorlib-environment:createMinecraftArtifacts UP-TO-DATE
+> Task :anchorlib-environment:compileJava UP-TO-DATE
+> Task :anchorlib-biology:compileJava UP-TO-DATE
+> Task :anchorlib-biology:processResources UP-TO-DATE
+> Task :anchorlib-biology:classes UP-TO-DATE
+> Task :anchorlib-biology:jarJar NO-SOURCE
+> Task :anchorlib-biology:jar UP-TO-DATE
+> Task :anchorlib-biology:compileTestJava UP-TO-DATE
+> Task :anchorlib-biology:processTestResources NO-SOURCE
+> Task :anchorlib-biology:testClasses UP-TO-DATE
+> Task :anchorlib-environment:processResources UP-TO-DATE
+> Task :anchorlib-environment:classes UP-TO-DATE
+> Task :anchorlib-environment:jarJar NO-SOURCE
+> Task :anchorlib-environment:jar UP-TO-DATE
+> Task :anchorlib-biology:test UP-TO-DATE
+> Task :anchorlib-environment:compileTestJava UP-TO-DATE
+> Task :anchorlib-environment:processTestResources UP-TO-DATE
+> Task :anchorlib-environment:testClasses UP-TO-DATE
+> Task :anchorlib-environment:test UP-TO-DATE
+> Task :anchorlib-psychology:createMinecraftArtifacts UP-TO-DATE
+> Task :anchorlib-psychology:compileJava UP-TO-DATE
+> Task :anchorlib-psychology:processResources UP-TO-DATE
+> Task :anchorlib-psychology:classes UP-TO-DATE
+> Task :anchorlib-psychology:jarJar NO-SOURCE
+> Task :anchorlib-psychology:jar UP-TO-DATE
+> Task :anchorlib-psychology:compileTestJava UP-TO-DATE
+> Task :anchorlib-psychology:processTestResources NO-SOURCE
+> Task :anchorlib-psychology:testClasses UP-TO-DATE
+
+> Task :anchorlib-psychology:test
+Picked up JAVA_TOOL_OPTIONS: -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=34109 -Dhttp.proxyHost=127.0.0.1 -Dhttp.proxyPort=34109 -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts --add-exports=java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED -javaagent:/workspace/scratch/a20ce4a056b8/toolchain/neoform-compat.jar
+
+> Task :taremon-shores:createMinecraftArtifacts UP-TO-DATE
+> Task :taremon-shores:compileJava UP-TO-DATE
+> Task :taremon-shores:processResources UP-TO-DATE
+> Task :taremon-shores:classes UP-TO-DATE
+> Task :taremon-shores:jarJar NO-SOURCE
+> Task :taremon-shores:jar UP-TO-DATE
+
+> Task :taremon-shores:compileTestJava
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :taremon-shores:processTestResources UP-TO-DATE
+> Task :taremon-shores:testClasses
+
+> Task :taremon-shores:test
+Picked up JAVA_TOOL_OPTIONS: -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=34109 -Dhttp.proxyHost=127.0.0.1 -Dhttp.proxyPort=34109 -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts --add-exports=java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED -javaagent:/workspace/scratch/a20ce4a056b8/toolchain/neoform-compat.jar
+
+> Task :anchorlib:assemble UP-TO-DATE
+> Task :anchorlib-biology:assemble UP-TO-DATE
+> Task :anchorlib-environment:assemble UP-TO-DATE
+> Task :anchorlib-psychology:assemble UP-TO-DATE
+> Task :taremon-shores:assemble UP-TO-DATE
+> Task :taremon-shores:writeValidationClasspath
+> Task :taremon-shores:downloadAssets UP-TO-DATE
+> Task :taremon-shores:writeServerLegacyClasspath UP-TO-DATE
+> Task :taremon-shores:prepareServerRun UP-TO-DATE
+
+[Incubating] Problems report is available at: file:///tmp/taremon-audit051-build/taremon-ecosystems/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 57s
+38 actionable tasks: 5 executed, 33 up-to-date

@@ -1,0 +1,227 @@
+package com.taremon.anchorlib.biology.ai;
+
+import com.taremon.anchorlib.biology.organism.BiologicalOrganism;
+import com.taremon.anchorlib.ai.*;
+import java.util.*;
+
+/** One bounded pipeline for all individual species; providers propose, executors never rescore. */
+public final class IntentRegistry<C> {
+  public static final DecisionTelemetry TELEMETRY = new DecisionTelemetry();
+
+  @FunctionalInterface
+  public interface Provider<C> {
+    List<NormalizedUtility.Candidate> candidates(BiologicalOrganism organism, C context);
+  }
+
+  private final LinkedHashMap<String, Provider<C>> providers = new LinkedHashMap<>();
+
+  public IntentRegistry<C> register(String id, Provider<C> provider) {
+    if (providers.putIfAbsent(id, Objects.requireNonNull(provider)) != null)
+      throw new IllegalArgumentException("Duplicate intent provider " + id);
+    return this;
+  }
+
+  public NormalizedUtility.Decision decide(BiologicalOrganism organism, C context) {
+    long started = System.nanoTime();
+    organism.decisionState().adaptation.scope(organism.anchorId());
+    var snapshot = organism.biologicalSnapshot();
+    var supplied = new ArrayList<NormalizedUtility.Candidate>();
+    for (var provider : providers.values()) supplied.addAll(provider.candidates(organism, context));
+    var capabilities = organism.capabilities();
+    for (int i = 0; i < supplied.size(); i++)
+      supplied.set(i, CapabilityRequirements.apply(supplied.get(i), capabilities));
+    boolean foodHere = LifeGoalRisk.foodAvailable(supplied);
+    for (int i = 0; i < supplied.size(); i++)
+      supplied.set(i, LifeGoalRisk.adapt(supplied.get(i), organism, foodHere));
+    if (organism.ecologicalRate() > 0)
+      com.taremon.anchorlib.biology.extension.BiologyExtensions.sample(
+          organism.ecologicalId(), organism.learningFrame());
+    for (int i = 0; i < supplied.size(); i++) {
+      var c = supplied.get(i);
+      if (c.allowed() && c.action().equals("SOCIAL")) {
+        try {
+          double information =
+              com.taremon.anchorlib.biology.extension.BiologyExtensions.informationValue(
+                  organism.ecologicalId(),
+                  java.util.UUID.fromString(c.target()),
+                  organism.learningFrame());
+          if (foodHere) information *= .25;
+          if (information > .2) supplied.set(i, c.information(.35 + .6 * information));
+        } catch (IllegalArgumentException ignored) {
+        }
+      }
+    }
+    return ActionContinuation.apply(
+        organism,
+        select(snapshot, organism.decisionState(), organism.orderedLifeGoals(), supplied, started));
+  }
+
+  public static NormalizedUtility.Decision select(
+      BiologicalSnapshot snapshot,
+      BiologicalDecisionState state,
+      boolean orderedLifeGoals,
+      List<NormalizedUtility.Candidate> supplied) {
+    return select(snapshot, state, orderedLifeGoals, new ArrayList<>(supplied), System.nanoTime());
+  }
+
+  private static NormalizedUtility.Decision select(
+      BiologicalSnapshot snapshot,
+      BiologicalDecisionState state,
+      boolean orderedLifeGoals,
+      ArrayList<NormalizedUtility.Candidate> supplied,
+      long started) {
+    var commitment = state.commitment;
+    var candidates = new ArrayList<NormalizedUtility.Candidate>();
+    var counts = new HashMap<String, Integer>();
+    for (int i = 0; i < supplied.size(); i++) {
+      var c = supplied.get(i);
+      if (c.action().equals("INVESTIGATE")
+          && TargetKey.parse(c.target()) instanceof TargetKey.EntityTarget entity) {
+        double novelty = state.habituation.novelty(entity.id(), snapshot.simulationTime());
+        supplied.set(
+            i,
+            new NormalizedUtility.Candidate(
+                c.action(),
+                c.target(),
+                c.need(),
+                c.benefit(),
+                c.urgency() * novelty,
+                c.energyCost(),
+                c.risk(),
+                c.distance(),
+                c.handling(),
+                c.switching(),
+                c.allowed(),
+                c.gate(),
+                c.profile(),
+                c.category(),
+                c.ambient(),
+                c.hardInterrupt(),
+                c.circadianPhase(),
+                c.circadianAffinity(),
+                c.circadianMultiplier()));
+      }
+    }
+    state.adaptation.observe(snapshot, state.commitment);
+    var preview = new java.util.IdentityHashMap<NormalizedUtility.Candidate, Double>();
+    for (var c : supplied) {
+      preview.put(
+          c,
+          NormalizedUtility.preview(c, snapshot.genome())
+              + (c.hardInterrupt()
+                  ? 0
+                  : state.adaptation.modifier(
+                      c.action(), TargetKey.parse(c.target()), snapshot, c.urgency())));
+    }
+    supplied.sort(
+        Comparator.<NormalizedUtility.Candidate>comparingInt(
+                c ->
+                    !c.allowed()
+                            || state.failures.blocked(
+                                TargetKey.parse(c.target()), snapshot.simulationTime())
+                        ? 3
+                        : c.hardInterrupt()
+                            ? 0
+                            : commitment.action().equals(c.action())
+                                    && commitment.target().equals(TargetKey.parse(c.target()))
+                                ? 1
+                                : 2)
+            .thenComparingDouble(c -> -preview.get(c)));
+    for (var c : supplied) {
+      if (candidates.size() >= DecisionBudget.MAX_PROPOSALS) break;
+      if (counts.getOrDefault(c.action(), 0) >= DecisionBudget.MAX_PER_FAMILY) continue;
+      counts.merge(c.action(), 1, Integer::sum);
+      candidates.add(c);
+    }
+    state.decisions++;
+    var decision =
+        NormalizedUtility.decide(
+            candidates,
+            snapshot.genome(),
+            state.commitment,
+            snapshot.organismId(),
+            snapshot.simulationTime(),
+            state.failures,
+            orderedLifeGoals,
+            state.adaptation,
+            snapshot);
+    TELEMETRY.decision(System.nanoTime() - started, candidates.size(), 0);
+    return decision;
+  }
+
+  /** Physical preflight can try two ranked alternatives. The caller shares a one-path budget. */
+  public NormalizedUtility.Evaluation execute(
+      BiologicalOrganism organism,
+      NormalizedUtility.Decision decision,
+      java.util.function.Function<NormalizedUtility.Candidate, String> preflight,
+      java.util.function.Predicate<NormalizedUtility.Candidate> executor) {
+    return execute(
+        organism.decisionState(),
+        organism.ecologicalId(),
+        (long) organism.ecologicalTime(),
+        decision,
+        preflight,
+        executor);
+  }
+
+  public static NormalizedUtility.Evaluation execute(
+      BiologicalDecisionState state,
+      java.util.UUID id,
+      long now,
+      NormalizedUtility.Decision decision,
+      java.util.function.Function<NormalizedUtility.Candidate, String> preflight,
+      java.util.function.Predicate<NormalizedUtility.Candidate> executor) {
+    if (decision.chosen() == null) {
+      state.accept(null, now);
+      return null;
+    }
+    var ordered = new ArrayList<NormalizedUtility.Evaluation>();
+    if (decision.chosen() != null) ordered.add(decision.chosen());
+    decision.evaluations().stream()
+        .filter(e -> e.eligible() && e != decision.chosen())
+        .sorted(
+            Comparator.<NormalizedUtility.Evaluation>comparingInt(
+                    e ->
+                        e.candidate().hardInterrupt()
+                            ? 0
+                            : e.candidate().category().equals("SURVIVAL_TRANSIT") ? 1 : 2)
+                .thenComparing(
+                    Comparator.comparingDouble(NormalizedUtility.Evaluation::score).reversed()))
+        .forEach(ordered::add);
+    int attempts = 0;
+    for (var e : ordered) {
+      if (state.failures.blocked(TargetKey.parse(e.candidate().target()), now)) {
+        e.trace().addProperty("preflight", "target failure cooldown");
+        continue;
+      }
+      if (attempts++ >= DecisionBudget.MAX_ATTEMPTS) break;
+      String result = preflight.apply(e.candidate());
+      e.trace().addProperty("preflight", result);
+      if (result.equals("READY")) {
+        var previous = state.commitment;
+        state.accept(e, now);
+        if (executor.test(e.candidate())) {
+          if (!state.commitment.action().isEmpty()) return e;
+        } else if (state.commitment.action().equals(e.candidate().action())
+            && state.commitment.target().equals(TargetKey.parse(e.candidate().target())))
+          state.commitment = previous;
+      }
+      if (!result.equals("READY"))
+        state.outcome(
+            new ActionOutcome(
+                e.candidate().action(),
+                TargetKey.parse(e.candidate().target()),
+                result.equals("NO_ROUTE")
+                    ? ActionOutcome.Kind.FAIL_ROUTE
+                    : ActionOutcome.Kind.STALE,
+                0,
+                0,
+                0,
+                0,
+                result),
+            now,
+            id);
+    }
+    return null;
+  }
+}

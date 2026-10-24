@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.biology.CreatureCapabilitiesTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-10-20T08:36:11" hostname="e3220f57d1b3" time="0.015">
+  <properties/>
+  <testcase name="capabilitiesCombineAcrossGuildAndNeverMeanOneExclusiveClass()" classname="com.taremon.shores.biology.CreatureCapabilitiesTest" time="0.007"/>
+  <testcase name="collectiveAndColonialAreIndependentAndUseTheExistingMorphMaskRegistry()" classname="com.taremon.shores.biology.CreatureCapabilitiesTest" time="0.001"/>
+  <testcase name="savedColonyMigratesWithoutLosingTissueReserveOrLearning()" classname="com.taremon.shores.biology.CreatureCapabilitiesTest" time="0.004"/>
+  <testcase name="everyRegisteredAnimalProfileIsNonemptyAndCached()" classname="com.taremon.shores.biology.CreatureCapabilitiesTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

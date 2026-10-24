@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:magma_block",
+    "minecraft:basalt",
+    "minecraft:smooth_basalt",
+    {
+      "id": "#taremon_shores:scalar_sources/heat_source",
+      "required": false
+    }
+  ]
+}

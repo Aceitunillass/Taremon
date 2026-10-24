@@ -1,0 +1,19 @@
+Taremon Shores prerelease 0.2.0 — 20261018-SHELLS3
+Minecraft 1.21.1 / NeoForge / Java 21
+Sustituye los JAR anteriores por los seis de mods/.
+
+Apariencias A preservadas. Las variantes B-D usan geometría visual y UV propios:
+un pixel de textura por voxel. Se conservan los índices de construcción,
+las posiciones de los fragmentos, las cavidades y bisagras.
+Clams: costillas pardas, manchas rojizas o radios ciruela.
+Erizos: más tonos, variación de pinchos y extremos claros; A Purple intacto.
+Ostras: bandas de crecimiento, crestas musgosas y capas nacaradas/violetas.
+Mejillones: se conservan los pigmentos aprobados y D añade crestas discretas.
+Razor limpet: bandas y radios con contraste y paletas diferenciadas.
+Los detalles de relieve están enraizados en su fragmento original.
+Huevas, babies, IA y reproducción no cambian en esta corrección.
+
+Validación: compilación, ocho pruebas concretas y auditoría source/JAR.
+La prueba nueva recorre las 39 geometrías de variantes y verifica UV 1:1,
+identidad de fragmentos, bisagras y límites juveniles.
+No se repite la suite completa ni se abre Minecraft gráfico o benchmarks.

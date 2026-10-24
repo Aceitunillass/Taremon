@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.client.OverlayColorFlowTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-10-22T18:58:06" hostname="4a294ee7be38" time="0.118">
+  <properties/>
+  <testcase name="moistureExtremesArePaleAndDeepBlueOnBothWireRoutes()" classname="com.taremon.shores.client.OverlayColorFlowTest" time="0.021"/>
+  <testcase name="presentationNeverModifiesSnapshotOrAvailability()" classname="com.taremon.shores.client.OverlayColorFlowTest" time="0.012"/>
+  <testcase name="localizedColdAndHotAreNotWashedOutByNeutralLayers()" classname="com.taremon.shores.client.OverlayColorFlowTest" time="0.025"/>
+  <testcase name="facesAreFarToNearFromOppositeAndDistantCameras()" classname="com.taremon.shores.client.OverlayColorFlowTest" time="0.009"/>
+  <testcase name="exactNeutralAndContinuousColdToNeutralToHot()" classname="com.taremon.shores.client.OverlayColorFlowTest" time="0.027"/>
+  <testcase name="temperatureEndpointsSurviveFullAndDeltaIncludingAvailableZero()" classname="com.taremon.shores.client.OverlayColorFlowTest" time="0.02"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

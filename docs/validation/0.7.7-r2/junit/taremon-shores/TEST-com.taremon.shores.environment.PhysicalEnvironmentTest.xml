@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.environment.PhysicalEnvironmentTest" tests="35" skipped="0" failures="0" errors="0" timestamp="2026-10-20T15:48:54" hostname="cb70a91ba574" time="0.097">
+  <properties/>
+  <testcase name="removingSourceDecaysGradually()" classname="com.taremon.shores.environment.PhysicalEnvironmentTest" time="0.019"/>
+  <testcase name="traitsAreCombinableAndGranularIsDifferentFromMuddy()" classname="com.taremon.shores.environment.PhysicalEnvironmentTest" time="0.0"/>
+  <testcase name="oneQueryOnlyRequestsSixNeighborVolumeCells()" classname="com.taremon.shores.environment.PhysicalEnvironmentTest" time="0.001"/>
+  <testcase name="rainEvolvesSameFieldWithoutRescanning()" classname="com.taremon.shores.environment.PhysicalEnvironmentTest" time="0.0"/>
+  <testcase name="independentCachesCannotLeakState()" classname="com.taremon.shores.environment.PhysicalEnvironmentTest" time="0.001"/>
+  <testcase name="threeByThreeSurfaceRejectsOneHighPuddle()" classname="com.taremon.shores.environment.PhysicalEnvironmentTest" time="0.0"/>
+  <testcase name="creatingEnvironmentIsLazy()" classname="com.taremon.shores.environment.PhysicalEnvironmentTest" time="0.001"/>
+  <testcase name="cachedConsumersShareStateAndDoNotScan()" classname="com.taremon.shores.environment.PhysicalEnvironmentTest" time="0.007"/>
+  <testcase name="dominanceSupportsIrregularTerrainAndLowerTie()" classname="com.taremon.shores.environment.PhysicalEnvironmentTest" time="0.0"/>
+  <testcase name="waterPlacementAndRemovalAreGradual()" classname="com.taremon.shores.environment.PhysicalEnvironmentTest" time="0.001"/>
+  <testcase name="wetThermalCouplingExceedsDryAir()" classname="com.taremon.shores.environment.PhysicalEnvironmentTest" time="0.0"/>
+  <testcase name="changingSourceDoesNotJumpToEquilibrium()" classname="com.taremon.shores.environment.PhysicalEnvironmentTest" time="0.0"/>
+  <testcase name="secondNeighborIsCoolerAndFarSkyNeutral()" classname="com.taremon.shores.environment.PhysicalEnvironmentTest" time="0.001"/>
+  <testcase name="temperatureFrontMovesOneNeighborStepPerCycle()" classname="com.taremon.shores.environment.PhysicalEnvironmentTest" time="0.001"/>
+  <testcase name="sourceConcentrationIsMonotonicAndSaturates()" classname="com.taremon.shores.environment.PhysicalEnvironmentTest" time="0.0"/>
+  <testcase name="inspectorLightDoesNotMaterializeAndSignedAliasesCannotExhaustGrid()" classname="com.taremon.shores.environment.PhysicalEnvironmentTest" time="0.029"/>
+  <testcase name="blockDirtyIsExact3DAndDistantEventDoesNothing()" classname="com.taremon.shores.environment.PhysicalEnvironmentTest" time="0.001"/>
+  <testcase name="clockRatesDoNotMultiplyWorldWorkAndRespectInertia()" classname="com.taremon.shores.environment.PhysicalEnvironmentTest" time="0.002"/>
+  <testcase name="oneMagmaHeatIsPerceptibleAndHigherYDiffers()" classname="com.taremon.shores.environment.PhysicalEnvironmentTest" time="0.002"/>
+  <testcase name="missingOrInvalidSurfaceIsNotShallowWater()" classname="com.taremon.shores.environment.PhysicalEnvironmentTest" time="0.0"/>
+  <testcase name="binaryFullAndDeltaPreserveAvailability()" classname="com.taremon.shores.environment.PhysicalEnvironmentTest" time="0.001"/>
+  <testcase name="inspectorShowsReservedValuesAsDashAndOnlyTwoDecimals()" classname="com.taremon.shores.environment.PhysicalEnvironmentTest" time="0.002"/>
+  <testcase name="highIsolatedWaterCannotDominateCoverage()" classname="com.taremon.shores.environment.PhysicalEnvironmentTest" time="0.0"/>
+  <testcase name="marofygnaThresholdDistinguishesZeroFromMissing()" classname="com.taremon.shores.environment.PhysicalEnvironmentTest" time="0.001"/>
+  <testcase name="realColdCellRoundedToZeroStillProjectsToOpaqueEnoughDarkBlue()" classname="com.taremon.shores.environment.PhysicalEnvironmentTest" time="0.004"/>
+  <testcase name="perWorldTickBudgetCannotBeMultipliedByClockOrQueries()" classname="com.taremon.shores.environment.PhysicalEnvironmentTest" time="0.011"/>
+  <testcase name="depthUsesActualSurfaceAndBottomWithAirAbove()" classname="com.taremon.shores.environment.PhysicalEnvironmentTest" time="0.0"/>
+  <testcase name="waterHasVerticalGradientAndAirDoesNotInheritFood()" classname="com.taremon.shores.environment.PhysicalEnvironmentTest" time="0.002"/>
+  <testcase name="depthUsesCellCenterBottomAndAboveIsUnavailable()" classname="com.taremon.shores.environment.PhysicalEnvironmentTest" time="0.001"/>
+  <testcase name="palettesHaveReadableEndpointsAndMissingColor()" classname="com.taremon.shores.environment.PhysicalEnvironmentTest" time="0.001"/>
+  <testcase name="binaryPayloadRejectsMalformedLengthsAndIndices()" classname="com.taremon.shores.environment.PhysicalEnvironmentTest" time="0.0"/>
+  <testcase name="temperatureNeutralHeatColdAndBalance()" classname="com.taremon.shores.environment.PhysicalEnvironmentTest" time="0.0"/>
+  <testcase name="coldIsSymmetricAndBounded()" classname="com.taremon.shores.environment.PhysicalEnvironmentTest" time="0.001"/>
+  <testcase name="pauseFreezesCurrentStateIncludingDirtySource()" classname="com.taremon.shores.environment.PhysicalEnvironmentTest" time="0.0"/>
+  <testcase name="absentChunksCreateNoObjectsOrScans()" classname="com.taremon.shores.environment.PhysicalEnvironmentTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

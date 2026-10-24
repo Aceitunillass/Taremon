@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.anchorlib.environmentmodule.client.WaveAnchorBoundsTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-10-20T17:25:51" hostname="cb70a91ba574" time="0.006">
+  <properties/>
+  <testcase name="current75And93VolumesHaveExactlyTheirDeclaredHorizontalFootprints()" classname="com.taremon.anchorlib.environmentmodule.client.WaveAnchorBoundsTest" time="0.005"/>
+  <testcase name="missingMetadataCannotAccidentallyRenderTheGlobalOcean()" classname="com.taremon.anchorlib.environmentmodule.client.WaveAnchorBoundsTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.anchorlib.environmentmodule.ocean.OceanConservationTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-10-20T13:24:29" hostname="cb70a91ba574" time="0.118">
+  <properties/>
+  <testcase name="warmPressureSolvesFreshResidualAndMatchesColdSolutionAfterTerrainChange()" classname="com.taremon.anchorlib.environmentmodule.ocean.OceanConservationTest" time="0.016"/>
+  <testcase name="continentalAndMarineConnectivityAreIndependentOfSalinity()" classname="com.taremon.anchorlib.environmentmodule.ocean.OceanConservationTest" time="0.037"/>
+  <testcase name="waterFacesAgreeWithOppositeFaces()" classname="com.taremon.anchorlib.environmentmodule.ocean.OceanConservationTest" time="0.002"/>
+  <testcase name="eosReferencesAndClasses()" classname="com.taremon.anchorlib.environmentmodule.ocean.OceanConservationTest" time="0.0"/>
+  <testcase name="stableHorizontalLayersHaveNoSpontaneousCirculation()" classname="com.taremon.anchorlib.environmentmodule.ocean.OceanConservationTest" time="0.002"/>
+  <testcase name="estuaryIsTidalThroughActualOpenFace()" classname="com.taremon.anchorlib.environmentmodule.ocean.OceanConservationTest" time="0.015"/>
+  <testcase name="closedFacesAndUnloadedCellsNeverExchange()" classname="com.taremon.anchorlib.environmentmodule.ocean.OceanConservationTest" time="0.001"/>
+  <testcase name="denseColumnSinksLightColumnRisesWithHorizontalCompensation()" classname="com.taremon.anchorlib.environmentmodule.ocean.OceanConservationTest" time="0.001"/>
+  <testcase name="conservativeStableBoundedThreeDimensionalTransport()" classname="com.taremon.anchorlib.environmentmodule.ocean.OceanConservationTest" time="0.012"/>
+  <testcase name="flattenedPressureEdgesPreserveEveryNumericalResult()" classname="com.taremon.anchorlib.environmentmodule.ocean.OceanConservationTest" time="0.024"/>
+  <testcase name="streakFollowsActualVectorInAllAxes()" classname="com.taremon.anchorlib.environmentmodule.ocean.OceanConservationTest" time="0.0"/>
+  <testcase name="noRechargeFromPermeabilityAndSaveReload()" classname="com.taremon.anchorlib.environmentmodule.ocean.OceanConservationTest" time="0.001"/>
+  <testcase name="diffusionDepletesAnomalyWithoutDestroyingSalt()" classname="com.taremon.anchorlib.environmentmodule.ocean.OceanConservationTest" time="0.002"/>
+  <testcase name="freshwaterEvaporationAndFiniteMineralLedger()" classname="com.taremon.anchorlib.environmentmodule.ocean.OceanConservationTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

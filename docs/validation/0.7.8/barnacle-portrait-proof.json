@@ -1,0 +1,184 @@
+[
+  {
+    "variant": 0,
+    "atlas_index": 525,
+    "model": "barnacle_colony_p0",
+    "sha256": "4294dd3bf1ad2cb928929ddbb1811ac35599da872961894893371af495dc5804",
+    "body_pixels": 413
+  },
+  {
+    "variant": 1,
+    "atlas_index": 526,
+    "model": "barnacle_colony_p1",
+    "sha256": "3e503e762c3db6f39be26c3fd9775b33f18d7d6f6402d0f7ca7568d81b15330b",
+    "body_pixels": 423
+  },
+  {
+    "variant": 2,
+    "atlas_index": 527,
+    "model": "barnacle_colony_p2",
+    "sha256": "abee257e1a7ce98007e135fe4e4d91c42d1127f7d6f4afce97f8d7369c20be9f",
+    "body_pixels": 413
+  },
+  {
+    "variant": 3,
+    "atlas_index": 528,
+    "model": "barnacle_colony_p3",
+    "sha256": "fe6ea187e39c28edb51ca52910af1be17f900a2faf06aeeba694a0baf874dcb0",
+    "body_pixels": 423
+  },
+  {
+    "variant": 4,
+    "atlas_index": 529,
+    "model": "barnacle_colony_p4",
+    "sha256": "f298ae923e82268fe2c60c3a69c992454a64b732ccb9caf5cccaadc92b334cbc",
+    "body_pixels": 413
+  },
+  {
+    "variant": 5,
+    "atlas_index": 530,
+    "model": "barnacle_colony_p5",
+    "sha256": "d38641f3ad411aa2b4f7b2d64419c3732543c1826d9a23a13c38156e06e0f45d",
+    "body_pixels": 424
+  },
+  {
+    "variant": 6,
+    "atlas_index": 531,
+    "model": "barnacle_colony_p6",
+    "sha256": "361d3aa6e0bc98e673fb95a0b315ce33d7546beb4f4b0dfee484bf565e394e9d",
+    "body_pixels": 428
+  },
+  {
+    "variant": 7,
+    "atlas_index": 532,
+    "model": "barnacle_colony_p7",
+    "sha256": "815d73cb17abb106e5747258051960b8335231cb748475e395df0751b92505fb",
+    "body_pixels": 424
+  },
+  {
+    "variant": 8,
+    "atlas_index": 533,
+    "model": "barnacle_colony_p8",
+    "sha256": "c8cb9e98d5bc1145319d09486eb224ce82446588fd6259f5c1f4d97e631bf2b4",
+    "body_pixels": 428
+  },
+  {
+    "variant": 9,
+    "atlas_index": 534,
+    "model": "barnacle_colony_p9",
+    "sha256": "8c6f1c2ec5b2404111e6d773949c85a36e77c1398487bb446f0565cbc3e09d2e",
+    "body_pixels": 424
+  },
+  {
+    "variant": 10,
+    "atlas_index": 535,
+    "model": "barnacle_colony_p10",
+    "sha256": "4e7ac513f03af1f15d820b177691caa6b99a22ff442517551224f612bde0b52e",
+    "body_pixels": 298
+  },
+  {
+    "variant": 11,
+    "atlas_index": 536,
+    "model": "barnacle_colony_p11",
+    "sha256": "e593c0f917cceb0a43c43891c8f701e6df26f68225b25154c3bfeb48b9062add",
+    "body_pixels": 270
+  },
+  {
+    "variant": 12,
+    "atlas_index": 537,
+    "model": "barnacle_colony_p12",
+    "sha256": "799e7cb80764b1dfc2bb739b5e5e2ace18a0a9cc47e0732785944b194ea2371f",
+    "body_pixels": 298
+  },
+  {
+    "variant": 13,
+    "atlas_index": 538,
+    "model": "barnacle_colony_p13",
+    "sha256": "a8c9612959656e0d5f49cb5a36df1f28829825818b2ad26eb485ce5c3cf78b33",
+    "body_pixels": 270
+  },
+  {
+    "variant": 14,
+    "atlas_index": 539,
+    "model": "barnacle_colony_p14",
+    "sha256": "1d79399fa6eb7c21849296081d7c72c2ae11385b9b3919edf4605e8ef1bdf20f",
+    "body_pixels": 298
+  },
+  {
+    "variant": 15,
+    "atlas_index": 540,
+    "model": "barnacle_colony_p15",
+    "sha256": "3e52d8b75968c410404097f72a15b745cf76c54c303baad17dcda34c0dbe1961",
+    "body_pixels": 488
+  },
+  {
+    "variant": 16,
+    "atlas_index": 541,
+    "model": "barnacle_colony_p16",
+    "sha256": "fbade0e0c7025785153031610634f1d2ddf753d97fcb1c2482043a3727c1e6e4",
+    "body_pixels": 491
+  },
+  {
+    "variant": 17,
+    "atlas_index": 542,
+    "model": "barnacle_colony_p17",
+    "sha256": "962efe456ca6e83e00c8e55ebe4cda2ae8c9da9e3dd3e81f67c046ffe7cb696f",
+    "body_pixels": 488
+  },
+  {
+    "variant": 18,
+    "atlas_index": 543,
+    "model": "barnacle_colony_p18",
+    "sha256": "747a83622438a504b58ba7b80bc37f38d04d13ff28589fe2bf913b3f1c036085",
+    "body_pixels": 491
+  },
+  {
+    "variant": 19,
+    "atlas_index": 544,
+    "model": "barnacle_colony_p19",
+    "sha256": "2788ba3c623beec04fd96551686d93dddbb0a18805a906347043835051d373a6",
+    "body_pixels": 488
+  },
+  {
+    "variant": 20,
+    "atlas_index": 545,
+    "model": "barnacle_colony_p20",
+    "sha256": "6b7af895a6b0f27c439c9e4efff3351cc951f516e840b1313deb4f611b745ef6",
+    "body_pixels": 246
+  },
+  {
+    "variant": 21,
+    "atlas_index": 546,
+    "model": "barnacle_colony_p21",
+    "sha256": "7906d7787d2e30ed422b959ca45d8a0b22d2209dd7ebae65028640b32cb5a781",
+    "body_pixels": 235
+  },
+  {
+    "variant": 22,
+    "atlas_index": 547,
+    "model": "barnacle_colony_p22",
+    "sha256": "ee3d2a91104cfba567ff8233cb6e618ed0d9cd4969885bd528841c042703f014",
+    "body_pixels": 246
+  },
+  {
+    "variant": 23,
+    "atlas_index": 548,
+    "model": "barnacle_colony_p23",
+    "sha256": "7529460747b11cc55456a7cf9444452da5efec6e7c7d25181e2cd1aba91a9500",
+    "body_pixels": 235
+  },
+  {
+    "variant": 24,
+    "atlas_index": 549,
+    "model": "barnacle_colony_p24",
+    "sha256": "2cf0f67720eb6902b5fcea91fb26c5bd531bdd1b9f949338347cb9e7748f07a9",
+    "body_pixels": 246
+  },
+  {
+    "variant": 25,
+    "atlas_index": 550,
+    "model": "barnacle_colony_p25",
+    "sha256": "423f9d9c95bbf7ed5f1df80bf211dab9e07251bb747d0e113cfc0480daae4783",
+    "body_pixels": 246
+  }
+]

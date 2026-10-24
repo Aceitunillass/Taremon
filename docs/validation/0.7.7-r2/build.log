@@ -1,0 +1,86 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.12/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Invalid Java installation found at '/usr/lib/jvm/java-17-openjdk-amd64' (Common Linux Locations) auto-detected. It will be re-checked in the next build. This might have performance impact if it keeps failing. Run the 'javaToolchains' task for more details.
+> Task :anchorlib:createMinecraftArtifacts UP-TO-DATE
+> Task :anchorlib:compileJava UP-TO-DATE
+> Task :anchorlib:processResources UP-TO-DATE
+> Task :anchorlib:classes UP-TO-DATE
+> Task :anchorlib:jarJar NO-SOURCE
+> Task :anchorlib:jar UP-TO-DATE
+> Task :anchorlib:assemble UP-TO-DATE
+> Task :architectureCheck
+> Task :anchorlib:compileTestJava UP-TO-DATE
+> Task :anchorlib:processTestResources UP-TO-DATE
+> Task :anchorlib:testClasses UP-TO-DATE
+> Task :anchorlib:test UP-TO-DATE
+> Task :anchorlib:check
+> Task :anchorlib:build
+> Task :anchorlib-biology:createMinecraftArtifacts UP-TO-DATE
+> Task :anchorlib-environment:createMinecraftArtifacts UP-TO-DATE
+> Task :anchorlib-environment:compileJava UP-TO-DATE
+> Task :anchorlib-biology:compileJava UP-TO-DATE
+> Task :anchorlib-biology:processResources UP-TO-DATE
+> Task :anchorlib-biology:classes UP-TO-DATE
+> Task :anchorlib-biology:jarJar NO-SOURCE
+> Task :anchorlib-biology:jar UP-TO-DATE
+> Task :anchorlib-biology:assemble UP-TO-DATE
+> Task :anchorlib-biology:compileTestJava UP-TO-DATE
+> Task :anchorlib-biology:processTestResources NO-SOURCE
+> Task :anchorlib-biology:testClasses UP-TO-DATE
+> Task :anchorlib-environment:processResources UP-TO-DATE
+> Task :anchorlib-environment:classes UP-TO-DATE
+> Task :anchorlib-environment:jarJar NO-SOURCE
+> Task :anchorlib-environment:jar UP-TO-DATE
+> Task :anchorlib-biology:test UP-TO-DATE
+> Task :anchorlib-biology:check
+> Task :anchorlib-biology:build
+> Task :anchorlib-environment:assemble UP-TO-DATE
+> Task :anchorlib-environment:compileTestJava UP-TO-DATE
+> Task :anchorlib-environment:processTestResources UP-TO-DATE
+> Task :anchorlib-environment:testClasses UP-TO-DATE
+> Task :anchorlib-environment:test UP-TO-DATE
+> Task :anchorlib-environment:check
+> Task :anchorlib-environment:build
+> Task :anchorlib-psychology:createMinecraftArtifacts UP-TO-DATE
+> Task :anchorlib-psychology:compileJava UP-TO-DATE
+> Task :anchorlib-psychology:processResources UP-TO-DATE
+> Task :anchorlib-psychology:classes UP-TO-DATE
+> Task :anchorlib-psychology:jarJar NO-SOURCE
+> Task :anchorlib-psychology:jar UP-TO-DATE
+> Task :anchorlib-psychology:assemble UP-TO-DATE
+> Task :anchorlib-psychology:compileTestJava UP-TO-DATE
+> Task :anchorlib-psychology:processTestResources NO-SOURCE
+> Task :anchorlib-psychology:testClasses UP-TO-DATE
+> Task :anchorlib-psychology:test UP-TO-DATE
+> Task :anchorlib-psychology:check
+> Task :anchorlib-psychology:build
+> Task :taremon-shores:createMinecraftArtifacts UP-TO-DATE
+
+> Task :taremon-shores:compileJava
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: <WORKSPACE>/source077/TAREMON_SHORES_PRERELEASE_0_7_6_SOURCE/modules/taremon-shores/src/main/java/com/taremon/shores/client/ShoreClient.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+
+> Task :taremon-shores:processResources UP-TO-DATE
+> Task :taremon-shores:classes
+> Task :taremon-shores:jarJar NO-SOURCE
+> Task :taremon-shores:jar
+> Task :taremon-shores:assemble
+
+> Task :taremon-shores:compileTestJava
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :taremon-shores:processTestResources UP-TO-DATE
+> Task :taremon-shores:testClasses
+
+> Task :taremon-shores:test
+
+> Task :taremon-shores:check
+> Task :taremon-shores:build
+
+[Incubating] Problems report is available at: file:///tmp/taremon077-build/taremon-ecosystems/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 1m 36s
+34 actionable tasks: 5 executed, 29 up-to-date

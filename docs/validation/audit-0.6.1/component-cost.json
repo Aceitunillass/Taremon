@@ -1,0 +1,36 @@
+{
+  "baseline060": {
+    "java": "21.0.12.1",
+    "cases": {
+      "nearGrid": {
+        "cpuNsPerOp": 87.55345,
+        "allocatedBytesPerOp": 0.0
+      },
+      "farWorld": {
+        "cpuNsPerOp": 887.72292,
+        "allocatedBytesPerOp": 728.0
+      },
+      "sameAnchor": {
+        "cpuNsPerOp": 87.38239,
+        "allocatedBytesPerOp": 70.9388
+      }
+    }
+  },
+  "hotfix061": {
+    "java": "21.0.12.1",
+    "cases": {
+      "nearGrid": {
+        "cpuNsPerOp": 70.62348,
+        "allocatedBytesPerOp": 0.0
+      },
+      "farWorld": {
+        "cpuNsPerOp": 62.56725,
+        "allocatedBytesPerOp": 0.0
+      },
+      "sameAnchor": {
+        "cpuNsPerOp": 9.7892,
+        "allocatedBytesPerOp": 0.0
+      }
+    }
+  }
+}

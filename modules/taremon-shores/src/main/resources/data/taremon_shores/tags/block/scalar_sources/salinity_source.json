@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "taremon_shores:halite",
+    "taremon_shores:halite_slab",
+    "taremon_shores:gypsum",
+    "taremon_shores:gypsum_slab"
+  ]
+}

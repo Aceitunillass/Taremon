@@ -1,0 +1,59 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.12/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Invalid Java installation found at '/usr/lib/jvm/java-17-openjdk-amd64' (Common Linux Locations) auto-detected. It will be re-checked in the next build. This might have performance impact if it keeps failing. Run the 'javaToolchains' task for more details.
+> Task :anchorlib:createMinecraftArtifacts UP-TO-DATE
+> Task :anchorlib:compileJava UP-TO-DATE
+> Task :anchorlib:processResources
+> Task :anchorlib:classes
+> Task :anchorlib:jarJar NO-SOURCE
+> Task :anchorlib:jar
+
+> Task :anchorlib:compileTestJava
+Note: /workspace/scratch/a20ce4a056b8/source/TAREMON_SHORES_PRERELEASE_0_7_3_SOURCE/modules/anchorlib/src/test/java/com/taremon/anchorlib/overlay/OverlayFrameworkTest.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :anchorlib:processTestResources
+> Task :anchorlib:testClasses
+
+> Task :anchorlib:test
+
+> Task :anchorlib-biology:createMinecraftArtifacts UP-TO-DATE
+> Task :anchorlib-environment:createMinecraftArtifacts UP-TO-DATE
+> Task :anchorlib-environment:compileJava UP-TO-DATE
+> Task :anchorlib-biology:compileJava UP-TO-DATE
+> Task :taremon-shores:createMinecraftArtifacts UP-TO-DATE
+> Task :taremon-shores:compileJava UP-TO-DATE
+> Task :taremon-shores:processResources
+> Task :taremon-shores:classes
+> Task :taremon-shores:jarJar NO-SOURCE
+> Task :taremon-shores:jar
+> Task :anchorlib-biology:processResources
+> Task :anchorlib-biology:classes
+> Task :anchorlib-biology:jarJar NO-SOURCE
+> Task :anchorlib-biology:jar
+> Task :anchorlib-environment:processResources
+> Task :anchorlib-environment:classes
+> Task :anchorlib-environment:jarJar NO-SOURCE
+> Task :anchorlib-environment:jar
+
+> Task :taremon-shores:compileTestJava
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :taremon-shores:processTestResources
+> Task :taremon-shores:testClasses
+
+> Task :taremon-shores:test
+
+> Task :architectureCheck
+
+[Incubating] Problems report is available at: file:///tmp/taremon074-build/taremon-ecosystems/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.12/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 1m 30s
+23 actionable tasks: 15 executed, 8 up-to-date

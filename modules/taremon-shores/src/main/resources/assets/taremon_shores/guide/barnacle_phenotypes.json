@@ -1,0 +1,184 @@
+[
+  {
+    "phenotype": 0,
+    "allele": "A",
+    "name": "Ivory acorn",
+    "appearance_family": 0,
+    "cosmetic_only": true
+  },
+  {
+    "phenotype": 1,
+    "allele": "B",
+    "name": "Crimson fan",
+    "appearance_family": 0,
+    "cosmetic_only": true
+  },
+  {
+    "phenotype": 2,
+    "allele": "C",
+    "name": "Golden fan",
+    "appearance_family": 0,
+    "cosmetic_only": true
+  },
+  {
+    "phenotype": 3,
+    "allele": "D",
+    "name": "Rose fan",
+    "appearance_family": 0,
+    "cosmetic_only": true
+  },
+  {
+    "phenotype": 4,
+    "allele": "E",
+    "name": "Violet fan",
+    "appearance_family": 0,
+    "cosmetic_only": true
+  },
+  {
+    "phenotype": 5,
+    "allele": "F",
+    "name": "Intertidal chalk",
+    "appearance_family": 1,
+    "cosmetic_only": true
+  },
+  {
+    "phenotype": 6,
+    "allele": "G",
+    "name": "Intertidal sandstone",
+    "appearance_family": 1,
+    "cosmetic_only": true
+  },
+  {
+    "phenotype": 7,
+    "allele": "H",
+    "name": "Intertidal ribbed",
+    "appearance_family": 1,
+    "cosmetic_only": true
+  },
+  {
+    "phenotype": 8,
+    "allele": "I",
+    "name": "Intertidal slate",
+    "appearance_family": 1,
+    "cosmetic_only": true
+  },
+  {
+    "phenotype": 9,
+    "allele": "J",
+    "name": "Intertidal weathered",
+    "appearance_family": 1,
+    "cosmetic_only": true
+  },
+  {
+    "phenotype": 10,
+    "allele": "K",
+    "name": "Stalked ivory",
+    "appearance_family": 2,
+    "cosmetic_only": true
+  },
+  {
+    "phenotype": 11,
+    "allele": "L",
+    "name": "Stalked ochre",
+    "appearance_family": 2,
+    "cosmetic_only": true
+  },
+  {
+    "phenotype": 12,
+    "allele": "M",
+    "name": "Stalked rose plates",
+    "appearance_family": 2,
+    "cosmetic_only": true
+  },
+  {
+    "phenotype": 13,
+    "allele": "N",
+    "name": "Stalked dark plates",
+    "appearance_family": 2,
+    "cosmetic_only": true
+  },
+  {
+    "phenotype": 14,
+    "allele": "O",
+    "name": "Stalked banded",
+    "appearance_family": 2,
+    "cosmetic_only": true
+  },
+  {
+    "phenotype": 15,
+    "allele": "P",
+    "name": "Crown ivory",
+    "appearance_family": 3,
+    "cosmetic_only": true
+  },
+  {
+    "phenotype": 16,
+    "allele": "Q",
+    "name": "Crown ridged",
+    "appearance_family": 3,
+    "cosmetic_only": true
+  },
+  {
+    "phenotype": 17,
+    "allele": "R",
+    "name": "Crown sandstone",
+    "appearance_family": 3,
+    "cosmetic_only": true
+  },
+  {
+    "phenotype": 18,
+    "allele": "S",
+    "name": "Crown slate",
+    "appearance_family": 3,
+    "cosmetic_only": true
+  },
+  {
+    "phenotype": 19,
+    "allele": "T",
+    "name": "Crown weathered",
+    "appearance_family": 3,
+    "cosmetic_only": true
+  },
+  {
+    "phenotype": 20,
+    "allele": "U",
+    "name": "Drifting white plates",
+    "appearance_family": 4,
+    "cosmetic_only": true
+  },
+  {
+    "phenotype": 21,
+    "allele": "V",
+    "name": "Drifting pearl",
+    "appearance_family": 4,
+    "cosmetic_only": true
+  },
+  {
+    "phenotype": 22,
+    "allele": "W",
+    "name": "Drifting copper stalk",
+    "appearance_family": 4,
+    "cosmetic_only": true
+  },
+  {
+    "phenotype": 23,
+    "allele": "X",
+    "name": "Drifting banded",
+    "appearance_family": 4,
+    "cosmetic_only": true
+  },
+  {
+    "phenotype": 24,
+    "allele": "Y",
+    "name": "Drifting slate plates",
+    "appearance_family": 4,
+    "cosmetic_only": true
+  },
+  {
+    "phenotype": 25,
+    "allele": "Z",
+    "name": "Drifting rose plates",
+    "appearance_family": 4,
+    "cosmetic_only": true
+  }
+]

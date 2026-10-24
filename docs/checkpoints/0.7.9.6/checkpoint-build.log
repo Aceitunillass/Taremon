@@ -1,0 +1,37 @@
+> Task :architectureCheck
+> Task :anchorlib:createMinecraftArtifacts UP-TO-DATE
+> Task :anchorlib:compileJava UP-TO-DATE
+> Task :anchorlib:processResources
+> Task :anchorlib:classes
+> Task :anchorlib:jarJar NO-SOURCE
+> Task :anchorlib:jar UP-TO-DATE
+> Task :anchorlib:assemble UP-TO-DATE
+> Task :anchorlib-biology:createMinecraftArtifacts UP-TO-DATE
+> Task :anchorlib-environment:createMinecraftArtifacts UP-TO-DATE
+> Task :anchorlib-environment:compileJava UP-TO-DATE
+> Task :anchorlib-biology:compileJava UP-TO-DATE
+> Task :anchorlib-biology:processResources
+> Task :anchorlib-biology:classes
+> Task :anchorlib-biology:jarJar NO-SOURCE
+> Task :anchorlib-biology:jar
+> Task :anchorlib-biology:assemble
+> Task :anchorlib-environment:processResources
+> Task :anchorlib-environment:classes
+> Task :anchorlib-environment:jarJar NO-SOURCE
+> Task :anchorlib-environment:jar UP-TO-DATE
+> Task :anchorlib-environment:assemble UP-TO-DATE
+> Task :anchorlib-psychology:createMinecraftArtifacts UP-TO-DATE
+> Task :anchorlib-psychology:compileJava UP-TO-DATE
+> Task :anchorlib-psychology:processResources
+> Task :anchorlib-psychology:classes
+> Task :anchorlib-psychology:jarJar NO-SOURCE
+> Task :anchorlib-psychology:jar UP-TO-DATE
+> Task :anchorlib-psychology:assemble UP-TO-DATE
+> Task :taremon-shores:createMinecraftArtifacts UP-TO-DATE
+> Task :taremon-shores:compileJava
+> Task :taremon-shores:processResources
+> Task :taremon-shores:classes
+> Task :taremon-shores:jarJar NO-SOURCE
+> Task :taremon-shores:jar
+> Task :taremon-shores:assemble
+BUILD SUCCESSFUL in 13s

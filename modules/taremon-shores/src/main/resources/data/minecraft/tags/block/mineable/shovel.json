@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "taremon_shores:bioclastic_sediment",
+    "taremon_shores:bioclastic_sediment_slab",
+    "taremon_shores:marine_clay",
+    "taremon_shores:marine_clay_slab",
+    "taremon_shores:marine_silt",
+    "taremon_shores:marine_silt_slab"
+  ]
+}

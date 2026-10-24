@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.sky.LocalSunTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-10-20T17:27:07" hostname="cb70a91ba574" time="0.03">
+  <properties/>
+  <testcase name="exactBoundariesAndSymmetricReversibleTransition()" classname="com.taremon.shores.sky.LocalSunTest" time="0.001"/>
+  <testcase name="dayNightStarsAndColorAreContinuousAcrossCycle()" classname="com.taremon.shores.sky.LocalSunTest" time="0.002"/>
+  <testcase name="independentClockWrapsAndSurvivesLongUnloadedIntervals()" classname="com.taremon.shores.sky.LocalSunTest" time="0.0"/>
+  <testcase name="vanillaCelestialVisibilityFadesToZeroAtActualAnchorBoundary()" classname="com.taremon.shores.sky.LocalSunTest" time="0.01"/>
+  <testcase name="overlappingSunsMixContinuouslyWithoutWinnerSwitches()" classname="com.taremon.shores.sky.LocalSunTest" time="0.005"/>
+  <testcase name="defaultFullBlendRadiusEnclosesEveryAnchorCellCorner()" classname="com.taremon.shores.sky.LocalSunTest" time="0.001"/>
+  <testcase name="visualLightmapUsesLocalPhaseAndKeepsVanillaOutside()" classname="com.taremon.shores.sky.LocalSunTest" time="0.0"/>
+  <testcase name="boundSkyMatchesTheActualFootprintAndIgnoresStandaloneRadius()" classname="com.taremon.shores.sky.LocalSunTest" time="0.003"/>
+  <testcase name="cubeIsWorldAlignedWithSixNativeFaces()" classname="com.taremon.shores.sky.LocalSunTest" time="0.001"/>
+  <testcase name="anchorBindingRoundTripsWithoutLosingTheClock()" classname="com.taremon.shores.sky.LocalSunTest" time="0.003"/>
+  <testcase name="itemUsesTheSmallTexturedCube()" classname="com.taremon.shores.sky.LocalSunTest" time="0.001"/>
+  <testcase name="profileRoundTripsWithoutChangingPhase()" classname="com.taremon.shores.sky.LocalSunTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

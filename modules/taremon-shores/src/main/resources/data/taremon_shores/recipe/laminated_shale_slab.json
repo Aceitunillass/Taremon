@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "taremon_shores:laminated_shale"
+    }
+  },
+  "result": {
+    "id": "taremon_shores:laminated_shale_slab",
+    "count": 6
+  }
+}

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.anchorlib.environmentmodule.client.FrameWaveQueriesTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-10-20T10:06:36" hostname="3b2630a0f42d" time="0.027">
+  <properties/>
+  <testcase name="originalAndCachedContextualQueriesReturnTheSameResultsAndNeverForceChunks()" classname="com.taremon.anchorlib.environmentmodule.client.FrameWaveQueriesTest" time="0.016"/>
+  <testcase name="loadedLightAndContextualShapesReuseThisFrameAndRefreshNextFrame()" classname="com.taremon.anchorlib.environmentmodule.client.FrameWaveQueriesTest" time="0.0"/>
+  <testcase name="persistentTopologySurvivesFramesButLightAndLoadedStateRemainDynamic()" classname="com.taremon.anchorlib.environmentmodule.client.FrameWaveQueriesTest" time="0.009"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

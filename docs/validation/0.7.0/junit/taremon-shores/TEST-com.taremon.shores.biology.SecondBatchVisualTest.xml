@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.biology.SecondBatchVisualTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-10-19T06:34:26" hostname="8fa19fbc06c0" time="0.045">
+  <properties/>
+  <testcase name="propaguleMotionStaysInsideCollisionReservation()" classname="com.taremon.shores.biology.SecondBatchVisualTest" time="0.03"/>
+  <testcase name="exportProductionCoralAndPropagules()" classname="com.taremon.shores.biology.SecondBatchVisualTest" time="0.013"/>
+  <testcase name="exportActualServerSettlementTrajectoriesWhenAvailable()" classname="com.taremon.shores.biology.SecondBatchVisualTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

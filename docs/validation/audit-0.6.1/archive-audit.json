@@ -1,0 +1,36 @@
+{
+  "ok": true,
+  "archives": [
+    {
+      "module": "anchorlib",
+      "jar": "AnchorLib-2.0.3.jar",
+      "classes": 165,
+      "sha256": "aa5f3379a0ac3f0f07e268097d1bc79cf00aaff26ec3198ca677f79f718ce7c0"
+    },
+    {
+      "module": "anchorlib-biology",
+      "jar": "AnchorLibBiology-2.3.1.jar",
+      "classes": 109,
+      "sha256": "17f1e1fc2ad48b780b2ca1f08699a3c1d92962213279a77b442e7634a34c2041"
+    },
+    {
+      "module": "anchorlib-environment",
+      "jar": "AnchorLibEnvironment-2.0.7.jar",
+      "classes": 199,
+      "sha256": "e53358ed5125e9bce810c66d1a04a3fd2fd95db164aaf2098986d5765acdf220"
+    },
+    {
+      "module": "anchorlib-psychology",
+      "jar": "AnchorLibPsychology-2.0.1.jar",
+      "classes": 21,
+      "sha256": "7f5d55a39407d1c7f3656c1ae0b8cb4bc0006bfb4e6f9c2357aea577c5dcd89e"
+    },
+    {
+      "module": "taremon-shores",
+      "jar": "TAREMON_SHORES_PRERELEASE_0_6_1.jar",
+      "classes": 500,
+      "sha256": "2c4ed41a48717d3535ab88f3fdce94d2145a8dec7e5944a155246bc38ffaf450"
+    }
+  ],
+  "noGameTestsInInstall": true
+}

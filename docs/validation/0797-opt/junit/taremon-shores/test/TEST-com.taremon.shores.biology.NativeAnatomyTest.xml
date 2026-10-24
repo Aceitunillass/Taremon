@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.biology.NativeAnatomyTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-10-22T18:57:58" hostname="4a294ee7be38" time="0.031">
+  <properties/>
+  <testcase name="everyCoastalBodyUsesNativeRenderScaleOne()" classname="com.taremon.shores.biology.NativeAnatomyTest" time="0.0"/>
+  <testcase name="renderCullingContainsNativeFinsAndLuminousCrestsBeyondTheSolidBody()" classname="com.taremon.shores.biology.NativeAnatomyTest" time="0.009"/>
+  <testcase name="deadAnatomyExposesTissueInsteadOfOnlyChangingItsColor()" classname="com.taremon.shores.biology.NativeAnatomyTest" time="0.008"/>
+  <testcase name="prawnEyesAreOnlyFlatLateralHeadAttachmentsWithVisibleClosedLids()" classname="com.taremon.shores.biology.NativeAnatomyTest" time="0.008"/>
+  <testcase name="whaleRidingAndColonyContactsFollowTheAuthoredDorsalSurface()" classname="com.taremon.shores.biology.NativeAnatomyTest" time="0.0"/>
+  <testcase name="bivalveFaceHasItsOwnFrontRowAndFootDoesNotShareTheUnderside()" classname="com.taremon.shores.biology.NativeAnatomyTest" time="0.0"/>
+  <testcase name="restNamesAreIndependentOfPassiveWorldVelocity()" classname="com.taremon.shores.biology.NativeAnatomyTest" time="0.001"/>
+  <testcase name="anatomicalEnlargementRetainsOnePixelEyesAndUsesMoreBodySegments()" classname="com.taremon.shores.biology.NativeAnatomyTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

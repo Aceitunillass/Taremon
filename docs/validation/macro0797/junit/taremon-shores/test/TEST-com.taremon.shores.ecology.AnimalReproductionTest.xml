@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.ecology.AnimalReproductionTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-10-22T20:00:01" hostname="4a294ee7be38" time="0.002">
+  <properties/>
+  <testcase name="reproductiveModifiersAreContinuousAndStrictlyPositive()" classname="com.taremon.shores.ecology.AnimalReproductionTest" time="0.001"/>
+  <testcase name="fertilizationAndReservedMaterialSurviveLoad()" classname="com.taremon.shores.ecology.AnimalReproductionTest" time="0.0"/>
+  <testcase name="adultMaturityActiveGestationAndPaidReservesGateInitiation()" classname="com.taremon.shores.ecology.AnimalReproductionTest" time="0.0"/>
+  <testcase name="legacyCooldownDoesNotBlockAdultAndGestationStillDoes()" classname="com.taremon.shores.ecology.AnimalReproductionTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.expansion.Expansion326Test" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-10-20T15:48:54" hostname="cb70a91ba574" time="1.848">
+  <properties/>
+  <testcase name="barnacleFoodAndSaltArePaidExactlyOnce()" classname="com.taremon.shores.expansion.Expansion326Test" time="0.003"/>
+  <testcase name="realGeckoLibLoaderBakesEveryNewModelAndAnimation()" classname="com.taremon.shores.expansion.Expansion326Test" time="1.599"/>
+  <testcase name="queuedSaltPersistsAndUsesExistingInventoryDilution()" classname="com.taremon.shores.expansion.Expansion326Test" time="0.001"/>
+  <testcase name="exactNativeWhaleLengthsAndAllRuntimeResources()" classname="com.taremon.shores.expansion.Expansion326Test" time="0.241"/>
+  <testcase name="fourMorphCohortKeepsIdentityAndFiniteMassAcrossReload()" classname="com.taremon.shores.expansion.Expansion326Test" time="0.001"/>
+  <testcase name="relativeHostFrameDoesNotSlideDuringTurning()" classname="com.taremon.shores.expansion.Expansion326Test" time="0.0"/>
+  <testcase name="separateGuildsAndFourZooidMorphs()" classname="com.taremon.shores.expansion.Expansion326Test" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

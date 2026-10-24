@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.biology.Ecology019Test" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-10-22T19:59:53" hostname="4a294ee7be38" time="0.021">
+  <properties/>
+  <testcase name="algalSettlementUsesActualDepthAndMorphSpecificSupports()" classname="com.taremon.shores.biology.Ecology019Test" time="0.0"/>
+  <testcase name="everyShrimpPairMustMatchMorphWhileExistingBivalvePolicyRemains()" classname="com.taremon.shores.biology.Ecology019Test" time="0.001"/>
+  <testcase name="actualOceanCalibrationAndComfortPlateau()" classname="com.taremon.shores.biology.Ecology019Test" time="0.0"/>
+  <testcase name="algaeCarryTheirMorphThroughPaidPropagulesAndPersistentSettlement()" classname="com.taremon.shores.biology.Ecology019Test" time="0.002"/>
+  <testcase name="deepConsumersNeedColdWaterAndPhysicalDepthButNotSunlight()" classname="com.taremon.shores.biology.Ecology019Test" time="0.004"/>
+  <testcase name="anchorRelativeDepthCannotChangeAnyRuntimeAnimalScore()" classname="com.taremon.shores.biology.Ecology019Test" time="0.003"/>
+  <testcase name="everyAlgaStopsPhotosynthesisInDarknessWithoutLosingMatter()" classname="com.taremon.shores.biology.Ecology019Test" time="0.001"/>
+  <testcase name="legacyChonkyClutchMigratesToChonkyWithoutSpendingMass()" classname="com.taremon.shores.biology.Ecology019Test" time="0.001"/>
+  <testcase name="freshwaterCrayfishAndMarineMantisCannotShareASaltOptimum()" classname="com.taremon.shores.biology.Ecology019Test" time="0.0"/>
+  <testcase name="paidShrimpClutchRetainsMorphGenomeAndBirthIndexAcrossReloads()" classname="com.taremon.shores.biology.Ecology019Test" time="0.003"/>
+  <testcase name="shellChoreographyHasContinuousPickupAndReturn()" classname="com.taremon.shores.biology.Ecology019Test" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

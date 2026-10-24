@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.anchorlib.environmentmodule.EnvironmentOverhaulTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-10-20T08:33:34" hostname="e3220f57d1b3" time="0.185">
+  <properties/>
+  <testcase name="inertiaAndDepthAreMediumSpecific()" classname="com.taremon.anchorlib.environmentmodule.EnvironmentOverhaulTest" time="0.0"/>
+  <testcase name="sunRadialPaletteUsesDirection()" classname="com.taremon.anchorlib.environmentmodule.EnvironmentOverhaulTest" time="0.001"/>
+  <testcase name="capBoundsAndNoRunaway()" classname="com.taremon.anchorlib.environmentmodule.EnvironmentOverhaulTest" time="0.013"/>
+  <testcase name="stormPureVisualLengthFlashIntervals()" classname="com.taremon.anchorlib.environmentmodule.EnvironmentOverhaulTest" time="0.041"/>
+  <testcase name="exchangeAndAdvectionReduceGradients()" classname="com.taremon.anchorlib.environmentmodule.EnvironmentOverhaulTest" time="0.001"/>
+  <testcase name="realGradientControlsThermalDirection()" classname="com.taremon.anchorlib.environmentmodule.EnvironmentOverhaulTest" time="0.001"/>
+  <testcase name="canonicalNativeGridReused()" classname="com.taremon.anchorlib.environmentmodule.EnvironmentOverhaulTest" time="0.008"/>
+  <testcase name="moonOldNbtOptInFadeAndPhase()" classname="com.taremon.anchorlib.environmentmodule.EnvironmentOverhaulTest" time="0.014"/>
+  <testcase name="flowTransportsActualTemperatureGradientsButCannotInventHeatInUniformCells()" classname="com.taremon.anchorlib.environmentmodule.EnvironmentOverhaulTest" time="0.002"/>
+  <testcase name="pauseAtomicBudgetAndThreeXNoIterationMultiplier()" classname="com.taremon.anchorlib.environmentmodule.EnvironmentOverhaulTest" time="0.085"/>
+  <testcase name="wavesAreContinuousVariedAndCapped()" classname="com.taremon.anchorlib.environmentmodule.EnvironmentOverhaulTest" time="0.008"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

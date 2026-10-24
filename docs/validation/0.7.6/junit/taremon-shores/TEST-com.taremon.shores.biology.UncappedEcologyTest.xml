@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.biology.UncappedEcologyTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-10-20T10:17:34" hostname="3b2630a0f42d" time="0.054">
+  <properties/>
+  <testcase name="birthAndSaveLoadPreserveMoreThanTheOldCellAndAnchorLimits()" classname="com.taremon.shores.biology.UncappedEcologyTest" time="0.047"/>
+  <testcase name="wireRoundTripPreservesMoreThan255Individuals()" classname="com.taremon.shores.biology.UncappedEcologyTest" time="0.004"/>
+  <testcase name="biomassAboveHistoricalCeilingSurvivesPersistenceAndTransport()" classname="com.taremon.shores.biology.UncappedEcologyTest" time="0.001"/>
+  <testcase name="migrationCanEnterAnAlreadyDenseCellWithoutDeletingMass()" classname="com.taremon.shores.biology.UncappedEcologyTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

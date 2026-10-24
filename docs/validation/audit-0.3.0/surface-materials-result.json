@@ -1,0 +1,212 @@
+{
+  "camera_views": [
+    {
+      "model": "deep_sea_cucumber",
+      "angle": 0,
+      "organ_draw_order_pixels": 0
+    },
+    {
+      "model": "deep_sea_cucumber",
+      "angle": 30,
+      "organ_draw_order_pixels": 0
+    },
+    {
+      "model": "deep_sea_cucumber",
+      "angle": 60,
+      "organ_draw_order_pixels": 0
+    },
+    {
+      "model": "deep_sea_cucumber",
+      "angle": 90,
+      "organ_draw_order_pixels": 0
+    },
+    {
+      "model": "deep_sea_cucumber",
+      "angle": 120,
+      "organ_draw_order_pixels": 0
+    },
+    {
+      "model": "deep_sea_cucumber",
+      "angle": 150,
+      "organ_draw_order_pixels": 0
+    },
+    {
+      "model": "deep_sea_cucumber",
+      "angle": 180,
+      "organ_draw_order_pixels": 0
+    },
+    {
+      "model": "deep_sea_cucumber",
+      "angle": 210,
+      "organ_draw_order_pixels": 0
+    },
+    {
+      "model": "deep_sea_cucumber",
+      "angle": 240,
+      "organ_draw_order_pixels": 0
+    },
+    {
+      "model": "deep_sea_cucumber",
+      "angle": 270,
+      "organ_draw_order_pixels": 0
+    },
+    {
+      "model": "deep_sea_cucumber",
+      "angle": 300,
+      "organ_draw_order_pixels": 0
+    },
+    {
+      "model": "deep_sea_cucumber",
+      "angle": 330,
+      "organ_draw_order_pixels": 0
+    },
+    {
+      "model": "deep_sea_cucumber_baby",
+      "angle": 0,
+      "organ_draw_order_pixels": 0
+    },
+    {
+      "model": "deep_sea_cucumber_baby",
+      "angle": 30,
+      "organ_draw_order_pixels": 0
+    },
+    {
+      "model": "deep_sea_cucumber_baby",
+      "angle": 60,
+      "organ_draw_order_pixels": 1
+    },
+    {
+      "model": "deep_sea_cucumber_baby",
+      "angle": 90,
+      "organ_draw_order_pixels": 0
+    },
+    {
+      "model": "deep_sea_cucumber_baby",
+      "angle": 120,
+      "organ_draw_order_pixels": 0
+    },
+    {
+      "model": "deep_sea_cucumber_baby",
+      "angle": 150,
+      "organ_draw_order_pixels": 0
+    },
+    {
+      "model": "deep_sea_cucumber_baby",
+      "angle": 180,
+      "organ_draw_order_pixels": 0
+    },
+    {
+      "model": "deep_sea_cucumber_baby",
+      "angle": 210,
+      "organ_draw_order_pixels": 0
+    },
+    {
+      "model": "deep_sea_cucumber_baby",
+      "angle": 240,
+      "organ_draw_order_pixels": 0
+    },
+    {
+      "model": "deep_sea_cucumber_baby",
+      "angle": 270,
+      "organ_draw_order_pixels": 0
+    },
+    {
+      "model": "deep_sea_cucumber_baby",
+      "angle": 300,
+      "organ_draw_order_pixels": 0
+    },
+    {
+      "model": "deep_sea_cucumber_baby",
+      "angle": 330,
+      "organ_draw_order_pixels": 0
+    }
+  ],
+  "ghost_eye_views": [
+    {
+      "model": "shore_crab_p20",
+      "closed": false,
+      "angle": 0,
+      "eye_pixels": 3455,
+      "untinted_eye_pixels": 3455
+    },
+    {
+      "model": "shore_crab_p20",
+      "closed": false,
+      "angle": 45,
+      "eye_pixels": 839,
+      "untinted_eye_pixels": 839
+    },
+    {
+      "model": "shore_crab_p20",
+      "closed": false,
+      "angle": 315,
+      "eye_pixels": 3356,
+      "untinted_eye_pixels": 3356
+    },
+    {
+      "model": "shore_crab_p20",
+      "closed": true,
+      "angle": 0,
+      "eye_pixels": 3455,
+      "untinted_eye_pixels": 3455
+    },
+    {
+      "model": "shore_crab_p20",
+      "closed": true,
+      "angle": 45,
+      "eye_pixels": 839,
+      "untinted_eye_pixels": 839
+    },
+    {
+      "model": "shore_crab_p20",
+      "closed": true,
+      "angle": 315,
+      "eye_pixels": 3356,
+      "untinted_eye_pixels": 3356
+    },
+    {
+      "model": "shore_crab_p21",
+      "closed": false,
+      "angle": 0,
+      "eye_pixels": 3455,
+      "untinted_eye_pixels": 3455
+    },
+    {
+      "model": "shore_crab_p21",
+      "closed": false,
+      "angle": 45,
+      "eye_pixels": 839,
+      "untinted_eye_pixels": 839
+    },
+    {
+      "model": "shore_crab_p21",
+      "closed": false,
+      "angle": 315,
+      "eye_pixels": 3356,
+      "untinted_eye_pixels": 3356
+    },
+    {
+      "model": "shore_crab_p21",
+      "closed": true,
+      "angle": 0,
+      "eye_pixels": 3455,
+      "untinted_eye_pixels": 3455
+    },
+    {
+      "model": "shore_crab_p21",
+      "closed": true,
+      "angle": 45,
+      "eye_pixels": 839,
+      "untinted_eye_pixels": 839
+    },
+    {
+      "model": "shore_crab_p21",
+      "closed": true,
+      "angle": 315,
+      "eye_pixels": 3356,
+      "untinted_eye_pixels": 3356
+    }
+  ],
+  "medusa_phenotypes": 26,
+  "graphical_minecraft_launched": false
+}

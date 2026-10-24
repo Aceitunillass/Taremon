@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.anchorlib.environmentmodule.field.BarrierLightTraceTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-10-20T17:25:52" hostname="cb70a91ba574" time="0.003">
+  <properties/>
+  <testcase name="exteriorCannotCrossBarrier()" classname="com.taremon.anchorlib.environmentmodule.field.BarrierLightTraceTest" time="0.001"/>
+  <testcase name="interiorSunSurvivesOpaqueLaboratoryCeiling()" classname="com.taremon.anchorlib.environmentmodule.field.BarrierLightTraceTest" time="0.001"/>
+  <testcase name="unbarrieredSamplesAreExactlyPreserved()" classname="com.taremon.anchorlib.environmentmodule.field.BarrierLightTraceTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

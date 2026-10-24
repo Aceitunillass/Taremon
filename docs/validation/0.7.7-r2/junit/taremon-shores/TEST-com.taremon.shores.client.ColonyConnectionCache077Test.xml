@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.client.ColonyConnectionCache077Test" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-10-20T15:48:50" hostname="cb70a91ba574" time="0.02">
+  <properties/>
+  <testcase name="unchangedColonyReusesMeshAndNetworkShapeChangeRebuildsIt()" classname="com.taremon.shores.client.ColonyConnectionCache077Test" time="0.02"/>
+  <system-out><![CDATA[STOLON077_COMPONENT_ONLY calls=20000 old_ns=6396292 cached_ns=1459035 old_allocated_bytes=4805656 cached_allocated_bytes=0 checksum=25174463342119
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

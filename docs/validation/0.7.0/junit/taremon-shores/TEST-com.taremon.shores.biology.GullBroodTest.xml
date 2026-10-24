@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.biology.GullBroodTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-10-19T06:34:25" hostname="8fa19fbc06c0" time="0.03">
+  <properties/>
+  <testcase name="exportActualActionPosesForOffscreenReview()" classname="com.taremon.shores.biology.GullBroodTest" time="0.019"/>
+  <testcase name="actionsHaveDistinctPosesAndRestDoesNotWalk()" classname="com.taremon.shores.biology.GullBroodTest" time="0.001"/>
+  <testcase name="nativeBirdsHaveDistinctCuboidsFlatAnatomyAndOwnCorpseSkins()" classname="com.taremon.shores.biology.GullBroodTest" time="0.007"/>
+  <testcase name="oneOrTwoEggsOnlyAndOneStableChickPerEgg()" classname="com.taremon.shores.biology.GullBroodTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

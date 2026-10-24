@@ -1,0 +1,767 @@
+[
+  {
+    "key": "clam",
+    "model": "bivalve_body",
+    "texture": "bivalve_body_cirri",
+    "shell": "clam_shell",
+    "phenotypes": 4,
+    "kind": "animal",
+    "index": 0
+  },
+  {
+    "key": "clam/young",
+    "model": "baby/clam",
+    "texture": "baby/clam",
+    "shell": "baby_clam_shell",
+    "phenotypes": 4,
+    "kind": "animal",
+    "index": 1
+  },
+  {
+    "key": "mussel",
+    "model": "bivalve_body",
+    "texture": "bivalve_orange_cirri",
+    "shell": "mussel_shell",
+    "phenotypes": 4,
+    "kind": "animal",
+    "index": 2
+  },
+  {
+    "key": "mussel/young",
+    "model": "baby/mussel",
+    "texture": "baby/mussel",
+    "shell": "baby_mussel_shell",
+    "phenotypes": 4,
+    "kind": "animal",
+    "index": 3
+  },
+  {
+    "key": "oyster",
+    "model": "oyster_body",
+    "texture": "bivalve_body_cirri",
+    "shell": "oyster_shell",
+    "phenotypes": 4,
+    "kind": "animal",
+    "index": 4
+  },
+  {
+    "key": "oyster/young",
+    "model": "baby/oyster",
+    "texture": "baby/oyster",
+    "shell": "baby_oyster_shell",
+    "phenotypes": 4,
+    "kind": "animal",
+    "index": 5
+  },
+  {
+    "key": "urchin",
+    "model": "urchin_body",
+    "texture": "bivalve_orange_cirri",
+    "shell": "sea_urchin",
+    "phenotypes": 4,
+    "kind": "animal",
+    "index": 6
+  },
+  {
+    "key": "urchin/young",
+    "model": "baby/urchin",
+    "texture": "baby/urchin",
+    "shell": "baby_sea_urchin",
+    "phenotypes": 4,
+    "kind": "animal",
+    "index": 7
+  },
+  {
+    "key": "razor_limpet",
+    "model": "razor_limpet_body",
+    "texture": "razor_limpet_body_cirri",
+    "shell": "razor_limpet_shell",
+    "phenotypes": 4,
+    "kind": "animal",
+    "index": 8
+  },
+  {
+    "key": "razor_limpet/young",
+    "model": "baby/razor_limpet",
+    "texture": "baby/razor_limpet",
+    "shell": "baby_razor_limpet_shell",
+    "phenotypes": 4,
+    "kind": "animal",
+    "index": 9
+  },
+  {
+    "key": "turban_snail",
+    "model": "turban_snail_body",
+    "texture": "turban_snail_body",
+    "shell": "turban_snail_shell",
+    "phenotypes": 1,
+    "kind": "animal",
+    "index": 10
+  },
+  {
+    "key": "turban_snail/young",
+    "model": "baby/turban_snail",
+    "texture": "baby/turban_snail",
+    "shell": "baby_turban_snail_shell",
+    "phenotypes": 1,
+    "kind": "animal",
+    "index": 11
+  },
+  {
+    "key": "murex",
+    "model": "soft_gastropod_body",
+    "texture": "soft_gastropod_body",
+    "shell": "murex_shell",
+    "phenotypes": 5,
+    "kind": "animal",
+    "index": 12
+  },
+  {
+    "key": "murex/young",
+    "model": "baby/murex",
+    "texture": "baby/murex",
+    "shell": "baby_murex_shell",
+    "phenotypes": 5,
+    "kind": "animal",
+    "index": 13
+  },
+  {
+    "key": "hermit_crab",
+    "model": "hermit_crab_body_p0",
+    "texture": "hermit_crab_body_p0",
+    "shell": "turban_snail_shell",
+    "phenotypes": 26,
+    "kind": "animal",
+    "index": 14
+  },
+  {
+    "key": "hermit_crab/young",
+    "model": "baby/hermit_crab",
+    "texture": "baby/hermit_crab_p0",
+    "shell": "baby_turban_snail_shell",
+    "phenotypes": 26,
+    "kind": "animal",
+    "index": 15
+  },
+  {
+    "key": "chonky_shrimp",
+    "model": "chonky_shrimp",
+    "texture": "chonky_shrimp",
+    "shell": "",
+    "phenotypes": 1,
+    "kind": "animal",
+    "index": 16
+  },
+  {
+    "key": "chonky_shrimp/young",
+    "model": "baby/chonky_shrimp",
+    "texture": "baby/chonky_shrimp",
+    "shell": "",
+    "phenotypes": 1,
+    "kind": "animal",
+    "index": 17
+  },
+  {
+    "key": "sea_slug",
+    "model": "sea_slug_body",
+    "texture": "sea_slug_body_p0_s0",
+    "shell": "",
+    "phenotypes": 26,
+    "kind": "animal",
+    "index": 18
+  },
+  {
+    "key": "sea_slug/young",
+    "model": "baby/sea_slug",
+    "texture": "baby/sea_slug_p0_s0",
+    "shell": "",
+    "phenotypes": 26,
+    "kind": "animal",
+    "index": 19
+  },
+  {
+    "key": "mantis_shrimp",
+    "model": "mantis_shrimp",
+    "texture": "mantis_shrimp",
+    "shell": "",
+    "phenotypes": 1,
+    "kind": "animal",
+    "index": 20
+  },
+  {
+    "key": "mantis_shrimp/young",
+    "model": "baby/mantis_shrimp",
+    "texture": "baby/mantis_shrimp",
+    "shell": "",
+    "phenotypes": 1,
+    "kind": "animal",
+    "index": 21
+  },
+  {
+    "key": "prawn",
+    "model": "prawn",
+    "texture": "prawn",
+    "shell": "",
+    "phenotypes": 1,
+    "kind": "animal",
+    "index": 22
+  },
+  {
+    "key": "prawn/young",
+    "model": "baby/prawn",
+    "texture": "baby/prawn",
+    "shell": "",
+    "phenotypes": 1,
+    "kind": "animal",
+    "index": 23
+  },
+  {
+    "key": "crayfish",
+    "model": "crayfish",
+    "texture": "crayfish",
+    "shell": "",
+    "phenotypes": 1,
+    "kind": "animal",
+    "index": 24
+  },
+  {
+    "key": "crayfish/young",
+    "model": "baby/crayfish",
+    "texture": "baby/crayfish",
+    "shell": "",
+    "phenotypes": 1,
+    "kind": "animal",
+    "index": 25
+  },
+  {
+    "key": "sea_star",
+    "model": "sea_star",
+    "texture": "sea_star",
+    "shell": "",
+    "phenotypes": 26,
+    "kind": "animal",
+    "index": 26
+  },
+  {
+    "key": "sea_star/young",
+    "model": "sea_star_baby",
+    "texture": "sea_star_baby",
+    "shell": "",
+    "phenotypes": 26,
+    "kind": "animal",
+    "index": 27
+  },
+  {
+    "key": "sea_cucumber",
+    "model": "sea_cucumber",
+    "texture": "sea_cucumber",
+    "shell": "",
+    "phenotypes": 26,
+    "kind": "animal",
+    "index": 28
+  },
+  {
+    "key": "sea_cucumber/young",
+    "model": "sea_cucumber_baby",
+    "texture": "sea_cucumber_baby",
+    "shell": "",
+    "phenotypes": 26,
+    "kind": "animal",
+    "index": 29
+  },
+  {
+    "key": "shore_crab",
+    "model": "shore_crab_p0",
+    "texture": "shore_crab_p0",
+    "shell": "",
+    "phenotypes": 26,
+    "kind": "animal",
+    "index": 30
+  },
+  {
+    "key": "shore_crab/young",
+    "model": "shore_crab_baby",
+    "texture": "shore_crab_baby_p0",
+    "shell": "",
+    "phenotypes": 26,
+    "kind": "animal",
+    "index": 31
+  },
+  {
+    "key": "seahorse",
+    "model": "seahorse_form_0",
+    "texture": "seahorse_p0_s0",
+    "shell": "",
+    "phenotypes": 26,
+    "kind": "animal",
+    "index": 32
+  },
+  {
+    "key": "seahorse/young",
+    "model": "seahorse_baby",
+    "texture": "seahorse_baby",
+    "shell": "",
+    "phenotypes": 26,
+    "kind": "animal",
+    "index": 33
+  },
+  {
+    "key": "forager_fish",
+    "model": "forager_fish_p0",
+    "texture": "forager_fish_p0",
+    "shell": "",
+    "phenotypes": 26,
+    "kind": "animal",
+    "index": 34
+  },
+  {
+    "key": "forager_fish/young",
+    "model": "forager_fish_baby",
+    "texture": "forager_fish_baby_p0",
+    "shell": "",
+    "phenotypes": 26,
+    "kind": "animal",
+    "index": 35
+  },
+  {
+    "key": "hagfish",
+    "model": "hagfish_p0",
+    "texture": "hagfish_p0",
+    "shell": "",
+    "phenotypes": 26,
+    "kind": "animal",
+    "index": 36
+  },
+  {
+    "key": "hagfish/young",
+    "model": "hagfish_baby",
+    "texture": "hagfish_baby_p0",
+    "shell": "",
+    "phenotypes": 26,
+    "kind": "animal",
+    "index": 37
+  },
+  {
+    "key": "zooid_copepod",
+    "model": "zooid_copepod_p0",
+    "texture": "zooid_copepod_p0",
+    "shell": "",
+    "phenotypes": 26,
+    "kind": "animal",
+    "index": 38
+  },
+  {
+    "key": "zooid_copepod/young",
+    "model": "zooid_copepod_baby_p0",
+    "texture": "zooid_copepod_baby_p0",
+    "shell": "",
+    "phenotypes": 26,
+    "kind": "animal",
+    "index": 39
+  },
+  {
+    "key": "zooid_ostracod",
+    "model": "zooid_ostracod_p0",
+    "texture": "zooid_ostracod_p0",
+    "shell": "",
+    "phenotypes": 26,
+    "kind": "animal",
+    "index": 40
+  },
+  {
+    "key": "zooid_ostracod/young",
+    "model": "zooid_ostracod_baby_p0",
+    "texture": "zooid_ostracod_baby_p0",
+    "shell": "",
+    "phenotypes": 26,
+    "kind": "animal",
+    "index": 41
+  },
+  {
+    "key": "zooid_krill",
+    "model": "zooid_krill_p0",
+    "texture": "zooid_krill_p0",
+    "shell": "",
+    "phenotypes": 26,
+    "kind": "animal",
+    "index": 42
+  },
+  {
+    "key": "zooid_krill/young",
+    "model": "zooid_krill_baby_p0",
+    "texture": "zooid_krill_baby_p0",
+    "shell": "",
+    "phenotypes": 26,
+    "kind": "animal",
+    "index": 43
+  },
+  {
+    "key": "zooid_sea_butterfly",
+    "model": "zooid_sea_butterfly_p0",
+    "texture": "zooid_sea_butterfly_p0",
+    "shell": "",
+    "phenotypes": 26,
+    "kind": "animal",
+    "index": 44
+  },
+  {
+    "key": "zooid_sea_butterfly/young",
+    "model": "zooid_sea_butterfly_baby_p0",
+    "texture": "zooid_sea_butterfly_baby_p0",
+    "shell": "",
+    "phenotypes": 26,
+    "kind": "animal",
+    "index": 45
+  },
+  {
+    "key": "blue_whale",
+    "model": "blue_whale_p0",
+    "texture": "blue_whale_p0",
+    "shell": "",
+    "phenotypes": 26,
+    "kind": "animal",
+    "index": 46
+  },
+  {
+    "key": "blue_whale/young",
+    "model": "blue_whale_baby",
+    "texture": "blue_whale_baby_p0",
+    "shell": "",
+    "phenotypes": 26,
+    "kind": "animal",
+    "index": 47
+  },
+  {
+    "key": "stingray",
+    "model": "stingray_p0",
+    "texture": "stingray_p0",
+    "shell": "",
+    "phenotypes": 26,
+    "kind": "animal",
+    "index": 48
+  },
+  {
+    "key": "stingray/young",
+    "model": "stingray_baby_p0",
+    "texture": "stingray_baby_p0",
+    "shell": "",
+    "phenotypes": 26,
+    "kind": "animal",
+    "index": 49
+  },
+  {
+    "key": "reef_echinoderm",
+    "model": "reef_echinoderm_p0",
+    "texture": "reef_echinoderm_p0",
+    "shell": "",
+    "phenotypes": 26,
+    "kind": "animal",
+    "index": 50
+  },
+  {
+    "key": "reef_echinoderm/young",
+    "model": "reef_echinoderm_baby_p0",
+    "texture": "reef_echinoderm_baby_p0",
+    "shell": "",
+    "phenotypes": 26,
+    "kind": "animal",
+    "index": 51
+  },
+  {
+    "key": "deep_hagfish",
+    "model": "deep_hagfish_p0",
+    "texture": "deep_hagfish_p0",
+    "shell": "",
+    "phenotypes": 26,
+    "kind": "animal",
+    "index": 52
+  },
+  {
+    "key": "deep_hagfish/young",
+    "model": "deep_hagfish_baby",
+    "texture": "deep_hagfish_baby_p0",
+    "shell": "",
+    "phenotypes": 26,
+    "kind": "animal",
+    "index": 53
+  },
+  {
+    "key": "deep_sea_cucumber",
+    "model": "deep_sea_cucumber",
+    "texture": "deep_sea_cucumber",
+    "shell": "",
+    "phenotypes": 26,
+    "kind": "animal",
+    "index": 54
+  },
+  {
+    "key": "deep_sea_cucumber/young",
+    "model": "deep_sea_cucumber_baby",
+    "texture": "deep_sea_cucumber_baby",
+    "shell": "",
+    "phenotypes": 26,
+    "kind": "animal",
+    "index": 55
+  },
+  {
+    "key": "gull",
+    "model": "gull",
+    "texture": "gull",
+    "shell": "",
+    "phenotypes": 1,
+    "kind": "animal",
+    "index": 56
+  },
+  {
+    "key": "gull/young",
+    "model": "gull_baby",
+    "texture": "gull_baby",
+    "shell": "",
+    "phenotypes": 1,
+    "kind": "animal",
+    "index": 57
+  },
+  {
+    "key": "anemone",
+    "model": "cnidarian_anemone_medium",
+    "texture": "cnidarian_anemone_medium_p0_s0",
+    "shell": "",
+    "phenotypes": 26,
+    "kind": "animal",
+    "index": 58
+  },
+  {
+    "key": "anemone/young",
+    "model": "cnidarian_planula",
+    "texture": "cnidarian_planula_p0_s0",
+    "shell": "",
+    "phenotypes": 26,
+    "kind": "animal",
+    "index": 59
+  },
+  {
+    "key": "jellyfish",
+    "model": "cnidarian_jellyfish_v0",
+    "texture": "cnidarian_jellyfish_v0",
+    "shell": "",
+    "phenotypes": 26,
+    "kind": "animal",
+    "index": 60
+  },
+  {
+    "key": "jellyfish/young",
+    "model": "cnidarian_planula",
+    "texture": "cnidarian_planula_opal",
+    "shell": "",
+    "phenotypes": 26,
+    "kind": "animal",
+    "index": 61
+  },
+  {
+    "key": "barnacle_colony",
+    "model": "barnacle_colony",
+    "texture": "barnacle_colony_p0",
+    "shell": "",
+    "phenotypes": 26,
+    "kind": "animal",
+    "index": 62
+  },
+  {
+    "key": "barnacle_colony/young",
+    "model": "barnacle_larva",
+    "texture": "barnacle_larva_p0",
+    "shell": "",
+    "phenotypes": 26,
+    "kind": "animal",
+    "index": 63
+  },
+  {
+    "key": "boring_sponge",
+    "model": "@procedural",
+    "texture": "",
+    "shell": "",
+    "phenotypes": 1,
+    "kind": "colony",
+    "index": 64
+  },
+  {
+    "key": "boring_sponge/young",
+    "model": "@procedural",
+    "texture": "",
+    "shell": "",
+    "phenotypes": 1,
+    "kind": "colony",
+    "index": 65
+  },
+  {
+    "key": "reef_symbiont",
+    "model": "@procedural",
+    "texture": "",
+    "shell": "",
+    "phenotypes": 1,
+    "kind": "colony",
+    "index": 66
+  },
+  {
+    "key": "ulva",
+    "model": "@procedural",
+    "texture": "",
+    "shell": "",
+    "phenotypes": 26,
+    "kind": "colony",
+    "index": 67
+  },
+  {
+    "key": "ulva/young",
+    "model": "@procedural",
+    "texture": "",
+    "shell": "",
+    "phenotypes": 26,
+    "kind": "colony",
+    "index": 68
+  },
+  {
+    "key": "fucus",
+    "model": "@procedural",
+    "texture": "",
+    "shell": "",
+    "phenotypes": 26,
+    "kind": "colony",
+    "index": 69
+  },
+  {
+    "key": "fucus/young",
+    "model": "@procedural",
+    "texture": "",
+    "shell": "",
+    "phenotypes": 26,
+    "kind": "colony",
+    "index": 70
+  },
+  {
+    "key": "palmaria",
+    "model": "@procedural",
+    "texture": "",
+    "shell": "",
+    "phenotypes": 26,
+    "kind": "colony",
+    "index": 71
+  },
+  {
+    "key": "palmaria/young",
+    "model": "@procedural",
+    "texture": "",
+    "shell": "",
+    "phenotypes": 26,
+    "kind": "colony",
+    "index": 72
+  },
+  {
+    "key": "branching_coral_prototype",
+    "model": "@procedural",
+    "texture": "",
+    "shell": "",
+    "phenotypes": 5,
+    "kind": "colony",
+    "index": 73
+  },
+  {
+    "key": "branching_coral_prototype/young",
+    "model": "@procedural",
+    "texture": "",
+    "shell": "",
+    "phenotypes": 5,
+    "kind": "colony",
+    "index": 74
+  },
+  {
+    "key": "phytoplankton",
+    "model": "@procedural",
+    "texture": "",
+    "shell": "",
+    "phenotypes": 26,
+    "kind": "collective",
+    "index": 75
+  },
+  {
+    "key": "zooplankton",
+    "model": "@procedural",
+    "texture": "",
+    "shell": "",
+    "phenotypes": 26,
+    "kind": "collective",
+    "index": 76
+  },
+  {
+    "key": "codium",
+    "model": "@procedural",
+    "texture": "",
+    "shell": "",
+    "phenotypes": 26,
+    "kind": "colony",
+    "index": 77
+  },
+  {
+    "key": "codium/young",
+    "model": "@procedural",
+    "texture": "",
+    "shell": "",
+    "phenotypes": 26,
+    "kind": "colony",
+    "index": 78
+  },
+  {
+    "key": "dictyota",
+    "model": "@procedural",
+    "texture": "",
+    "shell": "",
+    "phenotypes": 26,
+    "kind": "colony",
+    "index": 79
+  },
+  {
+    "key": "dictyota/young",
+    "model": "@procedural",
+    "texture": "",
+    "shell": "",
+    "phenotypes": 26,
+    "kind": "colony",
+    "index": 80
+  },
+  {
+    "key": "corallina",
+    "model": "@procedural",
+    "texture": "",
+    "shell": "",
+    "phenotypes": 26,
+    "kind": "colony",
+    "index": 81
+  },
+  {
+    "key": "corallina/young",
+    "model": "@procedural",
+    "texture": "",
+    "shell": "",
+    "phenotypes": 26,
+    "kind": "colony",
+    "index": 82
+  },
+  {
+    "key": "cladophora",
+    "model": "@procedural",
+    "texture": "",
+    "shell": "",
+    "phenotypes": 26,
+    "kind": "colony",
+    "index": 83
+  },
+  {
+    "key": "cladophora/young",
+    "model": "@procedural",
+    "texture": "",
+    "shell": "",
+    "phenotypes": 26,
+    "kind": "colony",
+    "index": 84
+  }
+]

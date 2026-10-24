@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.biology.AlgalSurface076Test" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-10-22T18:57:45" hostname="4a294ee7be38" time="0.052">
+  <properties/>
+  <testcase name="matureContinuousCoverMergesSheetsWithoutLosingAnyPlot()" classname="com.taremon.shores.biology.AlgalSurface076Test" time="0.001"/>
+  <testcase name="sharedFaceHasDisjointStableQuarterPlotsAndFiniteCapacity()" classname="com.taremon.shores.biology.AlgalSurface076Test" time="0.019"/>
+  <testcase name="croppedUvPreservesOneTexelPerNativePixelForEveryMorphAndPhenotype()" classname="com.taremon.shores.biology.AlgalSurface076Test" time="0.005"/>
+  <testcase name="occupiedPlotsStopExpansionWithoutKillingOrCreatingMass()" classname="com.taremon.shores.biology.AlgalSurface076Test" time="0.016"/>
+  <testcase name="overcrowdedLegacySaveNeverLosesOrganismsOrMassInLayout()" classname="com.taremon.shores.biology.AlgalSurface076Test" time="0.006"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,8 @@
+{
+  "changed": [
+    "modules/anchorlib/src/main/resources/META-INF/neoforge.mods.toml",
+    "modules/anchorlib-biology/src/main/resources/META-INF/neoforge.mods.toml",
+    "modules/taremon-shores/src/main/resources/META-INF/neoforge.mods.toml"
+  ],
+  "all_existing_visual_assets_byte_identical": true
+}

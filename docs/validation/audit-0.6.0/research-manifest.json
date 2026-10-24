@@ -1,0 +1,98 @@
+[
+  {
+    "name": "burlap-q",
+    "url": "https://raw.githubusercontent.com/jmacglashan/burlap/master/src/main/java/burlap/behavior/singleagent/learning/tdmethods/QLearning.java",
+    "bytes": 20282,
+    "sha256": "4254f6bbf6603f3c04af86eae095b953fa7e8328b74caa2d974a91ac7a0fa7e8",
+    "status": "readable"
+  },
+  {
+    "name": "burlap-policy",
+    "url": "https://raw.githubusercontent.com/jmacglashan/burlap/master/src/main/java/burlap/behavior/policy/EpsilonGreedy.java",
+    "bytes": 4210,
+    "sha256": "7f9a71a504817c41f351981b08605320aa98619e25790e71b48d14ab4fe96bef",
+    "status": "readable"
+  },
+  {
+    "name": "burlap-license",
+    "url": "https://raw.githubusercontent.com/jmacglashan/burlap/master/LICENSE",
+    "bytes": 10171,
+    "sha256": "890399ef0a3ae52ecdb9263218b457f567f140a2d999858fdbc0d6e09ec40499",
+    "status": "readable"
+  },
+  {
+    "name": "burlap-pom",
+    "url": "https://raw.githubusercontent.com/jmacglashan/burlap/master/pom.xml",
+    "bytes": 8494,
+    "sha256": "1bd52cfa3fb94b3cd64d9cae4951a98bc0b2637b28bfd62be36ae8b9adfe1b63",
+    "status": "readable"
+  },
+  {
+    "name": "burlapcraft-readme",
+    "url": "https://raw.githubusercontent.com/h2r/burlapcraft/master/README.md",
+    "bytes": 611,
+    "sha256": "849928094b59cb5ff63781508017d8f7f66345914f734573056776134abb5499",
+    "status": "readable"
+  },
+  {
+    "name": "burlapcraft-pom",
+    "url": "https://raw.githubusercontent.com/h2r/burlapcraft/master/pom.xml",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "name": "burlapcraft-license",
+    "url": "https://raw.githubusercontent.com/h2r/burlapcraft/master/LICENSE",
+    "bytes": 7632,
+    "sha256": "f97bc4bb9b7ae8a653941073678b5c7775e8de44a01c3bcc21e7cdc148b90e61",
+    "status": "readable"
+  },
+  {
+    "name": "mason-schedule",
+    "url": "https://raw.githubusercontent.com/eclab/mason/master/mason/src/main/java/sim/engine/Schedule.java",
+    "bytes": 43334,
+    "sha256": "feb41be5f612d4418cddf61ea6dcf9e058f7985d7792af281a370ab3406ab2d1",
+    "status": "readable"
+  },
+  {
+    "name": "mason-bag",
+    "url": "https://raw.githubusercontent.com/eclab/mason/master/mason/src/main/java/sim/util/Bag.java",
+    "bytes": 19482,
+    "sha256": "39e454beb3c49661da7c3d902998e53d69422ff83bfbd039d1207fbc87b286e1",
+    "status": "readable"
+  },
+  {
+    "name": "mason-license",
+    "url": "https://raw.githubusercontent.com/eclab/mason/master/LICENSE",
+    "bytes": 10861,
+    "sha256": "0b371008b8481064aa041a40c6a54c8c7675d83c9b97308d44f167b3aef842df",
+    "status": "readable"
+  },
+  {
+    "name": "mesa-agent",
+    "url": "https://raw.githubusercontent.com/mesa/mesa/main/mesa/agent.py",
+    "bytes": 8078,
+    "sha256": "84dcc67a948ec3f17f1908638f01e52e91b0e3599833bc86c13b164d42edb9ee",
+    "status": "readable"
+  },
+  {
+    "name": "mesa-model",
+    "url": "https://raw.githubusercontent.com/mesa/mesa/main/mesa/model.py",
+    "bytes": 14912,
+    "sha256": "86e4785083893e6df50cec871cf9ebcf469de031aed70da07db937df5d379e36",
+    "status": "readable"
+  },
+  {
+    "name": "mesa-license",
+    "url": "https://raw.githubusercontent.com/mesa/mesa/main/LICENSE",
+    "bytes": 11358,
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "status": "readable"
+  },
+  {
+    "name": "mesa-wolf",
+    "url": "https://raw.githubusercontent.com/mesa/mesa/main/mesa/examples/advanced/wolf_sheep/model.py",
+    "bytes": 4879,
+    "sha256": "2928c360260a3f001b5550ecf5b709f20be7abde9b436ece9bd61c616bcb245f",
+    "status": "readable"
+  }
+]

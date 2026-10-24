@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.biology.MorphResources019Test" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-10-20T15:48:25" hostname="cb70a91ba574" time="0.174">
+  <properties/>
+  <testcase name="shrimpBlinkAndSleepAlwaysResolveARealAtlasWithSpeciesSpecificEyes()" classname="com.taremon.shores.biology.MorphResources019Test" time="0.131"/>
+  <testcase name="everyRegisteredMorphHasARealUntintedNativeEggAndTranslations()" classname="com.taremon.shores.biology.MorphResources019Test" time="0.042"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

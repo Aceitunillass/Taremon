@@ -1,0 +1,6 @@
+version='2.0.2'
+base { archivesName='AnchorLibPsychology' }
+neoForge { mods { anchorlib_psychology { sourceSet sourceSets.main } } }
+dependencies { api project(':anchorlib-biology') }
+sourceSets.test.compileClasspath += sourceSets.main.compileClasspath
+sourceSets.test.runtimeClasspath += sourceSets.main.compileClasspath

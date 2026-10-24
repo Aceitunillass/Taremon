@@ -1,0 +1,9 @@
+{
+  "parent": "taremon_shores:block/geological",
+  "textures": {
+    "side": "taremon_shores:block/hyaloclastite",
+    "top": "taremon_shores:block/hyaloclastite",
+    "bottom": "taremon_shores:block/hyaloclastite",
+    "particle": "taremon_shores:block/hyaloclastite"
+  }
+}

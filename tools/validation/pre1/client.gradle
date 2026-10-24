@@ -1,0 +1,9 @@
+allprojects { p -> p.afterEvaluate { if (p.name=='taremon-shores') {
+ p.sourceSets.gameTest.java.srcDir(p.rootProject.file('tools/validation/pre1/client'))
+ p.neoForge.runs.client {
+  gameDirectory.set(p.file(p.providers.gradleProperty('auditClientDirectory').get()))
+  systemProperty 'taremon.pre1.clientAudit','true'
+  systemProperty 'taremon.render.profile','true'
+  programArguments.addAll('--quickPlaySingleplayer','Pre1Audit','--width','1280','--height','800')
+ }
+} } }

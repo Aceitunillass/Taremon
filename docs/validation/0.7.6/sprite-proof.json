@@ -1,0 +1,630 @@
+{
+  "preserved_base_slots": 77,
+  "preserved_phenotype_slots": 688,
+  "new": [
+    {
+      "key": "codium",
+      "phenotype": 0,
+      "slot": 688,
+      "sha256": "7e9949ec7eef7c70c045501317272a56c534888477f2e9e73d0eabd0256da77b"
+    },
+    {
+      "key": "codium",
+      "phenotype": 1,
+      "slot": 689,
+      "sha256": "f7d996fbab53bb410a4a1297b3e4b03eeb22105008dafb6d57ca4911d2cca777"
+    },
+    {
+      "key": "codium",
+      "phenotype": 2,
+      "slot": 690,
+      "sha256": "11ec8caf325bbe1f085843f2bf65d18d6b1b1d3fa6c23899a45ef3fa12706b0f"
+    },
+    {
+      "key": "codium",
+      "phenotype": 3,
+      "slot": 691,
+      "sha256": "a6c3c10698c51e4f93669899f5d8c5b0ac98e934dc59677ab51214282a6c340e"
+    },
+    {
+      "key": "codium",
+      "phenotype": 4,
+      "slot": 692,
+      "sha256": "8640421705dd247763f6b0d849dc4d3d0f92577b67c41e823981d798a5d1c1e5"
+    },
+    {
+      "key": "codium",
+      "phenotype": 5,
+      "slot": 693,
+      "sha256": "4c3d6aec05cea8f8c844a95e25ab13e3ff401fc235724a36e1810bb96b8804b9"
+    },
+    {
+      "key": "codium",
+      "phenotype": 6,
+      "slot": 694,
+      "sha256": "62054f5afb2546f2c80ca0b61584242e92ca98893052a9fcfd02efc9e61f9481"
+    },
+    {
+      "key": "codium",
+      "phenotype": 7,
+      "slot": 695,
+      "sha256": "a72292d16d19c7a08df43379d65c9716cd9dfd62f8491a46bde7ad7d06ba7b15"
+    },
+    {
+      "key": "codium",
+      "phenotype": 8,
+      "slot": 696,
+      "sha256": "111c596350ef1d2c4a21cb84fa866bbb94aa88f73b580db0458d79dc260559ce"
+    },
+    {
+      "key": "codium",
+      "phenotype": 9,
+      "slot": 697,
+      "sha256": "4779037fb3fc2ff3d1151dfe9e9491b92771b5510ba78c9a62ebdf5aa44e91ff"
+    },
+    {
+      "key": "codium",
+      "phenotype": 10,
+      "slot": 698,
+      "sha256": "aeb11709a23d67fcc2ea8c12a942e6ad54971ad21c8447d96ad3d4e856c2a065"
+    },
+    {
+      "key": "codium",
+      "phenotype": 11,
+      "slot": 699,
+      "sha256": "9d72fdfd0676d24686ed3007dc780b1ba40e2e206a6651477752c1511a8b6b0f"
+    },
+    {
+      "key": "codium",
+      "phenotype": 12,
+      "slot": 700,
+      "sha256": "c765ced90e88e52519f77abccd364a8163862e2d7b96090f4feb053adaefa931"
+    },
+    {
+      "key": "codium",
+      "phenotype": 13,
+      "slot": 701,
+      "sha256": "a53f26fbd97bf2a7e63b2f8b67ed4bbc63ddca9e4e7ccae24dd5170bf6b8d12f"
+    },
+    {
+      "key": "codium",
+      "phenotype": 14,
+      "slot": 702,
+      "sha256": "8e61b73c148be46724d0b361d8a6689c244768f60258019c5a798405ff771d40"
+    },
+    {
+      "key": "codium",
+      "phenotype": 15,
+      "slot": 703,
+      "sha256": "169315eafd43c69bd365d5c7a690211efe06acf0f2b9f2637268d5d4edf9800a"
+    },
+    {
+      "key": "codium",
+      "phenotype": 16,
+      "slot": 704,
+      "sha256": "f675d6f319a39613b7ecf9d97ba895e795d544c56ebc063bde9c91f4f701a9a3"
+    },
+    {
+      "key": "codium",
+      "phenotype": 17,
+      "slot": 705,
+      "sha256": "819c944914bfa1666287e037d66cc550f55fb599032312af3402221304e43c75"
+    },
+    {
+      "key": "codium",
+      "phenotype": 18,
+      "slot": 706,
+      "sha256": "a5a58d8538a9963c28717f4542fb6edb256f885f279800db8dd422e65679f810"
+    },
+    {
+      "key": "codium",
+      "phenotype": 19,
+      "slot": 707,
+      "sha256": "f65ca4fd13480cf895b41cd017b7ee2efcdad9e71402635d799f054e781954ab"
+    },
+    {
+      "key": "codium",
+      "phenotype": 20,
+      "slot": 708,
+      "sha256": "468e3064630af36165baf971cffbef6fe25a65145e1eb1b2ac26d98013850146"
+    },
+    {
+      "key": "codium",
+      "phenotype": 21,
+      "slot": 709,
+      "sha256": "75faa218153c90f349e61a2b672979cf4a4714e2f4445d505d0294c490c4bdc1"
+    },
+    {
+      "key": "codium",
+      "phenotype": 22,
+      "slot": 710,
+      "sha256": "655aaa4e4f28cb91e4ce7a39f77c9908c2a94f1218a70c0826be7cecd3123be8"
+    },
+    {
+      "key": "codium",
+      "phenotype": 23,
+      "slot": 711,
+      "sha256": "488f8fa2db5d4abd426c43c6fd26d9834a344190936f4741e8a4c80f5aa30288"
+    },
+    {
+      "key": "codium",
+      "phenotype": 24,
+      "slot": 712,
+      "sha256": "6fa9198c456c45a52e62c34f0c1a1b95b02ec5332273a77f05a91bddb17bb508"
+    },
+    {
+      "key": "codium",
+      "phenotype": 25,
+      "slot": 713,
+      "sha256": "8d5e85109ee86d48cb21618943eefb2a76def9eecf6fbac244dbba5313827257"
+    },
+    {
+      "key": "dictyota",
+      "phenotype": 0,
+      "slot": 714,
+      "sha256": "587695c047420b65d30d976e1348dd61a5f3125bebbee3593055a2e2ac654926"
+    },
+    {
+      "key": "dictyota",
+      "phenotype": 1,
+      "slot": 715,
+      "sha256": "09251b85e8b8d2b9433a37424a6bbccd0bb91d26bcdd8ca5fb7925fc99ff7a45"
+    },
+    {
+      "key": "dictyota",
+      "phenotype": 2,
+      "slot": 716,
+      "sha256": "833f5f9549b8aab0fcd0e092f452b89a55cb9bd5be30780d3c7a0ca8989d34c8"
+    },
+    {
+      "key": "dictyota",
+      "phenotype": 3,
+      "slot": 717,
+      "sha256": "33b2434dfccb82259dffec5685d0640f9f6c0f5b8e55e136ef65a2a8ab784910"
+    },
+    {
+      "key": "dictyota",
+      "phenotype": 4,
+      "slot": 718,
+      "sha256": "57b123297ec04020dce586ac95c365fdad59941f807b399278c93612fc3cdd67"
+    },
+    {
+      "key": "dictyota",
+      "phenotype": 5,
+      "slot": 719,
+      "sha256": "1eea95c116cf7ad95b71ac75c381a30de0a419e814980cb87c30465ae4f47774"
+    },
+    {
+      "key": "dictyota",
+      "phenotype": 6,
+      "slot": 720,
+      "sha256": "f93eed6bdb0b05b787cfd87cdead0f1e373bd57e1204f40b4e603008797ae835"
+    },
+    {
+      "key": "dictyota",
+      "phenotype": 7,
+      "slot": 721,
+      "sha256": "c16ef80a2c22ff56e683628502c740b2996d744b6bde4e855b4febd86451e7ea"
+    },
+    {
+      "key": "dictyota",
+      "phenotype": 8,
+      "slot": 722,
+      "sha256": "933a2b0d816b8cead6e9acb3088cdb0497e69b923bf0377b59d6225ca94c4bbb"
+    },
+    {
+      "key": "dictyota",
+      "phenotype": 9,
+      "slot": 723,
+      "sha256": "e060be757bf42fcc587053401652154c63d42f22cad4e41ecd59c83c4a79e450"
+    },
+    {
+      "key": "dictyota",
+      "phenotype": 10,
+      "slot": 724,
+      "sha256": "08c4e6f16ab950f1b42b400563bd7de6dc543dd23dbf28e5c9e99623486bc440"
+    },
+    {
+      "key": "dictyota",
+      "phenotype": 11,
+      "slot": 725,
+      "sha256": "77424bbb2af2fe7ca3f3f629ea4491c989080e4a515bd7c5a9a6ba7033602170"
+    },
+    {
+      "key": "dictyota",
+      "phenotype": 12,
+      "slot": 726,
+      "sha256": "f5a808b589a99d308945677fdd729b21db17de616e5fa498a25228a7c42101e6"
+    },
+    {
+      "key": "dictyota",
+      "phenotype": 13,
+      "slot": 727,
+      "sha256": "a1c8ccada04eb77c1e14449923b7906f561d9cc07b2a7db170e092f164d93195"
+    },
+    {
+      "key": "dictyota",
+      "phenotype": 14,
+      "slot": 728,
+      "sha256": "6f50cbf186d1c334731e7153d6a0c77af78bb1a0aaa70921f8f01703a7540cb8"
+    },
+    {
+      "key": "dictyota",
+      "phenotype": 15,
+      "slot": 729,
+      "sha256": "dbd807d0210e0191261b6eae504eb7dc3b2c7b74f149dd9c3428aea6e4d03954"
+    },
+    {
+      "key": "dictyota",
+      "phenotype": 16,
+      "slot": 730,
+      "sha256": "2426d73b0dc72fe0aef7f1b6d0dd81bef20a1c81eb67e033a78863c07a146cf9"
+    },
+    {
+      "key": "dictyota",
+      "phenotype": 17,
+      "slot": 731,
+      "sha256": "63a00d79f9efa21dd87e7a562d531ef54fb5effab76c528c047d044d6f31af9c"
+    },
+    {
+      "key": "dictyota",
+      "phenotype": 18,
+      "slot": 732,
+      "sha256": "0facffbf4bc51a837c32f2314a4fc85b80752dd54e28c3ccb89927fa9b976205"
+    },
+    {
+      "key": "dictyota",
+      "phenotype": 19,
+      "slot": 733,
+      "sha256": "67173f02afe164ac81083f318ab1f21d8f97ab5986ca7542703012f36d6cae5b"
+    },
+    {
+      "key": "dictyota",
+      "phenotype": 20,
+      "slot": 734,
+      "sha256": "a5a8fecdc46169cac92752107355232a5171c10ef5d17e4873648829eb71f6a8"
+    },
+    {
+      "key": "dictyota",
+      "phenotype": 21,
+      "slot": 735,
+      "sha256": "763b3078b53f7dc4dd8bd12017587efe9bad7ca438b8de1054d1a230410edcb2"
+    },
+    {
+      "key": "dictyota",
+      "phenotype": 22,
+      "slot": 736,
+      "sha256": "ea19e1547a86e48599a197c266ec70a8213bfc75f87e5f1bbfb9b95c8cb5f1ca"
+    },
+    {
+      "key": "dictyota",
+      "phenotype": 23,
+      "slot": 737,
+      "sha256": "b8a00f95c75994ecbe8ee62c52adc0cb3e0fa80cbb33ea2a654694733c5f37f7"
+    },
+    {
+      "key": "dictyota",
+      "phenotype": 24,
+      "slot": 738,
+      "sha256": "aa68549f25acfd6f91fdb506ee6ecbe5e9a864f21487e4f1ac732ca5cfa74eb9"
+    },
+    {
+      "key": "dictyota",
+      "phenotype": 25,
+      "slot": 739,
+      "sha256": "294448fd4c139e17866b51d46e2ce3c1bb7f410898dc5c02e282932e9e1e438d"
+    },
+    {
+      "key": "corallina",
+      "phenotype": 0,
+      "slot": 740,
+      "sha256": "6882594807b5e76b4d07377c1b432afc71ae88ca7243481346f240108227c6ff"
+    },
+    {
+      "key": "corallina",
+      "phenotype": 1,
+      "slot": 741,
+      "sha256": "4dd745e2b9a739924896c35508076cde32f8d6a6b0f96954f2e51725c629c17c"
+    },
+    {
+      "key": "corallina",
+      "phenotype": 2,
+      "slot": 742,
+      "sha256": "8fe838dd3bf6f84a1014099ef28ca4bf2e41c96a4bfa0aebf1dc0e10ab4d691f"
+    },
+    {
+      "key": "corallina",
+      "phenotype": 3,
+      "slot": 743,
+      "sha256": "8cd00f7cdf3c9b2277f59db7179112d785cf7486df6f3bfd5e8803745a690a64"
+    },
+    {
+      "key": "corallina",
+      "phenotype": 4,
+      "slot": 744,
+      "sha256": "d73bf15f0d673ddd732413c2b18496eeef6af76a34bda9334ac26c0b96e5ce68"
+    },
+    {
+      "key": "corallina",
+      "phenotype": 5,
+      "slot": 745,
+      "sha256": "e7705dc6b7d9d9cb06d78d6eaed80c975a0c37ae004dacce501a309920688e30"
+    },
+    {
+      "key": "corallina",
+      "phenotype": 6,
+      "slot": 746,
+      "sha256": "406b6ec20e0d15731addbacb9583a6b8626a823d03eadf856c224caf55bb25d5"
+    },
+    {
+      "key": "corallina",
+      "phenotype": 7,
+      "slot": 747,
+      "sha256": "a34ae8e274cbcbb2e5837942c5899c33bd486825d218128945c03616b40d3ca3"
+    },
+    {
+      "key": "corallina",
+      "phenotype": 8,
+      "slot": 748,
+      "sha256": "5f019498739ccb624fc0df19aff2e7d0285f31a76e30b0c49daff6916f4a945c"
+    },
+    {
+      "key": "corallina",
+      "phenotype": 9,
+      "slot": 749,
+      "sha256": "0004cc0669387d48c6449f3da750194ac9696d7a85ddc6ebcb6b1c3654cab143"
+    },
+    {
+      "key": "corallina",
+      "phenotype": 10,
+      "slot": 750,
+      "sha256": "532bbb6a89aa1e62b7a902765374ac823e52c4ba00bd96df439eebe473578f22"
+    },
+    {
+      "key": "corallina",
+      "phenotype": 11,
+      "slot": 751,
+      "sha256": "d02c3a4e43142451fbea664c1c5e4c250a3d705ed294b55836d537ae4ac65411"
+    },
+    {
+      "key": "corallina",
+      "phenotype": 12,
+      "slot": 752,
+      "sha256": "b67282dae4714d97dd8614cc5d97478fb75774c3fca1759f5e9704c4a103782b"
+    },
+    {
+      "key": "corallina",
+      "phenotype": 13,
+      "slot": 753,
+      "sha256": "24955b880ac54c1c031cf0a8eee073af967a4a64e076215a3b36dcd52a7ad3fb"
+    },
+    {
+      "key": "corallina",
+      "phenotype": 14,
+      "slot": 754,
+      "sha256": "0701a0ea28955d87abd2737028a0fe0a0ef9893db9b0667f98817a740ff8b1ba"
+    },
+    {
+      "key": "corallina",
+      "phenotype": 15,
+      "slot": 755,
+      "sha256": "37780d7e3450d9b1184a153a3ee9540f46e40c9bfa2ad8144eb49cc5cc44231b"
+    },
+    {
+      "key": "corallina",
+      "phenotype": 16,
+      "slot": 756,
+      "sha256": "93f047275116c3e22e145a5e0c68e08f8dfc40aa3fd37d6ae899912f87a40ba0"
+    },
+    {
+      "key": "corallina",
+      "phenotype": 17,
+      "slot": 757,
+      "sha256": "4e73738fec3db65fed7746e1107d91a82383f63f6532054ddf1232123fe0c65b"
+    },
+    {
+      "key": "corallina",
+      "phenotype": 18,
+      "slot": 758,
+      "sha256": "f470525526086a3d380215226ad546bbbfdd721abc51727deddb6bc770fa6651"
+    },
+    {
+      "key": "corallina",
+      "phenotype": 19,
+      "slot": 759,
+      "sha256": "1edd7b3ff2f2abe5e49d57ea41a5f050ba281e5db62d7f266d985982fbe70277"
+    },
+    {
+      "key": "corallina",
+      "phenotype": 20,
+      "slot": 760,
+      "sha256": "267a85fabb635d65e6d6cb10de9f4a099d93de3c0b7da7ba92b743433fcf4a82"
+    },
+    {
+      "key": "corallina",
+      "phenotype": 21,
+      "slot": 761,
+      "sha256": "59e2d86a6fc47eead2186ed6595dad8f5753e1a9563e13d4210dd1594e1d97e7"
+    },
+    {
+      "key": "corallina",
+      "phenotype": 22,
+      "slot": 762,
+      "sha256": "eeff4f3f6c5e06e5c20f9c66d3de743cd65a89da47de8fd83e725ae000342b1b"
+    },
+    {
+      "key": "corallina",
+      "phenotype": 23,
+      "slot": 763,
+      "sha256": "c8bcce822a03fcbd6072b965bd508b50275aa1188dd387a76c841c448265ff5e"
+    },
+    {
+      "key": "corallina",
+      "phenotype": 24,
+      "slot": 764,
+      "sha256": "4b4877d26f015f5b3f1dd8933bd4eb71eec6c0af15a9801ccae21b7f678bbde1"
+    },
+    {
+      "key": "corallina",
+      "phenotype": 25,
+      "slot": 765,
+      "sha256": "c9e995fdb55eed384014c85dd026182ded4dd09ee59993fe2b631356b9284bd0"
+    },
+    {
+      "key": "cladophora",
+      "phenotype": 0,
+      "slot": 766,
+      "sha256": "1050fd3ff99527758e1813de6a5c65f3c3444f42ab9abe3f903741a7c3ecf51e"
+    },
+    {
+      "key": "cladophora",
+      "phenotype": 1,
+      "slot": 767,
+      "sha256": "7dee18b7338b2df959f030f37e0032e81e226d8a738cf062a805ea43bc0c17d7"
+    },
+    {
+      "key": "cladophora",
+      "phenotype": 2,
+      "slot": 768,
+      "sha256": "35353adb7c46fecbf39464a9e5a146ca3640271e1cd7ebc12fc90238f7026ea3"
+    },
+    {
+      "key": "cladophora",
+      "phenotype": 3,
+      "slot": 769,
+      "sha256": "422c184b991f3beaf320c78c5f9230d4a65a1461b378e18c96038145098ae922"
+    },
+    {
+      "key": "cladophora",
+      "phenotype": 4,
+      "slot": 770,
+      "sha256": "9a26f3de33f5ed0b807e2c7a7b02e3a1b2e32d1f0db6af8979be40773d6af8d9"
+    },
+    {
+      "key": "cladophora",
+      "phenotype": 5,
+      "slot": 771,
+      "sha256": "e684a51cb946af9014c371a6212f9cb413c8e89aba0c4583df5ff1633588dee2"
+    },
+    {
+      "key": "cladophora",
+      "phenotype": 6,
+      "slot": 772,
+      "sha256": "4cb74236bb5ce4ad52171fd900605e8d04dc72bd2df85d39f599b529a7ff1104"
+    },
+    {
+      "key": "cladophora",
+      "phenotype": 7,
+      "slot": 773,
+      "sha256": "d36ac61780e166d75eeec9b2c1a31b5033a3fcff6e5522218ae883846cf26fa1"
+    },
+    {
+      "key": "cladophora",
+      "phenotype": 8,
+      "slot": 774,
+      "sha256": "caf4b52ab7551c2ea5eb62ee2e499780edf92ad4ccbe46164ce8c7bc63ab2923"
+    },
+    {
+      "key": "cladophora",
+      "phenotype": 9,
+      "slot": 775,
+      "sha256": "ed08aa06f4ff15e8427efa53fb5af877d52f4b20d284003e4e83ca8c04ec0ed3"
+    },
+    {
+      "key": "cladophora",
+      "phenotype": 10,
+      "slot": 776,
+      "sha256": "c37b5622b8742226dc4b1e4379e275bebb6b1b222d38592b589216eb28ae6e61"
+    },
+    {
+      "key": "cladophora",
+      "phenotype": 11,
+      "slot": 777,
+      "sha256": "8eb521762d6e707db5ed958e86b36ea034da4b106bebdbb3977b7e1af0b12b65"
+    },
+    {
+      "key": "cladophora",
+      "phenotype": 12,
+      "slot": 778,
+      "sha256": "8239798fd5433d82cbe53c51557760cfda3c6ea43290050062bf7f4c79e36af5"
+    },
+    {
+      "key": "cladophora",
+      "phenotype": 13,
+      "slot": 779,
+      "sha256": "94c38f44b52a17f961df924701f502341634da8ca4cd0f63aad9f174eb3f7413"
+    },
+    {
+      "key": "cladophora",
+      "phenotype": 14,
+      "slot": 780,
+      "sha256": "d5f818d73810e7d6771c47d1bdfd7e092343f8df3c4114cd67f3809c81b42bb8"
+    },
+    {
+      "key": "cladophora",
+      "phenotype": 15,
+      "slot": 781,
+      "sha256": "fb0f021af3f2775c9d89a344d69951e966ba65b4b8d50a528e65128a963505b6"
+    },
+    {
+      "key": "cladophora",
+      "phenotype": 16,
+      "slot": 782,
+      "sha256": "aa2e167f280375f0e47ebca3c17b6a88e855d255cd2dd9ec7c34d93a143f7e6e"
+    },
+    {
+      "key": "cladophora",
+      "phenotype": 17,
+      "slot": 783,
+      "sha256": "cdd9aed65a3ec85975dd4abecec0da6057923591101b4cee63da389e0f505f5a"
+    },
+    {
+      "key": "cladophora",
+      "phenotype": 18,
+      "slot": 784,
+      "sha256": "c9046a0409fcb66ab2f68920ed0b4bc9d96bb6f05d0443ec44e1bd0df14886de"
+    },
+    {
+      "key": "cladophora",
+      "phenotype": 19,
+      "slot": 785,
+      "sha256": "7346a245ddd99f9d1a467a38c3dc25bb65961b2e02997dec1796c34f3ec18085"
+    },
+    {
+      "key": "cladophora",
+      "phenotype": 20,
+      "slot": 786,
+      "sha256": "598067a3f4682da645bce6edb5d0d624a931f36452b0766acbe221213a2f55e4"
+    },
+    {
+      "key": "cladophora",
+      "phenotype": 21,
+      "slot": 787,
+      "sha256": "e7b55521fa3ac8a92627b85ffeb07434331265432cf70b14fb77a47742d9bc8a"
+    },
+    {
+      "key": "cladophora",
+      "phenotype": 22,
+      "slot": 788,
+      "sha256": "3864ddbea297e907a9148a8e89bd7300910c9d7991de3bc9623df5167384368a"
+    },
+    {
+      "key": "cladophora",
+      "phenotype": 23,
+      "slot": 789,
+      "sha256": "581479447e5ca2fa29b658453257b9a1c87a3deaa32d73e21d9b70dad433d0d4"
+    },
+    {
+      "key": "cladophora",
+      "phenotype": 24,
+      "slot": 790,
+      "sha256": "0eeb776db6514e699c7473b18062333673b111766ce2cd1b67e6aaef19cc78fb"
+    },
+    {
+      "key": "cladophora",
+      "phenotype": 25,
+      "slot": 791,
+      "sha256": "74517f0845362b8fa47bd83bffbcd213e7f5b09e524498b8ab610a85ae1f35c5"
+    }
+  ]
+}

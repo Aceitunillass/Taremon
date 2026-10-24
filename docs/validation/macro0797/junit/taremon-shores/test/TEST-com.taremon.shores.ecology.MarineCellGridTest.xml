@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.ecology.MarineCellGridTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-10-22T20:00:02" hostname="4a294ee7be38" time="0.059">
+  <properties/>
+  <testcase name="completeBoundaryCellsAreNeverClipped()" classname="com.taremon.shores.ecology.MarineCellGridTest" time="0.015"/>
+  <testcase name="onlyIntersectingSquaresArePresent()" classname="com.taremon.shores.ecology.MarineCellGridTest" time="0.0"/>
+  <testcase name="geometryLookupCannotReadWorld()" classname="com.taremon.shores.ecology.MarineCellGridTest" time="0.0"/>
+  <testcase name="centralCellUsesAnchorNotWorldOrigin()" classname="com.taremon.shores.ecology.MarineCellGridTest" time="0.0"/>
+  <testcase name="overlapIsSymmetricForOffLatticeAnchors()" classname="com.taremon.shores.ecology.MarineCellGridTest" time="0.009"/>
+  <testcase name="overlapDetectsExpansionBeyondOld60()" classname="com.taremon.shores.ecology.MarineCellGridTest" time="0.0"/>
+  <testcase name="steppedContainsMatchesGridForBlockCenters()" classname="com.taremon.shores.ecology.MarineCellGridTest" time="0.022"/>
+  <testcase name="exact357By21Cells()" classname="com.taremon.shores.ecology.MarineCellGridTest" time="0.002"/>
+  <testcase name="verticalMinus31AndPlus31Included()" classname="com.taremon.shores.ecology.MarineCellGridTest" time="0.001"/>
+  <testcase name="indexedCellsAreUniqueAndIncludeAllLayers()" classname="com.taremon.shores.ecology.MarineCellGridTest" time="0.004"/>
+  <testcase name="everyOldDiskPointIsCovered()" classname="com.taremon.shores.ecology.MarineCellGridTest" time="0.004"/>
+  <testcase name="yChangesIdentity()" classname="com.taremon.shores.ecology.MarineCellGridTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.client.DeferredPose079Test" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-10-22T20:00:01" hostname="4a294ee7be38" time="0.003">
+  <properties/>
+  <testcase name="deferredDrawPreservesUnitNormalsAndIndependentTransforms()" classname="com.taremon.shores.client.DeferredPose079Test" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

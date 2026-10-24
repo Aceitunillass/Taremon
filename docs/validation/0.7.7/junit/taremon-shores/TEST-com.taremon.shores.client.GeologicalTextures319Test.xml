@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.client.GeologicalTextures319Test" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-10-20T13:46:17" hostname="cb70a91ba574" time="0.042">
+  <properties/>
+  <testcase name="nativeModelParserAcceptsUntintedFacesAtOneTexelPerVoxel()" classname="com.taremon.shores.client.GeologicalTextures319Test" time="0.002"/>
+  <testcase name="retexturesAreNative16x16OpaqueAndHaveTheirOwnPixelColors()" classname="com.taremon.shores.client.GeologicalTextures319Test" time="0.021"/>
+  <testcase name="eachBlockAndSlabHasLootModelsLocalizationAndProperExistingSubstrateTags()" classname="com.taremon.shores.client.GeologicalTextures319Test" time="0.019"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

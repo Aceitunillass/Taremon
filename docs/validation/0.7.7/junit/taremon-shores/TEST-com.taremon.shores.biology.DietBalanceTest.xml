@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.biology.DietBalanceTest" tests="54" skipped="0" failures="0" errors="0" timestamp="2026-10-20T13:45:39" hostname="cb70a91ba574" time="0.109">
+  <properties/>
+  <testcase name="[1] CLAM" classname="com.taremon.shores.biology.DietBalanceTest" time="0.013"/>
+  <testcase name="[2] MUSSEL" classname="com.taremon.shores.biology.DietBalanceTest" time="0.007"/>
+  <testcase name="[3] OYSTER" classname="com.taremon.shores.biology.DietBalanceTest" time="0.01"/>
+  <testcase name="[4] URCHIN" classname="com.taremon.shores.biology.DietBalanceTest" time="0.0"/>
+  <testcase name="[5] RAZOR_LIMPET" classname="com.taremon.shores.biology.DietBalanceTest" time="0.0"/>
+  <testcase name="[6] TURBAN_SNAIL" classname="com.taremon.shores.biology.DietBalanceTest" time="0.0"/>
+  <testcase name="[7] MUREX" classname="com.taremon.shores.biology.DietBalanceTest" time="0.0"/>
+  <testcase name="[8] HERMIT_CRAB" classname="com.taremon.shores.biology.DietBalanceTest" time="0.001"/>
+  <testcase name="[9] CHONKY_SHRIMP" classname="com.taremon.shores.biology.DietBalanceTest" time="0.001"/>
+  <testcase name="[10] SEA_SLUG" classname="com.taremon.shores.biology.DietBalanceTest" time="0.0"/>
+  <testcase name="[11] MANTIS_SHRIMP" classname="com.taremon.shores.biology.DietBalanceTest" time="0.001"/>
+  <testcase name="[12] PRAWN" classname="com.taremon.shores.biology.DietBalanceTest" time="0.002"/>
+  <testcase name="[13] CRAYFISH" classname="com.taremon.shores.biology.DietBalanceTest" time="0.001"/>
+  <testcase name="filterPreferencesAndCompetitionConserveEveryDebitBeforeDigestion()" classname="com.taremon.shores.biology.DietBalanceTest" time="0.002"/>
+  <testcase name="reserveOverflowAndZeroMealCannotDestroyOrMintMatter()" classname="com.taremon.shores.biology.DietBalanceTest" time="0.001"/>
+  <testcase name="[1] CLAM" classname="com.taremon.shores.biology.DietBalanceTest" time="0.0"/>
+  <testcase name="[2] MUSSEL" classname="com.taremon.shores.biology.DietBalanceTest" time="0.0"/>
+  <testcase name="[3] OYSTER" classname="com.taremon.shores.biology.DietBalanceTest" time="0.0"/>
+  <testcase name="[4] URCHIN" classname="com.taremon.shores.biology.DietBalanceTest" time="0.001"/>
+  <testcase name="[5] RAZOR_LIMPET" classname="com.taremon.shores.biology.DietBalanceTest" time="0.001"/>
+  <testcase name="[6] TURBAN_SNAIL" classname="com.taremon.shores.biology.DietBalanceTest" time="0.0"/>
+  <testcase name="[7] MUREX" classname="com.taremon.shores.biology.DietBalanceTest" time="0.0"/>
+  <testcase name="[8] HERMIT_CRAB" classname="com.taremon.shores.biology.DietBalanceTest" time="0.0"/>
+  <testcase name="[9] CHONKY_SHRIMP" classname="com.taremon.shores.biology.DietBalanceTest" time="0.0"/>
+  <testcase name="[10] SEA_SLUG" classname="com.taremon.shores.biology.DietBalanceTest" time="0.002"/>
+  <testcase name="[11] MANTIS_SHRIMP" classname="com.taremon.shores.biology.DietBalanceTest" time="0.0"/>
+  <testcase name="[12] PRAWN" classname="com.taremon.shores.biology.DietBalanceTest" time="0.0"/>
+  <testcase name="[13] CRAYFISH" classname="com.taremon.shores.biology.DietBalanceTest" time="0.001"/>
+  <testcase name="[1] CLAM" classname="com.taremon.shores.biology.DietBalanceTest" time="0.0"/>
+  <testcase name="[2] MUSSEL" classname="com.taremon.shores.biology.DietBalanceTest" time="0.0"/>
+  <testcase name="[3] OYSTER" classname="com.taremon.shores.biology.DietBalanceTest" time="0.0"/>
+  <testcase name="[4] URCHIN" classname="com.taremon.shores.biology.DietBalanceTest" time="0.001"/>
+  <testcase name="[5] RAZOR_LIMPET" classname="com.taremon.shores.biology.DietBalanceTest" time="0.0"/>
+  <testcase name="[6] TURBAN_SNAIL" classname="com.taremon.shores.biology.DietBalanceTest" time="0.001"/>
+  <testcase name="[7] MUREX" classname="com.taremon.shores.biology.DietBalanceTest" time="0.0"/>
+  <testcase name="[8] HERMIT_CRAB" classname="com.taremon.shores.biology.DietBalanceTest" time="0.0"/>
+  <testcase name="[9] CHONKY_SHRIMP" classname="com.taremon.shores.biology.DietBalanceTest" time="0.0"/>
+  <testcase name="[10] SEA_SLUG" classname="com.taremon.shores.biology.DietBalanceTest" time="0.001"/>
+  <testcase name="[11] MANTIS_SHRIMP" classname="com.taremon.shores.biology.DietBalanceTest" time="0.0"/>
+  <testcase name="[12] PRAWN" classname="com.taremon.shores.biology.DietBalanceTest" time="0.0"/>
+  <testcase name="[13] CRAYFISH" classname="com.taremon.shores.biology.DietBalanceTest" time="0.001"/>
+  <testcase name="[1] CLAM" classname="com.taremon.shores.biology.DietBalanceTest" time="0.001"/>
+  <testcase name="[2] MUSSEL" classname="com.taremon.shores.biology.DietBalanceTest" time="0.001"/>
+  <testcase name="[3] OYSTER" classname="com.taremon.shores.biology.DietBalanceTest" time="0.001"/>
+  <testcase name="[4] URCHIN" classname="com.taremon.shores.biology.DietBalanceTest" time="0.002"/>
+  <testcase name="[5] RAZOR_LIMPET" classname="com.taremon.shores.biology.DietBalanceTest" time="0.0"/>
+  <testcase name="[6] TURBAN_SNAIL" classname="com.taremon.shores.biology.DietBalanceTest" time="0.001"/>
+  <testcase name="[7] MUREX" classname="com.taremon.shores.biology.DietBalanceTest" time="0.0"/>
+  <testcase name="[8] HERMIT_CRAB" classname="com.taremon.shores.biology.DietBalanceTest" time="0.001"/>
+  <testcase name="[9] CHONKY_SHRIMP" classname="com.taremon.shores.biology.DietBalanceTest" time="0.001"/>
+  <testcase name="[10] SEA_SLUG" classname="com.taremon.shores.biology.DietBalanceTest" time="0.001"/>
+  <testcase name="[11] MANTIS_SHRIMP" classname="com.taremon.shores.biology.DietBalanceTest" time="0.001"/>
+  <testcase name="[12] PRAWN" classname="com.taremon.shores.biology.DietBalanceTest" time="0.001"/>
+  <testcase name="[13] CRAYFISH" classname="com.taremon.shores.biology.DietBalanceTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

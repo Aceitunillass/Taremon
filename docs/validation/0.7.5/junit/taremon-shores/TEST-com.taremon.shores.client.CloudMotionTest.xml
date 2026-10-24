@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.client.CloudMotionTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-10-20T08:36:40" hostname="e3220f57d1b3" time="0.009">
+  <properties/>
+  <testcase name="frontDisappearsAtBoundaryAndCrossesSlowly()" classname="com.taremon.shores.client.CloudMotionTest" time="0.001"/>
+  <testcase name="rainyAndOvercastDaysCoverSky()" classname="com.taremon.shores.client.CloudMotionTest" time="0.001"/>
+  <testcase name="fractionalFramesMoveContinuously()" classname="com.taremon.shores.client.CloudMotionTest" time="0.002"/>
+  <testcase name="orbitStaysBoundedAndPauseHoldsIt()" classname="com.taremon.shores.client.CloudMotionTest" time="0.005"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

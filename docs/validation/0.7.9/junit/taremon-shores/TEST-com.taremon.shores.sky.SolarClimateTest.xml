@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.sky.SolarClimateTest" tests="13" skipped="0" failures="0" errors="0" timestamp="2026-10-20T17:27:07" hostname="cb70a91ba574" time="0.023">
+  <properties/>
+  <testcase name="skyTransitionUsesThreeDimensionalAnchorBoundary()" classname="com.taremon.shores.sky.SolarClimateTest" time="0.001"/>
+  <testcase name="rainNeverAddsHumidityUnderwater()" classname="com.taremon.shores.sky.SolarClimateTest" time="0.001"/>
+  <testcase name="calendarHasThirtyDaysTwelveMonthsAndFourSeasons()" classname="com.taremon.shores.sky.SolarClimateTest" time="0.003"/>
+  <testcase name="opticalAttenuationDistinguishesDepthWaterAndObstruction()" classname="com.taremon.shores.sky.SolarClimateTest" time="0.0"/>
+  <testcase name="sunPaletteIsContinuousAndDarkestAfterMidnight()" classname="com.taremon.shores.sky.SolarClimateTest" time="0.007"/>
+  <testcase name="finalClimateDoesNotAlterBaseFieldOrAccumulateAndRemovalRestoresLegacy()" classname="com.taremon.shores.sky.SolarClimateTest" time="0.0"/>
+  <testcase name="renderSampleFreezesOnPauseAndCapsPrediction()" classname="com.taremon.shores.sky.SolarClimateTest" time="0.0"/>
+  <testcase name="producerRespirationContinuesInSolarDarknessWithoutLosingMatter()" classname="com.taremon.shores.sky.SolarClimateTest" time="0.0"/>
+  <testcase name="rainStartsEndsSmoothlyAndMoistureRemainsThenDecays()" classname="com.taremon.shores.sky.SolarClimateTest" time="0.001"/>
+  <testcase name="circadianPhaseAndPhotoperiodAreIndependentOfRadiation()" classname="com.taremon.shores.sky.SolarClimateTest" time="0.0"/>
+  <testcase name="weatherIsDeterministicPerDayAndAnchorAndAlwaysInsideRanges()" classname="com.taremon.shores.sky.SolarClimateTest" time="0.004"/>
+  <testcase name="snapshotRoundTripRetainsClockWeatherAndFootprint()" classname="com.taremon.shores.sky.SolarClimateTest" time="0.004"/>
+  <testcase name="consumersKeepDepthAndLightIndependentAndLegacyDoesNotGainAnExtraFactor()" classname="com.taremon.shores.sky.SolarClimateTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

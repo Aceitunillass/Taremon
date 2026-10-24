@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.anchorlib.environmentmodule.client.LocalSkyFallbackTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-10-20T17:25:13" hostname="cb70a91ba574" time="0.007">
+  <properties/>
+  <testcase name="transitionIsReversibleAndInsideAnchorIsFullyLocal()" classname="com.taremon.anchorlib.environmentmodule.client.LocalSkyFallbackTest" time="0.002"/>
+  <testcase name="standaloneSunHasLocalDayAndNightWithoutEcologicalSnapshot()" classname="com.taremon.anchorlib.environmentmodule.client.LocalSkyFallbackTest" time="0.001"/>
+  <testcase name="boundSunWithMissingSampleStillHasAVisualSky()" classname="com.taremon.anchorlib.environmentmodule.client.LocalSkyFallbackTest" time="0.001"/>
+  <testcase name="secondSunUsesActualSharedAnchorClock()" classname="com.taremon.anchorlib.environmentmodule.client.LocalSkyFallbackTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.biology.Physiology012Test" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-10-20T13:45:41" hostname="cb70a91ba574" time="0.01">
+  <properties/>
+  <testcase name="newUnobservedCellStillInitializesAfterReload()" classname="com.taremon.shores.biology.Physiology012Test" time="0.001"/>
+  <testcase name="everyMorphResolvesToAProfile()" classname="com.taremon.shores.biology.Physiology012Test" time="0.0"/>
+  <testcase name="oxidationCannotSpendMissingAirOrReserve()" classname="com.taremon.shores.biology.Physiology012Test" time="0.001"/>
+  <testcase name="fullLightPaysNutrientsAndClosedMassRemainsConserved()" classname="com.taremon.shores.biology.Physiology012Test" time="0.0"/>
+  <testcase name="airAndWaterStocksCannotBeConfused()" classname="com.taremon.shores.biology.Physiology012Test" time="0.0"/>
+  <testcase name="deficitIsContinuousAndExposureTracksSeveritySquared()" classname="com.taremon.shores.biology.Physiology012Test" time="0.0"/>
+  <testcase name="resurveyOfKnownWaterCannotMintInitialMass()" classname="com.taremon.shores.biology.Physiology012Test" time="0.0"/>
+  <testcase name="distinctGroupsHaveDistinctToleranceWithoutImmunity()" classname="com.taremon.shores.biology.Physiology012Test" time="0.001"/>
+  <testcase name="initialReserveIsFiniteAndVolumeProportional()" classname="com.taremon.shores.biology.Physiology012Test" time="0.001"/>
+  <testcase name="oldWorldDepletionRemainsDepleted()" classname="com.taremon.shores.biology.Physiology012Test" time="0.001"/>
+  <testcase name="darknessPaysRespirationAndCannotPhotosynthesize()" classname="com.taremon.shores.biology.Physiology012Test" time="0.0"/>
+  <testcase name="restingAndStarvationConserveRatherThanCreateReserves()" classname="com.taremon.shores.biology.Physiology012Test" time="0.0"/>
+  <testcase name="refillTopsUpWithoutStackingOrCloningLife()" classname="com.taremon.shores.biology.Physiology012Test" time="0.0"/>
+  <testcase name="airInventoryPersistsWithoutRefillingOnSurvey()" classname="com.taremon.shores.biology.Physiology012Test" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

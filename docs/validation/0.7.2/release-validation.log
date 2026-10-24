@@ -1,0 +1,78 @@
+Picked up JAVA_TOOL_OPTIONS: -Djava.net.preferIPv4Stack=true -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts -Dhttp.proxyHost=127.0.0.1 -Dhttp.proxyPort=34989 -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=34989 --add-exports=java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED -javaagent:/workspace/scratch/a20ce4a056b8/toolchain/process-agent.jar
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.12/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Invalid Java installation found at '/usr/lib/jvm/java-17-openjdk-amd64' (Common Linux Locations) auto-detected. It will be re-checked in the next build. This might have performance impact if it keeps failing. Run the 'javaToolchains' task for more details.
+> Task :architectureCheck
+> Task :anchorlib:createMinecraftArtifacts UP-TO-DATE
+> Task :anchorlib:compileJava
+> Task :anchorlib:processResources UP-TO-DATE
+> Task :anchorlib:classes
+> Task :anchorlib:jarJar NO-SOURCE
+> Task :anchorlib:jar
+> Task :anchorlib:compileTestJava
+> Task :anchorlib:processTestResources UP-TO-DATE
+> Task :anchorlib:testClasses
+
+> Task :anchorlib:test
+Picked up JAVA_TOOL_OPTIONS: -Djava.net.preferIPv4Stack=true -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts -Dhttp.proxyHost=127.0.0.1 -Dhttp.proxyPort=34989 -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=34989 --add-exports=java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED -javaagent:/workspace/scratch/a20ce4a056b8/toolchain/process-agent.jar
+
+> Task :anchorlib-biology:createMinecraftArtifacts UP-TO-DATE
+> Task :anchorlib-environment:createMinecraftArtifacts UP-TO-DATE
+> Task :anchorlib-environment:compileJava UP-TO-DATE
+> Task :anchorlib-biology:compileJava UP-TO-DATE
+> Task :anchorlib-biology:processResources UP-TO-DATE
+> Task :anchorlib-biology:classes UP-TO-DATE
+> Task :anchorlib-biology:jarJar NO-SOURCE
+> Task :anchorlib-biology:jar UP-TO-DATE
+> Task :anchorlib-biology:compileTestJava UP-TO-DATE
+> Task :anchorlib-biology:processTestResources NO-SOURCE
+> Task :anchorlib-biology:testClasses UP-TO-DATE
+> Task :anchorlib-environment:processResources UP-TO-DATE
+> Task :anchorlib-environment:classes UP-TO-DATE
+> Task :anchorlib-environment:jarJar NO-SOURCE
+> Task :anchorlib-environment:jar UP-TO-DATE
+
+> Task :anchorlib-biology:test
+Picked up JAVA_TOOL_OPTIONS: -Djava.net.preferIPv4Stack=true -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts -Dhttp.proxyHost=127.0.0.1 -Dhttp.proxyPort=34989 -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=34989 --add-exports=java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED -javaagent:/workspace/scratch/a20ce4a056b8/toolchain/process-agent.jar
+
+> Task :taremon-shores:createMinecraftArtifacts UP-TO-DATE
+
+> Task :taremon-shores:compileJava
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: /workspace/scratch/a20ce4a056b8/work/TAREMON_SHORES_PRERELEASE_0_7_1_SOURCE/modules/taremon-shores/src/main/java/com/taremon/shores/client/ShoreClient.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+
+> Task :taremon-shores:processResources
+> Task :taremon-shores:classes
+> Task :taremon-shores:jarJar NO-SOURCE
+> Task :taremon-shores:jar
+> Task :anchorlib-psychology:createMinecraftArtifacts UP-TO-DATE
+> Task :anchorlib-psychology:compileJava UP-TO-DATE
+> Task :anchorlib-psychology:processResources UP-TO-DATE
+> Task :anchorlib-psychology:classes UP-TO-DATE
+> Task :anchorlib-psychology:jarJar NO-SOURCE
+> Task :anchorlib-psychology:jar UP-TO-DATE
+> Task :taremon-shores:compileTestJava UP-TO-DATE
+> Task :taremon-shores:processTestResources UP-TO-DATE
+> Task :taremon-shores:testClasses UP-TO-DATE
+
+> Task :taremon-shores:test
+Picked up JAVA_TOOL_OPTIONS: -Djava.net.preferIPv4Stack=true -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts -Dhttp.proxyHost=127.0.0.1 -Dhttp.proxyPort=34989 -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=34989 --add-exports=java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED -javaagent:/workspace/scratch/a20ce4a056b8/toolchain/process-agent.jar
+
+> Task :anchorlib:assemble
+> Task :anchorlib-biology:assemble UP-TO-DATE
+> Task :anchorlib-environment:assemble UP-TO-DATE
+> Task :anchorlib-psychology:assemble UP-TO-DATE
+> Task :taremon-shores:assemble
+
+[Incubating] Problems report is available at: file:///tmp/taremon072-build/taremon-ecosystems/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.12/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 3m 25s
+29 actionable tasks: 10 executed, 19 up-to-date

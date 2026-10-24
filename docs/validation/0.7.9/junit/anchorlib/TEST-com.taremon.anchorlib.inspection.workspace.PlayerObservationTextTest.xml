@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.anchorlib.inspection.workspace.PlayerObservationTextTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-10-20T17:24:19" hostname="cb70a91ba574" time="0.003">
+  <properties/>
+  <testcase name="telemetryIsExcludedFromBiology()" classname="com.taremon.anchorlib.inspection.workspace.PlayerObservationTextTest" time="0.001"/>
+  <testcase name="FleeStartIsNotReportedAsCompletedEscape()" classname="com.taremon.anchorlib.inspection.workspace.PlayerObservationTextTest" time="0.001"/>
+  <testcase name="identifiersAndRawObjectsDoNotLeak()" classname="com.taremon.anchorlib.inspection.workspace.PlayerObservationTextTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

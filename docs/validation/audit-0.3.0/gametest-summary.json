@@ -1,0 +1,8 @@
+{
+  "required": 187,
+  "passed": 187,
+  "failed": 0,
+  "fresh_world": true,
+  "production_build": "0.3.0-20261018-AUDIT",
+  "directory": "independent temporary QA world"
+}

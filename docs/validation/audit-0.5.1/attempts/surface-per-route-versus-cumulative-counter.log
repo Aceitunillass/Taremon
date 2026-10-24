@@ -1,0 +1,314 @@
+Picked up JAVA_TOOL_OPTIONS: -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=42095 -Dhttp.proxyHost=127.0.0.1 -Dhttp.proxyPort=42095 -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts --add-exports=java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED -javaagent:/workspace/scratch/a20ce4a056b8/toolchain/neoform-compat.jar
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.12/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Invalid Java installation found at '/usr/lib/jvm/java-17-openjdk-amd64' (Common Linux Locations) auto-detected. It will be re-checked in the next build. This might have performance impact if it keeps failing. Run the 'javaToolchains' task for more details.
+> Task :anchorlib:createMinecraftArtifacts UP-TO-DATE
+> Task :anchorlib:compileJava UP-TO-DATE
+> Task :anchorlib:processResources UP-TO-DATE
+> Task :anchorlib:classes UP-TO-DATE
+> Task :anchorlib:compileGameTestJava UP-TO-DATE
+> Task :anchorlib:processGameTestResources UP-TO-DATE
+> Task :anchorlib:gameTestClasses UP-TO-DATE
+> Task :anchorlib:jarJar NO-SOURCE
+> Task :anchorlib:jar UP-TO-DATE
+> Task :anchorlib-biology:createMinecraftArtifacts UP-TO-DATE
+> Task :anchorlib-environment:createMinecraftArtifacts UP-TO-DATE
+> Task :anchorlib-environment:compileJava UP-TO-DATE
+> Task :anchorlib-biology:compileJava UP-TO-DATE
+> Task :anchorlib-biology:processResources UP-TO-DATE
+> Task :anchorlib-biology:classes UP-TO-DATE
+> Task :anchorlib-biology:jarJar NO-SOURCE
+> Task :anchorlib-biology:jar UP-TO-DATE
+> Task :anchorlib-environment:processResources UP-TO-DATE
+> Task :anchorlib-environment:classes UP-TO-DATE
+> Task :anchorlib-environment:jarJar NO-SOURCE
+> Task :anchorlib-environment:jar UP-TO-DATE
+> Task :anchorlib-psychology:createMinecraftArtifacts UP-TO-DATE
+> Task :anchorlib-psychology:compileJava UP-TO-DATE
+> Task :anchorlib-psychology:processResources UP-TO-DATE
+> Task :anchorlib-psychology:classes UP-TO-DATE
+> Task :anchorlib-psychology:jarJar NO-SOURCE
+> Task :anchorlib-psychology:jar UP-TO-DATE
+> Task :taremon-shores:createMinecraftArtifacts UP-TO-DATE
+> Task :taremon-shores:compileJava UP-TO-DATE
+> Task :taremon-shores:processResources UP-TO-DATE
+> Task :taremon-shores:classes UP-TO-DATE
+
+> Task :taremon-shores:compileGameTestJava
+Note: /workspace/scratch/a20ce4a056b8/work/TAREMON_SHORES_PRERELEASE_0_5_1_SOURCE/modules/taremon-shores/src/gameTest/java/com/taremon/shores/test/Ecological050GameTests.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+
+> Task :taremon-shores:processGameTestResources UP-TO-DATE
+> Task :taremon-shores:gameTestClasses
+> Task :taremon-shores:downloadAssets UP-TO-DATE
+> Task :taremon-shores:writeGameTestServerLegacyClasspath UP-TO-DATE
+> Task :taremon-shores:prepareGameTestServerRun UP-TO-DATE
+
+> Task :taremon-shores:runGameTestServer
+Picked up JAVA_TOOL_OPTIONS: -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=42095 -Dhttp.proxyHost=127.0.0.1 -Dhttp.proxyPort=42095 -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts --add-exports=java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED -javaagent:/workspace/scratch/a20ce4a056b8/toolchain/neoform-compat.jar
+WARN StatusConsoleListener Advanced terminal features are not available in this environment
+[17:37:31] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserverdev, --gameDir, ., --fml.fmlVersion, 4.0.44, --fml.mcVersion, 1.21.1, --fml.neoForgeVersion, 21.1.249, --fml.neoFormVersion, 20240808.144430]
+[17:37:31] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: JVM identified as Eclipse Adoptium OpenJDK 64-Bit Server VM 21.0.12.1+1-LTS
+[17:37:31] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 11.0.5+main.901c6ea8 starting: java version 21.0.12.1 by Eclipse Adoptium; OS Linux arch amd64 version 6.18.55
+[17:37:31] [main/INFO] [ne.ne.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserverdev
+[17:37:31] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=union:/root/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.15.2+mixin.0.8.7/2af2f021d8e02a0220dc27a7a72b4666d66d44ca/sponge-mixin-0.15.2+mixin.0.8.7.jar%2394!/ Service=ModLauncher Env=SERVER
+[17:37:31] [main/INFO] [ne.ne.fm.lo.mo.lo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[17:37:31] [main/INFO] [ne.ne.fm.lo.mo.ModDiscoverer/]: 
+     Mod List:
+		Name Version (Mod Id)
+
+		AnchorLib 2.0.1 (anchorlib)
+		AnchorLib Biology 2.2.1 (anchorlib_biology)
+		AnchorLib Environment 2.0.5 (anchorlib_environment)
+		AnchorLib Psychology 2.0.1 (anchorlib_psychology)
+		GeckoLib 4 4.8.4 (geckolib)
+		Minecraft 1.21.1 (minecraft)
+		NeoForge 21.1.249 (neoforge)
+		Taremon Shores 0.5.1 (taremon_shores)
+[17:37:32] [main/INFO] [mixin/]: Compatibility level set to JAVA_21
+[17:37:32] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserverdev' with arguments [--gameDir, .]
+[17:37:32] [main/WARN] [mixin/]: Reference map 'geckolib.refmap.json' for geckolib.mixins.json could not be read. If this is a development environment you can ignore this message
+[17:37:33] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.3).
+[17:37:40] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, location] and [teleport, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[17:37:40] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, location] and [teleport, targets] with inputs: [0.1 -0.5 .9, 0 0 0]
+[17:37:40] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, destination] and [teleport, targets] with inputs: [Player, 0123, @e, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[17:37:40] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, targets] and [teleport, destination] with inputs: [Player, 0123, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[17:37:40] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, targets, location] and [teleport, targets, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[17:37:40] [modloading-worker-0/INFO] [ne.ne.ne.co.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 21.1.249, for MC 1.21.1
+[17:37:40] [modloading-worker-0/INFO] [co.ta.sh.TaremonShores/]: TAREMON_SHORES_BUILD 0.5.1-20261018-UNIFIED
+[17:37:40] [main/ERROR] [minecraft/Settings]: Failed to load properties from file: server.properties
+java.nio.file.NoSuchFileException: server.properties
+	at java.base/sun.nio.fs.UnixException.translateToIOException(UnixException.java:92) ~[?:?] {}
+	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:106) ~[?:?] {}
+	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:111) ~[?:?] {}
+	at java.base/sun.nio.fs.UnixFileSystemProvider.newByteChannel(UnixFileSystemProvider.java:261) ~[?:?] {}
+	at java.base/java.nio.file.Files.newByteChannel(Files.java:380) ~[?:?] {}
+	at java.base/java.nio.file.Files.newByteChannel(Files.java:432) ~[?:?] {}
+	at java.base/java.nio.file.spi.FileSystemProvider.newInputStream(FileSystemProvider.java:420) ~[?:?] {}
+	at java.base/java.nio.file.Files.newInputStream(Files.java:160) ~[?:?] {}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.dedicated.Settings.loadFromFile(Settings.java:38) ~[neoforge-21.1.249.jar%23129!/:?] {re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.dedicated.DedicatedServerProperties.fromFile(DedicatedServerProperties.java:132) ~[neoforge-21.1.249.jar%23129!/:?] {re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.dedicated.DedicatedServerSettings.<init>(DedicatedServerSettings.java:12) ~[neoforge-21.1.249.jar%23129!/:?] {re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.Main.main(Main.java:125) ~[neoforge-21.1.249.jar%23129!/:?] {re:classloading}
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?] {}
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?] {}
+	at MC-BOOTSTRAP/fml_loader@4.0.44/net.neoforged.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:136) ~[loader-4.0.44.jar%23102!/:4.0] {}
+	at MC-BOOTSTRAP/fml_loader@4.0.44/net.neoforged.fml.loading.targets.CommonLaunchHandler.serverService(CommonLaunchHandler.java:128) ~[loader-4.0.44.jar%23102!/:4.0] {}
+	at MC-BOOTSTRAP/fml_loader@4.0.44/net.neoforged.fml.loading.targets.NeoForgeServerDevLaunchHandler.runService(NeoForgeServerDevLaunchHandler.java:23) ~[loader-4.0.44.jar%23102!/:4.0] {}
+	at MC-BOOTSTRAP/fml_loader@4.0.44/net.neoforged.fml.loading.targets.CommonLaunchHandler.lambda$launchService$4(CommonLaunchHandler.java:118) ~[loader-4.0.44.jar%23102!/:4.0] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30) [modlauncher-11.0.5.jar%2382!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53) [modlauncher-11.0.5.jar%2382!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71) [modlauncher-11.0.5.jar%2382!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.run(Launcher.java:103) [modlauncher-11.0.5.jar%2382!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.main(Launcher.java:74) [modlauncher-11.0.5.jar%2382!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26) [modlauncher-11.0.5.jar%2382!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23) [modlauncher-11.0.5.jar%2382!/:?] {}
+	at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.run(BootstrapLauncher.java:210) [bootstraplauncher-2.0.2.jar:?] {}
+	at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:69) [bootstraplauncher-2.0.2.jar:?] {}
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?] {}
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?] {}
+	at net.neoforged.devlaunch.Main.main(Main.java:57) [DevLaunch-1.0.2.jar:?] {}
+[17:37:40] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[17:37:41] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/tmp/taremon-audit051-build/taremon-shores/moddev/artifacts/neoforge-21.1.249.jar%23129!/assets/.mcassetsroot' uses unexpected schema
+[17:37:41] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/tmp/taremon-audit051-build/taremon-shores/moddev/artifacts/neoforge-21.1.249.jar%23129!/data/.mcassetsroot' uses unexpected schema
+[17:37:41] [main/INFO] [ne.ne.ne.ga.GameTestHooks/]: Enabled Gametest Namespaces: [taremon_movement019_qa, taremon_coordinated019_qa]
+[17:37:41] [Yggdrasil Key Fetcher/ERROR] [mojang/YggdrasilServicesKeyInfo]: Failed to request yggdrasil public key
+com.mojang.authlib.exceptions.MinecraftClientException: Failed to read from https://api.minecraftservices.com/publickeys due to api.minecraftservices.com
+	at MC-BOOTSTRAP/authlib@6.0.54/com.mojang.authlib.minecraft.client.MinecraftClient.readInputStream(MinecraftClient.java:108) ~[authlib-6.0.54.jar%2377!/:?] {}
+	at MC-BOOTSTRAP/authlib@6.0.54/com.mojang.authlib.minecraft.client.MinecraftClient.get(MinecraftClient.java:57) ~[authlib-6.0.54.jar%2377!/:?] {}
+	at MC-BOOTSTRAP/authlib@6.0.54/com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.fetch(YggdrasilServicesKeyInfo.java:114) ~[authlib-6.0.54.jar%2377!/:?] {}
+	at MC-BOOTSTRAP/authlib@6.0.54/com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo$1.run(YggdrasilServicesKeyInfo.java:89) ~[authlib-6.0.54.jar%2377!/:?] {}
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:572) ~[?:?] {}
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317) ~[?:?] {}
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:304) ~[?:?] {}
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144) ~[?:?] {}
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642) ~[?:?] {}
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}
+Caused by: java.net.UnknownHostException: api.minecraftservices.com
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:567) ~[?:?] {}
+	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:327) ~[?:?] {}
+	at java.base/java.net.Socket.connect(Socket.java:751) ~[?:?] {}
+	at java.base/sun.security.ssl.SSLSocketImpl.connect(SSLSocketImpl.java:304) ~[?:?] {}
+	at java.base/sun.net.NetworkClient.doConnect(NetworkClient.java:178) ~[?:?] {}
+	at java.base/sun.net.www.http.HttpClient.openServer(HttpClient.java:539) ~[?:?] {}
+	at java.base/sun.net.www.http.HttpClient.openServer(HttpClient.java:644) ~[?:?] {}
+	at java.base/sun.net.www.protocol.https.HttpsClient.<init>(HttpsClient.java:265) ~[?:?] {}
+	at java.base/sun.net.www.protocol.https.HttpsClient.New(HttpsClient.java:378) ~[?:?] {}
+	at java.base/sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.getNewHttpClient(AbstractDelegateHttpsURLConnection.java:196) ~[?:?] {}
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.plainConnect0(HttpURLConnection.java:1305) ~[?:?] {}
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.plainConnect(HttpURLConnection.java:1146) ~[?:?] {}
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.connect(HttpURLConnection.java:1075) ~[?:?] {}
+	at java.base/sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.connect(AbstractDelegateHttpsURLConnection.java:181) ~[?:?] {}
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1707) ~[?:?] {}
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.getInputStream(HttpURLConnection.java:1632) ~[?:?] {}
+	at java.base/java.net.HttpURLConnection.getResponseCode(HttpURLConnection.java:531) ~[?:?] {}
+	at java.base/sun.net.www.protocol.https.HttpsURLConnectionImpl.getResponseCode(HttpsURLConnectionImpl.java:307) ~[?:?] {}
+	at MC-BOOTSTRAP/authlib@6.0.54/com.mojang.authlib.minecraft.client.MinecraftClient.readInputStream(MinecraftClient.java:84) ~[authlib-6.0.54.jar%2377!/:?] {}
+	... 9 more
+[17:37:42] [main/INFO] [minecraft/RecipeManager]: Loaded 1301 recipes
+[17:37:42] [main/INFO] [minecraft/AdvancementTree]: Loaded 1400 advancements
+[17:37:43] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[17:37:43] [worldgen/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 2%
+[17:37:43] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 220 ms
+[17:37:43] [Server thread/INFO] [minecraft/GameTestServer]: Started game test server
+[17:37:43] [Server thread/INFO] [ne.ne.ne.se.pe.PermissionAPI/]: Successfully initialized permission handler neoforge:default_handler
+VALIDATION_ONLY_WORLD_TICK_RATE_1000; Anchor simulation rates unchanged
+[17:37:43] [Server thread/INFO] [minecraft/GameTestServer]: 59 tests are now running at position 366052, -59, 13663332!
+[17:37:49] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (50 tests)...
+[17:37:49] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 5434ms or 5434 ticks behind
+[17:37:49] [Server thread/INFO] [minecraft/GameTestServer]: [                                                           ]
+[17:37:58] [Server thread/INFO] [minecraft/GameTestServer]: [_+++_+_+++_++_++_+__+++___+_+__++_++_++++++++_             ]
+SURFACE_051_TRACE tick=20 sim=20.0 anchor=21 pos=(88768.40769914669, 102.02836958605602, 88000.44036981347) intent=EXPLORE action=EXPLORE commitment=EXPLORE phase=APPROACH travel=0.11199999999621973 dest="(88763.36616114501, 100.95, 87998.82557514026)" wet=true paused=false
+[17:38:02] [Server thread/INFO] [minecraft/GameTestServer]: [_+++_+_+++_+++++_+__+++___+_+__++_++_++++++++_+_++         ]
+SURFACE_051_TRACE tick=40 sim=40.0 anchor=41 pos=(88767.91137644056, 101.9178453159491, 88000.20968594517) intent=EXPLORE action=EXPLORE commitment=EXPLORE phase=APPROACH travel=0.6719999999882447 dest="(88763.36616114501, 100.95, 87998.82557514026)" wet=true paused=false
+QA_SERVER_STACK RUNNABLE
+  java.base@21.0.12.1/java.lang.StrictMath.expm1(StrictMath.java:2232)
+  java.base@21.0.12.1/java.lang.Math.expm1(Math.java:2806)
+  TRANSFORMER/taremon_shores@0.5.1/com.taremon.shores.biology.CellResources.step(CellResources.java:215)
+  TRANSFORMER/taremon_shores@0.5.1/com.taremon.shores.biology.CellResources.advance(CellResources.java:189)
+  TRANSFORMER/taremon_shores@0.5.1/com.taremon.shores.biology.BiologyStore.advance(BiologyStore.java:287)
+  TRANSFORMER/taremon_shores@0.5.1/com.taremon.shores.biology.SpatialEcosystem.tick(SpatialEcosystem.java:446)
+  TRANSFORMER/taremon_shores@0.5.1/com.taremon.shores.ecology.EcosystemData.tick(EcosystemData.java:476)
+  TRANSFORMER/taremon_shores@0.5.1/com.taremon.shores.ShoreEvents.tick(ShoreEvents.java:190)
+  TRANSFORMER/taremon_shores@0.5.1/com.taremon.shores.ShoreEvents$$Lambda/0x00007f4f88d14230.accept(Unknown Source)
+  MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.ConsumerEventHandler.invoke(ConsumerEventHandler.java:27)
+  MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:360)
+  MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:328)
+  TRANSFORMER/neoforge@21.1.249/net.neoforged.neoforge.event.EventHooks.fireLevelTickPost(EventHooks.java:1000)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1043)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:917)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestServer.tickServer(GameTestServer.java:168)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:707)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.lambda$spin$2(MinecraftServer.java:267)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer$$Lambda/0x00007f4f88e2ab88.run(Unknown Source)
+  java.base@21.0.12.1/java.lang.Thread.runWith(Thread.java:1596)
+  java.base@21.0.12.1/java.lang.Thread.run(Thread.java:1583)
+[17:38:04] [Server thread/INFO] [minecraft/GameTestServer]: [_+++_+_+++_+++++_+_++++___+++__++_++_++++++++_+_++         ]
+SURFACE_051_TRACE tick=60 sim=60.0 anchor=61 pos=(88767.37070168735, 101.80740545002337, 88000.12200438273) intent=EXPLORE action=EXPLORE commitment=EXPLORE phase=APPROACH travel=1.232000000011778 dest="(88763.36616114501, 100.95, 87998.82557514026)" wet=true paused=false
+[17:38:06] [Server thread/INFO] [minecraft/GameTestServer]: [_+++++_+++_+++++_+_++++___+++__++_++_+++++++++++++         ]
+SURFACE_051_TRACE tick=80 sim=80.0 anchor=81 pos=(88766.82190283434, 101.69981515810026, 88000.09384603768) intent=EXPLORE action=EXPLORE commitment=EXPLORE phase=APPROACH travel=1.7919999999875869 dest="(88763.36616114501, 100.95, 87998.82557514026)" wet=true paused=false
+[17:38:08] [Server thread/INFO] [minecraft/GameTestServer]: [_+++++_+++_+++++_+_++++___+++__++_++_+++++++++++++         ]
+SURFACE_051_TRACE tick=100 sim=100.0 anchor=101 pos=(88766.28581676909, 101.58970150837632, 87999.98269715355) intent=EXPLORE action=EXPLORE commitment=EXPLORE phase=APPROACH travel=2.351999999952256 dest="(88763.36616114501, 100.95, 87998.82557514026)" wet=true paused=false
+[17:38:09] [Server thread/INFO] [minecraft/GameTestServer]: [_+++++_+++_+++++_+_++++___+++__++_++_+++++++++++++         ]
+SURFACE_051_TRACE tick=120 sim=120.0 anchor=121 pos=(88765.80070177262, 101.47890735941446, 87999.72882755354) intent=EXPLORE action=EXPLORE commitment=EXPLORE phase=APPROACH travel=2.911999999967288 dest="(88763.36616114501, 100.95, 87998.82557514026)" wet=true paused=false
+[17:38:09] [Server thread/INFO] [minecraft/GameTestServer]: [_+++++_+++_+++++_+_++++___+++__++_++_+++++++++++++         ]
+SURFACE_051_TRACE tick=140 sim=140.0 anchor=141 pos=(88765.34801620604, 101.37123773907877, 87999.41732397454) intent=EXPLORE action=EXPLORE commitment=EXPLORE phase=APPROACH travel=3.471999999951716 dest="(88763.36616114501, 100.95, 87998.82557514026)" wet=true paused=false
+[17:38:10] [Server thread/INFO] [minecraft/GameTestServer]: [_+++++_+++_+++++_+_++++___+++__++_++_+++++++++++++         ]
+SURFACE_051_TRACE tick=160 sim=160.0 anchor=161 pos=(88764.85446068668, 101.26158109639772, 87999.18042405898) intent=EXPLORE action=EXPLORE commitment=EXPLORE phase=APPROACH travel=4.031999999948158 dest="(88763.36616114501, 100.95, 87998.82557514026)" wet=true paused=false
+[17:38:10] [Server thread/INFO] [minecraft/GameTestServer]: [_+++++_+++_+++++_+_++++___+++_+++_++_+++++++++++++         ]
+SURFACE_051_TRACE tick=180 sim=180.0 anchor=181 pos=(88764.31414623497, 101.15052199348236, 87999.09211479749) intent=EXPLORE action=EXPLORE commitment=EXPLORE phase=APPROACH travel=4.591999999934038 dest="(88763.36616114501, 100.95, 87998.82557514026)" wet=true paused=false
+[17:38:10] [Server thread/INFO] [minecraft/GameTestServer]: [_+++++_+++_+++++_++++++___+++_++++++_+++++++++++++         ]
+SURFACE_051_TRACE tick=200 sim=200.0 anchor=201 pos=(88763.8520427783, 101.08361066011827, 87998.87415026243) intent=HABITAT action=HABITAT commitment=HABITAT phase=APPROACH travel=0.11200000000008326 dest="(88761.96315385563, 102.16125495811806, 87993.93260352209)" wet=true paused=false
+[17:38:10] [Server thread/ERROR] [minecraft/LogTestReporter]: zooidexploresatsurfaceduringordinaryserverticks failed at 366052, -60, 13663542! ordinary decisions actually propel the animal at the mixed water/air cell: ZOOID_COPEPOD {"Interaction":{"kind":"NONE","clock":0.0,"approachTicks":0.0,"blockedTicks":0.0,"goal":"(0.0, 0.0, 0.0)","committed":false},"Defensive bioluminescence":false,"Food consumed":0.0,"Reserve gain":0.0,"Mineral return":0.0,"Organic reserve":0.2496161999999999,"Respiratory oxygen":1.1111111108963456E-7,"Oxygen stress":0.0,"Death cause":"","Local detritus":3.176096378875004,"Local zooplankton":0.0,"Sediment":0.12,"Structure":0.2,"Handling":0.0,"Prey target":"","Bivalves nearby":0,"Tail attached":false,"Sex":"MALE","Pregnancy owner":"none","Gestation":0.0,"Offspring remaining":0,"Failure":"","Sensor passes":10,"Hunger":0.05731262857142811,"Happiness":0.6008,"Destination":"(88761.96315385563, 102.16125495811806, 87993.93260352209)","Route travel":0.11200000000008326,"Visited waypoints":2,"Family colony":{"Family colony":"Not established","Meeting site":"none","Known family members":0,"Nearby family":0,"Next reunion (ticks)":0,"Site change":"No known family","Relocation concern":"","Proposal":"none","Local votes":0},"Atmospheric air":1.0,"Milk dependent":false,"Same-morph companions":0,"Isolation fear":0.12,"Pending deposition":0.0,"Metamorphosis":1.0,"Underground travel":false,"Burrow phase":0,"Partial burial":0.0,"Reproduction mode":"Carried/released eggs; common planuloid BABY"}
+[17:38:10] [Server thread/INFO] [minecraft/GameTestServer]: [_+++++_+++++++++_+++++++X_+++_++++++_+++++++++++++         ]
+[17:38:11] [Server thread/INFO] [minecraft/GameTestServer]: [++++++_+++++++++++++++++X+++++++++++_+++++++++++++         ]
+[17:38:11] [Server thread/INFO] [minecraft/GameTestServer]: [++++++_+++++++++++++++++X+++++++++++_+++++++++++++         ]
+[17:38:11] [Server thread/INFO] [minecraft/GameTestServer]: [++++++_+++++++++++++++++X+++++++++++_+++++++++++++         ]
+[17:38:11] [Server thread/INFO] [minecraft/GameTestServer]: [++++++_+++++++++++++++++X+++++++++++_+++++++++++++         ]
+[17:38:11] [Server thread/INFO] [minecraft/GameTestServer]: [++++++_+++++++++++++++++X+++++++++++_+++++++++++++         ]
+[17:38:11] [Server thread/INFO] [minecraft/GameTestServer]: [++++++_+++++++++++++++++X+++++++++++_+++++++++++++         ]
+[17:38:11] [Server thread/INFO] [minecraft/GameTestServer]: [++++++_+++++++++++++++++X+++++++++++_+++++++++++++         ]
+[17:38:11] [Server thread/INFO] [minecraft/GameTestServer]: [++++++_+++++++++++++++++X+++++++++++_+++++++++++++         ]
+[17:38:11] [Server thread/INFO] [minecraft/GameTestServer]: [++++++_+++++++++++++++++X+++++++++++_+++++++++++++         ]
+[17:38:11] [Server thread/INFO] [minecraft/GameTestServer]: [++++++_+++++++++++++++++X+++++++++++_+++++++++++++         ]
+[17:38:11] [Server thread/INFO] [minecraft/GameTestServer]: [++++++_+++++++++++++++++X+++++++++++_+++++++++++++         ]
+[17:38:12] [Server thread/INFO] [minecraft/GameTestServer]: [++++++_+++++++++++++++++X+++++++++++_+++++++++++++         ]
+[17:38:12] [Server thread/INFO] [minecraft/GameTestServer]: [++++++_+++++++++++++++++X+++++++++++_+++++++++++++         ]
+[17:38:15] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:1' (9 tests)...
+[17:38:17] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++X+++++++++++++++++++++++++         ]
+[17:38:18] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++X++++++++++++++++++++++++++++++_++_]
+[17:38:18] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++X++++++++++++++++++++++++++++++_++_]
+[17:38:18] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++X+++++++++++++++++++++++++++++++++_]
+[17:38:18] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++X++++++++++++++++++++++++++++++++++]
+[17:38:18] [Server thread/INFO] [minecraft/GameTestServer]: ========= 59 GAME TESTS COMPLETE IN 34.89 s ======================
+[17:38:18] [Server thread/INFO] [minecraft/GameTestServer]: 1 required tests failed :(
+[17:38:18] [Server thread/INFO] [minecraft/GameTestServer]:    - zooidexploresatsurfaceduringordinaryserverticks
+[17:38:18] [Server thread/INFO] [minecraft/GameTestServer]: ====================================================
+[17:38:18] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[17:38:18] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[17:38:18] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[17:38:19] [Server thread/ERROR] [minecraft/Util]: Error saving [1 minecraft:writable_book]. Original cause: java.lang.IllegalStateException: String "zooidexploresatsurfaceduringordinaryserverticks
+-------------------
+ordinary decisions actually propel the animal at the mixed water/air cell: ZOOID_COPEPOD {"Interaction":{"kind":"NONE","clock":0.0,"approachTicks":0.0,"blockedTicks":0.0,"goal":"(0.0, 0.0, 0.0)","committed":false},"Defensive bioluminescence":false,"Food consumed":0.0,"Reserve gain":0.0,"Mineral return":0.0,"Organic reserve":0.2496161999999999,"Respiratory oxygen":1.1111111108963456E-7,"Oxygen stress":0.0,"Death cause":"","Local detritus":3.176096378875004,"Local zooplankton":0.0,"Sediment":0.12,"Structure":0.2,"Handling":0.0,"Prey target":"","Bivalves nearby":0,"Tail attached":false,"Sex":"MALE","Pregnancy owner":"none","Gestation":0.0,"Offspring remaining":0,"Failure":"","Sensor passes":10,"Hunger":0.05731262857142811,"Happiness":0.6008,"Destination":"(88761.96315385563, 102.16125495811806, 87993.93260352209)","Route travel":0.11200000000008326,"Visited waypoints":2,"Family colony":{"Family colony":"Not established","Meeting site":"none","Known family members":0,"Nearby family":0,"Next reunion (ticks)":0,"Site change":"No known family","Relocation concern":"","Proposal":"none","Local votes":0},"Atmospheric air":1.0,"Milk dependent":false,"Same-morph companions":0,"Isolation fear":0.12,"Pending deposition":0.0,"Metamorphosis":1.0,"Underground travel":false,"Burrow phase":0,"Partial burial":0.0,"Reproduction mode":"Carried/released eggs; common planuloid BABY"}" is too long: 1450, expected range [0-1024]
+With components:
+{
+	minecraft:writable_book_content=>WritableBookContent[pages=[Filterable[raw=zooidexploresatsurfaceduringordinaryserverticks
+-------------------
+ordinary decisions actually propel the animal at the mixed water/air cell: ZOOID_COPEPOD {"Interaction":{"kind":"NONE","clock":0.0,"approachTicks":0.0,"blockedTicks":0.0,"goal":"(0.0, 0.0, 0.0)","committed":false},"Defensive bioluminescence":false,"Food consumed":0.0,"Reserve gain":0.0,"Mineral return":0.0,"Organic reserve":0.2496161999999999,"Respiratory oxygen":1.1111111108963456E-7,"Oxygen stress":0.0,"Death cause":"","Local detritus":3.176096378875004,"Local zooplankton":0.0,"Sediment":0.12,"Structure":0.2,"Handling":0.0,"Prey target":"","Bivalves nearby":0,"Tail attached":false,"Sex":"MALE","Pregnancy owner":"none","Gestation":0.0,"Offspring remaining":0,"Failure":"","Sensor passes":10,"Hunger":0.05731262857142811,"Happiness":0.6008,"Destination":"(88761.96315385563, 102.16125495811806, 87993.93260352209)","Route travel":0.11200000000008326,"Visited waypoints":2,"Family colony":{"Family colony":"Not established","Meeting site":"none","Known family members":0,"Nearby family":0,"Next reunion (ticks)":0,"Site change":"No known family","Relocation concern":"","Proposal":"none","Local votes":0},"Atmospheric air":1.0,"Milk dependent":false,"Same-morph companions":0,"Isolation fear":0.12,"Pending deposition":0.0,"Metamorphosis":1.0,"Underground travel":false,"Burrow phase":0,"Partial burial":0.0,"Reproduction mode":"Carried/released eggs; common planuloid BABY"}, filtered=Optional.empty]]]
+	minecraft:max_stack_size=>1
+	minecraft:lore=>ItemLore[lines=[], styledLines=[]]
+	minecraft:enchantments=>ItemEnchantments{enchantments={}, showInTooltip=true}
+	minecraft:repair_cost=>0
+	minecraft:attribute_modifiers=>ItemAttributeModifiers[modifiers=[], showInTooltip=true]
+	minecraft:rarity=>COMMON
+}
+[17:38:19] [Server thread/ERROR] [minecraft/LevelChunk]: A BlockEntity type net.minecraft.world.level.block.entity.LecternBlockEntity has thrown an exception trying to write state. It will not persist, Report this to the mod author
+java.lang.IllegalStateException: String "zooidexploresatsurfaceduringordinaryserverticks
+-------------------
+ordinary decisions actually propel the animal at the mixed water/air cell: ZOOID_COPEPOD {"Interaction":{"kind":"NONE","clock":0.0,"approachTicks":0.0,"blockedTicks":0.0,"goal":"(0.0, 0.0, 0.0)","committed":false},"Defensive bioluminescence":false,"Food consumed":0.0,"Reserve gain":0.0,"Mineral return":0.0,"Organic reserve":0.2496161999999999,"Respiratory oxygen":1.1111111108963456E-7,"Oxygen stress":0.0,"Death cause":"","Local detritus":3.176096378875004,"Local zooplankton":0.0,"Sediment":0.12,"Structure":0.2,"Handling":0.0,"Prey target":"","Bivalves nearby":0,"Tail attached":false,"Sex":"MALE","Pregnancy owner":"none","Gestation":0.0,"Offspring remaining":0,"Failure":"","Sensor passes":10,"Hunger":0.05731262857142811,"Happiness":0.6008,"Destination":"(88761.96315385563, 102.16125495811806, 87993.93260352209)","Route travel":0.11200000000008326,"Visited waypoints":2,"Family colony":{"Family colony":"Not established","Meeting site":"none","Known family members":0,"Nearby family":0,"Next reunion (ticks)":0,"Site change":"No known family","Relocation concern":"","Proposal":"none","Local votes":0},"Atmospheric air":1.0,"Milk dependent":false,"Same-morph companions":0,"Isolation fear":0.12,"Pending deposition":0.0,"Metamorphosis":1.0,"Underground travel":false,"Burrow phase":0,"Partial burial":0.0,"Reproduction mode":"Carried/released eggs; common planuloid BABY"}" is too long: 1450, expected range [0-1024]
+	at MC-BOOTSTRAP/datafixerupper@8.0.16/com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287) ~[datafixerupper-8.0.16.jar%2379!/:?] {}
+	at MC-BOOTSTRAP/datafixerupper@8.0.16/com.mojang.serialization.DataResult.getOrThrow(DataResult.java:81) ~[datafixerupper-8.0.16.jar%2379!/:?] {}
+	at TRANSFORMER/neoforge@21.1.249/net.neoforged.neoforge.common.util.DataComponentUtil.wrapEncodingExceptions(DataComponentUtil.java:36) ~[neoforge-21.1.249.jar%23130!/:?] {re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.item.ItemStack.save(ItemStack.java:412) ~[neoforge-21.1.249.jar%23129!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:geckolib.mixins.json:common.ItemStackMixin from mod geckolib,pl:mixin:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.block.entity.LecternBlockEntity.saveAdditional(LecternBlockEntity.java:220) ~[neoforge-21.1.249.jar%23129!/:?] {re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.block.entity.BlockEntity.saveWithoutMetadata(BlockEntity.java:114) ~[neoforge-21.1.249.jar%23129!/:?] {re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.block.entity.BlockEntity.saveWithFullMetadata(BlockEntity.java:101) ~[neoforge-21.1.249.jar%23129!/:?] {re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.chunk.LevelChunk.getBlockEntityNbtForSaving(LevelChunk.java:420) ~[neoforge-21.1.249.jar%23129!/:?] {re:mixin,re:classloading,pl:mixin:APP:anchorlib_environment.mixins.json:StaticTerrainChunkMixin from mod anchorlib_environment,pl:mixin:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.chunk.storage.ChunkSerializer.write(ChunkSerializer.java:360) ~[neoforge-21.1.249.jar%23129!/:?] {re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ChunkMap.save(ChunkMap.java:763) ~[neoforge-21.1.249.jar%23129!/:?] {re:classloading,pl:accesstransformer:B}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ChunkMap.lambda$scheduleUnload$12(ChunkMap.java:517) ~[neoforge-21.1.249.jar%23129!/:?] {re:classloading,pl:accesstransformer:B}
+	at java.base/java.util.concurrent.CompletableFuture$UniRun.tryFire(CompletableFuture.java:787) ~[?:?] {}
+	at java.base/java.util.concurrent.CompletableFuture$Completion.run(CompletableFuture.java:482) ~[?:?] {}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ChunkMap.processUnloads(ChunkMap.java:492) ~[neoforge-21.1.249.jar%23129!/:?] {re:classloading,pl:accesstransformer:B}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ChunkMap.tick(ChunkMap.java:448) ~[neoforge-21.1.249.jar%23129!/:?] {re:classloading,pl:accesstransformer:B}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerChunkCache.tick(ServerChunkCache.java:326) ~[neoforge-21.1.249.jar%23129!/:?] {re:classloading,pl:accesstransformer:B}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.stopServer(MinecraftServer.java:616) ~[neoforge-21.1.249.jar%23129!/:?] {re:classloading,pl:accesstransformer:B}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:742) ~[neoforge-21.1.249.jar%23129!/:?] {re:classloading,pl:accesstransformer:B}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.lambda$spin$2(MinecraftServer.java:267) ~[neoforge-21.1.249.jar%23129!/:?] {re:classloading,pl:accesstransformer:B}
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}
+[17:38:20] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Test Level]'/minecraft:overworld
+QA_SERVER_STACK WAITING
+  java.base@21.0.12.1/jdk.internal.misc.Unsafe.park(Native Method)
+  java.base@21.0.12.1/java.util.concurrent.locks.LockSupport.park(LockSupport.java:221)
+  java.base@21.0.12.1/java.util.concurrent.CompletableFuture$Signaller.block(CompletableFuture.java:1864)
+  java.base@21.0.12.1/java.util.concurrent.ForkJoinPool.unmanagedBlock(ForkJoinPool.java:3780)
+  java.base@21.0.12.1/java.util.concurrent.ForkJoinPool.managedBlock(ForkJoinPool.java:3725)
+  java.base@21.0.12.1/java.util.concurrent.CompletableFuture.waitingGet(CompletableFuture.java:1898)
+  java.base@21.0.12.1/java.util.concurrent.CompletableFuture.join(CompletableFuture.java:2117)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.chunk.storage.ChunkStorage.flushWorker(ChunkStorage.java:121)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ChunkMap.saveAllChunks(ChunkMap.java:436)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerChunkCache.save(ServerChunkCache.java:301)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.save(ServerLevel.java:819)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.saveAllChunks(MinecraftServer.java:551)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.stopServer(MinecraftServer.java:622)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:742)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.lambda$spin$2(MinecraftServer.java:267)
+  TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer$$Lambda/0x00007f4f88e2ab88.run(Unknown Source)
+  java.base@21.0.12.1/java.lang.Thread.runWith(Thread.java:1596)
+  java.base@21.0.12.1/java.lang.Thread.run(Thread.java:1583)
+[17:38:27] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Test Level]'/minecraft:the_nether
+[17:38:27] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Test Level]'/minecraft:the_end
+[17:38:27] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[17:38:27] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[17:38:27] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[17:38:27] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[17:38:28] [Server thread/INFO] [minecraft/GameTestServer]: Game test server shutting down
+
+> Task :taremon-shores:runGameTestServer FAILED
+
+[Incubating] Problems report is available at: file:///tmp/taremon-audit051-build/taremon-ecosystems/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':taremon-shores:runGameTestServer'.
+> Process 'command '/workspace/scratch/a20ce4a056b8/toolchain/jdk-21.0.12.1+1/bin/java'' finished with non-zero exit value 1
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 1m 13s
+27 actionable tasks: 2 executed, 25 up-to-date

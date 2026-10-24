@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "architecture": "UTILITY_ASSOCIATIVE_060",
+  "contract": "Creature (individuals, colonies and collective populations)",
+  "capabilities": "Immutable cached bit mask, composite tags",
+  "bodyAdapters": [
+    "entity/ArticulatedBody.java",
+    "entity/FlightBody.java",
+    "entity/ModularBody.java",
+    "entity/PorousBody.java",
+    "fauna/MetabolicBody.java"
+  ],
+  "chronologyBasedExecutableTypes": [],
+  "compatibilityOnlyNBTKeys": [
+    "SpongeCycle -> FilterColony"
+  ],
+  "implementationNote": "Creature is a common Java contract, not one concrete Minecraft Entity class. Entity/PathfinderMob bodies retain distinct physical adapters; all individual animals use one selector/brain/learning kernel; scalar collectives retain cohort-based aggregate Utility.",
+  "reproductionEffectors": "BroodCarrier; no physical implementation class switching in CarriedBroodCourtship"
+}

@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    "taremon_shores:coquina",
+    "taremon_shores:coquina_slab",
+    "taremon_shores:diatomite",
+    "taremon_shores:diatomite_slab",
+    "taremon_shores:shell_sand",
+    "taremon_shores:shell_sand_slab",
+    "taremon_shores:shell_hash",
+    "taremon_shores:shell_hash_slab",
+    "taremon_shores:organic_marsh_mud",
+    "taremon_shores:organic_marsh_mud_slab",
+    "taremon_shores:calcareous_ooze",
+    "taremon_shores:calcareous_ooze_slab",
+    "taremon_shores:fossiliferous_limestone",
+    "taremon_shores:fossiliferous_limestone_slab",
+    "taremon_shores:bioclastic_sediment",
+    "taremon_shores:bioclastic_sediment_slab"
+  ]
+}

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.ecology.ActionBudgetTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-10-20T13:46:18" hostname="cb70a91ba574" time="0.009">
+  <properties/>
+  <testcase name="starvingAnimalsRetainTheActionsThatCanActuallySaveThem()" classname="com.taremon.shores.ecology.ActionBudgetTest" time="0.002"/>
+  <testcase name="spendingDoesNotCancelBeforeCompletion()" classname="com.taremon.shores.ecology.ActionBudgetTest" time="0.001"/>
+  <testcase name="ApproachDrillAndFeedShareBudget()" classname="com.taremon.shores.ecology.ActionBudgetTest" time="0.0"/>
+  <testcase name="ordinaryProgressCanContinue()" classname="com.taremon.shores.ecology.ActionBudgetTest" time="0.002"/>
+  <testcase name="ordinaryHungerAndElapsedTimeDoNotCancel()" classname="com.taremon.shores.ecology.ActionBudgetTest" time="0.001"/>
+  <testcase name="DamageOverridesOtherCosts()" classname="com.taremon.shores.ecology.ActionBudgetTest" time="0.0"/>
+  <testcase name="BuriedPreyCannotBeAcquiredOrRetained()" classname="com.taremon.shores.ecology.ActionBudgetTest" time="0.002"/>
+  <testcase name="NeedsUseTenthsOnA100PointScale()" classname="com.taremon.shores.ecology.ActionBudgetTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

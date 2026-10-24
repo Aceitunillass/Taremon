@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.ecology.GullFlightRouteTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-10-20T17:27:02" hostname="cb70a91ba574" time="0.009">
+  <properties/>
+  <testcase name="maturePaidBroodInterruptsEnvironmentalSurveyForActualNest()" classname="com.taremon.shores.ecology.GullFlightRouteTest" time="0.002"/>
+  <testcase name="lowForagingSuitabilityDoesNotCancelSurveyForAnotherPerchHop()" classname="com.taremon.shores.ecology.GullFlightRouteTest" time="0.0"/>
+  <testcase name="shortFlightHasSeveralLegsRatherThanSinglePerchHop()" classname="com.taremon.shores.ecology.GullFlightRouteTest" time="0.001"/>
+  <testcase name="safePhysicalCourtshipCannotBeReplacedByAmbientHop()" classname="com.taremon.shores.ecology.GullFlightRouteTest" time="0.001"/>
+  <testcase name="routeCommitmentRetainsUtilityAndCanYieldToHunt()" classname="com.taremon.shores.ecology.GullFlightRouteTest" time="0.001"/>
+  <testcase name="parentalDutiesRetainNecessaryFoodSearch()" classname="com.taremon.shores.ecology.GullFlightRouteTest" time="0.001"/>
+  <testcase name="zigzagAndCircleTurnInTwoHorizontalDimensions()" classname="com.taremon.shores.ecology.GullFlightRouteTest" time="0.0"/>
+  <testcase name="allPatternsAreDeterministicBoundedMultiWaypointRoutes()" classname="com.taremon.shores.ecology.GullFlightRouteTest" time="0.0"/>
+  <testcase name="actualThreatDisablesAmbientFlightAndSelectsEscape()" classname="com.taremon.shores.ecology.GullFlightRouteTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

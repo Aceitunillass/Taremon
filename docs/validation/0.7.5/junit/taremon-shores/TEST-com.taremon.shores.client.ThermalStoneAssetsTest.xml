@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.client.ThermalStoneAssetsTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-10-20T08:36:44" hostname="e3220f57d1b3" time="0.062">
+  <properties/>
+  <testcase name="atlasGlitterKeepsGeometryAndTransparencyStableAcrossFrames()" classname="com.taremon.shores.client.ThermalStoneAssetsTest" time="0.004"/>
+  <testcase name="abyssalStoneHasItsOwnPatternAndVentUsesAFullMagmaCube()" classname="com.taremon.shores.client.ThermalStoneAssetsTest" time="0.001"/>
+  <testcase name="nativeNeoForgeFaceDataPreservesMagmaAndSulfurGlow()" classname="com.taremon.shores.client.ThermalStoneAssetsTest" time="0.057"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

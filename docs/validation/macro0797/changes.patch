@@ -1,0 +1,1472 @@
+diff --git a/modules/taremon-shores/build.gradle b/modules/taremon-shores/build.gradle
+index 181613e..9f3067c 100644
+--- a/modules/taremon-shores/build.gradle
++++ b/modules/taremon-shores/build.gradle
+@@ -41,7 +41,7 @@ tasks.register('planktonWeek',JavaExec) { dependsOn testClasses; classpath=sourc
+ 
+ tasks.register('writeValidationClasspath') { doLast { layout.buildDirectory.dir('validation').get().asFile.mkdirs();layout.buildDirectory.file('validation/test-classpath.txt').get().asFile.text=sourceSets.test.runtimeClasspath.asPath } }
+ 
+-jar { manifest { attributes('Taremon-Build': '0.7.9.7-OPT-20261022', 'Taremon-Assets': '20261022-CHECKPOINT') } }
++jar { manifest { attributes('Taremon-Build': '0.7.9.7-OPT-MACRO-20261022', 'Taremon-Assets': '20261022-CHECKPOINT') } }
+ 
+ // EGL contexts cannot share Minecraft's static GL object caches across test classes.
+ // Keep each native graphics fixture in a fresh JVM; never run an interactive client.
+@@ -53,7 +53,7 @@ tasks.register('nativeGraphicsTest', Test) {
+     maxHeapSize = '1G'
+     forkEvery = 1
+     systemProperty 'taremon.nativeGraphics', 'true'
+-    include '**/NativeCreatureBatchParityTest.class', '**/Beta3245NativeBiologyParityTest.class',
++    include '**/NativeMacroCullingTest.class', '**/NativeCreatureBatchParityTest.class', '**/Beta3245NativeBiologyParityTest.class',
+             '**/OpaqueVegetationRecoveryTest.class', '**/NativeAlgalRender050Test.class',
+             '**/BiologyShaderMotionTest.class', '**/CreatureTranslucency077Test.class'
+ }
+diff --git a/modules/taremon-shores/src/main/java/com/taremon/shores/client/BiologyClient.java b/modules/taremon-shores/src/main/java/com/taremon/shores/client/BiologyClient.java
+index 6b853fb..5df1409 100644
+--- a/modules/taremon-shores/src/main/java/com/taremon/shores/client/BiologyClient.java
++++ b/modules/taremon-shores/src/main/java/com/taremon/shores/client/BiologyClient.java
+@@ -36,12 +36,30 @@ public final class BiologyClient {
+       if (transits.values().removeIf(t -> t.progress(visualClock) >= 1)) renderer.invalidate();
+     }
+ 
++    /** Compatibility for existing client integrations and the frozen reference renderer. */
+     public boolean hasMovingIndividuals() {
+-      // Distant streamed cells cannot change any visible mesh each frame.
+       for (int index : movingCells) if (loadedCells.contains(index)) return true;
+       return false;
+     }
+ 
++    /** Only require per-frame CPU geometry updates while a streamed organism is interpolating.
++     * Its perpetual shader animation remains GPU-driven even when this returns false. */
++    public boolean hasActiveMotionInterpolation(double renderClock) {
++      for (int index : movingCells) {
++        if (!loadedCells.contains(index)) continue;
++        // Active transfer opacity/biomass presentation must retain the old per-frame cadence.
++        if (!transits.isEmpty()) return true;
++        Double began = changedAt.get(index);
++        if (began == null || renderClock - began >= 20) continue;
++        if (before.containsKey(index)) return true;
++        var cell = cells.get(index);
++        if (cell != null && !movingPrevious.isEmpty())
++          for (var organism : cell.individuals())
++            if (movingPrevious.containsKey(organism.id())) return true;
++      }
++      return false;
++    }
++
+     public List<BiologyLayout.Bounds> reservations() {
+       return transits.values().stream().map(t -> t.corridor).toList();
+     }
+@@ -162,10 +180,22 @@ public final class BiologyClient {
+       var c = presented(cells.get(index));
+       var old = before.get(index);
+       if (c == null) return null;
+-      // No previous state and no per-individual movement history: blending c with
+-      // itself would allocate a duplicate Cell (potentially thousands per frame).
+-      // Return the exact same data; do not bypass movement history when it exists.
+-      if (old == null && (c.individuals().isEmpty() || movingPrevious.isEmpty())) return c;
++      // Unrelated moving organisms must not force allocation of a new presentation
++      // for every static macroalgae cell. Preserve inter-cell movement history by ID.
++      // Maintain signed-zero parity for the rare legacy -0.0 phyto-condition case.
++      if (old == null) {
++        boolean hasRelevantHistory = false;
++        if (!movingPrevious.isEmpty())
++          for (var organism : c.individuals())
++            if (movingPrevious.containsKey(organism.id())) {
++              hasRelevantHistory = true;
++              break;
++            }
++        if (!hasRelevantHistory
++            && (movingPrevious.isEmpty()
++                || Float.floatToIntBits(c.phytoCondition()) != Float.floatToIntBits(-0.0f)))
++          return c;
++      }
+       if (old == null) old = c;
+       double f =
+           Math.min(1, Math.max(0, (renderClock - changedAt.getOrDefault(index, renderClock)) / 20));
+diff --git a/modules/taremon-shores/src/main/java/com/taremon/shores/client/BiologyLighting.java b/modules/taremon-shores/src/main/java/com/taremon/shores/client/BiologyLighting.java
+index 74f0e01..b2c912e 100644
+--- a/modules/taremon-shores/src/main/java/com/taremon/shores/client/BiologyLighting.java
++++ b/modules/taremon-shores/src/main/java/com/taremon/shores/client/BiologyLighting.java
+@@ -25,6 +25,67 @@ public final class BiologyLighting {
+     }
+   }
+ 
++  /** Immutable geometry-to-probe mapping; mutable cached light arrays are never edited after publication. */
++  static final class Batch {
++    final List<Key> keys; final List<Probe> seeds; final int[] vertices;
++    private BiologyLighting owner; private long revision=Long.MIN_VALUE;
++    private int[] probeLights, vertexLights;
++    Batch(List<Key> keys,List<Probe> seeds,int[] vertices) {this.keys=keys;this.seeds=seeds;this.vertices=vertices;}
++  }
++
++  private static net.minecraft.core.Direction rootFace(float x,float y,float z,BiologyVisuals.Motion m) {
++    if(m.type()<1||m.type()>6)return null;
++    var face=net.minecraft.core.Direction.from3DDataValue(m.type()-1);
++    float height=(x-m.x())*face.getStepX()+(y-m.y())*face.getStepY()+(z-m.z())*face.getStepZ();
++    return Math.abs(height)<1e-5f?face:null;
++  }
++
++  static Batch batch(List<BiologyGeometryCache.Face> faces) {return batch(faces,true);}
++  static Batch registration(List<BiologyGeometryCache.Face> faces) {return batch(faces,false);}
++  private static Batch batch(List<BiologyGeometryCache.Face> faces,boolean verticesNeeded) {
++    var unique=new LinkedHashMap<Key,Integer>();var seeds=new ArrayList<Probe>();
++    int[] vertices=new int[verticesNeeded?faces.size()*4:0];int vertex=0;
++    for(var f:faces)for(int i=0;i<4;i++) {
++      float x=f.xyz()[3*i],y=f.xyz()[3*i+1],z=f.xyz()[3*i+2];var m=f.motion();
++      var root=rootFace(x,y,z,m);
++      if(root!=null){x+=root.getStepX()/1024f;y+=root.getStepY()/1024f;z+=root.getStepZ()/1024f;}
++      var key=new Key((int)Math.floor(x),(int)Math.floor(y),(int)Math.floor(z));
++      var index=unique.get(key);
++      if(index==null){index=unique.size();unique.put(key,index);seeds.add(new Probe(x,y,z,m));}
++      if(verticesNeeded)vertices[vertex++]=index;
++    }
++    return new Batch(List.copyOf(unique.keySet()),List.copyOf(seeds),vertices);
++  }
++
++  void register(Batch batch) {
++    if(BiologyRenderProfile.ENABLED)BiologyRenderProfile.probeRequests+=batch.keys.size();
++    for(int i=0;i<batch.keys.size();i++) {
++      var key=batch.keys.get(i);var p=probes.get(key);
++      if(p==null&&probes.size()<MAX_PROBES) {
++        p=previous.get(key);
++        if(p==null){var seed=batch.seeds.get(i);p=new Probe(seed.x,seed.y,seed.z,seed.motion);}
++        probes.put(key,p);
++      }
++      if(p==null)overflow=true;
++    }
++  }
++
++  int[] lights(Batch batch) {
++    if(batch.owner==this&&batch.revision==revision&&batch.vertexLights!=null)return batch.vertexLights;
++    boolean changed=batch.owner!=this||batch.vertexLights==null;
++    if(batch.probeLights==null)batch.probeLights=new int[batch.keys.size()];
++    for(int i=0;i<batch.keys.size();i++) {
++      var probe=probes.get(batch.keys.get(i));int value=probe==null?-1:probe.light;
++      changed|=value!=batch.probeLights[i];batch.probeLights[i]=value;
++    }
++    if(changed) {
++      int[] values=new int[batch.vertices.length];
++      for(int i=0;i<values.length;i++)values[i]=batch.probeLights[batch.vertices[i]];
++      batch.vertexLights=values;
++    }
++    batch.owner=this;batch.revision=revision;return batch.vertexLights;
++  }
++
+   private Map<Key, Probe> probes = new LinkedHashMap<>(), previous = Map.of();
+   private final ArrayDeque<Key> pending = new ArrayDeque<>();
+   private boolean overflow;
+@@ -74,17 +135,10 @@ public final class BiologyLighting {
+   }
+ 
+   public int request(float x, float y, float z, BiologyVisuals.Motion m) {
+-    if (m.type() >= 1 && m.type() <= 6) {
+-      var face = net.minecraft.core.Direction.from3DDataValue(m.type() - 1);
+-      float height = (x - m.x()) * face.getStepX() + (y - m.y()) * face.getStepY()
+-          + (z - m.z()) * face.getStepZ();
+-      if (Math.abs(height) < 1e-5f) {
+-        // Only the probe moves: a frond's zero-height root lies exactly on its
+-        // support plane. floor() otherwise samples the solid on DOWN/NORTH/WEST.
+-        x += face.getStepX() / 1024f;
+-        y += face.getStepY() / 1024f;
+-        z += face.getStepZ() / 1024f;
+-      }
++    if(BiologyRenderProfile.ENABLED)BiologyRenderProfile.probeRequests++;
++    var face=rootFace(x,y,z,m);
++    if(face!=null) {
++      x+=face.getStepX()/1024f;y+=face.getStepY()/1024f;z+=face.getStepZ()/1024f;
+     }
+     var key = new Key((int) Math.floor(x), (int) Math.floor(y), (int) Math.floor(z));
+     var p = probes.get(key);
+@@ -117,6 +171,7 @@ public final class BiologyLighting {
+     if (mc.level.hasChunk(block.getX() >> 4, block.getZ() >> 4))
+       light = LevelRenderer.getLightColor(mc.level, block);
+     samples++;
++    if(BiologyRenderProfile.ENABLED)BiologyRenderProfile.probeSamples++;
+     if (light >= 0 && light != p.light) {
+       p.light = light;
+       revision++;
+diff --git a/modules/taremon-shores/src/main/java/com/taremon/shores/client/BiologyRenderProfile.java b/modules/taremon-shores/src/main/java/com/taremon/shores/client/BiologyRenderProfile.java
+new file mode 100644
+index 0000000..9202046
+--- /dev/null
++++ b/modules/taremon-shores/src/main/java/com/taremon/shores/client/BiologyRenderProfile.java
+@@ -0,0 +1,14 @@
++package com.taremon.shores.client;
++
++/** Optional primitive counters only. No GPU readbacks or per-frame debug allocations. */
++final class BiologyRenderProfile {
++  static final boolean ENABLED=Boolean.getBoolean("taremon.render.profile");
++  static long macroalgae,opaqueTotal,opaqueDrawn,opaqueCulled,rebuilt,reused,uploaded,updateNs,drawNs,probeRequests,probeSamples;
++  static void report(org.slf4j.Logger logger,int frames) {
++    if(!ENABLED)return;
++    logger.info("Taremon biology (last {} frames): macroalgaeAvg={}, opaqueFacesConsidered={}, opaqueFacesDrawn={}, opaqueFacesCulled={}, pagesRebuilt={}, pagesReused={}, uploadedVertexBytes={}, updateCpuMs={}, drawCpuMs={}, lightProbeRequests={}, lightProbeSamples={}",
++        frames,(double)macroalgae/frames,opaqueTotal,opaqueDrawn,opaqueCulled,rebuilt,reused,uploaded,updateNs/1_000_000.,drawNs/1_000_000.,probeRequests,probeSamples);
++    macroalgae=opaqueTotal=opaqueDrawn=opaqueCulled=rebuilt=reused=uploaded=updateNs=drawNs=probeRequests=probeSamples=0;
++  }
++  private BiologyRenderProfile(){}
++}
+diff --git a/modules/taremon-shores/src/main/java/com/taremon/shores/client/BiologyRenderer.java b/modules/taremon-shores/src/main/java/com/taremon/shores/client/BiologyRenderer.java
+index 6269b74..be50fa7 100644
+--- a/modules/taremon-shores/src/main/java/com/taremon/shores/client/BiologyRenderer.java
++++ b/modules/taremon-shores/src/main/java/com/taremon/shores/client/BiologyRenderer.java
+@@ -35,7 +35,11 @@ public final class BiologyRenderer {
+ 
+   private final Map<UUID, CoralDecoration> coralDecorations = new HashMap<>();
+ 
++  private record PageKey(int group, int tile, int part) {}
++  private record PageSpec(PageKey key, List<Face> faces, AABB bounds, BiologyLighting.Batch lighting) {}
++
+   private record Mesh(
++      PageKey key, AABB localBounds,
+       VertexBuffer buffer,
+       MeshData.SortState sort,
+       int bytes,
+@@ -53,6 +57,44 @@ public final class BiologyRenderer {
+     }
+   }
+ 
++  private record ResidentCell(List<Face> source,List<Face> resident,List<Face> other) {}
++  private final Map<Integer,ResidentCell> residentCells=new HashMap<>();
++  private List<List<Face>> residentInputs=List.of();
++  private List<PageSpec> residentPages=List.of();
++  private BiologyLighting.Batch residentLighting=BiologyLighting.batch(List.of());
++
++  private ResidentCell residents(int index,List<Face> source) {
++    var old=residentCells.get(index);
++    if(old!=null&&old.source==source)return old;
++    var resident=new ArrayList<Face>();var other=new ArrayList<Face>();
++    for(var face:source)(residentVegetation(face)?resident:other).add(face);
++    List<Face> fixed=List.copyOf(resident);
++    // A moving organism may regenerate its own cell while its plants stay exactly identical.
++    if(old!=null&&old.resident.size()==fixed.size()) {
++      boolean same=true;
++      for(int i=0;i<fixed.size();i++)if(!old.resident.get(i).same(fixed.get(i))){same=false;break;}
++      if(same)fixed=old.resident;
++    }
++    var result=new ResidentCell(source,fixed,List.copyOf(other));residentCells.put(index,result);return result;
++  }
++
++  private void residentPlan(List<List<Face>> inputs) {
++    boolean same=inputs.size()==residentInputs.size();
++    if(same)for(int i=0;i<inputs.size();i++)if(inputs.get(i)!=residentInputs.get(i)){same=false;break;}
++    if(same)return;
++    var faces=new ArrayList<Face>();for(var group:inputs)faces.addAll(group);
++    residentLighting=BiologyLighting.registration(faces);
++    var pages=new ArrayList<PageSpec>();
++    for(var page:BiologyVegetationPages.partition(faces))
++      pages.add(new PageSpec(new PageKey(3,page.tile(),page.part()),page.faces(),page.bounds(),BiologyLighting.batch(page.faces())));
++    residentPages=List.copyOf(pages);residentInputs=List.copyOf(inputs);
++  }
++
++  private void clearResidents() {
++    residentCells.clear();residentInputs=List.of();residentPages=List.of();
++    residentLighting=BiologyLighting.batch(List.of());
++  }
++
+   private record SolidEntry(
+       List<BiologyNetwork.Individual> individuals, List<BiologyLayout.Bounds> bounds) {}
+ 
+@@ -70,7 +112,10 @@ public final class BiologyRenderer {
+   private long materialEpoch;
+   private final BiologyGeometryCache geometry = new BiologyGeometryCache();
+   public long rebuiltPages, reusedPages, uploadedVertexBytes;
++  private long profileMacroalgae;
+   private final List<Mesh> meshes = new ArrayList<>();
++  private final Map<Mesh,AABB> worldBounds = new IdentityHashMap<>();
++  private int boundsX=Integer.MIN_VALUE,boundsY=Integer.MIN_VALUE,boundsZ=Integer.MIN_VALUE;
+   private Vector3f sortedCamera;
+   private long signature = Long.MIN_VALUE, checked = -1;
+   private Object grassModel;
+@@ -79,6 +124,7 @@ public final class BiologyRenderer {
+   private void closeMeshes() {
+     for (var m : meshes) m.buffer.close();
+     meshes.clear();
++    worldBounds.clear();
+     signature = Long.MIN_VALUE;
+   }
+ 
+@@ -90,6 +136,7 @@ public final class BiologyRenderer {
+   public void resourcesReloaded() {
+     materialEpoch++;
+     geometry.clear();
++    clearResidents();
+     solidCells.clear();
+     coralDecorations.clear();
+     grassModel = null;
+@@ -102,6 +149,7 @@ public final class BiologyRenderer {
+     grassModel = null;
+     grass = List.of();
+     geometry.clear();
++    clearResidents();
+     solidCells.clear();
+     coralDecorations.clear();
+     checked = -1;
+@@ -115,6 +163,7 @@ public final class BiologyRenderer {
+     grassModel = model;
+     materialEpoch++;
+     geometry.clear();
++    clearResidents();
+     solidCells.clear();
+     coralDecorations.clear();
+     var result = new ArrayList<BiologyVisuals.ModelQuad>();
+@@ -179,6 +228,10 @@ public final class BiologyRenderer {
+   }
+ 
+   private void update(BiologyClient.View view, Vector3f camera, double renderClock) {
++    long profileStarted=BiologyRenderProfile.ENABLED?System.nanoTime():0;
++    long profileRebuilt=rebuiltPages,profileReused=reusedPages,profileUploaded=uploadedVertexBytes;
++    try {
++
+     seagrass();
+     // Candidate membership is maintained when network snapshots arrive, not on every frame.
+     // Keeping this predicate identical preserves selection, render order and visual signatures.
+@@ -211,13 +264,19 @@ public final class BiologyRenderer {
+         t.geometry((g, c, tex, m, xyz, uv) -> groups.get(g).add(new Face(c, tex, m, xyz, uv)));
+     geometry.retain(new HashSet<>(selected));
+     var reservationIndex = new BiologyReservationIndex(reservations);
++    if(BiologyRenderProfile.ENABLED)profileMacroalgae=0;
++    var residentInputs=new ArrayList<List<Face>>(selected.size());
+     for (int i : selected) {
++      if(BiologyRenderProfile.ENABLED)for(var organism:presented.get(i).individuals())if(organism.kind()==0)profileMacroalgae++;
+       var cellGroups =
+           geometry.cell(presented.get(i), () -> grass, reservationIndex.at(presented.get(i)));
+-      for (int g = 0; g < 3; g++)
+-        for (var face : cellGroups.get(g))
+-          groups.get(g == 0 && residentVegetation(face) ? 3 : g).add(face);
++      var fixed=residents(i,cellGroups.get(0));
++      residentInputs.add(fixed.resident);
++      groups.get(0).addAll(fixed.other);
++      groups.get(1).addAll(cellGroups.get(1));groups.get(2).addAll(cellGroups.get(2));
+     }
++    residentCells.keySet().retainAll(selected);
++    residentPlan(residentInputs);
+     solidCells.keySet().retainAll(view.cells.keySet());
+     var livingCorals = new HashSet<UUID>();
+     for (int selectedCell : selected)
+@@ -240,30 +299,35 @@ public final class BiologyRenderer {
+       for (var f : group)
+         for (int i = 0; i < 4; i++)
+           view.lighting.request(f.xyz()[i * 3], f.xyz()[i * 3 + 1], f.xyz()[i * 3 + 2], f.motion());
++    view.lighting.register(residentLighting);
+     view.lighting.end();
+     if (!view.lighting.ready()) return;
+     var mc = Minecraft.getInstance();
+     var sprites = new HashMap<String, TextureAtlasSprite>();
+     var next = new ArrayList<Mesh>();
+     var created = new ArrayList<Mesh>();
+-    int page = 0;
++    var oldPages=new HashMap<PageKey,Mesh>();
++    for(var mesh:meshes)oldPages.put(mesh.key,mesh);
++    var pages=new ArrayList<PageSpec>();
++    pages.addAll(residentPages);
++    for(int group=0;group<3;group++)for(int start=0,part=0;start<groups.get(group).size();start+=FACE_LIMIT,part++)
++      pages.add(new PageSpec(new PageKey(group,0,part),groups.get(group).subList(start,Math.min(groups.get(group).size(),start+FACE_LIMIT)),null,null));
+     try {
+       // Opaque resident vegetation first; moving and partially transparent material keeps
+       // the original globally sorted page, including its interleaved effectors.
+-      for (var group : List.of(groups.get(3), groups.get(0), groups.get(1), groups.get(2)))
+-        for (int start = 0; start < group.size(); start += FACE_LIMIT) {
+-          var faces = group.subList(start, Math.min(group.size(), start + FACE_LIMIT));
+-          int[] lights = new int[faces.size() * 4];
+-          int li = 0;
+-          for (var f : faces)
+-            for (int i = 0; i < 4; i++)
+-              lights[li++] =
+-                  view.lighting.request(
+-                      f.xyz()[i * 3], f.xyz()[i * 3 + 1], f.xyz()[i * 3 + 2], f.motion());
+-          boolean anchored = group == groups.get(0) || group == groups.get(3);
+-          var old = page < meshes.size() ? meshes.get(page) : null;
+-          page++;
+-          if (old != null && old.same(faces, lights, anchored, materialEpoch)) {
++      for (var page : pages) {
++          var faces = page.faces;
++          int[] lights;
++          int li=0;
++          if(page.lighting!=null)lights=view.lighting.lights(page.lighting);
++          else {
++            lights=new int[faces.size()*4];
++            for(var f:faces)for(int i=0;i<4;i++)lights[li++]=view.lighting.request(f.xyz()[3*i],f.xyz()[3*i+1],f.xyz()[3*i+2],f.motion());
++          }
++          boolean anchored = page.key.group == 0 || page.key.group == 3;
++          var old = oldPages.get(page.key);
++          if (old != null && (old.faces==faces&&old.lights==lights&&old.anchored==anchored&&old.materialEpoch==materialEpoch
++              || old.same(faces, lights, anchored, materialEpoch))) {
+             if (old.sort != null && (sortedCamera == null || !sortedCamera.equals(camera))) {
+               old.buffer.bind();
+               try (var indices = new ByteBufferBuilder(old.bytes)) {
+@@ -312,11 +376,11 @@ public final class BiologyRenderer {
+           try (var indices = new ByteBufferBuilder(bytes)) {
+             // Fully opaque resident fronds already write depth. Sorting them on each camera
+             // move only rebuilds/uploads indices; preserve sorting for every other material.
+-            var sort = group == groups.get(3) ? null
++            var sort = page.key.group == 3 ? null
+                 : data.sortQuads(indices, VertexSorting.byDistance(camera));
+             var buffer = new VertexBuffer(VertexBuffer.Usage.DYNAMIC);
+             var mesh =
+-                new Mesh(buffer, sort, bytes, anchored, List.copyOf(faces), lights, materialEpoch);
++                new Mesh(page.key, page.bounds, buffer, sort, bytes, anchored, page.key.group==3?faces:List.copyOf(faces), lights, materialEpoch);
+             next.add(mesh);
+             created.add(mesh);
+             buffer.bind();
+@@ -332,8 +396,34 @@ public final class BiologyRenderer {
+     for (var old : meshes) if (!next.contains(old)) old.buffer.close();
+     meshes.clear();
+     meshes.addAll(next);
++    worldBounds.keySet().retainAll(meshes);
+     signature = hash;
+-    sortedCamera = new Vector3f(camera);
++    sortedCamera = new Vector3f(camera);    } finally {
++      if(BiologyRenderProfile.ENABLED) {
++        BiologyRenderProfile.updateNs+=System.nanoTime()-profileStarted;
++        BiologyRenderProfile.rebuilt+=rebuiltPages-profileRebuilt;
++        BiologyRenderProfile.reused+=reusedPages-profileReused;
++        BiologyRenderProfile.uploaded+=uploadedVertexBytes-profileUploaded;
++      }
++    }
++
++  }
++
++  private boolean pageVisible(Mesh mesh, net.minecraft.client.renderer.culling.Frustum frustum, int x,int y,int z) {
++    if(mesh.localBounds==null)return true;
++    if(boundsX!=x||boundsY!=y||boundsZ!=z) {
++      worldBounds.clear();boundsX=x;boundsY=y;boundsZ=z;
++    }
++    var bounds=worldBounds.get(mesh);
++    if(bounds==null) {bounds=mesh.localBounds.move(x,y,z);worldBounds.put(mesh,bounds);}
++    return frustum.isVisible(bounds);
++  }
++
++  boolean needsMotionFrame(BiologyClient.View view, double clock) {
++    // Submit the exact final interpolation state once before leaving the fast cadence.
++    return view.hasActiveMotionInterpolation(clock)
++        || Double.isFinite(evaluatedRenderClock)
++            && view.hasActiveMotionInterpolation(evaluatedRenderClock);
+   }
+ 
+   public void render(BiologyClient.View view, RenderLevelStageEvent event) {
+@@ -353,16 +443,18 @@ public final class BiologyRenderer {
+     var eye = event.getCamera().getPosition();
+     var camera =
+         new Vector3f((float) (eye.x - h.x()), (float) (eye.y - h.y()), (float) (eye.z - h.z()));
+-    boolean moving = view.header.speed() > 0 && view.hasMovingIndividuals();
+     double renderClock =
+         view.visualClock
+             + event.getPartialTick().getGameTimeDeltaPartialTick(false) * view.header.speed();
++    boolean moving = view.header.speed() > 0 && needsMotionFrame(view, renderClock);
+     if ((moving && Double.compare(evaluatedRenderClock, renderClock) != 0)
+         || checked != BiologyClient.ticks / 5) {
+       update(view, camera, renderClock);
+       checked = BiologyClient.ticks / 5;
+       evaluatedRenderClock = renderClock;
+     }
++    long profileDrawStarted=BiologyRenderProfile.ENABLED?System.nanoTime():0;
++    if(BiologyRenderProfile.ENABLED&&anchored)BiologyRenderProfile.macroalgae+=profileMacroalgae;
+     var model = new Matrix4f(event.getModelViewMatrix()).translate(-camera.x, -camera.y, -camera.z);
+     boolean depth = GL11.glIsEnabled(GL11.GL_DEPTH_TEST),
+         write = GL11.glGetBoolean(GL11.GL_DEPTH_WRITEMASK);
+@@ -384,6 +476,13 @@ public final class BiologyRenderer {
+       shader.getUniform("FlowData").set(view.flowData(view.visualClock + partial));
+       for (var m : meshes) {
+         if (m.anchored != anchored) continue;
++        boolean visible=pageVisible(m,event.getFrustum(),h.x(),h.y(),h.z());
++        if(BiologyRenderProfile.ENABLED&&m.key.group==3) {
++          BiologyRenderProfile.opaqueTotal+=m.faces.size();
++          if(visible)BiologyRenderProfile.opaqueDrawn+=m.faces.size();
++          else BiologyRenderProfile.opaqueCulled+=m.faces.size();
++        }
++        if(!visible)continue;
+         m.buffer.bind();
+         if (m.sort != null && resort)
+           try (var indices = new ByteBufferBuilder(m.bytes)) {
+@@ -403,6 +502,7 @@ public final class BiologyRenderer {
+       if (depth) RenderSystem.enableDepthTest();
+       else RenderSystem.disableDepthTest();
+       RenderSystem.setShaderColor(tint[0], tint[1], tint[2], tint[3]);
++      if(BiologyRenderProfile.ENABLED)BiologyRenderProfile.drawNs+=System.nanoTime()-profileDrawStarted;
+     }
+   }
+ }
+diff --git a/modules/taremon-shores/src/main/java/com/taremon/shores/client/BiologyVegetationPages.java b/modules/taremon-shores/src/main/java/com/taremon/shores/client/BiologyVegetationPages.java
+new file mode 100644
+index 0000000..93c0e1f
+--- /dev/null
++++ b/modules/taremon-shores/src/main/java/com/taremon/shores/client/BiologyVegetationPages.java
+@@ -0,0 +1,59 @@
++package com.taremon.shores.client;
++
++import com.taremon.shores.client.BiologyGeometryCache.Face;
++import java.util.*;
++import net.minecraft.world.phys.AABB;
++
++/** Pure, deterministic partitioning of opaque vegetation; never partitions translucent faces. */
++final class BiologyVegetationPages {
++  static final int TILE = 12, MAX_SPATIAL_PAGES = 128, MIN_SPATIAL_FACES = 1024;
++  static final double SWAY_MARGIN = .35;
++  record Page(int tile, int part, List<Face> faces, AABB bounds) {}
++
++  static int tile(float x, float y, float z) {
++    return ((int)Math.floor(x/TILE)&1023)
++        | (((int)Math.floor(y/TILE)&1023)<<10)
++        | (((int)Math.floor(z/TILE)&1023)<<20);
++  }
++
++  static AABB bounds(List<Face> faces) {
++    double x=Double.POSITIVE_INFINITY,y=x,z=x,xx=-x,yy=-x,zz=-x;
++    for(var f:faces) {
++      // A flow offset is not bounded by the vegetation shader's local sway.
++      if(f.motion().flow()>=0)return null;
++      for(int i=0;i<4;i++) {
++        x=Math.min(x,f.xyz()[3*i]);y=Math.min(y,f.xyz()[3*i+1]);z=Math.min(z,f.xyz()[3*i+2]);
++        xx=Math.max(xx,f.xyz()[3*i]);yy=Math.max(yy,f.xyz()[3*i+1]);zz=Math.max(zz,f.xyz()[3*i+2]);
++      }
++    }
++    return new AABB(x,y,z,xx,yy,zz).inflate(SWAY_MARGIN);
++  }
++
++  static List<Page> partition(List<Face> faces) {
++    if(faces.isEmpty())return List.of();
++    // Preserve the GLOBAL authored order as well as order inside a tile. Grouping
++    // nonconsecutive equal tiles changes depth-tie winners even for opaque fronds.
++    var parts=new LinkedHashMap<Integer,Integer>();var result=new ArrayList<Page>();
++    if(faces.size()>=MIN_SPATIAL_FACES) {
++      for(int start=0;start<faces.size();) {
++        var first=faces.get(start);int key=tile(first.motion().x(),first.motion().y(),first.motion().z());
++        int end=start+1;
++        while(end<faces.size()&&end-start<BiologyRenderer.FACE_LIMIT) {
++          var next=faces.get(end);
++          if(tile(next.motion().x(),next.motion().y(),next.motion().z())!=key)break;
++          end++;
++        }
++        int part=parts.getOrDefault(key,0);parts.put(key,part+1);
++        var page=List.copyOf(faces.subList(start,end));result.add(new Page(key,part,page,bounds(page)));
++        if(result.size()>MAX_SPATIAL_PAGES){result.clear();break;}
++        start=end;
++      }
++    }
++    if(result.isEmpty())for(int start=0,part=0;start<faces.size();start+=BiologyRenderer.FACE_LIMIT,part++) {
++      var page=List.copyOf(faces.subList(start,Math.min(faces.size(),start+BiologyRenderer.FACE_LIMIT)));
++      result.add(new Page(Integer.MIN_VALUE,part,page,bounds(page)));
++    }
++    return List.copyOf(result);
++  }
++  private BiologyVegetationPages(){}
++}
+diff --git a/modules/taremon-shores/src/main/java/com/taremon/shores/client/TranslucentCreaturePass.java b/modules/taremon-shores/src/main/java/com/taremon/shores/client/TranslucentCreaturePass.java
+index 36363ca..871b953 100644
+--- a/modules/taremon-shores/src/main/java/com/taremon/shores/client/TranslucentCreaturePass.java
++++ b/modules/taremon-shores/src/main/java/com/taremon/shores/client/TranslucentCreaturePass.java
+@@ -33,6 +33,7 @@ public final class TranslucentCreaturePass {
+         + "transparentPassMs={}, actualDrawingMs={}, reefModules={}, maxPending={}, scopedFinishes={}",
+         240, totalDraws, totalFlushes, totalNs / 1_000_000.0,
+         drawNs / 1_000_000.0, reefModules, peakDraws, scopedFinishes);
++    BiologyRenderProfile.report(LOGGER,240);
+     totalDraws = totalFlushes = totalNs = drawNs = reefModules = scopedFinishes = 0;
+     peakDraws = 0;
+   }
+diff --git a/modules/taremon-shores/src/test/java/com/taremon/shores/client/BiologyLightingBatchTest.java b/modules/taremon-shores/src/test/java/com/taremon/shores/client/BiologyLightingBatchTest.java
+new file mode 100644
+index 0000000..508d6a2
+--- /dev/null
++++ b/modules/taremon-shores/src/test/java/com/taremon/shores/client/BiologyLightingBatchTest.java
+@@ -0,0 +1,45 @@
++package com.taremon.shores.client;
++import java.util.*;
++import org.junit.jupiter.api.Test;
++import static org.junit.jupiter.api.Assertions.*;
++import com.taremon.shores.biology.*;
++class BiologyLightingBatchTest {
++  static List<BiologyGeometryCache.Face> faces() {
++    var all=new ArrayList<BiologyGeometryCache.Face>();
++    for(int type=1;type<=6;type++)for(int i=0;i<24;i++)all.add(BiologyVegetationPagesTest.face(i%4,type));
++    return all;
++  }
++  static int[] traditional(BiologyLighting light,List<BiologyGeometryCache.Face> faces) {
++    int[] result=new int[faces.size()*4];int at=0;
++    for(var f:faces)for(int i=0;i<4;i++)result[at++]=light.request(f.xyz()[3*i],f.xyz()[3*i+1],f.xyz()[3*i+2],f.motion());
++    return result;
++  }
++  @Test void uniqueProbeRegistrationKeepsExactSamplingOrderAndPackedLights() {
++    var a=new BiologyLighting();var b=new BiologyLighting();var faces=faces();var batch=BiologyLighting.batch(faces);
++    for(int frame=0;frame<8;frame++) {
++      a.begin();b.begin();
++      var m=new BiologyVisuals.Motion(7,0,0,0,0,0);
++      a.request(0,.2f,0,m);b.request(0,.2f,0,m);
++      traditional(a,faces);b.register(batch);a.end();b.end();
++      assertEquals(a.size(),b.size());assertEquals(a.ready(),b.ready());
++      var first=new ArrayList<String>();var second=new ArrayList<String>();
++      final int f=frame;
++      a.refresh(p->{first.add(Arrays.toString(p));return (int)(p[0]*256+p[1]*16+p[2])+f+10000;},8);
++      b.refresh(p->{second.add(Arrays.toString(p));return (int)(p[0]*256+p[1]*16+p[2])+f+10000;},8);
++      assertEquals(first,second);assertEquals(a.revision,b.revision);
++      assertArrayEquals(traditional(a,faces),b.lights(batch));
++    }
++    assertTrue(batch.keys.size()<batch.vertices.length/4);
++  }
++  @Test void unchangedResidentLightsKeepThePublishedArrayEvenWhenOtherProbesChange() {
++    var light=new BiologyLighting();var batch=BiologyLighting.batch(faces());light.begin();light.register(batch);
++    light.request(100,100,100,new BiologyVisuals.Motion(0,0,0,0,0,0));light.end();
++    light.refresh(p->42,Integer.MAX_VALUE);var first=light.lights(batch);
++    light.refresh(p->p[0]>50?77:42,Integer.MAX_VALUE);assertSame(first,light.lights(batch));
++    light.refresh(p->99,Integer.MAX_VALUE);var second=light.lights(batch);assertNotSame(first,second);
++    for(int x:first)assertEquals(42,x);for(int x:second)assertEquals(99,x);
++    light.clear();assertEquals(0,light.size());
++    light.begin();light.register(batch);light.end();assertFalse(light.ready());
++    light.refresh(p->123,Integer.MAX_VALUE);for(int x:light.lights(batch))assertEquals(123,x);
++  }
++}
+diff --git a/modules/taremon-shores/src/test/java/com/taremon/shores/client/BiologyVegetationPagesTest.java b/modules/taremon-shores/src/test/java/com/taremon/shores/client/BiologyVegetationPagesTest.java
+new file mode 100644
+index 0000000..6e63b03
+--- /dev/null
++++ b/modules/taremon-shores/src/test/java/com/taremon/shores/client/BiologyVegetationPagesTest.java
+@@ -0,0 +1,38 @@
++package com.taremon.shores.client;
++import java.util.*;
++import org.junit.jupiter.api.Test;
++import static org.junit.jupiter.api.Assertions.*;
++import com.taremon.shores.biology.*;
++import com.taremon.shores.client.BiologyGeometryCache.Face;
++class BiologyVegetationPagesTest {
++  static Face face(float root,int type) {
++    return new Face(0xffffffff,"white",new BiologyVisuals.Motion(type,0,0,root,0,0),
++        new float[]{root,0,0,root+.25f,0,0,root+.25f,1,.25f,root,1,.25f},new float[]{0,0,1,0,1,1,0,1});
++  }
++  @Test void negativeTilesAreDistinctAndInsertionAndVertexOrderAreStable() {
++    assertNotEquals(BiologyVegetationPages.tile(-.01f,0,0),BiologyVegetationPages.tile(0,0,0));
++    var input=new ArrayList<Face>();var left=face(-12,2);var right=face(12,2);
++    for(int i=0;i<600;i++)input.add(left);for(int i=0;i<600;i++)input.add(right);
++    var pages=BiologyVegetationPages.partition(input);assertEquals(2,pages.size());
++    assertSame(left,pages.getFirst().faces().getFirst());assertSame(right,pages.getLast().faces().getFirst());
++    assertEquals(input,pages.stream().flatMap(p->p.faces().stream()).toList());
++    assertEquals(pages,BiologyVegetationPages.partition(input));
++  }
++  @Test void boundsCoverEveryShaderSwayDirectionAndPhase() {
++    for(int type=1;type<=6;type++) {
++      var f=face(0,type);var box=BiologyVegetationPages.bounds(List.of(f));
++      for(double t=0;t<24000;t+=173.25)for(int v=0;v<4;v++) {
++        var p=BiologyMotion.position(f.xyz()[3*v],f.xyz()[3*v+1],f.xyz()[3*v+2],f.motion(),t);
++        assertTrue(box.contains(p[0],p[1],p[2]));
++      }
++    }
++  }
++  @Test void excessiveTilesFallBackWithoutDroppingOrReorderingFaces() {
++    var input=new ArrayList<Face>();for(int i=0;i<1100;i++)input.add(face(i*12,2));
++    var pages=BiologyVegetationPages.partition(input);assertEquals(1,pages.size());assertEquals(input,pages.getFirst().faces());
++  }
++  @Test void aFlowingFaceNeverGetsLocalSwayOnlyCulling() {
++    var f=face(0,2);var flowing=new Face(f.color(),f.texture(),f.motion().flow(0),f.xyz(),f.uv());
++    assertNull(BiologyVegetationPages.bounds(List.of(flowing)));
++  }
++}
+diff --git a/modules/taremon-shores/src/test/java/com/taremon/shores/client/NativeMacroCullingTest.java b/modules/taremon-shores/src/test/java/com/taremon/shores/client/NativeMacroCullingTest.java
+new file mode 100644
+index 0000000..dcf3e89
+--- /dev/null
++++ b/modules/taremon-shores/src/test/java/com/taremon/shores/client/NativeMacroCullingTest.java
+@@ -0,0 +1,364 @@
++package com.taremon.shores.client;
++
++import static com.taremon.shores.client.Beta3245NativeBiologyParityTest.*;
++import static org.junit.jupiter.api.Assertions.*;
++import org.junit.jupiter.api.*;
++import com.taremon.shores.biology.*;
++import com.taremon.anchorlib.environment.*;
++import com.mojang.blaze3d.vertex.*;
++import com.mojang.blaze3d.systems.RenderSystem;
++import net.minecraft.client.Minecraft;
++import net.minecraft.client.renderer.*;
++import net.minecraft.client.renderer.texture.*;
++import net.minecraft.client.resources.model.BakedModel;
++import net.minecraft.resources.ResourceLocation;
++import org.lwjgl.opengl.*;
++import org.lwjgl.system.MemoryUtil;
++import org.joml.Matrix4f;
++import org.joml.Vector3f;
++import java.util.*;
++import java.lang.reflect.Proxy;
++import java.nio.file.*;
++import javax.imageio.ImageIO;
++import java.awt.image.BufferedImage;
++
++@org.junit.jupiter.api.condition.EnabledIfSystemProperty(
++    named = "taremon.nativeGraphics",
++    matches = "true")
++class NativeMacroCullingTest {
++  final OffscreenBiologySupport graphics = new OffscreenBiologySupport();
++
++  @BeforeEach
++  void start() throws Exception {
++    graphics.start();
++    try {
++      Tesselator.getInstance();
++    } catch (IllegalStateException e) {
++      Tesselator.init();
++    }
++  }
++
++  @AfterEach
++  void stop() throws Exception {
++    atlasSprites.clear();
++    graphics.stop();
++  }
++
++  private TextureAtlasSprite makeSprite(String name, int tile) throws Exception {
++    var c = bare(SpriteContents.class);
++    set(SpriteContents.class, c, "name", ResourceLocation.parse(name));
++    set(SpriteContents.class, c, "width", 16);
++    set(SpriteContents.class, c, "height", 16);
++    var s = bare(TextureAtlasSprite.class);
++    set(TextureAtlasSprite.class, s, "contents", c);
++    set(TextureAtlasSprite.class, s, "u0", tile % 26 / 26f);
++    set(TextureAtlasSprite.class, s, "u1", (tile % 26 + 1) / 26f);
++    set(TextureAtlasSprite.class, s, "v0", tile / 26 / 15f);
++    set(TextureAtlasSprite.class, s, "v1", (tile / 26 + 1) / 15f);
++    return s;
++  }
++
++  private BiologyNetwork.Cell cell(int i, int frame) {
++    var g = AnchorGeometry.CUBE_75;
++    long key = CellKey3D.pack(i % 16 - 8, 0, i / 16 - 8);
++    float x = CellKey3D.x(key) * 3, z = CellKey3D.z(key) * 3;
++    var os = new ArrayList<BiologyNetwork.Individual>();
++    os.add(
++        new BiologyNetwork.Individual(
++            new UUID(50, i),
++            (byte) 0,
++            500 + i,
++            x+1,
++            0,
++            z+1,
++            (byte) 1,
++            16,
++            1,
++            (byte) (1 + i % 25),
++            1,
++            (byte) (i % AlgalMorph.count())));
++    if (i == 0)
++      os.add(
++          new BiologyNetwork.Individual(
++              new UUID(51, 1), (byte) 2, 90, x + .6f + frame * .003f, .3f, z, (byte) 1, .2f, 1));
++    return new BiologyNetwork.Cell(
++        g.index(key),
++        frame,
++        0x7ffffff,
++        7,
++        .65f,
++        1,
++        0,
++        0,
++        0,
++        0,
++        1,
++        1,
++        1,
++        1,
++        os,
++        BiologyNetwork.State.DEFAULT,
++        BiologyNetwork.State.DEFAULT,
++        java.util.stream.IntStream.range(0, 26).mapToObj(n -> n == 0 ? 1f : 0f).toList(),
++        g);
++  }
++
++  private static void drawCulled(BiologyRenderer renderer,ShaderInstance shader,Matrix4f view,Matrix4f projection,float time,net.minecraft.client.renderer.culling.Frustum frustum,int[] stats,int anchorX) throws Exception {
++    shader.getUniform("BioTime").set(time);shader.getUniform("FlowData").set(new float[384]);
++    for(boolean anchored:new boolean[]{true,false}) {
++      RenderSystem.depthMask(anchored);
++      for(var mesh:meshes(renderer))if((boolean)member(mesh,"anchored")==anchored) {
++        var check=BiologyRenderer.class.getDeclaredMethod("pageVisible",mesh.getClass(),net.minecraft.client.renderer.culling.Frustum.class,int.class,int.class,int.class);check.setAccessible(true);
++        if(!(boolean)check.invoke(renderer,mesh,frustum,anchorX,70,-57)){stats[1]++;continue;}
++        if(member(mesh,"localBounds")!=null)stats[0]++;
++        var buffer=(VertexBuffer)member(mesh,"buffer");buffer.bind();buffer.drawWithShader(view,projection,shader);
++      }
++    }
++  }
++
++  @Test
++  void opaquePagesCullWithoutChangingPixelsAtAllAnchorSides() throws Exception {
++    var previous = Minecraft.getInstance();
++    int atlas = 0, light = 0;
++    var old = new ReferenceMacroRenderer0797();
++    var next = new BiologyRenderer();
++    var csv =
++        new StringBuilder(
++            "frame,control_cpu_ns,current_cpu_ns,control_allocated,current_allocated,control_vertex_bytes,current_vertex_bytes,control_gpu_ns,current_gpu_ns\n");
++    long controlBytes = 0, currentBytes = 0;
++    try {
++      var mc = bare(FakeMinecraft.class);
++      blocks = bare(FakeBlocks.class);
++      model =
++          (BakedModel)
++              Proxy.newProxyInstance(
++                  getClass().getClassLoader(),
++                  new Class<?>[] {BakedModel.class},
++                  (p, m, a) -> m.getName().equals("getQuads") ? List.of() : null);
++      set(Minecraft.class, null, "instance", mc);
++      sprite = makeSprite("minecraft:block/white_concrete", 364);
++      var pixels = MemoryUtil.memCalloc(416 * 240 * 4);
++      try {
++        for (int m = 0; m < AlgalMorph.count(); m++)
++          for(int material=0;material<2;material++)
++          for (int v = 0; v < 26; v++) {
++            String name =
++                "taremon_shores:block/algae/"
++                    + AlgalMorph.values()[m].name().toLowerCase(java.util.Locale.ROOT)
++                    + (material==0 ? "_mat_p" : "_tile_p")
++                    + v;
++            atlasSprites.put(ResourceLocation.parse(name), makeSprite(name, (m*2+material) * 26 + v));
++            try (var in =
++                getClass()
++                    .getResourceAsStream(
++                        "/assets/taremon_shores/textures/" + name.split(":")[1] + ".png")) {
++              var im = ImageIO.read(in);
++              for (int y = 0; y < 16; y++)
++                for (int x = 0; x < 16; x++) {
++                  int c = im.getRGB(x, y), offset = (((m*2+material) * 16 + y) * 416 + v * 16 + x) * 4;
++                  pixels.put(offset, (byte) (c >> 16));
++                  pixels.put(offset + 1, (byte) (c >> 8));
++                  pixels.put(offset + 2, (byte) c);
++                  pixels.put(offset + 3, (byte) (c >>> 24));
++                }
++            }
++          }
++        for (int y = 224; y < 240; y++)
++          for (int x = 0; x < 16; x++)
++            for (int a = 0; a < 4; a++) pixels.put((y * 416 + x) * 4 + a, (byte) 255);
++        atlas = GL11.glGenTextures();
++        GL11.glBindTexture(GL11.GL_TEXTURE_2D, atlas);
++        GL11.glTexImage2D(
++            GL11.GL_TEXTURE_2D,
++            0,
++            GL11.GL_RGBA8,
++            416,
++            240,
++            0,
++            GL11.GL_RGBA,
++            GL11.GL_UNSIGNED_BYTE,
++            pixels);
++      } finally {
++        MemoryUtil.memFree(pixels);
++      }
++      GL11.glTexParameteri(GL11.GL_TEXTURE_2D, GL11.GL_TEXTURE_MIN_FILTER, GL11.GL_NEAREST);
++      GL11.glTexParameteri(GL11.GL_TEXTURE_2D, GL11.GL_TEXTURE_MAG_FILTER, GL11.GL_NEAREST);
++      light = GL11.glGenTextures();
++      GL11.glBindTexture(GL11.GL_TEXTURE_2D, light);
++      var white = MemoryUtil.memAlloc(16 * 16 * 4);
++      try {
++        while (white.hasRemaining()) white.put((byte) 255);
++        white.flip();
++        GL11.glTexImage2D(
++            GL11.GL_TEXTURE_2D,
++            0,
++            GL11.GL_RGBA8,
++            16,
++            16,
++            0,
++            GL11.GL_RGBA,
++            GL11.GL_UNSIGNED_BYTE,
++            white);
++      } finally {
++        MemoryUtil.memFree(white);
++      }
++      GL11.glTexParameteri(GL11.GL_TEXTURE_2D, GL11.GL_TEXTURE_MIN_FILTER, GL11.GL_NEAREST);
++      GL11.glTexParameteri(GL11.GL_TEXTURE_2D, GL11.GL_TEXTURE_MAG_FILTER, GL11.GL_NEAREST);
++      RenderSystem.setShaderTexture(0, atlas);
++      RenderSystem.setShaderTexture(2, light);
++      RenderSystem.setShaderFogStart(100);
++      RenderSystem.setShaderFogEnd(200);
++      RenderSystem.setShaderColor(1, 1, 1, 1);
++      for (var renderer : List.of(old, next)) {
++        set(renderer.getClass(), renderer, "grassModel", model);
++        set(renderer.getClass(), renderer, "grass", Beta3245Fixtures.grass().quads());
++      }
++      var original =
++          old.getClass()
++              .getDeclaredMethod("update", BiologyClient.View.class, Vector3f.class, double.class);
++      original.setAccessible(true);
++      var optimized =
++          next.getClass()
++              .getDeclaredMethod("update", BiologyClient.View.class, Vector3f.class, double.class);
++      optimized.setAccessible(true);
++      var a = new BiologyClient.View();
++      var b = new BiologyClient.View();
++      for (int i = 0; i < 256; i++) {
++        var c = cell(i, 0);
++        OffscreenBiologySupport.putCell(a, c);
++        OffscreenBiologySupport.putCell(b, c);
++        a.loadedCells.add(c.index());
++        b.loadedCells.add(c.index());
++      }
++      var eye = new Vector3f(0, 14, 48);
++      var view = new Matrix4f().lookAt(eye.x, eye.y, eye.z, 0, 0, 0, 0, 1, 0);
++      var projection = new Matrix4f().perspective((float) Math.toRadians(65), 1, .1f, 200);
++      var bean =
++          (com.sun.management.ThreadMXBean)
++              java.lang.management.ManagementFactory.getThreadMXBean();
++      var output = Path.of("build/validation/macro-culling");
++      Files.createDirectories(output);
++      try (var shader = graphics.shader("taremon_shores:biology", DefaultVertexFormat.NEW_ENTITY)) {
++        int[] culling={0,0};
++        for (int f = 0; f < 120; f++) {
++          double angle=(f%24)*Math.PI/12;
++          eye.set((float)Math.sin(angle)*48,f%3==0?-4:14,(float)Math.cos(angle)*48);
++          view.identity().lookAt(eye.x,eye.y,eye.z,0,0,0,0,1,0);
++          projection.identity().perspective((float)Math.toRadians(f%24<12?20:90),1,.1f,200);
++          int anchorX=f<90?103:-1003;
++          var frustum=new net.minecraft.client.renderer.culling.Frustum(view,projection);frustum.prepare(anchorX,70,-57);
++          int sampleFrame=f>=30&&f<36?30:f;
++          if(f==60){a.loadedCells.removeIf(i->i%2==0);b.loadedCells.removeIf(i->i%2==0);}
++          if(f==70){a.loadedCells.addAll(a.cells.keySet());b.loadedCells.addAll(b.cells.keySet());}
++          if(f==80){old.resourcesReloaded();next.resourcesReloaded();}
++          var c = cell(0, sampleFrame);
++          OffscreenBiologySupport.putCell(a, c);
++          OffscreenBiologySupport.putCell(b, c);
++          final int packedLight=f>=40&&f<60?15728640:15728880;
++          a.lighting.refresh(p -> packedLight, Integer.MAX_VALUE);
++          b.lighting.refresh(p -> packedLight, Integer.MAX_VALUE);
++          long oldBefore = old.uploadedVertexBytes,
++              newBefore = next.uploadedVertexBytes,
++              allocated = bean.getThreadAllocatedBytes(Thread.currentThread().threadId()),
++              cpu = bean.getCurrentThreadCpuTime();
++          original.invoke(old, a, eye, sampleFrame / 3.);
++          long oldCpu = bean.getCurrentThreadCpuTime() - cpu,
++              oldAlloc =
++                  bean.getThreadAllocatedBytes(Thread.currentThread().threadId()) - allocated;
++          allocated = bean.getThreadAllocatedBytes(Thread.currentThread().threadId());
++          cpu = bean.getCurrentThreadCpuTime();
++          optimized.invoke(next, b, eye, sampleFrame / 3.);
++          long newCpu = bean.getCurrentThreadCpuTime() - cpu,
++              newAlloc =
++                  bean.getThreadAllocatedBytes(Thread.currentThread().threadId()) - allocated;
++          final int frame = sampleFrame;
++          resort(old,eye);resort(next,eye);
++          if(f%10==0)assertEquals(canonicalVertices(bufferBytes(old,GL15.GL_ARRAY_BUFFER)),canonicalVertices(bufferBytes(next,GL15.GL_ARRAY_BUFFER)),"All vertex attributes, including real packed light, must match at "+f);
++          graphics.clear();
++          long oldGpu =
++              graphics.timed(
++                  () -> {
++                    try {
++                      draw(old, shader, view, projection, frame / 3f);
++                    } catch (Exception e) {
++                      throw new RuntimeException(e);
++                    }
++                  });
++          byte[] expected=graphics.pixels();
++          graphics.clear();
++          long newGpu =
++              graphics.timed(
++                  () -> {
++                    try {
++                      drawCulled(next, shader, view, projection, frame / 3f,frustum,culling,anchorX);
++                    } catch (Exception e) {
++                      throw new RuntimeException(e);
++                    }
++                  });
++          byte[] culled=graphics.pixels();
++          graphics.clear();draw(next,shader,view,projection,frame/3f);
++          assertArrayEquals(expected,graphics.pixels(),"Unculled tile ordering parity at frame "+f);
++          assertArrayEquals(expected,culled,"Frustum pixel parity at frame "+f);
++          if (f == 30) {
++            var raw = graphics.pixels();
++            graphics.clear();
++            assertFalse(
++                Arrays.equals(raw, graphics.pixels()), "Actual atlas must produce visible fronds");
++            var im = new BufferedImage(128, 128, BufferedImage.TYPE_INT_ARGB);
++            for (int y = 0; y < 128; y++)
++              for (int x = 0; x < 128; x++) {
++                int n = ((127 - y) * 128 + x) * 4;
++                im.setRGB(
++                    x,
++                    y,
++                    (raw[n + 3] & 255) << 24
++                        | (raw[n] & 255) << 16
++                        | (raw[n + 1] & 255) << 8
++                        | raw[n + 2] & 255);
++              }
++            ImageIO.write(im, "png", output.resolve("native-fronds.png").toFile());
++          }
++          if (f >= 20) {
++            controlBytes += old.uploadedVertexBytes - oldBefore;
++            currentBytes += next.uploadedVertexBytes - newBefore;
++            csv.append(
++                f
++                    + ","
++                    + oldCpu
++                    + ","
++                    + newCpu
++                    + ","
++                    + oldAlloc
++                    + ","
++                    + newAlloc
++                    + ","
++                    + (old.uploadedVertexBytes - oldBefore)
++                    + ","
++                    + (next.uploadedVertexBytes - newBefore)
++                    + ","
++                    + oldGpu
++                    + ","
++                    + newGpu
++                    + "\n");
++          }
++        }
++        assertTrue(culling[0]>0);assertTrue(culling[1]>0,"Must actually reject opaque pages; pages="+meshes(next).size());
++        var liveBuffers=new ArrayList<VertexBuffer>();for(var mesh:meshes(next))liveBuffers.add((VertexBuffer)member(mesh,"buffer"));
++        next.clear();for(var buffer:liveBuffers)assertTrue(buffer.isInvalid(),"All native VBOs close on clear");
++        Files.writeString(output.resolve("culling-counts.txt"),"drawn="+culling[0]+" culled="+culling[1]+" pagesBeforeClear="+liveBuffers.size()+"\n");
++      }
++      Files.writeString(output.resolve("native-render.csv"), csv);
++      Files.writeString(
++          output.resolve("gpu.txt"),
++          graphics.renderer
++              + "\n256 dense resident algae, actual 78-sprite atlas; one moving propagule. Same new art in control/current; isolates batching/cache, not laptop FPS.\n");
++    } finally {
++      old.clear();
++      next.clear();
++      atlasSprites.clear();
++      if (atlas != 0) GL11.glDeleteTextures(atlas);
++      if (light != 0) GL11.glDeleteTextures(light);
++      set(Minecraft.class, null, "instance", previous);
++    }
++  }
++}
+diff --git a/modules/taremon-shores/src/test/java/com/taremon/shores/client/PropaguleInterpolationTest.java b/modules/taremon-shores/src/test/java/com/taremon/shores/client/PropaguleInterpolationTest.java
+index ae70377..fb8b2cc 100644
+--- a/modules/taremon-shores/src/test/java/com/taremon/shores/client/PropaguleInterpolationTest.java
++++ b/modules/taremon-shores/src/test/java/com/taremon/shores/client/PropaguleInterpolationTest.java
+@@ -6,4 +6,23 @@ class PropaguleInterpolationTest {
+  private static BiologyNetwork.Cell cell(int index,float x){return new BiologyNetwork.Cell(index,1,1,42,0,1,0,0,0,0,1,1,1,List.of(new BiologyNetwork.Individual(new UUID(1,2),(byte)2,42,x,0,0,(byte)1,.5f,1)));}
+  @Test void fractionalFramesDoNotWaitForFiveTickMeshUpdates(){var view=new BiologyClient.View();view.cells.put(0,cell(0,1));view.beginBlend(0,cell(0,0));assertEquals(.05,view.visible(0,1).individuals().getFirst().x(),1e-6);assertEquals(.0625,view.visible(0,1.25).individuals().getFirst().x(),1e-6);assertNotEquals(BiologyVisuals.visualSignature(view.visible(0,1)),BiologyVisuals.visualSignature(view.visible(0,1.25)));assertEquals(1,view.visible(0,20).individuals().getFirst().x(),1e-6);}
+  @Test void crossingACellRetainsItsUuidAndInterpolatesFromItsPreviousCell(){var view=new BiologyClient.View();var old=cell(0,2.9f).individuals().getFirst();view.movingPrevious.put(old.id(),old);view.cells.put(1,cell(1,3.1f));view.beginBlend(1,null);var shown=view.visible(1,10).individuals().getFirst();assertEquals(old.id(),shown.id());assertEquals(3,shown.x(),1e-6);}
++ @Test void unrelatedMovingOrganismDoesNotAllocateStaticCellEachFrame(){
++   var v=new BiologyClient.View();
++   var staticAlga=new BiologyNetwork.Individual(new UUID(3,4),(byte)0,7,1,0,0,(byte)1,1,1,(byte)6,1,(byte)3,3);
++   var c=new BiologyNetwork.Cell(4,1,1,7,.5f,1,0,0,0,0,1,1,1,List.of(staticAlga));
++   v.cells.put(4,c);
++   v.movingPrevious.put(new UUID(8,9),cell(0,2.9f).individuals().getFirst());
++   for(double t=0;t<19;t+=.125)assertSame(c,v.visible(4,t));
++ }
++ @Test void activeInterpolationStopsButItsFinalFrameIsStillSubmitted() throws Exception {
++   var v=new BiologyClient.View();v.cells.put(0,cell(0,1));v.beginBlend(0,cell(0,0));
++   v.loadedCells.add(0);
++   var moving=BiologyClient.View.class.getDeclaredField("movingCells");moving.setAccessible(true);
++   ((java.util.Set<Integer>)moving.get(v)).add(0);
++   assertTrue(v.hasActiveMotionInterpolation(19.75));assertFalse(v.hasActiveMotionInterpolation(20));
++   var renderer=new BiologyRenderer();
++   var clock=BiologyRenderer.class.getDeclaredField("evaluatedRenderClock");clock.setAccessible(true);
++   clock.setDouble(renderer,19.75);assertTrue(renderer.needsMotionFrame(v,20.25));
++   clock.setDouble(renderer,20.25);assertFalse(renderer.needsMotionFrame(v,20.5));
++ }
+ }
+diff --git a/modules/taremon-shores/src/test/java/com/taremon/shores/client/ReferenceMacroRenderer0797.java b/modules/taremon-shores/src/test/java/com/taremon/shores/client/ReferenceMacroRenderer0797.java
+new file mode 100644
+index 0000000..6dfb0e1
+--- /dev/null
++++ b/modules/taremon-shores/src/test/java/com/taremon/shores/client/ReferenceMacroRenderer0797.java
+@@ -0,0 +1,408 @@
++package com.taremon.shores.client;
++
++import com.taremon.shores.biology.*;
++import com.taremon.anchorlib.environment.MarineCellGrid;
++import com.taremon.anchorlib.environment.CellKey3D;
++import com.mojang.blaze3d.vertex.*;
++import com.mojang.blaze3d.systems.RenderSystem;
++import net.minecraft.client.Minecraft;
++import net.minecraft.client.renderer.*;
++import net.minecraft.client.renderer.texture.*;
++import net.minecraft.world.level.block.Blocks;
++import net.minecraft.world.inventory.InventoryMenu;
++import net.minecraft.resources.ResourceLocation;
++import net.minecraft.util.RandomSource;
++import net.minecraft.world.phys.AABB;
++import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
++import org.joml.Matrix4f;
++import org.joml.Vector3f;
++import org.lwjgl.opengl.GL11;
++import java.util.*;
++import com.taremon.shores.client.BiologyGeometryCache.Face;
++
++/** World-anchored material VBO pages; NEW_ENTITY carries atlas UV, real light, and compact motion metadata. */
++final class ReferenceMacroRenderer0797 {
++  /** Exact predicate used by the previous full scan, now indexed on network reception. */
++  static boolean renderCandidate(BiologyNetwork.Cell c) {
++    return c != null && (c.phyto() > 0 || c.zoo() > 0 || c.detritus() > 0
++        || c.abiotic() > 0 || !c.individuals().isEmpty());
++  }
++
++  public static final int FACE_LIMIT = 60000;
++  public static ShaderInstance shader;
++
++  private record CoralDecoration(BiologyNetwork.Individual input, List<Face> faces) {}
++
++  private final Map<UUID, CoralDecoration> coralDecorations = new HashMap<>();
++
++  private record Mesh(
++      VertexBuffer buffer,
++      MeshData.SortState sort,
++      int bytes,
++      boolean anchored,
++      List<Face> faces,
++      int[] lights,
++      long materialEpoch) {
++    boolean same(List<Face> next, int[] nextLights, boolean fixed, long epoch) {
++      if (materialEpoch != epoch
++          || anchored != fixed
++          || faces.size() != next.size()
++          || !Arrays.equals(lights, nextLights)) return false;
++      for (int i = 0; i < faces.size(); i++) if (!faces.get(i).same(next.get(i))) return false;
++      return true;
++    }
++  }
++
++  private record SolidEntry(
++      List<BiologyNetwork.Individual> individuals, List<BiologyLayout.Bounds> bounds) {}
++
++  private final Map<Integer, SolidEntry> solidCells = new HashMap<>();
++
++  private List<BiologyLayout.Bounds> solid(BiologyNetwork.Cell c) {
++    var previous = solidCells.get(c.index());
++    if (previous != null && previous.individuals.equals(c.individuals())) return previous.bounds;
++    var bounds = BiologyLayout.solid(c, () -> grass);
++    solidCells.put(c.index(), new SolidEntry(c.individuals(), bounds));
++    return bounds;
++  }
++
++  private double evaluatedRenderClock = Double.NaN;
++  private long materialEpoch;
++  private final BiologyGeometryCache geometry = new BiologyGeometryCache();
++  public long rebuiltPages, reusedPages, uploadedVertexBytes;
++  private final List<Mesh> meshes = new ArrayList<>();
++  private Vector3f sortedCamera;
++  private long signature = Long.MIN_VALUE, checked = -1;
++  private Object grassModel;
++  private List<BiologyVisuals.ModelQuad> grass = List.of();
++
++  private void closeMeshes() {
++    for (var m : meshes) m.buffer.close();
++    meshes.clear();
++    signature = Long.MIN_VALUE;
++  }
++
++  public void invalidate() {
++    checked = -1;
++  }
++
++  /** Main-thread resource reload: preserve current buffers until their fully lit replacements are ready. */
++  public void resourcesReloaded() {
++    materialEpoch++;
++    geometry.clear();
++    solidCells.clear();
++    coralDecorations.clear();
++    grassModel = null;
++    signature = Long.MIN_VALUE;
++    checked = -1;
++  }
++
++  public void clear() {
++    closeMeshes();
++    grassModel = null;
++    grass = List.of();
++    geometry.clear();
++    solidCells.clear();
++    coralDecorations.clear();
++    checked = -1;
++  }
++
++  List<BiologyVisuals.ModelQuad> seagrass() {
++    var mc = Minecraft.getInstance();
++    var state = Blocks.SEAGRASS.defaultBlockState();
++    var model = mc.getBlockRenderer().getBlockModel(state);
++    if (model == grassModel) return grass;
++    grassModel = model;
++    materialEpoch++;
++    geometry.clear();
++    solidCells.clear();
++    coralDecorations.clear();
++    var result = new ArrayList<BiologyVisuals.ModelQuad>();
++    var quads = new ArrayList<>(model.getQuads(state, null, RandomSource.create(0)));
++    for (var face : net.minecraft.core.Direction.values())
++      quads.addAll(model.getQuads(state, face, RandomSource.create(0)));
++    for (var quad : quads) {
++      int[] data = quad.getVertices();
++      int stride = data.length / 4;
++      float[] xyz = new float[12], uv = new float[8];
++      var sprite = quad.getSprite();
++      for (int i = 0; i < 4; i++) {
++        for (int a = 0; a < 3; a++) xyz[i * 3 + a] = Float.intBitsToFloat(data[i * stride + a]);
++        uv[i * 2] =
++            (Float.intBitsToFloat(data[i * stride + 4]) - sprite.getU0())
++                / (sprite.getU1() - sprite.getU0());
++        uv[i * 2 + 1] =
++            (Float.intBitsToFloat(data[i * stride + 5]) - sprite.getV0())
++                / (sprite.getV1() - sprite.getV0());
++      }
++      result.add(new BiologyVisuals.ModelQuad(xyz, uv));
++    }
++    grass = List.copyOf(result);
++    signature = Long.MIN_VALUE;
++    return grass;
++  }
++
++  static boolean residentVegetation(Face face) {
++    return face.motion().type() >= 1 && face.motion().type() <= 6 && (face.color() >>> 24) == 255;
++  }
++
++  private static float encoded(int value) {
++    return value == 0 ? 0 : (value + Math.copySign(.25f, value)) / 127f;
++  }
++
++  /** Bounded CPU mesh preparation during client initialization/ticks; GPU sway remains continuous. */
++  public void prewarm(BiologyClient.View view) {
++    long deadline=System.nanoTime()+2_000_000;
++    // Only warm entries the live renderer will retain. Invisible biomass has no faces;
++    // a later threshold crossing is handled by the regular invalidation path.
++    var pending = view.renderCandidates.stream()
++        .filter(view.loadedCells::contains)
++        .filter(i -> !geometry.contains(i))
++        .filter(i -> {
++          var cell = view.cells.get(i);
++          return cell != null && (!cell.individuals().isEmpty()
++              || geometry.appearance(cell).suspended());
++        })
++        .sorted().limit(4).toList();
++    if (pending.isEmpty()) return;
++    var grass=(BiologyVisuals.Seagrass)this::seagrass;
++    var reservations=new ArrayList<BiologyLayout.Bounds>(view.reservations());
++    for(int i:view.loadedCells) {
++      var cell=view.cells.get(i);
++      if(cell!=null)reservations.addAll(solid(cell));
++    }
++    for(int i:pending) {
++      if(System.nanoTime()>deadline && geometry.contains(pending.getFirst()))break;
++      var cell=view.visible(i,view.visualClock);
++      if(cell!=null)geometry.cell(cell,grass,reservations);
++    }
++  }
++
++  private void update(BiologyClient.View view, Vector3f camera, double renderClock) {
++    seagrass();
++    // Candidate membership is maintained when network snapshots arrive, not on every frame.
++    // Keeping this predicate identical preserves selection, render order and visual signatures.
++    var selected = view.renderCandidates.stream()
++        .filter(view.loadedCells::contains)
++        .sorted().toList();
++    long hash = view.lighting.revision;
++    for (var t : view.transits.values()) {
++      hash = 31 * hash + t.event.sequence();
++      hash = 31 * hash + t.slot;
++    }
++    var presented = new HashMap<Integer, BiologyNetwork.Cell>();
++    for (int i : selected) {
++      var c = view.visible(i, renderClock);
++      presented.put(i, c);
++      hash = 31 * hash + i;
++      hash = 31 * hash + geometry.visualSignature(c);
++    }
++    if (hash == signature) return;
++    var groups =
++        List.of(
++            new ArrayList<Face>(),
++            new ArrayList<Face>(),
++            new ArrayList<Face>(),
++            new ArrayList<Face>());
++    var reservations = new ArrayList<BiologyLayout.Bounds>(view.reservations());
++    for (var c : view.cells.values()) if (!c.individuals().isEmpty()) reservations.addAll(solid(c));
++    for (var t : view.transits.values())
++      if (view.loadedCells.contains(t.event.from()) && view.loadedCells.contains(t.event.to()))
++        t.geometry((g, c, tex, m, xyz, uv) -> groups.get(g).add(new Face(c, tex, m, xyz, uv)));
++    geometry.retain(new HashSet<>(selected));
++    var reservationIndex = new BiologyReservationIndex(reservations);
++    for (int i : selected) {
++      var cellGroups =
++          geometry.cell(presented.get(i), () -> grass, reservationIndex.at(presented.get(i)));
++      for (int g = 0; g < 3; g++)
++        for (var face : cellGroups.get(g))
++          groups.get(g == 0 && residentVegetation(face) ? 3 : g).add(face);
++    }
++    solidCells.keySet().retainAll(view.cells.keySet());
++    var livingCorals = new HashSet<UUID>();
++    for (int selectedCell : selected)
++      for (var organism : presented.get(selectedCell).individuals())
++        if (organism.kind() == 1) {
++          livingCorals.add(organism.id());
++          var decoration = coralDecorations.get(organism.id());
++          if (decoration == null || !decoration.input.equals(organism)) {
++            var faces = new ArrayList<Face>();
++            CoralExpressions.emit(
++                organism, (g, c, t, m, xyz, uv) -> faces.add(new Face(c, t, m, xyz, uv)));
++            decoration = new CoralDecoration(organism, List.copyOf(faces));
++            coralDecorations.put(organism.id(), decoration);
++          }
++          groups.get(0).addAll(decoration.faces);
++        }
++    coralDecorations.keySet().retainAll(livingCorals);
++    view.lighting.begin();
++    for (var group : groups)
++      for (var f : group)
++        for (int i = 0; i < 4; i++)
++          view.lighting.request(f.xyz()[i * 3], f.xyz()[i * 3 + 1], f.xyz()[i * 3 + 2], f.motion());
++    view.lighting.end();
++    if (!view.lighting.ready()) return;
++    var mc = Minecraft.getInstance();
++    var sprites = new HashMap<String, TextureAtlasSprite>();
++    var next = new ArrayList<Mesh>();
++    var created = new ArrayList<Mesh>();
++    int page = 0;
++    try {
++      // Opaque resident vegetation first; moving and partially transparent material keeps
++      // the original globally sorted page, including its interleaved effectors.
++      for (var group : List.of(groups.get(3), groups.get(0), groups.get(1), groups.get(2)))
++        for (int start = 0; start < group.size(); start += FACE_LIMIT) {
++          var faces = group.subList(start, Math.min(group.size(), start + FACE_LIMIT));
++          int[] lights = new int[faces.size() * 4];
++          int li = 0;
++          for (var f : faces)
++            for (int i = 0; i < 4; i++)
++              lights[li++] =
++                  view.lighting.request(
++                      f.xyz()[i * 3], f.xyz()[i * 3 + 1], f.xyz()[i * 3 + 2], f.motion());
++          boolean anchored = group == groups.get(0) || group == groups.get(3);
++          var old = page < meshes.size() ? meshes.get(page) : null;
++          page++;
++          if (old != null && old.same(faces, lights, anchored, materialEpoch)) {
++            if (old.sort != null && (sortedCamera == null || !sortedCamera.equals(camera))) {
++              old.buffer.bind();
++              try (var indices = new ByteBufferBuilder(old.bytes)) {
++                old.buffer.uploadIndexBuffer(
++                    old.sort.buildSortedIndexBuffer(indices, VertexSorting.byDistance(camera)));
++              }
++              VertexBuffer.unbind();
++            }
++            next.add(old);
++            reusedPages++;
++            continue;
++          }
++          var b =
++              Tesselator.getInstance()
++                  .begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.NEW_ENTITY);
++          li = 0;
++          for (var f : faces) {
++            var sprite =
++                sprites.computeIfAbsent(
++                    f.texture(),
++                    t ->
++                        mc.getTextureAtlas(InventoryMenu.BLOCK_ATLAS)
++                            .apply(
++                                t.contains(":")
++                                    ? ResourceLocation.parse(t)
++                                    : ResourceLocation.withDefaultNamespace(
++                                        "block/" + (t.equals("white") ? "white_concrete" : t))));
++            int pivot = f.motion().pivot();
++            for (int i = 0; i < 4; i++) {
++              float x = f.xyz()[i * 3], y = f.xyz()[i * 3 + 1], z = f.xyz()[i * 3 + 2];
++              b.addVertex(x, y, z)
++                  .setColor(f.color())
++                  .setUv(sprite.getU(f.uv()[i * 2]), sprite.getV(f.uv()[i * 2 + 1]))
++                  .setUv1(pivot & 65535, pivot >>> 16)
++                  .setLight(lights[li++])
++                  .setNormal(
++                      encoded(f.motion().type()),
++                      encoded(f.motion().phaseCode()),
++                      f.motion().interactionCode());
++            }
++          }
++          var data = b.build();
++          if (data == null) continue;
++          uploadedVertexBytes += data.vertexBuffer().remaining();
++          int bytes = data.drawState().indexCount() * data.drawState().indexType().bytes;
++          try (var indices = new ByteBufferBuilder(bytes)) {
++            // Fully opaque resident fronds already write depth. Sorting them on each camera
++            // move only rebuilds/uploads indices; preserve sorting for every other material.
++            var sort = group == groups.get(3) ? null
++                : data.sortQuads(indices, VertexSorting.byDistance(camera));
++            var buffer = new VertexBuffer(VertexBuffer.Usage.DYNAMIC);
++            var mesh =
++                new Mesh(buffer, sort, bytes, anchored, List.copyOf(faces), lights, materialEpoch);
++            next.add(mesh);
++            created.add(mesh);
++            buffer.bind();
++            buffer.upload(data);
++            VertexBuffer.unbind();
++            rebuiltPages++;
++          }
++        }
++    } catch (RuntimeException ex) {
++      created.forEach(m -> m.buffer.close());
++      throw ex;
++    }
++    for (var old : meshes) if (!next.contains(old)) old.buffer.close();
++    meshes.clear();
++    meshes.addAll(next);
++    signature = hash;
++    sortedCamera = new Vector3f(camera);
++  }
++
++  public void render(BiologyClient.View view, RenderLevelStageEvent event) {
++    if (shader == null) return;
++    boolean anchored = event.getStage() == RenderLevelStageEvent.Stage.AFTER_ENTITIES;
++    var h = view.header;
++    if (!event
++        .getFrustum()
++        .isVisible(
++            new AABB(
++                h.x() + h.geometry().minBlock() - 1,
++                h.y() + h.geometry().minBlock() - 1,
++                h.z() + h.geometry().minBlock() - 1,
++                h.x() + h.geometry().maxBlockExclusive() + 1,
++                h.y() + h.geometry().maxBlockExclusive() + 1,
++                h.z() + h.geometry().maxBlockExclusive() + 1))) return;
++    var eye = event.getCamera().getPosition();
++    var camera =
++        new Vector3f((float) (eye.x - h.x()), (float) (eye.y - h.y()), (float) (eye.z - h.z()));
++    boolean moving = view.header.speed() > 0 && view.hasMovingIndividuals();
++    double renderClock =
++        view.visualClock
++            + event.getPartialTick().getGameTimeDeltaPartialTick(false) * view.header.speed();
++    if ((moving && Double.compare(evaluatedRenderClock, renderClock) != 0)
++        || checked != BiologyClient.ticks / 5) {
++      update(view, camera, renderClock);
++      checked = BiologyClient.ticks / 5;
++      evaluatedRenderClock = renderClock;
++    }
++    var model = new Matrix4f(event.getModelViewMatrix()).translate(-camera.x, -camera.y, -camera.z);
++    boolean depth = GL11.glIsEnabled(GL11.GL_DEPTH_TEST),
++        write = GL11.glGetBoolean(GL11.GL_DEPTH_WRITEMASK);
++    float[] tint = RenderSystem.getShaderColor().clone();
++    var type = RenderType.debugQuads();
++    type.setupRenderState();
++    RenderSystem.enableDepthTest();
++    RenderSystem.depthMask(anchored);
++    RenderSystem.setShaderColor(1, 1, 1, 1);
++    int oldTexture = RenderSystem.getShaderTexture(0), oldLight = RenderSystem.getShaderTexture(2);
++    var light = Minecraft.getInstance().gameRenderer.lightTexture();
++    light.turnOnLightLayer();
++    RenderSystem.setShaderTexture(0, InventoryMenu.BLOCK_ATLAS);
++    boolean resort = sortedCamera == null || sortedCamera.distanceSquared(camera) > .25f;
++    try {
++      double partial =
++          event.getPartialTick().getGameTimeDeltaPartialTick(false) * view.header.speed();
++      shader.getUniform("BioTime").set((float) ((view.time + partial) % 24000));
++      shader.getUniform("FlowData").set(view.flowData(view.visualClock + partial));
++      for (var m : meshes) {
++        if (m.anchored != anchored) continue;
++        m.buffer.bind();
++        if (m.sort != null && resort)
++          try (var indices = new ByteBufferBuilder(m.bytes)) {
++            m.buffer.uploadIndexBuffer(
++                m.sort.buildSortedIndexBuffer(indices, VertexSorting.byDistance(camera)));
++          }
++        m.buffer.drawWithShader(model, event.getProjectionMatrix(), shader);
++      }
++      if (resort && !anchored) sortedCamera = new Vector3f(camera);
++    } finally {
++      VertexBuffer.unbind();
++      light.turnOffLightLayer();
++      type.clearRenderState();
++      RenderSystem.setShaderTexture(0, oldTexture);
++      RenderSystem.setShaderTexture(2, oldLight);
++      RenderSystem.depthMask(write);
++      if (depth) RenderSystem.enableDepthTest();
++      else RenderSystem.disableDepthTest();
++      RenderSystem.setShaderColor(tint[0], tint[1], tint[2], tint[3]);
++    }
++  }
++}

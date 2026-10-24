@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.anchorlib.environmentmodule.client.VanillaWater018R1Test" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-10-19T06:34:03" hostname="8fa19fbc06c0" time="0.008">
+  <properties/>
+  <testcase name="realTessellatorPreservesEveryExposedSideAndTheBottom()" classname="com.taremon.anchorlib.environmentmodule.client.VanillaWater018R1Test" time="0.008"/>
+  <system-out><![CDATA[[07:34:03] [Test worker/WARN] [minecraft/MappedRegistry]: Not all defined tags for registry ResourceKey[minecraft:root / minecraft:fluid] are present in data pack: minecraft:lava
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

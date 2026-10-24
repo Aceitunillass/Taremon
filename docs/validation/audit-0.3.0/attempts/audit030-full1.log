@@ -1,0 +1,141 @@
+Picked up JAVA_TOOL_OPTIONS: -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=43595 -Dhttp.proxyHost=127.0.0.1 -Dhttp.proxyPort=43595 -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts --add-exports=java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED -javaagent:/workspace/scratch/a20ce4a056b8/toolchain/neoform-compat.jar
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.12/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Invalid Java installation found at '/usr/lib/jvm/java-17-openjdk-amd64' (Common Linux Locations) auto-detected. It will be re-checked in the next build. This might have performance impact if it keeps failing. Run the 'javaToolchains' task for more details.
+> Task :architectureCheck
+> Task :anchorlib:createMinecraftArtifacts UP-TO-DATE
+
+> Task :anchorlib:compileJava
+/workspace/scratch/a20ce4a056b8/work/TAREMON_SHORES_PRERELEASE_0_3_0_SOURCE/modules/anchorlib/src/main/java/com/taremon/anchorlib/overlay/client/OverlayShaders.java:11: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "anchorlib", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                              ^
+/workspace/scratch/a20ce4a056b8/work/TAREMON_SHORES_PRERELEASE_0_3_0_SOURCE/modules/anchorlib/src/main/java/com/taremon/anchorlib/overlay/client/OverlayShaders.java:11: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "anchorlib", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                      ^
+/workspace/scratch/a20ce4a056b8/work/TAREMON_SHORES_PRERELEASE_0_3_0_SOURCE/modules/anchorlib/src/main/java/com/taremon/anchorlib/overlay/client/SpatialOverlayClient.java:11: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "anchorlib", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.GAME)
+                                                              ^
+/workspace/scratch/a20ce4a056b8/work/TAREMON_SHORES_PRERELEASE_0_3_0_SOURCE/modules/anchorlib/src/main/java/com/taremon/anchorlib/overlay/client/SpatialOverlayClient.java:11: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "anchorlib", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.GAME)
+                                                                                      ^
+Note: /workspace/scratch/a20ce4a056b8/work/TAREMON_SHORES_PRERELEASE_0_3_0_SOURCE/modules/anchorlib/src/main/java/com/taremon/anchorlib/overlay/OverlayNetwork.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+4 warnings
+
+> Task :anchorlib:processResources UP-TO-DATE
+> Task :anchorlib:classes
+> Task :anchorlib:jarJar NO-SOURCE
+> Task :anchorlib:jar
+> Task :anchorlib:compileTestJava UP-TO-DATE
+> Task :anchorlib:processTestResources UP-TO-DATE
+> Task :anchorlib:testClasses UP-TO-DATE
+
+> Task :anchorlib:test
+Picked up JAVA_TOOL_OPTIONS: -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=43595 -Dhttp.proxyHost=127.0.0.1 -Dhttp.proxyPort=43595 -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts --add-exports=java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED -javaagent:/workspace/scratch/a20ce4a056b8/toolchain/neoform-compat.jar
+
+> Task :anchorlib-biology:createMinecraftArtifacts UP-TO-DATE
+> Task :anchorlib-environment:createMinecraftArtifacts UP-TO-DATE
+
+> Task :anchorlib-environment:compileJava
+/workspace/scratch/a20ce4a056b8/work/TAREMON_SHORES_PRERELEASE_0_3_0_SOURCE/modules/anchorlib-environment/src/main/java/com/taremon/anchorlib/environmentmodule/client/EnvironmentShaders.java:14: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+    bus = EventBusSubscriber.Bus.MOD)
+    ^
+/workspace/scratch/a20ce4a056b8/work/TAREMON_SHORES_PRERELEASE_0_3_0_SOURCE/modules/anchorlib-environment/src/main/java/com/taremon/anchorlib/environmentmodule/client/EnvironmentShaders.java:14: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+    bus = EventBusSubscriber.Bus.MOD)
+                            ^
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+2 warnings
+
+> Task :anchorlib-biology:compileJava
+> Task :anchorlib-biology:processResources UP-TO-DATE
+> Task :anchorlib-biology:classes
+> Task :anchorlib-biology:jarJar NO-SOURCE
+> Task :anchorlib-biology:jar
+> Task :anchorlib-biology:compileTestJava
+> Task :anchorlib-biology:processTestResources NO-SOURCE
+> Task :anchorlib-biology:testClasses
+> Task :anchorlib-environment:processResources UP-TO-DATE
+> Task :anchorlib-environment:classes
+> Task :anchorlib-environment:jarJar NO-SOURCE
+> Task :anchorlib-environment:jar
+
+> Task :anchorlib-biology:test
+Picked up JAVA_TOOL_OPTIONS: -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=43595 -Dhttp.proxyHost=127.0.0.1 -Dhttp.proxyPort=43595 -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts --add-exports=java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED -javaagent:/workspace/scratch/a20ce4a056b8/toolchain/neoform-compat.jar
+
+> Task :anchorlib-environment:compileTestJava
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+
+> Task :anchorlib-environment:processTestResources UP-TO-DATE
+> Task :anchorlib-environment:testClasses
+
+> Task :anchorlib-environment:test
+Picked up JAVA_TOOL_OPTIONS: -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=43595 -Dhttp.proxyHost=127.0.0.1 -Dhttp.proxyPort=43595 -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts --add-exports=java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED -javaagent:/workspace/scratch/a20ce4a056b8/toolchain/neoform-compat.jar
+
+> Task :anchorlib-psychology:createMinecraftArtifacts UP-TO-DATE
+> Task :anchorlib-psychology:compileJava
+> Task :anchorlib-psychology:processResources UP-TO-DATE
+> Task :anchorlib-psychology:classes
+> Task :anchorlib-psychology:jarJar NO-SOURCE
+> Task :anchorlib-psychology:jar
+> Task :anchorlib-psychology:compileTestJava
+> Task :anchorlib-psychology:processTestResources NO-SOURCE
+> Task :anchorlib-psychology:testClasses
+
+> Task :anchorlib-psychology:test
+Picked up JAVA_TOOL_OPTIONS: -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=43595 -Dhttp.proxyHost=127.0.0.1 -Dhttp.proxyPort=43595 -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts --add-exports=java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED -javaagent:/workspace/scratch/a20ce4a056b8/toolchain/neoform-compat.jar
+
+> Task :taremon-shores:createMinecraftArtifacts UP-TO-DATE
+
+> Task :taremon-shores:compileJava
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: /workspace/scratch/a20ce4a056b8/work/TAREMON_SHORES_PRERELEASE_0_3_0_SOURCE/modules/taremon-shores/src/main/java/com/taremon/shores/client/ShoreClient.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+
+> Task :taremon-shores:processResources UP-TO-DATE
+> Task :taremon-shores:classes
+> Task :taremon-shores:jarJar NO-SOURCE
+> Task :taremon-shores:jar
+
+> Task :taremon-shores:compileTestJava
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :taremon-shores:processTestResources UP-TO-DATE
+> Task :taremon-shores:testClasses
+
+> Task :taremon-shores:test
+Picked up JAVA_TOOL_OPTIONS: -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=43595 -Dhttp.proxyHost=127.0.0.1 -Dhttp.proxyPort=43595 -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts --add-exports=java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED -javaagent:/workspace/scratch/a20ce4a056b8/toolchain/neoform-compat.jar
+
+ShellCacheConcurrencyTest > initializationError FAILED
+    java.lang.ExceptionInInitializerError at ShellCacheConcurrencyTest.java:9
+        Caused by: java.lang.NullPointerException at ShellCacheConcurrencyTest.java:9
+
+Beta3245NativeBiologyParityTest > completeAnimatedSequencesKeepExactVerticesAndFramebuffersWithFewerCellBuilds() FAILED
+    java.lang.NoClassDefFoundError at Beta3245NativeBiologyParityTest.java:71
+        Caused by: java.lang.ExceptionInInitializerError at BlockBehaviour.java:1004
+
+InspectorReworkClientContractTest > serverGenomeAndDestructiveActionsCannotUseLegacyBypass() FAILED
+    org.opentest4j.AssertionFailedError at InspectorReworkClientContractTest.java:6
+
+934 tests completed, 3 failed
+
+> Task :taremon-shores:test FAILED
+
+[Incubating] Problems report is available at: file:///workspace/scratch/a20ce4a056b8/work/TAREMON_SHORES_PRERELEASE_0_3_0_SOURCE/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':taremon-shores:test'.
+> There were failing tests. See the report at: file:///workspace/scratch/a20ce4a056b8/work/TAREMON_SHORES_PRERELEASE_0_3_0_SOURCE/modules/taremon-shores/build/reports/tests/test/index.html
+
+* Try:
+> Run with --scan to get full insights.
+
+BUILD FAILED in 2m 31s
+34 actionable tasks: 20 executed, 14 up-to-date

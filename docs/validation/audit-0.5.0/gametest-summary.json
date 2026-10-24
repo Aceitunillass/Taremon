@@ -1,0 +1,28 @@
+{
+  "required": 196,
+  "passed": 196,
+  "failed": 0,
+  "freshWorld": true,
+  "namespaces": [
+    "taremon_cleanup_qa",
+    "taremon_movement019_qa",
+    "taremon_coordinated019_qa",
+    "taremon_barrier3262_qa",
+    "taremon_visual018_qa",
+    "taremon_collision017_qa",
+    "taremon_reef327_qa",
+    "taremon_pr01_qa",
+    "taremon_expansion326_qa",
+    "taremon_inspector",
+    "taremon_rework",
+    "taremon_cnidarian_qa",
+    "taremon_audio_qa",
+    "taremon_whale_language_qa",
+    "taremon_static321_qa",
+    "taremon_anatomy_qa",
+    "taremon_survival_qa",
+    "taremon_adaptive040_qa",
+    "taremon_ecological050_qa"
+  ],
+  "build": "0.5.0-20261018-ECOLOGICAL"
+}

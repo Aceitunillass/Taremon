@@ -1,0 +1,15 @@
+allprojects { p ->
+ p.afterEvaluate {
+  if (p.name == 'taremon-shores') {
+   def directory = p.providers.gradleProperty('auditRunDirectory')
+   def trace = p.providers.gradleProperty('auditTrace')
+   if (!directory.isPresent() || !trace.isPresent()) throw new GradleException('Supply a disposable auditRunDirectory and auditTrace.')
+   p.sourceSets.gameTest.java.srcDir(p.rootProject.file('tools/validation/save-ai/java'))
+   p.neoForge.runs.server {
+    gameDirectory.set(p.file(directory.get()))
+    systemProperty 'taremon.saveAudit', trace.get()
+    systemProperty 'taremon.auditTicks', '2400'
+   }
+  }
+ }
+}

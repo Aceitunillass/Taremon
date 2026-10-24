@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.visual.GullMotionTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-10-22T18:58:13" hostname="4a294ee7be38" time="0.308">
+  <properties/>
+  <testcase name="wingsAlternateAndRiseBeforeHeadContact()" classname="com.taremon.shores.visual.GullMotionTest" time="0.001"/>
+  <testcase name="drinkingFeedingCourtAndFlightRemainDistinct()" classname="com.taremon.shores.visual.GullMotionTest" time="0.0"/>
+  <testcase name="movementIsContinuousAtEveryPhaseBoundary()" classname="com.taremon.shores.visual.GullMotionTest" time="0.001"/>
+  <testcase name="unsafeAdditiveRotationsAreWithdrawn()" classname="com.taremon.shores.visual.GullMotionTest" time="0.004"/>
+  <testcase name="headAndWingsReturnToNeutralWithFeetFixed()" classname="com.taremon.shores.visual.GullMotionTest" time="0.0"/>
+  <testcase name="billReachesRaisedWingInGeckoRuntimeCoordinates()" classname="com.taremon.shores.visual.GullMotionTest" time="0.001"/>
+  <testcase name="approvedActionAnglesRemainBitIdenticalTo3263()" classname="com.taremon.shores.visual.GullMotionTest" time="0.297"/>
+  <testcase name="exportProductionPreeningFrames()" classname="com.taremon.shores.visual.GullMotionTest" time="0.003"/>
+  <testcase name="chicksNeverUseAdultUnderwingGrooming()" classname="com.taremon.shores.visual.GullMotionTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

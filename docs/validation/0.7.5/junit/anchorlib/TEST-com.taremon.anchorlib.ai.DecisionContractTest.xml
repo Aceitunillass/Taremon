@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.anchorlib.ai.DecisionContractTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-10-20T08:20:36" hostname="e3220f57d1b3" time="0.099">
+  <properties/>
+  <testcase name="failureNbtRestoresStableKeysAndHasFiniteCapacity()" classname="com.taremon.anchorlib.ai.DecisionContractTest" time="0.056"/>
+  <testcase name="minimumCommitCannotRetainInvalidTarget()" classname="com.taremon.anchorlib.ai.DecisionContractTest" time="0.007"/>
+  <testcase name="everyProfileUsesMultiplicativePenalty()" classname="com.taremon.anchorlib.ai.DecisionContractTest" time="0.001"/>
+  <testcase name="physicalEmergencyInterruptsCommitmentButCannotOverrideGate()" classname="com.taremon.anchorlib.ai.DecisionContractTest" time="0.001"/>
+  <testcase name="actionMarginAndTargetMarginAreDistinct()" classname="com.taremon.anchorlib.ai.DecisionContractTest" time="0.001"/>
+  <testcase name="targetSerializationRetainsIdentity()" classname="com.taremon.anchorlib.ai.DecisionContractTest" time="0.006"/>
+  <testcase name="jitterIsStableWithinEpochAndBounded()" classname="com.taremon.anchorlib.ai.DecisionContractTest" time="0.002"/>
+  <testcase name="failureEscalatesAndSuccessResets()" classname="com.taremon.anchorlib.ai.DecisionContractTest" time="0.001"/>
+  <testcase name="minimumCommitHoldsAgainstOrdinaryChallenger()" classname="com.taremon.anchorlib.ai.DecisionContractTest" time="0.001"/>
+  <testcase name="spatialBucketsUpdateAndRemoveWithoutGhostTargets()" classname="com.taremon.anchorlib.ai.DecisionContractTest" time="0.018"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

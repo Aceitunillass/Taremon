@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.anchorlib.inspection.client.GuideHoverTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-10-20T08:20:37" hostname="e3220f57d1b3" time="0.014">
+  <properties/>
+  <testcase name="resizedCardsFollowTextAndStayOnScreen()" classname="com.taremon.anchorlib.inspection.client.GuideHoverTest" time="0.001"/>
+  <testcase name="exactUnderlinedTextOnly()" classname="com.taremon.anchorlib.inspection.client.GuideHoverTest" time="0.011"/>
+  <testcase name="navigationIsClickableButNotHoverable()" classname="com.taremon.anchorlib.inspection.client.GuideHoverTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

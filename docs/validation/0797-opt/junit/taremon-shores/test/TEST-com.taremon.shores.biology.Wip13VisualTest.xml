@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.biology.Wip13VisualTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-10-22T18:58:00" hostname="4a294ee7be38" time="0.046">
+  <properties/>
+  <testcase name="flatNestAndRaisedEggs()" classname="com.taremon.shores.biology.Wip13VisualTest" time="0.001"/>
+  <testcase name="eggsAreStableDistinctAndSpeciesSpecific()" classname="com.taremon.shores.biology.Wip13VisualTest" time="0.002"/>
+  <testcase name="spermHasZeroThicknessAndClearsShells()" classname="com.taremon.shores.biology.Wip13VisualTest" time="0.001"/>
+  <testcase name="exportProductionFrames()" classname="com.taremon.shores.biology.Wip13VisualTest" time="0.032"/>
+  <testcase name="bivalveBroodQuarterPlanesStayInsideReservation()" classname="com.taremon.shores.biology.Wip13VisualTest" time="0.003"/>
+  <testcase name="gullUsesSlenderReferenceSilhouetteAndAttachedBillHinge()" classname="com.taremon.shores.biology.Wip13VisualTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.anchorlib.inspection.workspace.WorkspaceContractsTest" tests="18" skipped="0" failures="0" errors="0" timestamp="2026-10-20T10:06:01" hostname="3b2630a0f42d" time="0.079">
+  <properties/>
+  <testcase name="trendSamplesRejectNonFiniteMatter()" classname="com.taremon.anchorlib.inspection.workspace.WorkspaceContractsTest" time="0.001"/>
+  <testcase name="speciesCountersAreIndependent()" classname="com.taremon.anchorlib.inspection.workspace.WorkspaceContractsTest" time="0.001"/>
+  <testcase name="observerHistoriesAreBoundedAcrossSubjectChurn()" classname="com.taremon.anchorlib.inspection.workspace.WorkspaceContractsTest" time="0.007"/>
+  <testcase name="oneCalendarFormatsDayAndDurationWithoutChangingTimers()" classname="com.taremon.anchorlib.inspection.workspace.WorkspaceContractsTest" time="0.002"/>
+  <testcase name="destructiveActionsRequireFreshAvailabilityAndConfirmation()" classname="com.taremon.anchorlib.inspection.workspace.WorkspaceContractsTest" time="0.001"/>
+  <testcase name="displayDateIsIndependentOfSimulationSpeed()" classname="com.taremon.anchorlib.inspection.workspace.WorkspaceContractsTest" time="0.001"/>
+  <testcase name="departedResidentsKeepNamesButDoNotInflateAnchorCounts()" classname="com.taremon.anchorlib.inspection.workspace.WorkspaceContractsTest" time="0.0"/>
+  <testcase name="historyBoundsPreferMilestones()" classname="com.taremon.anchorlib.inspection.workspace.WorkspaceContractsTest" time="0.007"/>
+  <testcase name="pausedSamplingDoesNotGrowHistory()" classname="com.taremon.anchorlib.inspection.workspace.WorkspaceContractsTest" time="0.002"/>
+  <testcase name="searchReturnsOnlyLivingPersistentSubjects()" classname="com.taremon.anchorlib.inspection.workspace.WorkspaceContractsTest" time="0.0"/>
+  <testcase name="stableNamesSurviveDeathUnloadAndSave()" classname="com.taremon.anchorlib.inspection.workspace.WorkspaceContractsTest" time="0.001"/>
+  <testcase name="cellularPopulationsBelongToColoniesNotAnimalsOrResources()" classname="com.taremon.anchorlib.inspection.workspace.WorkspaceContractsTest" time="0.0"/>
+  <testcase name="eventTotalsPersistBeyondHistoryEviction()" classname="com.taremon.anchorlib.inspection.workspace.WorkspaceContractsTest" time="0.009"/>
+  <testcase name="eachSeriesNormalizesIndependently()" classname="com.taremon.anchorlib.inspection.workspace.WorkspaceContractsTest" time="0.003"/>
+  <testcase name="previousConditionPersistsEvenBeforeFirstEvent()" classname="com.taremon.anchorlib.inspection.workspace.WorkspaceContractsTest" time="0.001"/>
+  <testcase name="aggregatorsPersistAndRemainBounded()" classname="com.taremon.anchorlib.inspection.workspace.WorkspaceContractsTest" time="0.011"/>
+  <testcase name="trendsRetainMultiResolutionBoundedThirtyDays()" classname="com.taremon.anchorlib.inspection.workspace.WorkspaceContractsTest" time="0.024"/>
+  <testcase name="aggregatorUsesActualWindowAndAdjacency()" classname="com.taremon.anchorlib.inspection.workspace.WorkspaceContractsTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

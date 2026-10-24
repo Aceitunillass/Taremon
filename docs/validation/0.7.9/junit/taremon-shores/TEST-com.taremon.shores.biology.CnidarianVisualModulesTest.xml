@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.biology.CnidarianVisualModulesTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-10-20T17:26:31" hostname="cb70a91ba574" time="0.003">
+  <properties/>
+  <testcase name="networkPositionsInterpolateWithoutTeleportingOrOvershoot()" classname="com.taremon.shores.biology.CnidarianVisualModulesTest" time="0.001"/>
+  <testcase name="pauseRemovesFractionalMotion()" classname="com.taremon.shores.biology.CnidarianVisualModulesTest" time="0.0"/>
+  <testcase name="fractionalAnimationTimeStaysContinuousAtEverySimulationRate()" classname="com.taremon.shores.biology.CnidarianVisualModulesTest" time="0.0"/>
+  <testcase name="visualInstancesDoNotAliasBetweenEntitiesOrAdultBabyShellRigs()" classname="com.taremon.shores.biology.CnidarianVisualModulesTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

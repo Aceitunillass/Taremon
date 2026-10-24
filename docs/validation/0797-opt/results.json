@@ -1,0 +1,52 @@
+{
+  "anchorlib-biology:test": {
+    "tests": 153,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "taremon-shores:test": {
+    "tests": 1066,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 9
+  },
+  "taremon-shores:nativeGraphicsTest": {
+    "tests": 9,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "note": "Nine native tests disabled in the ordinary suite are executed in nativeGraphicsTest, not omitted.",
+  "unique_unit_and_graphics_passes": 1219,
+  "transparent_boundary_check": {
+    "mode": "real BufferSource and native EGL pixel comparison",
+    "organisms": 4,
+    "all_buffers_empty_after_each_boundary": true,
+    "unfixed_full_traversals_before": 4,
+    "unfixed_full_traversals_after": 0,
+    "fixed_layer_full_traversals_before": 4,
+    "fixed_layer_full_traversals_after": 4,
+    "pixel_arrays_equal": true,
+    "fps_measured": false
+  },
+  "game_tests": {
+    "passed": 117,
+    "failed": 0,
+    "required": 117,
+    "exit_code": 0,
+    "interactive_client": false,
+    "annual_simulation": false,
+    "supplied_save_used": false,
+    "namespaces": [
+      "taremon_coastal0797_qa",
+      "taremon_save6_qa",
+      "taremon_ecology0795_qa",
+      "taremon_algae076_qa",
+      "taremon_visual078_qa",
+      "taremon_movement019_qa",
+      "taremon_turban_qa",
+      "taremon_coordinated019_qa"
+    ]
+  }
+}

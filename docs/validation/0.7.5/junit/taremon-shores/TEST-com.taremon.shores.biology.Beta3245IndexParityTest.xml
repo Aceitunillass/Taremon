@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.biology.Beta3245IndexParityTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-10-20T08:36:07" hostname="e3220f57d1b3" time="0.161">
+  <properties/>
+  <testcase name="scopedBroadPhaseKeepsOriginalFilteredOrderAtBoundaries()" classname="com.taremon.shores.biology.Beta3245IndexParityTest" time="0.049"/>
+  <testcase name="captureIndexKeepsLarvaeAndBroodOrderingAcrossCellsAndFreshBatches()" classname="com.taremon.shores.biology.Beta3245IndexParityTest" time="0.01"/>
+  <testcase name="captureRecordsAndGeometryValidationPreserveValues()" classname="com.taremon.shores.biology.Beta3245IndexParityTest" time="0.003"/>
+  <testcase name="collisionShapesAreExactlyTheExistingShapesAndDoNotSurviveOperations()" classname="com.taremon.shores.biology.Beta3245IndexParityTest" time="0.018"/>
+  <testcase name="chunkEvaluationHasSameAnswersForEveryCellAndRefreshesEveryTick()" classname="com.taremon.shores.biology.Beta3245IndexParityTest" time="0.066"/>
+  <testcase name="cachedAnimationDescriptionsRetainTheirExactStageSequences()" classname="com.taremon.shores.biology.Beta3245IndexParityTest" time="0.014"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

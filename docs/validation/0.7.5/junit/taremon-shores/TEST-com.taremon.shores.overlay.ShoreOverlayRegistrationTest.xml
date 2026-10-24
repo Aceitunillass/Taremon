@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.overlay.ShoreOverlayRegistrationTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-10-20T08:36:56" hostname="e3220f57d1b3" time="0.062">
+  <properties/>
+  <testcase name="theApprovedMetricsAreAllRegistryDefinitions()" classname="com.taremon.shores.overlay.ShoreOverlayRegistrationTest" time="0.002"/>
+  <testcase name="aMultitagBlockAppearsUnderEveryApplicableFilterAndNoneOfTheOthers()" classname="com.taremon.shores.overlay.ShoreOverlayRegistrationTest" time="0.005"/>
+  <testcase name="exactBlockDomainIsTheCompleteApprovedAnchorVolume()" classname="com.taremon.shores.overlay.ShoreOverlayRegistrationTest" time="0.042"/>
+  <testcase name="allSevenSubstrateColorsAndBitsAreExact()" classname="com.taremon.shores.overlay.ShoreOverlayRegistrationTest" time="0.001"/>
+  <testcase name="unchangedMetricsMatchTheApprovedD2222Fixture()" classname="com.taremon.shores.overlay.ShoreOverlayRegistrationTest" time="0.009"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

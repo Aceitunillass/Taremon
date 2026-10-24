@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "taremon_shores:block/fossiliferous_limestone",
+    "top": "taremon_shores:block/fossiliferous_limestone",
+    "side": "taremon_shores:block/fossiliferous_limestone"
+  }
+}

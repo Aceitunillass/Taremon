@@ -1,0 +1,7 @@
+{
+  "heat_source": {
+    "taremon_shores:hydrothermal_vent": 0.7,
+    "taremon_shores:sulfurous_stone": 0.35,
+    "taremon_shores:abyssal_stone": 0.12
+  }
+}

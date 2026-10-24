@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.biology.HabitatSeekingTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-10-20T17:26:32" hostname="cb70a91ba574" time="0.04">
+  <properties/>
+  <testcase name="localProbesRemainAvailableInSmallHabitatsAndForBabies()" classname="com.taremon.shores.biology.HabitatSeekingTest" time="0.0"/>
+  <testcase name="habitatCanWinOnEvidenceWithoutAnAbsoluteReproductionTier()" classname="com.taremon.shores.biology.HabitatSeekingTest" time="0.001"/>
+  <testcase name="acceptsSuccessiveHundredthImprovementsButNotEqualOrWorse()" classname="com.taremon.shores.biology.HabitatSeekingTest" time="0.001"/>
+  <testcase name="observationPositionsPersistAndOlderSavesRemainUsable()" classname="com.taremon.shores.biology.HabitatSeekingTest" time="0.038"/>
+  <testcase name="destinationsComeOnlyFromFreshPersonallyOccupiedPositions()" classname="com.taremon.shores.biology.HabitatSeekingTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,56 @@
+{
+  "clam_shell": {
+    "growth_count": 85,
+    "pearl_fragments": 0,
+    "elements": 6,
+    "texture_atlas": "128x128 exact nearest-neighbor canonical texture"
+  },
+  "mussel_shell": {
+    "growth_count": 92,
+    "pearl_fragments": 0,
+    "elements": 3,
+    "texture_atlas": "128x128 exact nearest-neighbor canonical texture"
+  },
+  "oyster_shell": {
+    "growth_count": 122,
+    "pearl_fragments": 8,
+    "elements": 7,
+    "texture_atlas": "128x128 exact nearest-neighbor canonical texture"
+  },
+  "sea_urchin": {
+    "growth_count": 244,
+    "pearl_fragments": 0,
+    "elements": 9,
+    "texture_atlas": "128x128 exact nearest-neighbor canonical texture"
+  },
+  "mollusk_shell": {
+    "growth_count": 236,
+    "pearl_fragments": 0,
+    "elements": 4,
+    "texture_atlas": "128x128 exact nearest-neighbor canonical texture"
+  },
+  "murex_shell": {
+    "growth_count": 304,
+    "pearl_fragments": 0,
+    "elements": 19,
+    "texture_atlas": "128x128 exact nearest-neighbor canonical texture"
+  },
+  "banded_dye_murex": {
+    "growth_count": 352,
+    "pearl_fragments": 0,
+    "elements": 15,
+    "texture_atlas": "128x128 exact nearest-neighbor canonical texture"
+  },
+  "spiny_dye_murex": {
+    "growth_count": 435,
+    "pearl_fragments": 0,
+    "elements": 15,
+    "texture_atlas": "128x128 exact nearest-neighbor canonical texture"
+  },
+  "dog_winkle_shell": {
+    "growth_count": 528,
+    "pearl_fragments": 0,
+    "elements": 5,
+    "texture_atlas": "128x128 exact nearest-neighbor canonical texture"
+  }
+}

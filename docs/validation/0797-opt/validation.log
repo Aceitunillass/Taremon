@@ -1,0 +1,61 @@
+Picked up JAVA_TOOL_OPTIONS: -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=35903 -Dhttp.proxyHost=127.0.0.1 -Dhttp.proxyPort=35903 -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts -Djava.net.preferIPv4Stack=true --add-exports=java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED -javaagent:/workspace/scratch/a20ce4a056b8/toolchain/host.jar
+Picked up _JAVA_OPTIONS: -XX:ActiveProcessorCount=4
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.12/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Invalid Java installation found at '/usr/lib/jvm/java-17-openjdk-amd64' (Common Linux Locations) auto-detected. It will be re-checked in the next build. This might have performance impact if it keeps failing. Run the 'javaToolchains' task for more details.
+> Task :anchorlib:createMinecraftArtifacts UP-TO-DATE
+> Task :anchorlib:compileJava UP-TO-DATE
+> Task :anchorlib-biology:createMinecraftArtifacts UP-TO-DATE
+> Task :anchorlib-environment:createMinecraftArtifacts UP-TO-DATE
+> Task :anchorlib-environment:compileJava UP-TO-DATE
+> Task :anchorlib-biology:compileJava UP-TO-DATE
+> Task :anchorlib-biology:processResources UP-TO-DATE
+> Task :anchorlib-biology:classes UP-TO-DATE
+> Task :anchorlib-biology:jarJar NO-SOURCE
+> Task :anchorlib-biology:jar UP-TO-DATE
+> Task :anchorlib:processResources UP-TO-DATE
+> Task :anchorlib:classes UP-TO-DATE
+> Task :anchorlib:jarJar NO-SOURCE
+> Task :anchorlib:jar UP-TO-DATE
+> Task :anchorlib-biology:compileTestJava UP-TO-DATE
+> Task :anchorlib-biology:processTestResources NO-SOURCE
+> Task :anchorlib-biology:testClasses UP-TO-DATE
+> Task :anchorlib-environment:processResources UP-TO-DATE
+> Task :anchorlib-environment:classes UP-TO-DATE
+> Task :anchorlib-environment:jarJar NO-SOURCE
+> Task :anchorlib-environment:jar UP-TO-DATE
+> Task :anchorlib-biology:test UP-TO-DATE
+> Task :anchorlib-psychology:createMinecraftArtifacts UP-TO-DATE
+> Task :anchorlib-psychology:compileJava UP-TO-DATE
+> Task :anchorlib-psychology:processResources UP-TO-DATE
+> Task :anchorlib-psychology:classes UP-TO-DATE
+> Task :anchorlib-psychology:jarJar NO-SOURCE
+> Task :anchorlib-psychology:jar UP-TO-DATE
+> Task :taremon-shores:createMinecraftArtifacts UP-TO-DATE
+> Task :taremon-shores:compileJava UP-TO-DATE
+> Task :taremon-shores:processResources UP-TO-DATE
+> Task :taremon-shores:classes UP-TO-DATE
+> Task :taremon-shores:compileTestJava UP-TO-DATE
+> Task :taremon-shores:processTestResources UP-TO-DATE
+> Task :taremon-shores:testClasses UP-TO-DATE
+
+> Task :taremon-shores:test
+Picked up JAVA_TOOL_OPTIONS: -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=35903 -Dhttp.proxyHost=127.0.0.1 -Dhttp.proxyPort=35903 -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts -Djava.net.preferIPv4Stack=true --add-exports=java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED -javaagent:/workspace/scratch/a20ce4a056b8/toolchain/host.jar
+Picked up _JAVA_OPTIONS: -XX:ActiveProcessorCount=4
+
+> Task :taremon-shores:nativeGraphicsTest
+Picked up JAVA_TOOL_OPTIONS: -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=35903 -Dhttp.proxyHost=127.0.0.1 -Dhttp.proxyPort=35903 -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts -Djava.net.preferIPv4Stack=true --add-exports=java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED -javaagent:/workspace/scratch/a20ce4a056b8/toolchain/host.jar
+Picked up _JAVA_OPTIONS: -XX:ActiveProcessorCount=4
+Picked up JAVA_TOOL_OPTIONS: -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=35903 -Dhttp.proxyHost=127.0.0.1 -Dhttp.proxyPort=35903 -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts -Djava.net.preferIPv4Stack=true --add-exports=java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED -javaagent:/workspace/scratch/a20ce4a056b8/toolchain/host.jar
+Picked up _JAVA_OPTIONS: -XX:ActiveProcessorCount=4
+Picked up JAVA_TOOL_OPTIONS: -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=35903 -Dhttp.proxyHost=127.0.0.1 -Dhttp.proxyPort=35903 -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts -Djava.net.preferIPv4Stack=true --add-exports=java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED -javaagent:/workspace/scratch/a20ce4a056b8/toolchain/host.jar
+Picked up _JAVA_OPTIONS: -XX:ActiveProcessorCount=4
+Picked up JAVA_TOOL_OPTIONS: -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=35903 -Dhttp.proxyHost=127.0.0.1 -Dhttp.proxyPort=35903 -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts -Djava.net.preferIPv4Stack=true --add-exports=java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED -javaagent:/workspace/scratch/a20ce4a056b8/toolchain/host.jar
+Picked up _JAVA_OPTIONS: -XX:ActiveProcessorCount=4
+Picked up JAVA_TOOL_OPTIONS: -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=35903 -Dhttp.proxyHost=127.0.0.1 -Dhttp.proxyPort=35903 -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts -Djava.net.preferIPv4Stack=true --add-exports=java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED -javaagent:/workspace/scratch/a20ce4a056b8/toolchain/host.jar
+Picked up _JAVA_OPTIONS: -XX:ActiveProcessorCount=4
+Picked up JAVA_TOOL_OPTIONS: -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=35903 -Dhttp.proxyHost=127.0.0.1 -Dhttp.proxyPort=35903 -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts -Djava.net.preferIPv4Stack=true --add-exports=java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED -javaagent:/workspace/scratch/a20ce4a056b8/toolchain/host.jar
+Picked up _JAVA_OPTIONS: -XX:ActiveProcessorCount=4
+
+BUILD SUCCESSFUL in 1m 43s
+25 actionable tasks: 2 executed, 23 up-to-date

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.inspection.IntensiveStatisticsOperationTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-10-19T06:34:45" hostname="8fa19fbc06c0" time="0.006">
+  <properties/>
+  <testcase name="reuseIsLexicalAndArraysKeepIndependentOwnership()" classname="com.taremon.shores.inspection.IntensiveStatisticsOperationTest" time="0.004"/>
+  <testcase name="nestedAnchorsRestoreOuterScopeAndUnavailableResultsRemainUnavailable()" classname="com.taremon.shores.inspection.IntensiveStatisticsOperationTest" time="0.001"/>
+  <testcase name="waterProfileReadinessAndInvalidationPreventStaleDepthAndLight()" classname="com.taremon.shores.inspection.IntensiveStatisticsOperationTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

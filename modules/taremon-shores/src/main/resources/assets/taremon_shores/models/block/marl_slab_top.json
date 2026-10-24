@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "taremon_shores:block/marl",
+    "top": "taremon_shores:block/marl",
+    "side": "taremon_shores:block/marl"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "taremon_shores:bioclastic_sediment"
+    }
+  },
+  "result": {
+    "id": "taremon_shores:bioclastic_sediment_slab",
+    "count": 6
+  }
+}

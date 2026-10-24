@@ -1,0 +1,2 @@
+llvmpipe (LLVM 20.1.2, 256 bits)
+Real ShaderInstance and production update/VBO. Synthetic lighting/atlas, software EGL; not Minecraft FPS.

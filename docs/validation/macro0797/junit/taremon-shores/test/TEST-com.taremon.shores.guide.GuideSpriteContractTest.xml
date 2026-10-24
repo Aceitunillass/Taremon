@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.guide.GuideSpriteContractTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-10-22T20:00:06" hostname="4a294ee7be38" time="0.139">
+  <properties/>
+  <testcase name="discoveryAtlasCoversEveryPhenotypeWithoutEmptySlots()" classname="com.taremon.shores.guide.GuideSpriteContractTest" time="0.09"/>
+  <testcase name="everyMorphHasAnExactRgba32PixelSpriteAndMatchingAtlasSlot()" classname="com.taremon.shores.guide.GuideSpriteContractTest" time="0.046"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

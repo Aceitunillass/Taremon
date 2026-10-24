@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.anchorlib.biology.genetics.NormalizedUtilityTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-10-20T17:24:28" hostname="cb70a91ba574" time="0.009">
+  <properties/>
+  <testcase name="gatesCannotBeOverriddenByUrgency()" classname="com.taremon.anchorlib.biology.genetics.NormalizedUtilityTest" time="0.001"/>
+  <testcase name="everyScoreIsBoundedAndInputsAreImmutable()" classname="com.taremon.anchorlib.biology.genetics.NormalizedUtilityTest" time="0.005"/>
+  <testcase name="geneticPerceivedCostDoesNotChangeActualCost()" classname="com.taremon.anchorlib.biology.genetics.NormalizedUtilityTest" time="0.001"/>
+  <testcase name="persistenceUsesAbortThresholdRatherThanScoreBonus()" classname="com.taremon.anchorlib.biology.genetics.NormalizedUtilityTest" time="0.001"/>
+  <testcase name="inspectorShowsGeneticPerceptionAndRejectedAlternative()" classname="com.taremon.anchorlib.biology.genetics.NormalizedUtilityTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

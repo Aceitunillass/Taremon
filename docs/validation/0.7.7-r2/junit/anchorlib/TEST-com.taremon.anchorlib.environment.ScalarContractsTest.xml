@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.anchorlib.environment.ScalarContractsTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-10-20T13:21:41" hostname="cb70a91ba574" time="0.024">
+  <properties/>
+  <testcase name="anyProfilesKeepConjunctionsAndDefensivelyCopy()" classname="com.taremon.anchorlib.environment.ScalarContractsTest" time="0.007"/>
+  <testcase name="boundsPreserveAvailableZeroAndPrecision()" classname="com.taremon.anchorlib.environment.ScalarContractsTest" time="0.003"/>
+  <testcase name="availableRejectsNonFiniteValues()" classname="com.taremon.anchorlib.environment.ScalarContractsTest" time="0.003"/>
+  <testcase name="unavailableIsExplicitAndDistinctFromZero()" classname="com.taremon.anchorlib.environment.ScalarContractsTest" time="0.004"/>
+  <testcase name="allProfilesRequireEveryTrait()" classname="com.taremon.anchorlib.environment.ScalarContractsTest" time="0.001"/>
+  <testcase name="falloffIsMonotonicFiniteAndBounded()" classname="com.taremon.anchorlib.environment.ScalarContractsTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

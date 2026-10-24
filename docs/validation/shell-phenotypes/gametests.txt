@@ -1,0 +1,4 @@
+[12:52:23] [modloading-worker-0/INFO] [co.ta.sh.TaremonShores/]: TAREMON_SHORES_BUILD 0.2.0-20261018-SHELLS
+[12:52:27] [Server thread/INFO] [minecraft/GameTestServer]: 71 tests are now running at position 6659431, -59, -13193863!
+[12:52:59] [Server thread/INFO] [minecraft/GameTestServer]: All 71 required tests passed :)
+BUILD SUCCESSFUL in 1m 5s

@@ -1,0 +1,53 @@
+{
+  "modules": {
+    "anchorlib": {
+      "files": {
+        "build-config": 3,
+        "gametest-java": 1,
+        "production-java": 108,
+        "resource": 4,
+        "test-java": 31
+      },
+      "java_lines": 10981
+    },
+    "anchorlib-biology": {
+      "files": {
+        "build-config": 1,
+        "production-java": 61,
+        "resource": 1,
+        "test-java": 36
+      },
+      "java_lines": 8076
+    },
+    "anchorlib-environment": {
+      "files": {
+        "build-config": 2,
+        "production-java": 129,
+        "resource": 36,
+        "test-java": 68
+      },
+      "java_lines": 15612
+    },
+    "anchorlib-psychology": {
+      "files": {
+        "build-config": 1,
+        "production-java": 15,
+        "resource": 1,
+        "test-java": 9
+      },
+      "java_lines": 2044
+    },
+    "taremon-shores": {
+      "files": {
+        "build-config": 51,
+        "gametest-java": 98,
+        "production-java": 332,
+        "resource": 6352,
+        "test-java": 229
+      },
+      "java_lines": 99977
+    }
+  },
+  "identical_resource_groups": 731,
+  "full_inventory": "Included in the validation results archive; inventory is not a manual line-by-line review claim."
+}

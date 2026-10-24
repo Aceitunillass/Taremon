@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.audio.WhaleLanguageTest" tests="13" skipped="0" failures="0" errors="0" timestamp="2026-10-20T17:26:17" hostname="cb70a91ba574" time="0.049">
+  <properties/>
+  <testcase name="allThreeSongsRetainWordsAndIntervals()" classname="com.taremon.shores.audio.WhaleLanguageTest" time="0.007"/>
+  <testcase name="juvenileRegisterConvergesContinuouslyWithoutAdultJump()" classname="com.taremon.shores.audio.WhaleLanguageTest" time="0.001"/>
+  <testcase name="duplicateAndLateEventsAreRejectedWithBoundedMemory()" classname="com.taremon.shores.audio.WhaleLanguageTest" time="0.01"/>
+  <testcase name="exactlyTwelveApprovedMonoOggsAreByteIdentical()" classname="com.taremon.shores.audio.WhaleLanguageTest" time="0.012"/>
+  <testcase name="lonelyWhaleNeverInventsAnAnswer()" classname="com.taremon.shores.audio.WhaleLanguageTest" time="0.001"/>
+  <testcase name="scopeNeverAllowsDifferentAnchorsOrOutsideOrganisms()" classname="com.taremon.shores.audio.WhaleLanguageTest" time="0.001"/>
+  <testcase name="vocalIdentityIsStableIndividualAndHeritableWithoutNewLoci()" classname="com.taremon.shores.audio.WhaleLanguageTest" time="0.001"/>
+  <testcase name="distanceAndWaterMediumAttenuateSmoothly()" classname="com.taremon.shores.audio.WhaleLanguageTest" time="0.0"/>
+  <testcase name="oldSoundDefinitionsAreUnchanged()" classname="com.taremon.shores.audio.WhaleLanguageTest" time="0.002"/>
+  <testcase name="allContextsUseOnlyTheirTemplateSpeakersAndWords()" classname="com.taremon.shores.audio.WhaleLanguageTest" time="0.001"/>
+  <testcase name="wordTimelineUsesRealClipDurationAndExplicitLexicalPauses()" classname="com.taremon.shores.audio.WhaleLanguageTest" time="0.002"/>
+  <testcase name="exactlyTwentyWordsKeepTheApprovedSequencesAndPauses()" classname="com.taremon.shores.audio.WhaleLanguageTest" time="0.003"/>
+  <testcase name="approvedSpecificationsAreByteExact()" classname="com.taremon.shores.audio.WhaleLanguageTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

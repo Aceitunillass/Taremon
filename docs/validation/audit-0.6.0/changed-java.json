@@ -1,0 +1,1031 @@
+{
+  "changed": [
+    {
+      "path": "modules/anchorlib/src/main/java/com/taremon/anchorlib/inspection/client/InspectorWorkspaceScreen.java",
+      "status": "modified",
+      "sha256": "61ed221b3a6e48f72edace70da42ac873f151149aaf179b98db0608d6e492bf5"
+    },
+    {
+      "path": "modules/anchorlib-biology/src/main/java/com/taremon/anchorlib/biology/ai/AdaptiveExperience.java",
+      "status": "modified",
+      "sha256": "4ad30136d697f0e9fef18ff8161300af0eef9aa4d84caf4736fecc9f5963fae3"
+    },
+    {
+      "path": "modules/anchorlib-biology/src/main/java/com/taremon/anchorlib/biology/ai/AnimalBrain.java",
+      "status": "modified",
+      "sha256": "30d7785fdc088e78917d74a5136aa82055a36798c6be01c33bee12e1bf8aae4b"
+    },
+    {
+      "path": "modules/anchorlib-biology/src/main/java/com/taremon/anchorlib/biology/ai/CapabilityRequirements.java",
+      "status": "added_or_renamed",
+      "sha256": "c4eebc2614133f22b2efe7451d868049c980d702df47cfc1ddf753fd9a91bbfc"
+    },
+    {
+      "path": "modules/anchorlib-biology/src/main/java/com/taremon/anchorlib/biology/ai/IntentRegistry.java",
+      "status": "modified",
+      "sha256": "75c5438f5f8f8086f7e93384d5c8d35b66e4aedc7742a9c33a8a132a5c4c9d7d"
+    },
+    {
+      "path": "modules/anchorlib-biology/src/main/java/com/taremon/anchorlib/biology/ai/NormalizedUtility.java",
+      "status": "modified",
+      "sha256": "fdcf1994c7a7c325ac147b7064e630b4573ff048a0eff70b832104faf68badf0"
+    },
+    {
+      "path": "modules/anchorlib-biology/src/main/java/com/taremon/anchorlib/biology/inspection/BiologicalInspectorProvider.java",
+      "status": "modified",
+      "sha256": "1cf319276d127a4bb145a94cebab25f486705f1c19b9fe72c48969d0e5a5d327"
+    },
+    {
+      "path": "modules/anchorlib-biology/src/main/java/com/taremon/anchorlib/biology/inspection/MindProvider.java",
+      "status": "modified",
+      "sha256": "52572a4d3d406e9a6767454cb88ab8e92663b089e1228aa645e9e3e94a8eb826"
+    },
+    {
+      "path": "modules/anchorlib-biology/src/main/java/com/taremon/anchorlib/biology/organism/BiologicalOrganism.java",
+      "status": "modified",
+      "sha256": "54a59bef09c8984103f28269bc478e88e0c0e6f642be98a752741dd279d4643d"
+    },
+    {
+      "path": "modules/anchorlib-biology/src/main/java/com/taremon/anchorlib/biology/organism/Creature.java",
+      "status": "added_or_renamed",
+      "sha256": "c7739c41cc5fb137d12530b5ed396d03ecfbe8b6cd6c3a28d46750b3bb781175"
+    },
+    {
+      "path": "modules/anchorlib-biology/src/main/java/com/taremon/anchorlib/biology/organism/CreatureCapabilities.java",
+      "status": "added_or_renamed",
+      "sha256": "2066a921f6f1d7487e084101001404d8db032d3c7a72b4364e97d0faff43c892"
+    },
+    {
+      "path": "modules/anchorlib-biology/src/main/java/com/taremon/anchorlib/biology/organism/DecisionAgent.java",
+      "status": "added_or_renamed",
+      "sha256": "3d5cca05f7e020ae99ffec62906a7e709a924f372988b61a4118e25a946e9949"
+    },
+    {
+      "path": "modules/anchorlib-biology/src/test/java/com/taremon/anchorlib/biology/ai/AssociativeLearningTest.java",
+      "status": "added_or_renamed",
+      "sha256": "66c8444ece6c2312f5877a4dad6252b10306b5751914f1af3da78662120d6b23"
+    },
+    {
+      "path": "modules/anchorlib-environment/src/main/java/com/taremon/anchorlib/environmentmodule/ocean/WaterInventory.java",
+      "status": "modified",
+      "sha256": "48a78a3a6564227979863baf3d8f92c655451daca0c9dbdc1b388fb87c4e849a"
+    },
+    {
+      "path": "modules/anchorlib-environment/src/test/java/com/taremon/anchorlib/environmentmodule/ocean/PersistentSalt060Test.java",
+      "status": "added_or_renamed",
+      "sha256": "77710c358f2ddb7a3dbf25640cdf1725fda12efe705282288f8481f3d57133ac"
+    },
+    {
+      "path": "modules/taremon-shores/src/gameTest/java/com/taremon/shores/test/AbyssalR3GameTests.java",
+      "status": "modified",
+      "sha256": "2a1fac9544b857635922896a93dfd5d443b9beab7c5ce3b1c98453889140c62e"
+    },
+    {
+      "path": "modules/taremon-shores/src/gameTest/java/com/taremon/shores/test/ActionMotionGameTests.java",
+      "status": "modified",
+      "sha256": "c8f169be94852c85e32a47326a59eb579c6da3238b4fe9a6881eb1801a75e207"
+    },
+    {
+      "path": "modules/taremon-shores/src/gameTest/java/com/taremon/shores/test/Adaptive040GameTests.java",
+      "status": "modified",
+      "sha256": "178a77aa91bd01ad81d4fd2b13a4a11f1c4824dfec10a13bff66e8531454ffe7"
+    },
+    {
+      "path": "modules/taremon-shores/src/gameTest/java/com/taremon/shores/test/AnimationExpansionGameTests.java",
+      "status": "modified",
+      "sha256": "cef16d5ad4889543fcefe840acfab5dc8f28fec7a73967cfb13e7c0f38b7e99b"
+    },
+    {
+      "path": "modules/taremon-shores/src/gameTest/java/com/taremon/shores/test/AudioGameTests.java",
+      "status": "modified",
+      "sha256": "0288a6956417cf92b69ada4082de419b1a0011d4be2a773e5cb164db92369255"
+    },
+    {
+      "path": "modules/taremon-shores/src/gameTest/java/com/taremon/shores/test/BehaviorHotfixGameTests.java",
+      "status": "modified",
+      "sha256": "a87ea6fdfe97526386388833e5b44c07104977c4d79ea1191461333b0cec41f3"
+    },
+    {
+      "path": "modules/taremon-shores/src/gameTest/java/com/taremon/shores/test/Beta311GameTests.java",
+      "status": "modified",
+      "sha256": "ff3355eaea4d957b2cb2b83387a2653c98400fafcf17a4b0353ab12f0778cd68"
+    },
+    {
+      "path": "modules/taremon-shores/src/gameTest/java/com/taremon/shores/test/Beta312GameTests.java",
+      "status": "modified",
+      "sha256": "f10edb1e7b58d101bed89ea2c1dbf39f6f2ad438b2125c2f42b45758ff56fade"
+    },
+    {
+      "path": "modules/taremon-shores/src/gameTest/java/com/taremon/shores/test/Beta313GameTests.java",
+      "status": "modified",
+      "sha256": "c4040bf7ca69d8c681df1dffd43fa839e6cfd71c3a341b65c46a9d221578c043"
+    },
+    {
+      "path": "modules/taremon-shores/src/gameTest/java/com/taremon/shores/test/Beta314GameTests.java",
+      "status": "modified",
+      "sha256": "9b3582044a0e353667610c39be8db11f7ba50b2f0ace930373773d0f0ffb6339"
+    },
+    {
+      "path": "modules/taremon-shores/src/gameTest/java/com/taremon/shores/test/Beta315FarGameTests.java",
+      "status": "modified",
+      "sha256": "b07953d11700997bdc7b6f256405bff70354992be58646402192d29607fb1f58"
+    },
+    {
+      "path": "modules/taremon-shores/src/gameTest/java/com/taremon/shores/test/Beta39GameTests.java",
+      "status": "modified",
+      "sha256": "ed2e50f1abf749e12ea67ab49549f9dfeed0da1a77a013fa0a67d3278baedba7"
+    },
+    {
+      "path": "modules/taremon-shores/src/gameTest/java/com/taremon/shores/test/Boundary323GameTests.java",
+      "status": "modified",
+      "sha256": "feab8addfada105be6ea31de3b76efb15beb089c40b05e4455ae8fc86f8aa379"
+    },
+    {
+      "path": "modules/taremon-shores/src/gameTest/java/com/taremon/shores/test/ChonkyFamilyGameTests.java",
+      "status": "modified",
+      "sha256": "c8c137cbeda7903eb41f47b5056d725cdae46aedcee5dfc9bf108a9b513e9a94"
+    },
+    {
+      "path": "modules/taremon-shores/src/gameTest/java/com/taremon/shores/test/ClientSmokeTest.java",
+      "status": "modified",
+      "sha256": "6c540afed33b0e6d3173729c1189cf4427a2f9878b37d61111e0ebd26fea87e0"
+    },
+    {
+      "path": "modules/taremon-shores/src/gameTest/java/com/taremon/shores/test/CnidarianGameTests.java",
+      "status": "modified",
+      "sha256": "feb9720f5c40134e8b593c28138a61e55adfea8f68aaa9827f998878d532a0d8"
+    },
+    {
+      "path": "modules/taremon-shores/src/gameTest/java/com/taremon/shores/test/CollisionPopulation017GameTests.java",
+      "status": "modified",
+      "sha256": "37db61a8c774541b3c6d9d181f80e1ce73677be070468ef056a624b1e03d7541"
+    },
+    {
+      "path": "modules/taremon-shores/src/gameTest/java/com/taremon/shores/test/Coordinated019GameTests.java",
+      "status": "modified",
+      "sha256": "57209b734da51b942d64e544012915e22f3edc43016aae1afce21d35e4aea942"
+    },
+    {
+      "path": "modules/taremon-shores/src/gameTest/java/com/taremon/shores/test/D23ArchitectureGameTests.java",
+      "status": "modified",
+      "sha256": "b485847c11678feade81ac9993c93d99bed43d306a867ab78725ca3bc297ecef"
+    },
+    {
+      "path": "modules/taremon-shores/src/gameTest/java/com/taremon/shores/test/D23BehaviorGameTests.java",
+      "status": "modified",
+      "sha256": "74799abcfe9867a4855a84291d6155192f0124f7f6801db42e55d6a70eb7195d"
+    },
+    {
+      "path": "modules/taremon-shores/src/gameTest/java/com/taremon/shores/test/D23GameTests.java",
+      "status": "modified",
+      "sha256": "20cdc8fa2bbd863483ed3a3c0b1c02301536d411e800950f64d22689b255e0be"
+    },
+    {
+      "path": "modules/taremon-shores/src/gameTest/java/com/taremon/shores/test/D23PendingGameTests.java",
+      "status": "modified",
+      "sha256": "014bc09aa3597adc3c84cd6919df204cc1cef9f2bf4ea1c77cac6839ebe1a114"
+    },
+    {
+      "path": "modules/taremon-shores/src/gameTest/java/com/taremon/shores/test/DietOxygenGameTests.java",
+      "status": "modified",
+      "sha256": "0fff4409e5ce286a7daf3f52536b8a29101207d842ead77262fcf5b9a142b8d8"
+    },
+    {
+      "path": "modules/taremon-shores/src/gameTest/java/com/taremon/shores/test/Ecological050GameTests.java",
+      "status": "modified",
+      "sha256": "93adb236116982246ec3c287ba8f06f89eecad98cb4f86eb3bc5e85d87a97486"
+    },
+    {
+      "path": "modules/taremon-shores/src/gameTest/java/com/taremon/shores/test/Expansion326GameTests.java",
+      "status": "modified",
+      "sha256": "1a5ccd104d73a74a3d91a8ef21a224b70fc050aaa1285616ac69dd60a259b631"
+    },
+    {
+      "path": "modules/taremon-shores/src/gameTest/java/com/taremon/shores/test/FamilyColonyGameTests.java",
+      "status": "modified",
+      "sha256": "12b3799ea3b7a46a4300f3c421549989baadf65ff3feb628538a13d964112002"
+    },
+    {
+      "path": "modules/taremon-shores/src/gameTest/java/com/taremon/shores/test/Fauna19GameTests.java",
+      "status": "modified",
+      "sha256": "aee30f9eb3e4feb86ef0073faca4b1d613d414b3d2026fd9f907001ed185dd39"
+    },
+    {
+      "path": "modules/taremon-shores/src/gameTest/java/com/taremon/shores/test/FaunaContractGameTests.java",
+      "status": "added_or_renamed",
+      "sha256": "7b07e141b765a8da4c5b7632b2de5369b1b60257373e515b3e70e64d8dba0c47"
+    },
+    {
+      "path": "modules/taremon-shores/src/gameTest/java/com/taremon/shores/test/Feeding019GameTests.java",
+      "status": "modified",
+      "sha256": "2bf2af8337343c5a806074e764f023bedf34c57c0163be6bd2a6ea6b099bb8ce"
+    },
+    {
+      "path": "modules/taremon-shores/src/gameTest/java/com/taremon/shores/test/GullGameTests.java",
+      "status": "modified",
+      "sha256": "17868ca0790a87cfcb9ad505b1c94b3b72fe524fa03e1324fef11e93bd147ac1"
+    },
+    {
+      "path": "modules/taremon-shores/src/gameTest/java/com/taremon/shores/test/Hotfix3271GameTests.java",
+      "status": "modified",
+      "sha256": "09f3c7e94de0f3556c5bcdf75cc59cc0186e11640f86c5c10bff61e20b49335e"
+    },
+    {
+      "path": "modules/taremon-shores/src/gameTest/java/com/taremon/shores/test/InspectorNetworkGameTests.java",
+      "status": "modified",
+      "sha256": "f392a332ddb0b0c6406f298ff27303c4515f450bed8c1b56368bd478f7bb0d6b"
+    },
+    {
+      "path": "modules/taremon-shores/src/gameTest/java/com/taremon/shores/test/InspectorReworkGameTests.java",
+      "status": "modified",
+      "sha256": "3866b316d4f27e64c11a853393a2cb504f962291a74032ed041b40f8b8e9a210"
+    },
+    {
+      "path": "modules/taremon-shores/src/gameTest/java/com/taremon/shores/test/JuvenileAndShellGameTests.java",
+      "status": "modified",
+      "sha256": "816dabb859187c367d436c3fb892545e6b94893c43d4091be5b0f7b9cd5c6222"
+    },
+    {
+      "path": "modules/taremon-shores/src/gameTest/java/com/taremon/shores/test/Movement019GameTests.java",
+      "status": "modified",
+      "sha256": "f2366b05b7bd204c2dbb8b50ad0a569319a6b6631a4abe742a9f6b74bb97e2bd"
+    },
+    {
+      "path": "modules/taremon-shores/src/gameTest/java/com/taremon/shores/test/NativeAnatomyGameTests.java",
+      "status": "modified",
+      "sha256": "8e77c0fc45df86326acd86d5dc7b665a626d856723f292f8854765bb7c74e5f1"
+    },
+    {
+      "path": "modules/taremon-shores/src/gameTest/java/com/taremon/shores/test/Ocean325GameTests.java",
+      "status": "modified",
+      "sha256": "9338831a0d8ecf1323ae5893b387a77870f4fe1e6bebd8e8243fe2536e990db9"
+    },
+    {
+      "path": "modules/taremon-shores/src/gameTest/java/com/taremon/shores/test/PerceptionOptimizationGameTests.java",
+      "status": "modified",
+      "sha256": "5662e0e1d0790237f88b4bb4f6e9cccfe9e1b88aba33975110d35e18c858e10c"
+    },
+    {
+      "path": "modules/taremon-shores/src/gameTest/java/com/taremon/shores/test/Physiology012GameTests.java",
+      "status": "modified",
+      "sha256": "93aa8b71ab21c1a5cf0b7b0d2548ed3907548f17aa9e58f033d616b69a6bb26e"
+    },
+    {
+      "path": "modules/taremon-shores/src/gameTest/java/com/taremon/shores/test/Prerelease01GameTests.java",
+      "status": "modified",
+      "sha256": "7e1494bd5c732d252cc601b924ffac1f467a2b3017040a2bbcd84c5a3e8931ac"
+    },
+    {
+      "path": "modules/taremon-shores/src/gameTest/java/com/taremon/shores/test/Reef327GameTests.java",
+      "status": "modified",
+      "sha256": "3576194ef06aba1fbd22f77deeb047826fbcf6e9f30e4abb7dc13b1f60056830"
+    },
+    {
+      "path": "modules/taremon-shores/src/gameTest/java/com/taremon/shores/test/RestUtilityGameTests.java",
+      "status": "modified",
+      "sha256": "eaa05960a021feadffea1f92320b061352f67a961255534485498be45ca2c09d"
+    },
+    {
+      "path": "modules/taremon-shores/src/gameTest/java/com/taremon/shores/test/ShoreGameTests.java",
+      "status": "modified",
+      "sha256": "e127cc99a61c5a522d3488b6ef7949c840dbbf00549d93c83f4b501833d5d98c"
+    },
+    {
+      "path": "modules/taremon-shores/src/gameTest/java/com/taremon/shores/test/SurfaceJuvenileGameTests.java",
+      "status": "modified",
+      "sha256": "bf5d47c54395a883f73f23406e01320e661bd77e9e62ec0ab937e50962406676"
+    },
+    {
+      "path": "modules/taremon-shores/src/gameTest/java/com/taremon/shores/test/SurvivalMovementGameTests.java",
+      "status": "modified",
+      "sha256": "b4e311c133af1e581c46b9736244bc66aca707087f9c423cb7e0122165fef91c"
+    },
+    {
+      "path": "modules/taremon-shores/src/gameTest/java/com/taremon/shores/test/TurbanSlugGameTests.java",
+      "status": "modified",
+      "sha256": "78950d2134539cf824fc770a5d6133be9cc05d02d87586e71076171a672853f9"
+    },
+    {
+      "path": "modules/taremon-shores/src/gameTest/java/com/taremon/shores/test/Unified051GameTests.java",
+      "status": "modified",
+      "sha256": "0118eec8dd8b141ba12f98fb5dcf6ca9d97059be33830542b871774c6e1440b5"
+    },
+    {
+      "path": "modules/taremon-shores/src/gameTest/java/com/taremon/shores/test/WaypointWorkGameTests.java",
+      "status": "modified",
+      "sha256": "928622e5a2dcaec4d4a1801532713894b43660bde688c512ac0d5e9b65743e56"
+    },
+    {
+      "path": "modules/taremon-shores/src/gameTest/java/com/taremon/shores/test/WhaleBreathing011GameTests.java",
+      "status": "modified",
+      "sha256": "d518f59bfcf50fb3d1b5510c97e22c44fea2d6ee722e5607ca03f5276626a6fc"
+    },
+    {
+      "path": "modules/taremon-shores/src/gameTest/java/com/taremon/shores/test/WhaleLanguageGameTests.java",
+      "status": "modified",
+      "sha256": "ef5f8ff1c4034cde96a2885027a1e298e9e6ff10937dc27c1d24049a29ea72a9"
+    },
+    {
+      "path": "modules/taremon-shores/src/gameTest/java/com/taremon/shores/test/WorldMovement019Regression.java",
+      "status": "modified",
+      "sha256": "be076e5c8788fba833e296fce21d8a228d8f8f6e53a3b36b8c6576701a33ead0"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/ShoreContent.java",
+      "status": "modified",
+      "sha256": "5d07464e4537b52b15ce8232d55c20464f19c5627d97b42ca484a7f0ba4e444e"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/ShoreEvents.java",
+      "status": "modified",
+      "sha256": "44835d8f2d3030a28ece63d2378e86d3b067d44e8fc6b13ad1406511fa212f1a"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/TaremonShores.java",
+      "status": "modified",
+      "sha256": "d336ab5ec3e0c1f61921907e074335163c16e360d312e1a4c691d5134af8675b"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/audio/AnimalSpeechNetwork.java",
+      "status": "modified",
+      "sha256": "df393099b7f4ce19039aa93f1777e46e7de3536cf001afc34242f7ceca4457a9"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/audio/FaunaAudio.java",
+      "status": "modified",
+      "sha256": "46fac7c5fbca720f5ef3e5125fe18fcd81314975f069871882933ae2d7eab308"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/audio/whale/WhaleCoordinator.java",
+      "status": "modified",
+      "sha256": "9e59f9ac5a143a58d6eaf677e0f07be7a4ae89acbcd9e736a2ef3ca8dc374869"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/biology/AlgalGeometry.java",
+      "status": "modified",
+      "sha256": "ca8b9a948c428acaeb2139a13b10b0f0085ea2e2c13add4a4abb50156602b050"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/biology/AlgalMorph.java",
+      "status": "modified",
+      "sha256": "79827a964dfe4b8c1d2e0f5537889c76f88981648b54a23540cebab55e4bd271"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/biology/AnemoneHabitat.java",
+      "status": "modified",
+      "sha256": "d3e27879edb74c79389a0e078a70d416d11ffc809661306ce70565478ea3c2c9"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/biology/AnimalBirth.java",
+      "status": "modified",
+      "sha256": "ae50df221d37346762dd7d3c893cf3c1cee88ad2db1dacb0d66e8819d2ce8c42"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/biology/AnimalPerception.java",
+      "status": "modified",
+      "sha256": "9cc68d06e4d1d3ce1a72f3a0affbff0083906938d2d076fef9b2f83eaa829172"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/biology/AnimalReproductionController.java",
+      "status": "modified",
+      "sha256": "c57d12ea1931d780dc34cae164886cbf2696b59f55f122d0f6a3fe67fcca3d36"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/biology/AquaticEffort.java",
+      "status": "modified",
+      "sha256": "c0fce4520614a59f9bffe53fe4303b74fffe73903717370907ef69e26a552a1f"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/biology/BabySpawnItem.java",
+      "status": "modified",
+      "sha256": "87761e0e718e6bdef8e8d7d75e56425614e66dff1b356df3529fb49f6e3c67c4"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/biology/BiologyRates.java",
+      "status": "modified",
+      "sha256": "cd574abd167addbb1e49eddeb3caf419e6fcc59bb6e6a861607a71b0f2c05eee"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/biology/BiologyVisuals.java",
+      "status": "modified",
+      "sha256": "e07ad97a8d2dc6e10394f2a696c88da3621484b78fccb0aceac0b90b60364fc2"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/biology/BroodAttachment.java",
+      "status": "modified",
+      "sha256": "2bfdf5c78957cf7f914070de2ceaaa5145e6d3635992d26939efb09e8e60ae91"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/biology/BroodCarrier.java",
+      "status": "added_or_renamed",
+      "sha256": "0502e99a1aa0850c709e7cff58f82a0ab229848bc572c30550b0c3c2d6f7d41c"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/biology/BroodInspection.java",
+      "status": "modified",
+      "sha256": "036d1a0b95f34a09bd2e402fd47d5206582403a6cb020cc958bc0467f876b439"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/biology/BroodRecord.java",
+      "status": "modified",
+      "sha256": "99c8a0b5cd60458ba84b2979866255650c28e19af3a11cef8052c2185e85301b"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/biology/CarriedBroodCourtship.java",
+      "status": "added_or_renamed",
+      "sha256": "42b43630df4c60d0a80bd30dd51a05a915cdf4b4b54dfcf7fb335138b73654a4"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/biology/CellResources.java",
+      "status": "modified",
+      "sha256": "a77bdc4e158eb1867b67d1e5165603e54d9ceb80b4dd48d222728cc634b2f43b"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/biology/CnidarianShellGrowth.java",
+      "status": "modified",
+      "sha256": "29fc19915a49f778f8a425b6a0873386754dfa0459d0170e054fe0cfa1a8bd75"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/biology/CnidarianSpace.java",
+      "status": "modified",
+      "sha256": "8304791c9dd37e77ffb60b456b13bd1f6f6cf9e5e2f9732e48c21777a5857887"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/biology/CnidarianSpawnItem.java",
+      "status": "modified",
+      "sha256": "1e5fdb4d98776aa5ab21da0712590e7ecbf8b1d8e480a29777fde790a00c8388"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/biology/CoastalSpawnEgg.java",
+      "status": "modified",
+      "sha256": "9bea5eed50044b45fed7a8d789f8b69ebbac6c874c75460775e75e4962ffaccf"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/biology/CoordinatedScene.java",
+      "status": "modified",
+      "sha256": "0b70bffd2c6339095abd5e3ba62a216b4a7c915b3d68ecc5814b9a649b192b2b"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/biology/CreatureProfiles.java",
+      "status": "added_or_renamed",
+      "sha256": "0841b339a333255011898c92a59033bb30be99819d8735a2cd6522a8507bd272"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/biology/EmersionLocomotion.java",
+      "status": "modified",
+      "sha256": "44b70a67760d399bce3ba943a0a7b90a40674bec01691eb1012264f3955d7cd7"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/biology/GullSpawnEgg.java",
+      "status": "modified",
+      "sha256": "ebf17d737a487849811ccc81035c58d3f048817b76b66a81e5b080a1d31042ad"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/biology/HatchingEnvironment.java",
+      "status": "modified",
+      "sha256": "1f98015e0fe96509087b5a82402318260b90c8f4d82ea3af5cfb99489f5dc38e"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/biology/JuvenileHermit.java",
+      "status": "modified",
+      "sha256": "7f93c7a8bcb6b6e162077de4d3e77788bb363c13637ee468ac38fe3faae6f71a"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/biology/LocalFeeding.java",
+      "status": "modified",
+      "sha256": "8f06f3d8c6f5863b115233d565dd2f207139767a596e335f98d86b29c86a5fd0"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/biology/ManualSpawnPlacement.java",
+      "status": "modified",
+      "sha256": "cac873d718239d0056ec8d656985057dccdeea9dcaa059ba01a94fe670868646"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/biology/ModularFeeding.java",
+      "status": "added_or_renamed",
+      "sha256": "d758af7034903c81744eac60ad17f868b3a68bb211c1ac2e8e887295f06267b9"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/biology/NativeFaunaAnatomy.java",
+      "status": "modified",
+      "sha256": "ebc2ca274fb1a7d70b5535a27fa933cf11ca540fbd22a8ecb7ad11c4bfea5856"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/biology/OpalPrey.java",
+      "status": "modified",
+      "sha256": "4e5a80346b412ad3fa2fb14c325178807900617562aa0a9407c8b117dde03d6b"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/biology/OrganismObstacles.java",
+      "status": "modified",
+      "sha256": "bce1e142ce28ae07be1650aff651692d04cb3a1594cc483530543d722896cf0f"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/biology/PlanktonBehavior.java",
+      "status": "modified",
+      "sha256": "5f5ff0e66c027606492f66d057936424d773f7171d6996a66161213039021519"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/biology/PlanktonMorph.java",
+      "status": "added_or_renamed",
+      "sha256": "2699d0ccdb55290d3187a0733d5d27fe84642878ca6c053d61e98b9cd23b5d1b"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/biology/PlanktonPrey.java",
+      "status": "modified",
+      "sha256": "83ddca8d064b970725026cef614fed8f89a90e0110061e0187e6d555da0f09df"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/biology/PsychologyAwareness.java",
+      "status": "modified",
+      "sha256": "cacce4ba914511115783743f060d2778e1a6c26bc882852d6961e08d45b0ead8"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/biology/RemainsGeometry.java",
+      "status": "modified",
+      "sha256": "5755fdf36aebe938dbcabdd1722490ac244cdb9cb1383449afc4fa7808e66e96"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/biology/SessileClearance.java",
+      "status": "modified",
+      "sha256": "f73786da8c18fe98ffcac9419abc0aafd823097928b05a6e7d2141856e9a8745"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/biology/SessileOrganism.java",
+      "status": "modified",
+      "sha256": "f1d7003bfab3e4852dffdd45e5cda64b86c5a603fec00cf296483a11e7b729f9"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/biology/SettlementFilterFeeding.java",
+      "status": "added_or_renamed",
+      "sha256": "6aa297ebbe6552fba34986c7a5fb6335b7af2bc9f553cb157154ec996d474f7b"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/biology/ShellCnidarianSurface.java",
+      "status": "modified",
+      "sha256": "a92c6428a2909959b760cbfe7c7b7ce96d75886b88a52744dec4685192ceed17"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/biology/ShrimpBurrow.java",
+      "status": "modified",
+      "sha256": "a30da301791ad6c3e9de758645a73dbb8bfba8f3083aaba779c6d76f09f2f897"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/biology/SkinColonies.java",
+      "status": "modified",
+      "sha256": "f6f8ac3bee16e01f37a8a24c80b2cfa29348fba98c23aeb0a18c880c1a5a6961"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/biology/SpatialEcosystem.java",
+      "status": "modified",
+      "sha256": "19d74aa36ac363feac1d49a06867288cca946c903df656dd5536ca0f05c3a5f7"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/client/AbyssalGlowLayer.java",
+      "status": "modified",
+      "sha256": "bc8c3d3b040a10a706231e5184c65f8ca8e39116f1beed428d895639609a9814"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/client/AttachedColonyRenderIndex.java",
+      "status": "modified",
+      "sha256": "bfa164672ff87b15bd619d3186ca50e90d0f4d63679017b208b1b1f059bf18bf"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/client/BabyFaunaRenderer.java",
+      "status": "modified",
+      "sha256": "a55889b0c1964113cc90f0755e66f576d380e72d258a11d6139edd4498677d41"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/client/CarcassRenderer.java",
+      "status": "modified",
+      "sha256": "83c06575309af4495c819d2711abd8e52cd2ff4efbd4321d3a5d683579ed81b3"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/client/CnidarianRenderer.java",
+      "status": "modified",
+      "sha256": "082636910a7d3edb921d4ea37f06f5e99847e19088893e329ef649066addc11f"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/client/CoordinatedPose.java",
+      "status": "modified",
+      "sha256": "27c1ed7761847f606da585cb5c92e526cbce36c7b25e819771f3d9a10b84aac2"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/client/CreatureRenderer.java",
+      "status": "modified",
+      "sha256": "52a980759cfecd4417e77bd2b5f68d4bb5564ff5675ee6b24fd1d70c80bd94f9"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/client/FaunaRenderer.java",
+      "status": "added_or_renamed",
+      "sha256": "e84d22e076f4314b404b4eaff5229941fabf250aac0f666d00284593933be293"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/client/GullRenderer.java",
+      "status": "modified",
+      "sha256": "69de300ea441a5725aefa379220b9fc1cbcd70bad8edb92fc1f62ece5060d41f"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/client/PorousBodyRenderer.java",
+      "status": "added_or_renamed",
+      "sha256": "730357d33b6fcf628d3a60b71d5f5e2d8ce3e3c6d77f551ba6b809ac058533d2"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/client/ReproductiveEffects.java",
+      "status": "modified",
+      "sha256": "fa1b661bc27d19cc79b8276ae5b65b302a3558fd252225111ec187c05193a5ea"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/client/ShellPose.java",
+      "status": "modified",
+      "sha256": "96be146956da2b4822960e78c7a42606e4f882a795d5e696c38bcf23407b1558"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/client/ShellRenderer.java",
+      "status": "modified",
+      "sha256": "a44b120a3071e2d868ed3f628c368d9704dda7dc1219471fdca880713bb6e9c6"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/client/ShoreAudioClient.java",
+      "status": "modified",
+      "sha256": "1e2cd4dcf3323425bf81ed3c1b72e797ba9df4ec815d18290026666678ca2c32"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/client/ShoreClient.java",
+      "status": "modified",
+      "sha256": "15e6991ffd5e5d3b9001e02027d176bc263fa3321b4890731d2a879d43d04810"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/client/SkinAlgaeRenderer.java",
+      "status": "modified",
+      "sha256": "7851596aeb2df44b45a3aba06f9ff730df6d5c31417a669fefbc104e642da084"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/client/SpongeExpressions.java",
+      "status": "modified",
+      "sha256": "2bcee7507e359b8996b8b376e901d961381584cf26d04ef99ed4cbc56cd5baa0"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/client/WhaleAudioClient.java",
+      "status": "modified",
+      "sha256": "9bd09db43a44938eb9e7139dfee789fa66faa23fe58171d27a6793c18fed0149"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/client/WhaleFeedingPresentation.java",
+      "status": "modified",
+      "sha256": "00831cef6c5b69728ed0305d04fa2c9e140c8ad4bb21993b46f5f657bb55fd97"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/ecology/ChonkyFamily.java",
+      "status": "modified",
+      "sha256": "eb1f81978bdc752c3fefe64144ca28d63401c588c2bf6ca3a2e7d970b2b6807a"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/ecology/CnidarianMorph.java",
+      "status": "modified",
+      "sha256": "95abc84766305b275fca79802da56af6d0f2f862a52b7f2f0294533559742b8b"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/ecology/EcosystemData.java",
+      "status": "modified",
+      "sha256": "633ec845f337589ad47673b43e96c817ee09800a9c3d166d57cea7151fb90c01"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/ecology/PorousFilterFeeding.java",
+      "status": "added_or_renamed",
+      "sha256": "a3149a9cbc147265e78bcc4ef1e69923af9cb28979abd5b196ea07af6cbfacd4"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/ecology/ShoreGuilds.java",
+      "status": "modified",
+      "sha256": "bf155046198ba7dbfe9ffbc647925feb3e1e7b75d0202c0a9469c6dd06b6bb45"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/ecology/ShoreMorph.java",
+      "status": "modified",
+      "sha256": "4b8c794407b8b9a5655b2671b8171334daf14429d443c52baa7a671d088007b7"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/entity/ArticulatedBody.java",
+      "status": "added_or_renamed",
+      "sha256": "8648c2824391b469861486b0735fc41d017abc93f6d916d4f986e0e3813543a6"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/entity/CarcassEntity.java",
+      "status": "modified",
+      "sha256": "7bb906a42a25b561dce346fd9090118614959fe1deb8523da1b3339903538515"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/entity/CoastalMoveControl.java",
+      "status": "modified",
+      "sha256": "03a0f80b01847201cdf61dd1778da35b2325f76c57515cb7677aa3b1d81c8892"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/entity/EggClutchEntity.java",
+      "status": "modified",
+      "sha256": "8014ed65e5327d9b08db424fd36e46255de3a794b0839ce2d7c99852a9871057"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/entity/FlightBody.java",
+      "status": "added_or_renamed",
+      "sha256": "0576bb45c89ba1dd9953b2c6a74c6e9928bc82b2d4dfcc3859f0a711050fb97c"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/entity/GullNestEntity.java",
+      "status": "modified",
+      "sha256": "e493f9c5276874ed1fc8b8f1cd5135a64db1b62039484ceab1e30057996d5fea"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/entity/ModularBody.java",
+      "status": "added_or_renamed",
+      "sha256": "9cef1d0f82e95e665928af396672350cef98318be80eb944f8c075695ea89109"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/entity/PorousBody.java",
+      "status": "added_or_renamed",
+      "sha256": "11b84525a64f451f0a990eb7accb333b7dd13d9cb733ca2dcc8c52dadbea7083"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/entity/ShellEntity.java",
+      "status": "modified",
+      "sha256": "09e602bd9f900dc65339ecb5feefa73a604b19bbde152ff46e16994bc0463f11"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/entity/SimulationAnimationController.java",
+      "status": "modified",
+      "sha256": "52d3a83686a22680fb095283949f6c6ef26b615d4421f94050d052a44cc9371e"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/fauna/BenthicBody.java",
+      "status": "added_or_renamed",
+      "sha256": "9dee65487ef883596ef6cf124bd4b5b7f785aad6738dbdd9521a69e798688e30"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/fauna/FaunaBirth.java",
+      "status": "added_or_renamed",
+      "sha256": "82738ca1f49734c046f30661d422c7c1f2f5789dbcd05dc85c0d0f028c0fc3bc"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/fauna/FaunaClips.java",
+      "status": "modified",
+      "sha256": "0223ca296aa13978dd7f5c6ea321582e2123e10602838224a81ab60522d9ec61"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/fauna/FaunaHabitat.java",
+      "status": "added_or_renamed",
+      "sha256": "c096ba7ee2a74075f29f863d59448bdcf8c3705f56160f42a1aebac3d93fdb41"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/fauna/FaunaMorph.java",
+      "status": "added_or_renamed",
+      "sha256": "44a0a7a303972b51de18e897206522dad470e5c2db774dcfff2979fe21011b22"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/fauna/ForagingBody.java",
+      "status": "added_or_renamed",
+      "sha256": "e1f6355de68b222da6845fa4226d80587885455f1172ecd7482da0f738fce2f0"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/fauna/MetabolicBody.java",
+      "status": "added_or_renamed",
+      "sha256": "61588d164f8c3265468809083456b1ee905308fe9f92b7a57f727379715039fd"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/fauna/SafeFaunaSpawnEgg.java",
+      "status": "modified",
+      "sha256": "afb6ae35ac29ccf639074213a8015b11dc35370ae65deb5dc3184fb2d08cfbe6"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/fauna/TailAnchoringBody.java",
+      "status": "added_or_renamed",
+      "sha256": "f913ea5ce2dcc55903196d589a8bcda66cc08a73b4c9c01c3e26ac7fff7c7446"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/inspection/PlanktonColony.java",
+      "status": "modified",
+      "sha256": "3b955c940fd60986084bd5f8185b8500fdabec9b8278925a684c838963bdb8d7"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/inspection/ShoreDebug.java",
+      "status": "modified",
+      "sha256": "13a18fc29f9cd7150deb853fb44610eb637667133a6afdf598ef927d2c02e1f8"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/inspection/ShoreObservations.java",
+      "status": "modified",
+      "sha256": "1d0565fa8ab9be48fcd519a83a9ab2cf573ac22673dff8517902d640fd30d22d"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/inspection/ShoreWorkspace.java",
+      "status": "modified",
+      "sha256": "4b3838f6d298cbb3ffc7788a5725d54bca39aeb84432d4005e3a735a33315aaa"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/network/InspectorNetwork.java",
+      "status": "modified",
+      "sha256": "ed3ee9466ebd3f682738a2649cc65af55816318f50518ee80693afa689ec6d68"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/network/ShoreInspectorSections.java",
+      "status": "modified",
+      "sha256": "4f680eccedfc98b5411b131e86e1d22e0b398915d8772a33a270e9bb9f3d5ce5"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/reef/ReefEchinodermEntity.java",
+      "status": "modified",
+      "sha256": "a5edab11cc971b89abaecce7af121863705c4f832f61e4e73e72ed05885b982d"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/reef/ReefEpibionts.java",
+      "status": "modified",
+      "sha256": "f9510eceed86e388120c27384c9f28bc508da0c99360bde238ba824afb8c3535"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/reef/ReefSpawnItem.java",
+      "status": "modified",
+      "sha256": "03a811562e140be021034f804bb4c6d26b5fc2715e287ce84169a8a5bae7f79f"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/reef/ReefSymbiontEntity.java",
+      "status": "modified",
+      "sha256": "8a0c3cf8e77d7a36c5a4795a69f6e245394b18370bca0b403582536cc27174bb"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/reef/ReefSymbiontMorph.java",
+      "status": "modified",
+      "sha256": "2bd61a75b602767996219ac18381b63f518d50289535579cd7b27c5e9c51a1bc"
+    },
+    {
+      "path": "modules/taremon-shores/src/test/java/com/taremon/shores/biology/AlgalCost050Test.java",
+      "status": "modified",
+      "sha256": "6e724d35b1b00fb6fb622de5b5216e41064d177fb3bc07c45f7c4810120371ca"
+    },
+    {
+      "path": "modules/taremon-shores/src/test/java/com/taremon/shores/biology/AlgalGeometry050Test.java",
+      "status": "modified",
+      "sha256": "9740d5e7d0b9a93ca3dd684fe8ee12273e45da30d8984dcc593beed9f12a57ae"
+    },
+    {
+      "path": "modules/taremon-shores/src/test/java/com/taremon/shores/biology/AlgalSurvival060Test.java",
+      "status": "added_or_renamed",
+      "sha256": "166cfd5e1edfe1fc85009692158be1f656326813656390f79b1ba8a973beceb2"
+    },
+    {
+      "path": "modules/taremon-shores/src/test/java/com/taremon/shores/biology/Beta39BiologyTest.java",
+      "status": "modified",
+      "sha256": "9aaa631970fda8c81346ae4158ab1d04ae9aa7d8f769ddd1f26767d64431ef14"
+    },
+    {
+      "path": "modules/taremon-shores/src/test/java/com/taremon/shores/biology/BiologyCorrectionTest.java",
+      "status": "modified",
+      "sha256": "88b509602457ce48d91131f00b72dcd73b55fc96c16a44835419d9888f4d9ac5"
+    },
+    {
+      "path": "modules/taremon-shores/src/test/java/com/taremon/shores/biology/CircadianIntegrationTest.java",
+      "status": "modified",
+      "sha256": "8327a4612178307428740b2bdec9fe0e1ab78765cd2555f8dc6ac94a3cee49f5"
+    },
+    {
+      "path": "modules/taremon-shores/src/test/java/com/taremon/shores/biology/CreatureCapabilitiesTest.java",
+      "status": "added_or_renamed",
+      "sha256": "def779c7e4a8922219cc9cc3297a226130a777cd3af7b4313a30df57520ee87e"
+    },
+    {
+      "path": "modules/taremon-shores/src/test/java/com/taremon/shores/biology/Ecology019Test.java",
+      "status": "modified",
+      "sha256": "eb216880c67f475de625123a9012c24bc0edbd617107e17ad3979aaaa86087ff"
+    },
+    {
+      "path": "modules/taremon-shores/src/test/java/com/taremon/shores/biology/EmersionLocomotionTest.java",
+      "status": "modified",
+      "sha256": "6e9a341998b71790b5bb56103abef1cca108384d69ab657e307a14369f3d771d"
+    },
+    {
+      "path": "modules/taremon-shores/src/test/java/com/taremon/shores/biology/EnvironmentalNavigationTest.java",
+      "status": "modified",
+      "sha256": "f3b1ec59599f5dd086b95244f132e62bda70c509ec7b483b7726c50920c57c1b"
+    },
+    {
+      "path": "modules/taremon-shores/src/test/java/com/taremon/shores/biology/MorphResources019Test.java",
+      "status": "modified",
+      "sha256": "64427f973b3b12942d48cbaa5bbadc76be28c0546af90a741241c63ba306f938"
+    },
+    {
+      "path": "modules/taremon-shores/src/test/java/com/taremon/shores/biology/NativeAnatomyTest.java",
+      "status": "modified",
+      "sha256": "5025550c1d7fb6e2743a26c4ab55828250d6e3cc925452e267e8facae74e2a97"
+    },
+    {
+      "path": "modules/taremon-shores/src/test/java/com/taremon/shores/biology/Physiology012Test.java",
+      "status": "modified",
+      "sha256": "14b7520d6b9515a5701639e1d5b03feb325ccac3ee304fec1bc5223ab5ca2f64"
+    },
+    {
+      "path": "modules/taremon-shores/src/test/java/com/taremon/shores/biology/Prerelease01Test.java",
+      "status": "modified",
+      "sha256": "bd7f0b370cee468f98aa37069e59b73e5e64362538999fda49c439b38740ab53"
+    },
+    {
+      "path": "modules/taremon-shores/src/test/java/com/taremon/shores/biology/ReferenceLocalFeeding3244.java",
+      "status": "modified",
+      "sha256": "2f1001dcd698ea51a8a4d6cf9ae3e818371790e89c13f992bf05a087c2e85e2c"
+    },
+    {
+      "path": "modules/taremon-shores/src/test/java/com/taremon/shores/biology/SpongeCapture.java",
+      "status": "modified",
+      "sha256": "7f99ee5aec2383aec3438e539f1800d68a2da3cfdd0c119bdb2ad2797dd1f7fa"
+    },
+    {
+      "path": "modules/taremon-shores/src/test/java/com/taremon/shores/biology/Visual2139Test.java",
+      "status": "modified",
+      "sha256": "a900f797c0fadc61603bca03c1d95ae4a02a701b2b66278457614a55de106f1e"
+    },
+    {
+      "path": "modules/taremon-shores/src/test/java/com/taremon/shores/client/Beta3245SpongeVertexParityTest.java",
+      "status": "modified",
+      "sha256": "3ad0094a49533f25f6d8a89f3546aca6debc016ad0611ead7550eb73b4640026"
+    },
+    {
+      "path": "modules/taremon-shores/src/test/java/com/taremon/shores/client/ReferencePorousBodyRenderer3244.java",
+      "status": "added_or_renamed",
+      "sha256": "bad36a48c11710a0278e5552dd8dc7e68b4f6214c9722c7d4cbf2d787de06fcb"
+    },
+    {
+      "path": "modules/taremon-shores/src/test/java/com/taremon/shores/ecology/CnidarianTest.java",
+      "status": "modified",
+      "sha256": "21942b556633d4bfe35e3213a7581bceceab144b72847b7f73ae16fefb6abaf3"
+    },
+    {
+      "path": "modules/taremon-shores/src/test/java/com/taremon/shores/ecology/SpongeCycleTest.java",
+      "status": "modified",
+      "sha256": "05f3dd7b3b66551202740d732524931636469529d0c35f148240f3c1ce3079e6"
+    },
+    {
+      "path": "modules/taremon-shores/src/test/java/com/taremon/shores/expansion/Expansion326Test.java",
+      "status": "modified",
+      "sha256": "7ee2f2c4dc8904fe6bd6326afb821b3aea4263f117d6166c54573a5dc85ca961"
+    },
+    {
+      "path": "modules/taremon-shores/src/test/java/com/taremon/shores/expansion/FaunaHotfix3267Test.java",
+      "status": "modified",
+      "sha256": "a68c040c2868660255e2583a3e13602df387c0e5308602ca0b7e32c0e2016121"
+    },
+    {
+      "path": "modules/taremon-shores/src/test/java/com/taremon/shores/fauna/ActionAnimationAuditTest.java",
+      "status": "modified",
+      "sha256": "aca878d4666163e13d3bf557a0a69e5e30dc75f7698c1a0b1b53a759a1f065aa"
+    },
+    {
+      "path": "modules/taremon-shores/src/test/java/com/taremon/shores/fauna/FaunaContractTest.java",
+      "status": "added_or_renamed",
+      "sha256": "6060213e6bfc1a1635a850a3922dacf8565bd2a8e749e63fa29d96c5507431b6"
+    },
+    {
+      "path": "modules/taremon-shores/src/test/java/com/taremon/shores/fauna/FaunaDietPhysicsTest.java",
+      "status": "modified",
+      "sha256": "f474a9df1229166ac192883a56c76c0b6f66cb0bde5fb54101b230414ad53dc2"
+    },
+    {
+      "path": "modules/taremon-shores/src/test/java/com/taremon/shores/fauna/FaunaFamilyVisualTest.java",
+      "status": "modified",
+      "sha256": "12903b9a28db3bfa0df103a06af4b8c964869582d6ec51f46f217be54a72436c"
+    },
+    {
+      "path": "modules/taremon-shores/src/test/java/com/taremon/shores/fauna/FaunaReworkTest.java",
+      "status": "modified",
+      "sha256": "b2f42e50a490d5608939d026723b593b793ba0da4c74ce696fe220795d639b02"
+    },
+    {
+      "path": "modules/taremon-shores/src/test/java/com/taremon/shores/reef/ReefMatterTest.java",
+      "status": "modified",
+      "sha256": "42e48bce097ef99e4d60bd8a3e6fc9b460f8201adc57ec1b83d4b3efe5562d40"
+    },
+    {
+      "path": "modules/taremon-shores/src/test/java/com/taremon/shores/visual/Presentation3263Test.java",
+      "status": "modified",
+      "sha256": "4df754c64445680b6936653304ed30ff1e11d2df82d6cb13249fc3887dbbaa90"
+    }
+  ],
+  "removed_or_renamed": [
+    "modules/taremon-shores/src/test/java/com/taremon/shores/client/ReferenceBoringSpongeRenderer3244.java",
+    "modules/taremon-shores/src/test/java/com/taremon/shores/fauna/NewFaunaTest.java",
+    "modules/taremon-shores/src/gameTest/java/com/taremon/shores/test/NewFaunaGameTests.java",
+    "modules/taremon-shores/src/main/java/com/taremon/shores/entity/BoringSponge.java",
+    "modules/taremon-shores/src/main/java/com/taremon/shores/entity/GullEntity.java",
+    "modules/taremon-shores/src/main/java/com/taremon/shores/entity/CnidarianEntity.java",
+    "modules/taremon-shores/src/main/java/com/taremon/shores/entity/CoastalCreature.java",
+    "modules/taremon-shores/src/main/java/com/taremon/shores/ecology/SpongeCycle.java",
+    "modules/taremon-shores/src/main/java/com/taremon/shores/client/BoringSpongeRenderer.java",
+    "modules/taremon-shores/src/main/java/com/taremon/shores/client/NewFaunaRenderer.java",
+    "modules/taremon-shores/src/main/java/com/taremon/shores/fauna/NewFaunaMorph.java",
+    "modules/taremon-shores/src/main/java/com/taremon/shores/fauna/ExpansionEntity.java",
+    "modules/taremon-shores/src/main/java/com/taremon/shores/fauna/BenthicFaunaEntity.java",
+    "modules/taremon-shores/src/main/java/com/taremon/shores/fauna/NewFaunaBirth.java",
+    "modules/taremon-shores/src/main/java/com/taremon/shores/fauna/NewFaunaEntity.java",
+    "modules/taremon-shores/src/main/java/com/taremon/shores/fauna/SeahorseEntity.java",
+    "modules/taremon-shores/src/main/java/com/taremon/shores/fauna/NewFaunaHabitat.java",
+    "modules/taremon-shores/src/main/java/com/taremon/shores/biology/CnidarianCycle.java",
+    "modules/taremon-shores/src/main/java/com/taremon/shores/biology/BarnacleBiology.java",
+    "modules/taremon-shores/src/main/java/com/taremon/shores/biology/CrabGuildReproduction.java"
+  ]
+}

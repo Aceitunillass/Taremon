@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.anchorlib.environmentmodule.BlockyVisualGeometryTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-10-20T08:33:32" hostname="e3220f57d1b3" time="0.041">
+  <properties/>
+  <testcase name="wavesUseExactlyTwoPixelLayersAndRetreat()" classname="com.taremon.anchorlib.environmentmodule.BlockyVisualGeometryTest" time="0.032"/>
+  <testcase name="cloudHeightDifferencesAndMissingCornerExposeWalls()" classname="com.taremon.anchorlib.environmentmodule.BlockyVisualGeometryTest" time="0.003"/>
+  <testcase name="unrelatedColumnCannotInvalidateWaterSurface()" classname="com.taremon.anchorlib.environmentmodule.BlockyVisualGeometryTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

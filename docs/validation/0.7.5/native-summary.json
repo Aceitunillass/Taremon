@@ -1,0 +1,8 @@
+{
+  "required_tests": 238,
+  "failures": 0,
+  "escape_scheduling_phases": 20,
+  "escape_entity_update_budget": 8,
+  "graphical_minecraft_started": false,
+  "personal_save_loaded": false
+}

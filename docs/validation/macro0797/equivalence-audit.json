@@ -1,0 +1,16 @@
+{
+  "initial_source_sha256": "4cbb31b3fe31ae498145476f0250462a93d15119e303d3b883e0498d8d918edf",
+  "runtime_resources_identical": true,
+  "Mesh_same_implementation_identical": true,
+  "reference_renderer_exact_baseline_except_class_name": true,
+  "changed_existing_classes": [
+    "com/taremon/shores/client/BiologyClient$View.class",
+    "com/taremon/shores/client/BiologyClient.class",
+    "com/taremon/shores/client/BiologyLighting.class",
+    "com/taremon/shores/client/BiologyRenderer$Mesh.class",
+    "com/taremon/shores/client/BiologyRenderer$SolidEntry.class",
+    "com/taremon/shores/client/BiologyRenderer.class",
+    "com/taremon/shores/client/TranslucentCreaturePass.class"
+  ],
+  "build": "0.7.9.7-OPT-MACRO-20261022"
+}

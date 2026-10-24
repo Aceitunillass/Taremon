@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.anchorlib.biology.ai.UtilityPreviewTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-10-22T19:58:24" hostname="4a294ee7be38" time="0.019">
+  <properties/>
+  <testcase name="environmentalDistressDoesNotMasqueradeAsInterestInAnotherAnimal()" classname="com.taremon.anchorlib.biology.ai.UtilityPreviewTest" time="0.001"/>
+  <testcase name="cheapPreviewPreservesOldOrderingFormulaWithoutBuildingInspectorJson()" classname="com.taremon.anchorlib.biology.ai.UtilityPreviewTest" time="0.018"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

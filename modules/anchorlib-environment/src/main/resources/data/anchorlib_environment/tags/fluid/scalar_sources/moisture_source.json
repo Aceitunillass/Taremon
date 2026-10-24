@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:water",
+    {
+      "id": "#taremon_shores:scalar_sources/moisture_source",
+      "required": false
+    }
+  ]
+}

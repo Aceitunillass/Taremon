@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.biology.ProducerRebalanceTest" tests="35" skipped="0" failures="0" errors="0" timestamp="2026-10-20T16:50:26" hostname="cb70a91ba574" time="0.042">
+  <properties/>
+  <testcase name="shortTemperatureExcursionIsNotInstantBleaching()" classname="com.taremon.shores.biology.ProducerRebalanceTest" time="0.001"/>
+  <testcase name="colonyCapRemainsSixteen()" classname="com.taremon.shores.biology.ProducerRebalanceTest" time="0.001"/>
+  <testcase name="simulationRateChangesAgeNotWorldWork()" classname="com.taremon.shores.biology.ProducerRebalanceTest" time="0.002"/>
+  <testcase name="structureUsesOnlyLivingHealthyCoral()" classname="com.taremon.shores.biology.ProducerRebalanceTest" time="0.001"/>
+  <testcase name="thermalStressFollowsTheSpecifiedBands()" classname="com.taremon.shores.biology.ProducerRebalanceTest" time="0.001"/>
+  <testcase name="heterotrophyFeedsWithoutProducingOxygen()" classname="com.taremon.shores.biology.ProducerRebalanceTest" time="0.0"/>
+  <testcase name="genericTraitsAddBonusesWithoutReplacingSoftGround()" classname="com.taremon.shores.biology.ProducerRebalanceTest" time="0.001"/>
+  <testcase name="tinyCoralHasSmallAndSeveralMatureCoralsSaturateInfluence()" classname="com.taremon.shores.biology.ProducerRebalanceTest" time="0.0"/>
+  <testcase name="bleachedCoralCanSurviveOnZoo()" classname="com.taremon.shores.biology.ProducerRebalanceTest" time="0.001"/>
+  <testcase name="pauseStopsAllProducerProgress()" classname="com.taremon.shores.biology.ProducerRebalanceTest" time="0.0"/>
+  <testcase name="networkPreservesBleachingAndRejectsInvalidValues()" classname="com.taremon.shores.biology.ProducerRebalanceTest" time="0.001"/>
+  <testcase name="saveReloadPreservesSymbiontsWithoutDuplicatingStocks()" classname="com.taremon.shores.biology.ProducerRebalanceTest" time="0.001"/>
+  <testcase name="oldColoniesDefaultToHealthySymbionts()" classname="com.taremon.shores.biology.ProducerRebalanceTest" time="0.001"/>
+  <testcase name="zeroMineralsCannotPayPhotosynthesis()" classname="com.taremon.shores.biology.ProducerRebalanceTest" time="0.0"/>
+  <testcase name="algaeWakesInLightWithReducedLowReserveMaintenance()" classname="com.taremon.shores.biology.ProducerRebalanceTest" time="0.001"/>
+  <testcase name="scarceMineralsSlowGrowthContinuously()" classname="com.taremon.shores.biology.ProducerRebalanceTest" time="0.0"/>
+  <testcase name="phytoPaysWholeConservedUnitAndLedgerCloses()" classname="com.taremon.shores.biology.ProducerRebalanceTest" time="0.001"/>
+  <testcase name="inspectorReportsActualCachedFluxWithoutExtraAdvance()" classname="com.taremon.shores.biology.ProducerRebalanceTest" time="0.001"/>
+  <testcase name="propagulesStillDebitTheirParents()" classname="com.taremon.shores.biology.ProducerRebalanceTest" time="0.001"/>
+  <testcase name="nutrientPaymentCannotOverdraw()" classname="com.taremon.shores.biology.ProducerRebalanceTest" time="0.0"/>
+  <testcase name="dayNightOxygenOscillates()" classname="com.taremon.shores.biology.ProducerRebalanceTest" time="0.0"/>
+  <testcase name="sustainedHeatBleachesGradually()" classname="com.taremon.shores.biology.ProducerRebalanceTest" time="0.004"/>
+  <testcase name="bleachingIncreasesCaptureOnlyByUpToHalf()" classname="com.taremon.shores.biology.ProducerRebalanceTest" time="0.001"/>
+  <testcase name="bleachingChangesVisualConditionContinuously()" classname="com.taremon.shores.biology.ProducerRebalanceTest" time="0.001"/>
+  <testcase name="optimalTemperatureSlowlyRecoversSymbionts()" classname="com.taremon.shores.biology.ProducerRebalanceTest" time="0.001"/>
+  <testcase name="healthyWinterNightLosesAtMostTenPercent()" classname="com.taremon.shores.biology.ProducerRebalanceTest" time="0.004"/>
+  <testcase name="bleachingLabelBoundariesAreExact()" classname="com.taremon.shores.biology.ProducerRebalanceTest" time="0.001"/>
+  <testcase name="actualPhotosynthesisRaisesOxygen()" classname="com.taremon.shores.biology.ProducerRebalanceTest" time="0.001"/>
+  <testcase name="macroalgaeUsesOwnRateAndCost()" classname="com.taremon.shores.biology.ProducerRebalanceTest" time="0.002"/>
+  <testcase name="extremeTemperatureDoesNotInstantlyKillAlgae()" classname="com.taremon.shores.biology.ProducerRebalanceTest" time="0.0"/>
+  <testcase name="coralPhotosynthesisProducesOxygen()" classname="com.taremon.shores.biology.ProducerRebalanceTest" time="0.001"/>
+  <testcase name="darknessStopsGrowthButNotRespiration()" classname="com.taremon.shores.biology.ProducerRebalanceTest" time="0.0"/>
+  <testcase name="coralIsSlowerThanAlgae()" classname="com.taremon.shores.biology.ProducerRebalanceTest" time="0.001"/>
+  <testcase name="exportRealDayBalanceAndLongTermGrowth()" classname="com.taremon.shores.biology.ProducerRebalanceTest" time="0.005"/>
+  <testcase name="habitatUsesContinuousGeneralTraits()" classname="com.taremon.shores.biology.ProducerRebalanceTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

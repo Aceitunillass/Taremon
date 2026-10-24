@@ -1,0 +1,30 @@
+{
+  "source": "El Kariba_2.rar",
+  "individualAlgae": 64,
+  "morphCounts": {
+    "ULVA": 30,
+    "FUCUS": 23,
+    "PALMARIA": 11
+  },
+  "healthRange": [
+    0.03309999999999917,
+    0.8241999999999996
+  ],
+  "energyRange": [
+    0.7356029655996337,
+    0.7889861529938466
+  ],
+  "salinityRange": [
+    0.00043048526683455557,
+    0.00043747453266428343
+  ],
+  "oxygenRange": [
+    0.9998339940860337,
+    0.9999600014181238
+  ],
+  "abioticRange": [
+    0.9957117529368155,
+    29.507008327548235
+  ],
+  "originalSaveModified": false
+}

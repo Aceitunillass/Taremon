@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.anchorlib.environmentmodule.client.WaveNativeParityTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-10-19T06:34:04" hostname="8fa19fbc06c0" time="0.177">
+  <properties/>
+  <testcase name="packedVerticesAndNativeSortedIndicesAreIdenticalIncludingFoamAndWalls()" classname="com.taremon.anchorlib.environmentmodule.client.WaveNativeParityTest" time="0.174"/>
+  <testcase name="cacheReusesOnlyUnchangedBlocksAndReleasesRemovedKeys()" classname="com.taremon.anchorlib.environmentmodule.client.WaveNativeParityTest" time="0.002"/>
+  <system-out><![CDATA[WAVE_NATIVE_VERTEX_COMPARISONS=630144
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

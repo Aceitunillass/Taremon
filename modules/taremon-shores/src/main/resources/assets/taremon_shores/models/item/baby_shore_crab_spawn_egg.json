@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "taremon_shores:item/baby_shore_crab_spawn_egg"
+  }
+}

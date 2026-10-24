@@ -1,0 +1,88 @@
+{
+  "040": {
+    "kernel": "detailed",
+    "iterationsPerSample": 30000,
+    "warmup": 30000,
+    "checksum": 87522.41396256443,
+    "samples": [
+      {
+        "nsPerOp": 12389.661766666666,
+        "cpuNsPerOp": 12217.764833333333,
+        "bytesPerOp": 4292.1112
+      },
+      {
+        "nsPerOp": 3163.7698666666665,
+        "cpuNsPerOp": 3016.6397333333334,
+        "bytesPerOp": 4248.009866666666
+      },
+      {
+        "nsPerOp": 2907.199433333333,
+        "cpuNsPerOp": 2909.4891333333335,
+        "bytesPerOp": 4248.009866666666
+      },
+      {
+        "nsPerOp": 2649.087266666667,
+        "cpuNsPerOp": 2589.6466666666665,
+        "bytesPerOp": 4248.009866666666
+      },
+      {
+        "nsPerOp": 3007.4958666666666,
+        "cpuNsPerOp": 2847.4195666666665,
+        "bytesPerOp": 4248.009866666666
+      },
+      {
+        "nsPerOp": 2878.1688,
+        "cpuNsPerOp": 2795.9268,
+        "bytesPerOp": 4248.009866666666
+      },
+      {
+        "nsPerOp": 2593.4504333333334,
+        "cpuNsPerOp": 2524.2571666666668,
+        "bytesPerOp": 4248.009866666666
+      }
+    ]
+  },
+  "050": {
+    "kernel": "preview",
+    "iterationsPerSample": 30000,
+    "warmup": 30000,
+    "checksum": 87522.41396256443,
+    "samples": [
+      {
+        "nsPerOp": 389.3642,
+        "cpuNsPerOp": 408.81103333333334,
+        "bytesPerOp": 163.0776
+      },
+      {
+        "nsPerOp": 271.41173333333336,
+        "cpuNsPerOp": 272.1226,
+        "bytesPerOp": 160.00986666666665
+      },
+      {
+        "nsPerOp": 251.33036666666666,
+        "cpuNsPerOp": 252.2285,
+        "bytesPerOp": 160.00986666666665
+      },
+      {
+        "nsPerOp": 335.8347,
+        "cpuNsPerOp": 200.21013333333335,
+        "bytesPerOp": 149.97093333333333
+      },
+      {
+        "nsPerOp": 140.3958,
+        "cpuNsPerOp": 140.84323333333333,
+        "bytesPerOp": 160.00986666666665
+      },
+      {
+        "nsPerOp": 168.99406666666667,
+        "cpuNsPerOp": 169.61446666666666,
+        "bytesPerOp": 160.00986666666665
+      },
+      {
+        "nsPerOp": 115.59093333333334,
+        "cpuNsPerOp": 116.86406666666667,
+        "bytesPerOp": 160.00986666666665
+      }
+    ]
+  }
+}

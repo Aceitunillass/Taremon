@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "taremon_shores:block/hydrothermal_basalt_slab"
+    },
+    "type=top": {
+      "model": "taremon_shores:block/hydrothermal_basalt_slab_top"
+    },
+    "type=double": {
+      "model": "taremon_shores:block/hydrothermal_basalt"
+    }
+  }
+}

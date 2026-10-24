@@ -1,0 +1,26 @@
+{
+  "changed_resources": [
+    "modules/taremon-shores/src/main/resources/META-INF/neoforge.mods.toml",
+    "modules/taremon-shores/src/main/resources/assets/taremon_shores/shaders/core/biology.vsh"
+  ],
+  "models_png_animations_sprites_unchanged": true,
+  "source_changes": [
+    "modules/taremon-shores/build.gradle",
+    "modules/taremon-shores/src/gameTest/java/com/taremon/shores/test/Reef327GameTests.java",
+    "modules/taremon-shores/src/gameTest/java/com/taremon/shores/test/ValidationTickSpeed.java",
+    "modules/taremon-shores/src/main/java/com/taremon/shores/TaremonShores.java",
+    "modules/taremon-shores/src/main/java/com/taremon/shores/biology/AnimalBehavior.java",
+    "modules/taremon-shores/src/main/java/com/taremon/shores/biology/AtmosphericOxygen.java",
+    "modules/taremon-shores/src/main/java/com/taremon/shores/biology/BiologyMotion.java",
+    "modules/taremon-shores/src/main/java/com/taremon/shores/biology/CoralExpressions.java",
+    "modules/taremon-shores/src/main/java/com/taremon/shores/client/BiologyLighting.java",
+    "modules/taremon-shores/src/main/java/com/taremon/shores/entity/ArticulatedBody.java",
+    "modules/taremon-shores/src/main/java/com/taremon/shores/entity/FlightBody.java",
+    "modules/taremon-shores/src/main/java/com/taremon/shores/reef/ReefSymbiontEntity.java",
+    "modules/taremon-shores/src/main/resources/META-INF/neoforge.mods.toml",
+    "modules/taremon-shores/src/main/resources/assets/taremon_shores/shaders/core/biology.vsh",
+    "modules/taremon-shores/src/gameTest/java/com/taremon/shores/test/EcologyRecoveryGameTests.java",
+    "modules/taremon-shores/src/test/java/com/taremon/shores/client/BiologyShaderMotionTest.java",
+    "modules/taremon-shores/src/test/java/com/taremon/shores/client/AlgalAttachmentLightingTest.java"
+  ]
+}

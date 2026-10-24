@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.biology.BiomassVisibilityTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-10-22T19:59:53" hostname="4a294ee7be38" time="0.005">
+  <properties/>
+  <testcase name="actualRendererLeavesNormalWaterClearAndShowsBloomWithoutMutatingStocks()" classname="com.taremon.shores.biology.BiomassVisibilityTest" time="0.001"/>
+  <testcase name="normalWaterHasNoMicroscopicGeometry()" classname="com.taremon.shores.biology.BiomassVisibilityTest" time="0.0"/>
+  <testcase name="dissolvedMatterAlwaysInvisible()" classname="com.taremon.shores.biology.BiomassVisibilityTest" time="0.001"/>
+  <testcase name="bloomsRemainVisibleAndBounded()" classname="com.taremon.shores.biology.BiomassVisibilityTest" time="0.002"/>
+  <testcase name="thresholdNoiseDoesNotToggleVisibleState()" classname="com.taremon.shores.biology.BiomassVisibilityTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

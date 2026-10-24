@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.anchorlib.biology.locomotion.AerialPursuitTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-10-21T16:46:08" hostname="886dc20d593b" time="0.003">
+  <properties/>
+  <testcase name="movingTargetDoesNotRestartTakeoff()" classname="com.taremon.anchorlib.biology.locomotion.AerialPursuitTest" time="0.0"/>
+  <testcase name="retargetPreservesCruiseStage()" classname="com.taremon.anchorlib.biology.locomotion.AerialPursuitTest" time="0.0"/>
+  <testcase name="missingSupportNeverAddsHeightToCurrentPosition()" classname="com.taremon.anchorlib.biology.locomotion.AerialPursuitTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

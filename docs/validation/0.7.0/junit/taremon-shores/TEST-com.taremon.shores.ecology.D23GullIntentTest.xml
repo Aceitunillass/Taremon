@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.ecology.D23GullIntentTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-10-19T06:34:41" hostname="8fa19fbc06c0" time="0.062">
+  <properties/>
+  <testcase name="babyShellAndAdultShellAreNeverVisuallyAliased()" classname="com.taremon.shores.ecology.D23GullIntentTest" time="0.0"/>
+  <testcase name="noPreyLeavesAirHabitatUsable()" classname="com.taremon.shores.ecology.D23GullIntentTest" time="0.0"/>
+  <testcase name="shortFlightCanBeatRestWhileDryPerchExists()" classname="com.taremon.shores.ecology.D23GullIntentTest" time="0.002"/>
+  <testcase name="exportProductionBurialDepths()" classname="com.taremon.shores.ecology.D23GullIntentTest" time="0.029"/>
+  <testcase name="seededGenomeProfilesChangeGullDecisionWeighting()" classname="com.taremon.shores.ecology.D23GullIntentTest" time="0.017"/>
+  <testcase name="nonFertileConspecificCanBeSocialWithoutOpeningReproductionGate()" classname="com.taremon.shores.ecology.D23GullIntentTest" time="0.0"/>
+  <testcase name="burialClearsTheWholeShellAndOnlyFilteringOffsetsCirri()" classname="com.taremon.shores.ecology.D23GullIntentTest" time="0.0"/>
+  <testcase name="ambientCooldownGatesRetainFullRejectionTrace()" classname="com.taremon.shores.ecology.D23GullIntentTest" time="0.001"/>
+  <testcase name="buriedFilteringAndRestSuppressResidualThrust()" classname="com.taremon.shores.ecology.D23GullIntentTest" time="0.0"/>
+  <testcase name="shallowBriefContactIsValidAndDeepOrLongImmersionIsNot()" classname="com.taremon.shores.ecology.D23GullIntentTest" time="0.001"/>
+  <testcase name="healthyPerchedAdultSelectsAmbientIntent()" classname="com.taremon.shores.ecology.D23GullIntentTest" time="0.0"/>
+  <testcase name="allIntentScoresRemainBoundedAcrossInnateProfiles()" classname="com.taremon.shores.ecology.D23GullIntentTest" time="0.009"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

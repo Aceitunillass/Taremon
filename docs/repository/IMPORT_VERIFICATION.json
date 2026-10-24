@@ -1,0 +1,31 @@
+{
+  "repository": "Aceitunillass/Taremon",
+  "source_archive": "Taremon_0.8.0-pre.1_AUDIT121_SOURCE.zip",
+  "source_archive_sha256": "bf8851360b7c4332f21d8d97984a462474419425bdbe79e7df6f50551b4791e2",
+  "source_revision": "e3c836d2e9bf246cb07c1cf82aba944b98fc5592",
+  "base_github_commit": "9726765095b289e10fb2eff5a406db5a08b52ec7",
+  "source_file_count": 10976,
+  "source_files_preserved_at_original_paths": 10974,
+  "source_readme_preserved_at": "docs/repository/SOURCE_README.md",
+  "intentional_changes": [
+    "README and module guides",
+    "AGENTS.md project guidance",
+    "CI passes its real Git commit as build revision",
+    ".gitattributes disables byte normalization"
+  ],
+  "modules": [
+    "taremon-shores",
+    "anchorlib",
+    "anchorlib-environment",
+    "anchorlib-biology",
+    "anchorlib-psychology"
+  ],
+  "gameplay_java_resources_tests_changed": false,
+  "historical_validation": {
+    "gameTests_passed": 566,
+    "gameTests_total": 609,
+    "gameTests_failed": 43,
+    "unit_and_native_graphics_passed": 1693,
+    "rerun_during_import": false
+  }
+}

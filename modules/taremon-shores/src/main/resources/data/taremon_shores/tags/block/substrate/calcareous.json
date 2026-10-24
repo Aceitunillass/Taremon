@@ -1,0 +1,29 @@
+{
+  "replace": false,
+  "values": [
+    "taremon_shores:travertine",
+    "taremon_shores:travertine_slab",
+    "taremon_shores:coquina",
+    "taremon_shores:coquina_slab",
+    "taremon_shores:carbonate_sand",
+    "taremon_shores:carbonate_sand_slab",
+    "taremon_shores:shell_sand",
+    "taremon_shores:shell_sand_slab",
+    "taremon_shores:shell_hash",
+    "taremon_shores:shell_hash_slab",
+    "taremon_shores:marl",
+    "taremon_shores:marl_slab",
+    "taremon_shores:calcareous_ooze",
+    "taremon_shores:calcareous_ooze_slab",
+    "taremon_shores:fossiliferous_limestone",
+    "taremon_shores:fossiliferous_limestone_slab",
+    "taremon_shores:limestone_rock",
+    "taremon_shores:native_sulfur_limestone",
+    "taremon_shores:malachite_limestone",
+    "taremon_shores:phosphatic_limestone",
+    "taremon_shores:bedded_limestone",
+    "taremon_shores:bedded_limestone_slab",
+    "taremon_shores:bioclastic_sediment",
+    "taremon_shores:bioclastic_sediment_slab"
+  ]
+}

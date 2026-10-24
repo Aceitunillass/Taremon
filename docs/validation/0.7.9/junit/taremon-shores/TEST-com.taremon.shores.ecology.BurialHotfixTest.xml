@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.ecology.BurialHotfixTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-10-20T17:27:01" hostname="cb70a91ba574" time="0.003">
+  <properties/>
+  <testcase name="everyBuriedStateIsHiddenImmediatelyAndDuringEmergence()" classname="com.taremon.shores.ecology.BurialHotfixTest" time="0.0"/>
+  <testcase name="babyVeilIsRaisedWithoutMovingBody()" classname="com.taremon.shores.ecology.BurialHotfixTest" time="0.001"/>
+  <testcase name="buriedCirriAreVerticalAndNormalAnimationIsPreserved()" classname="com.taremon.shores.ecology.BurialHotfixTest" time="0.0"/>
+  <testcase name="exportCirriSurfaceOffsets()" classname="com.taremon.shores.ecology.BurialHotfixTest" time="0.001"/>
+  <testcase name="pivotStaysOnSurfaceThroughoutParentBreathingAndBurial()" classname="com.taremon.shores.ecology.BurialHotfixTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

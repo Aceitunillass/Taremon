@@ -1,0 +1,25 @@
+{
+  "replace": false,
+  "values": [
+    "taremon_shores:active_hydrothermal_scoria",
+    "taremon_shores:active_hydrothermal_scoria_slab",
+    "taremon_shores:travertine",
+    "taremon_shores:travertine_slab",
+    "taremon_shores:coquina",
+    "taremon_shores:coquina_slab",
+    "taremon_shores:diatomite",
+    "taremon_shores:diatomite_slab",
+    "taremon_shores:pumice_sand",
+    "taremon_shores:pumice_sand_slab",
+    "taremon_shores:pumice_gravel",
+    "taremon_shores:pumice_gravel_slab",
+    "taremon_shores:hydrothermal_vent",
+    "taremon_shores:sulfurous_stone",
+    "taremon_shores:quartz_sandstone",
+    "taremon_shores:hematitic_sandstone",
+    "taremon_shores:volcanic_tuff",
+    "taremon_shores:volcanic_tuff_slab",
+    "taremon_shores:hyaloclastite",
+    "taremon_shores:hyaloclastite_slab"
+  ]
+}

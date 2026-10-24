@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.biology.Wip12VisualTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-10-20T10:17:34" hostname="3b2630a0f42d" time="0.079">
+  <properties/>
+  <testcase name="exportRuntimeEggsAndVisibleFertilization()" classname="com.taremon.shores.biology.Wip12VisualTest" time="0.075"/>
+  <testcase name="debrisMovesAndReservesItsSweptVolume()" classname="com.taremon.shores.biology.Wip12VisualTest" time="0.001"/>
+  <testcase name="eggsHaveLongObservableDevelopmentAndPauseRetainsIt()" classname="com.taremon.shores.biology.Wip12VisualTest" time="0.001"/>
+  <testcase name="isolatedWaterUsesAllThreeAxesInsteadOfAnOrderedColumn()" classname="com.taremon.shores.biology.Wip12VisualTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

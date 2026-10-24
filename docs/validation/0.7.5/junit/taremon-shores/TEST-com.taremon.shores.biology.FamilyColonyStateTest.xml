@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.biology.FamilyColonyStateTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-10-20T08:36:11" hostname="e3220f57d1b3" time="0.006">
+  <properties/>
+  <testcase name="twoDistinctContactVotesAndDelayMoveBothMemories()" classname="com.taremon.shores.biology.FamilyColonyStateTest" time="0.001"/>
+  <testcase name="restBonusIsOnlyTenPercentAndDoesNotRoundEveryFrameUp()" classname="com.taremon.shores.biology.FamilyColonyStateTest" time="0.0"/>
+  <testcase name="stableMeetingPeriodAndFiniteComfort()" classname="com.taremon.shores.biology.FamilyColonyStateTest" time="0.001"/>
+  <testcase name="kinshipRequiresActualParentsSiblingsOrPartner()" classname="com.taremon.shores.biology.FamilyColonyStateTest" time="0.0"/>
+  <testcase name="deteriorationIsSustainedAndDoesNotReadRemoteCells()" classname="com.taremon.shores.biology.FamilyColonyStateTest" time="0.001"/>
+  <testcase name="legacySaveLoadsNoArtificialFamily()" classname="com.taremon.shores.biology.FamilyColonyStateTest" time="0.0"/>
+  <testcase name="physiologicalNestHoldDoesNotCastAVote()" classname="com.taremon.shores.biology.FamilyColonyStateTest" time="0.0"/>
+  <testcase name="isolatedProposalCannotMoveTheFamily()" classname="com.taremon.shores.biology.FamilyColonyStateTest" time="0.0"/>
+  <testcase name="saveReloadPreservesSiteMeetingsAndFractionalBonusWithoutInventingPresence()" classname="com.taremon.shores.biology.FamilyColonyStateTest" time="0.0"/>
+  <testcase name="foodDeclineCommunicatesAndCanSelectLowerQualitySafeSite()" classname="com.taremon.shores.biology.FamilyColonyStateTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

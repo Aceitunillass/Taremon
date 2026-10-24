@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.anchorlib.environmentmodule.client.CoastalGroundRegressionTest" tests="10" skipped="10" failures="0" errors="0" timestamp="2026-10-22T19:58:40" hostname="4a294ee7be38" time="0.001">
+  <properties/>
+  <testcase name="waveUnderCeilingKeepsItsSurfaceOwnershipForTheWholeAnimation()" classname="com.taremon.anchorlib.environmentmodule.client.CoastalGroundRegressionTest" time="0.0">
+    <skipped/>
+  </testcase>
+  <testcase name="crestAboveOneBlockWallRetainsItsVisibleSide()" classname="com.taremon.anchorlib.environmentmodule.client.CoastalGroundRegressionTest" time="0.0">
+    <skipped/>
+  </testcase>
+  <testcase name="realRendererBuildsAnimatedCoastWithSparseBuffers()" classname="com.taremon.anchorlib.environmentmodule.client.CoastalGroundRegressionTest" time="0.0">
+    <skipped/>
+  </testcase>
+  <testcase name="floatingFilmDoesNotHideSidesBelowOneBlock()" classname="com.taremon.anchorlib.environmentmodule.client.CoastalGroundRegressionTest" time="0.0">
+    <skipped/>
+  </testcase>
+  <testcase name="opaqueInvisibleLightBarrierRetainsTheWholeVisibleWaveWall()" classname="com.taremon.anchorlib.environmentmodule.client.CoastalGroundRegressionTest" time="0.0">
+    <skipped/>
+  </testcase>
+  <testcase name="unevenCoastHasOneCoherentSurfacePerColumn()" classname="com.taremon.anchorlib.environmentmodule.client.CoastalGroundRegressionTest" time="0.0">
+    <skipped/>
+  </testcase>
+  <testcase name="joinsUnmodifiedWaterOutsideTheWaveFootprintWithoutAOnePixelGap()" classname="com.taremon.anchorlib.environmentmodule.client.CoastalGroundRegressionTest" time="0.0">
+    <skipped/>
+  </testcase>
+  <testcase name="vanillaBarrierRetainsTheWholeVisibleWaveWall()" classname="com.taremon.anchorlib.environmentmodule.client.CoastalGroundRegressionTest" time="0.0">
+    <skipped/>
+  </testcase>
+  <testcase name="voidCliffClosesVanillaCornerSeamAndRetainsWarmCaches()" classname="com.taremon.anchorlib.environmentmodule.client.CoastalGroundRegressionTest" time="0.0">
+    <skipped/>
+  </testcase>
+  <testcase name="crestAboveSlabRetainsItsVisibleSide()" classname="com.taremon.anchorlib.environmentmodule.client.CoastalGroundRegressionTest" time="0.0">
+    <skipped/>
+  </testcase>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

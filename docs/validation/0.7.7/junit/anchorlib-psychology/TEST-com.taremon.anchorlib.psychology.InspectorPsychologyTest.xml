@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.anchorlib.psychology.InspectorPsychologyTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-10-20T13:24:39" hostname="cb70a91ba574" time="0.215">
+  <properties/>
+  <testcase name="maxMemoriesPageAndInspectionNeverPrunesOrLearns()" classname="com.taremon.anchorlib.psychology.InspectorPsychologyTest" time="0.211"/>
+  <testcase name="psychologyStaysAbsentUntilRealExperience()" classname="com.taremon.anchorlib.psychology.InspectorPsychologyTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

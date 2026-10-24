@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.ecology.ShrimpNative019Test" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-10-20T17:27:03" hostname="cb70a91ba574" time="0.019">
+  <properties/>
+  <testcase name="[1] chonky_shrimp" classname="com.taremon.shores.ecology.ShrimpNative019Test" time="0.004"/>
+  <testcase name="[2] mantis_shrimp" classname="com.taremon.shores.ecology.ShrimpNative019Test" time="0.003"/>
+  <testcase name="[3] prawn" classname="com.taremon.shores.ecology.ShrimpNative019Test" time="0.003"/>
+  <testcase name="[4] crayfish" classname="com.taremon.shores.ecology.ShrimpNative019Test" time="0.003"/>
+  <testcase name="[1] chonky_shrimp" classname="com.taremon.shores.ecology.ShrimpNative019Test" time="0.002"/>
+  <testcase name="[2] mantis_shrimp" classname="com.taremon.shores.ecology.ShrimpNative019Test" time="0.002"/>
+  <testcase name="[3] prawn" classname="com.taremon.shores.ecology.ShrimpNative019Test" time="0.001"/>
+  <testcase name="[4] crayfish" classname="com.taremon.shores.ecology.ShrimpNative019Test" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

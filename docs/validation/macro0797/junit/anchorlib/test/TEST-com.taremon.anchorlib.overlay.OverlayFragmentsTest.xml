@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.anchorlib.overlay.OverlayFragmentsTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-10-22T19:58:12" hostname="4a294ee7be38" time="0.077">
+  <properties/>
+  <testcase name="geometryHasValueIdentityAndFullCubeBounds()" classname="com.taremon.anchorlib.overlay.OverlayFragmentsTest" time="0.032"/>
+  <testcase name="largeSnapshotIsAtomicReorderedAndDuplicateSafe()" classname="com.taremon.anchorlib.overlay.OverlayFragmentsTest" time="0.04"/>
+  <testcase name="queuesExpireAndMalformedPartsAreRejected()" classname="com.taremon.anchorlib.overlay.OverlayFragmentsTest" time="0.005"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

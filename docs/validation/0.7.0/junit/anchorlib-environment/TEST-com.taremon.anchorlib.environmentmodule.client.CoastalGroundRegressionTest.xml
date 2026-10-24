@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.anchorlib.environmentmodule.client.CoastalGroundRegressionTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-10-19T06:33:17" hostname="8fa19fbc06c0" time="19.149">
+  <properties/>
+  <testcase name="waveUnderCeilingKeepsItsSurfaceOwnershipForTheWholeAnimation()" classname="com.taremon.anchorlib.environmentmodule.client.CoastalGroundRegressionTest" time="2.849"/>
+  <testcase name="crestAboveOneBlockWallRetainsItsVisibleSide()" classname="com.taremon.anchorlib.environmentmodule.client.CoastalGroundRegressionTest" time="2.065"/>
+  <testcase name="realRendererBuildsAnimatedCoastWithSparseBuffers()" classname="com.taremon.anchorlib.environmentmodule.client.CoastalGroundRegressionTest" time="2.038"/>
+  <testcase name="floatingFilmDoesNotHideSidesBelowOneBlock()" classname="com.taremon.anchorlib.environmentmodule.client.CoastalGroundRegressionTest" time="0.805"/>
+  <testcase name="opaqueInvisibleLightBarrierRetainsTheWholeVisibleWaveWall()" classname="com.taremon.anchorlib.environmentmodule.client.CoastalGroundRegressionTest" time="1.804"/>
+  <testcase name="unevenCoastHasOneCoherentSurfacePerColumn()" classname="com.taremon.anchorlib.environmentmodule.client.CoastalGroundRegressionTest" time="1.729"/>
+  <testcase name="joinsUnmodifiedWaterOutsideTheWaveFootprintWithoutAOnePixelGap()" classname="com.taremon.anchorlib.environmentmodule.client.CoastalGroundRegressionTest" time="2.219"/>
+  <testcase name="vanillaBarrierRetainsTheWholeVisibleWaveWall()" classname="com.taremon.anchorlib.environmentmodule.client.CoastalGroundRegressionTest" time="1.777"/>
+  <testcase name="voidCliffClosesVanillaCornerSeamAndRetainsWarmCaches()" classname="com.taremon.anchorlib.environmentmodule.client.CoastalGroundRegressionTest" time="2.011"/>
+  <testcase name="crestAboveSlabRetainsItsVisibleSide()" classname="com.taremon.anchorlib.environmentmodule.client.CoastalGroundRegressionTest" time="1.843"/>
+  <system-out><![CDATA[COAST_COST scene=flat update_median_ns=333945 update_p95_ns=930660 warm_120_structural_reads=0 warm_120_rebuilds=0 extra_corner_cache_bytes=293204
+SOLID_COAST sparse_vertex_bytes=6477072 compact_vertex_bytes=6631520 foam_frames=638 visible_foam_frames=638 distinct_land_sizes=13
+[07:33:20] [Test worker/WARN] [minecraft/MappedRegistry]: Not all defined tags for registry ResourceKey[minecraft:root / minecraft:fluid] are present in data pack: minecraft:lava, minecraft:water
+COAST_COST scene=void-cliff update_median_ns=257532 update_p95_ns=738355 warm_120_structural_reads=0 warm_120_rebuilds=0 extra_corner_cache_bytes=293204
+SOLID_COAST sparse_vertex_bytes=5972064 compact_vertex_bytes=6119456 foam_frames=638 visible_foam_frames=638 distinct_land_sizes=7
+COAST_COST scene=flat update_median_ns=265274 update_p95_ns=728430 warm_120_structural_reads=0 warm_120_rebuilds=0 extra_corner_cache_bytes=293204
+SOLID_COAST sparse_vertex_bytes=6477072 compact_vertex_bytes=6631520 foam_frames=638 visible_foam_frames=638 distinct_land_sizes=13
+COAST_COST scene=void-cliff update_median_ns=52137 update_p95_ns=133238 warm_120_structural_reads=0 warm_120_rebuilds=0 extra_corner_cache_bytes=293204
+SOLID_COAST sparse_vertex_bytes=2007040 compact_vertex_bytes=2248736 foam_frames=638 visible_foam_frames=638 distinct_land_sizes=2
+COAST_COST scene=void-cliff update_median_ns=217602 update_p95_ns=651986 warm_120_structural_reads=0 warm_120_rebuilds=0 extra_corner_cache_bytes=293204
+SOLID_COAST sparse_vertex_bytes=6008352 compact_vertex_bytes=6158432 foam_frames=638 visible_foam_frames=638 distinct_land_sizes=7
+COAST_COST scene=uneven update_median_ns=174299 update_p95_ns=595433 warm_120_structural_reads=0 warm_120_rebuilds=0 extra_corner_cache_bytes=293204
+SOLID_COAST sparse_vertex_bytes=5083568 compact_vertex_bytes=5220656 foam_frames=638 visible_foam_frames=638 distinct_land_sizes=7
+COAST_COST scene=flat update_median_ns=341607 update_p95_ns=870000 warm_120_structural_reads=0 warm_120_rebuilds=0 extra_corner_cache_bytes=293204
+SOLID_COAST sparse_vertex_bytes=6687296 compact_vertex_bytes=6977152 foam_frames=638 visible_foam_frames=638 distinct_land_sizes=15
+COAST_COST scene=void-cliff update_median_ns=210642 update_p95_ns=595794 warm_120_structural_reads=0 warm_120_rebuilds=0 extra_corner_cache_bytes=293204
+SOLID_COAST sparse_vertex_bytes=6008352 compact_vertex_bytes=6158432 foam_frames=638 visible_foam_frames=638 distinct_land_sizes=7
+COAST_COST scene=void-cliff update_median_ns=226276 update_p95_ns=639540 warm_120_structural_reads=0 warm_120_rebuilds=0 extra_corner_cache_bytes=293204
+SOLID_COAST sparse_vertex_bytes=6477072 compact_vertex_bytes=6631520 foam_frames=638 visible_foam_frames=638 distinct_land_sizes=13
+COAST_COST scene=void-cliff update_median_ns=190883 update_p95_ns=593972 warm_120_structural_reads=0 warm_120_rebuilds=0 extra_corner_cache_bytes=293204
+SOLID_COAST sparse_vertex_bytes=6006672 compact_vertex_bytes=6156752 foam_frames=638 visible_foam_frames=638 distinct_land_sizes=7
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.client.ShellOcclusion077Test" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-10-20T16:50:52" hostname="cb70a91ba574" time="0.01">
+  <properties/>
+  <testcase name="nearbyRotatedOrSmallerFacesCannotHideEachOther()" classname="com.taremon.shores.client.ShellOcclusion077Test" time="0.001"/>
+  <testcase name="differentMaterialMustNotSuppressTheOtherPass()" classname="com.taremon.shores.client.ShellOcclusion077Test" time="0.007"/>
+  <testcase name="duplicateFaceReappearsWhenItsEarlierOwnerIsMissing()" classname="com.taremon.shores.client.ShellOcclusion077Test" time="0.001"/>
+  <testcase name="matchingCornersMayHaveDifferentWinding()" classname="com.taremon.shores.client.ShellOcclusion077Test" time="0.0"/>
+  <testcase name="neighboringOriginsDoNotOccludeUnmatchedTransformedFaces()" classname="com.taremon.shores.client.ShellOcclusion077Test" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

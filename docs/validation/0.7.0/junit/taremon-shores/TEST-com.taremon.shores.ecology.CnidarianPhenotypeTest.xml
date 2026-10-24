@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.ecology.CnidarianPhenotypeTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-10-19T06:34:41" hostname="8fa19fbc06c0" time="0.199">
+  <properties/>
+  <testcase name="distinctAdultPalettesReallyChangePixelsAndPreserveAlpha()" classname="com.taremon.shores.ecology.CnidarianPhenotypeTest" time="0.02"/>
+  <testcase name="ExistingTwentySixAllelesExpressTwentyFourStablePalettePatterns()" classname="com.taremon.shores.ecology.CnidarianPhenotypeTest" time="0.001"/>
+  <testcase name="juvenileJellyHasOpalReddishPixelsAndMatchingBabyAlpha()" classname="com.taremon.shores.ecology.CnidarianPhenotypeTest" time="0.013"/>
+  <testcase name="allExpressedLivingAndCorpseTexturesExist()" classname="com.taremon.shores.ecology.CnidarianPhenotypeTest" time="0.165"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

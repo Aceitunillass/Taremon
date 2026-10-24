@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.reef.ReefMatterTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-10-20T15:48:58" hostname="cb70a91ba574" time="0.019">
+  <properties/>
+  <testcase name="stressBleachesContinuouslyAndViablePopulationCanRecover()" classname="com.taremon.shores.reef.ReefMatterTest" time="0.001"/>
+  <testcase name="lightAndNutrientsPayRealProductionThenHostTransferCanOnlyHappenOnce()" classname="com.taremon.shores.reef.ReefMatterTest" time="0.0"/>
+  <testcase name="growthKeepsConnectedDeterministicPersistedNativeCoralTopology()" classname="com.taremon.shores.reef.ReefMatterTest" time="0.01"/>
+  <testcase name="repeatedMineralDigestionNeverCreatesTotalMatterOrOverfillsReserve()" classname="com.taremon.shores.reef.ReefMatterTest" time="0.002"/>
+  <testcase name="zeroNutrientsCannotFundPhotosynthesisAndFullHostCannotLosePopulationMass()" classname="com.taremon.shores.reef.ReefMatterTest" time="0.001"/>
+  <testcase name="hostAndSymbiontHaveDifferentRealGuilds()" classname="com.taremon.shores.reef.ReefMatterTest" time="0.0"/>
+  <testcase name="spongePrefersDetritusAndDoesNotEatPhytoplankton()" classname="com.taremon.shores.reef.ReefMatterTest" time="0.001"/>
+  <testcase name="mineralSaltHasAnExactlyDebitedOriginAndNoOxygenMeansNoConversion()" classname="com.taremon.shores.reef.ReefMatterTest" time="0.001"/>
+  <testcase name="restingStopsPhotosynthesisWithoutInventingExtraRespiration()" classname="com.taremon.shores.reef.ReefMatterTest" time="0.0"/>
+  <testcase name="darknessHasZeroPhotosynthesisAndContinuousRespiration()" classname="com.taremon.shores.reef.ReefMatterTest" time="0.001"/>
+  <testcase name="mineralFallbackIsLessEfficientPaidAndCannotBorrowItsOwnNewWaste()" classname="com.taremon.shores.reef.ReefMatterTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

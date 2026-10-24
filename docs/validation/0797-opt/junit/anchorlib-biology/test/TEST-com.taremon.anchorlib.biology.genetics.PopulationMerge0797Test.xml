@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.anchorlib.biology.genetics.PopulationMerge0797Test" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-10-22T18:54:02" hostname="4a294ee7be38" time="0.289">
+  <properties/>
+  <testcase name="cachedMergesMatchReleasedAlgorithmAcrossMembershipChanges()" classname="com.taremon.anchorlib.biology.genetics.PopulationMerge0797Test" time="0.289"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

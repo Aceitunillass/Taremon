@@ -1,0 +1,21 @@
+> Task :anchorlib:createMinecraftArtifacts
+> Task :anchorlib:compileJava
+> Task :anchorlib:processResources
+> Task :anchorlib:classes
+> Task :anchorlib:jarJar NO-SOURCE
+> Task :anchorlib:jar
+> Task :anchorlib-biology:createMinecraftArtifacts
+> Task :anchorlib-environment:createMinecraftArtifacts
+> Task :anchorlib-environment:compileJava
+> Task :anchorlib-biology:compileJava
+> Task :anchorlib-biology:processResources
+> Task :anchorlib-biology:classes
+> Task :anchorlib-biology:compileTestJava
+> Task :anchorlib-biology:processTestResources NO-SOURCE
+> Task :anchorlib-biology:testClasses
+> Task :anchorlib-environment:processResources
+> Task :anchorlib-environment:classes
+> Task :anchorlib-environment:jarJar NO-SOURCE
+> Task :anchorlib-environment:jar
+> Task :anchorlib-biology:test
+BUILD SUCCESSFUL in 49s

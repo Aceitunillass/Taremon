@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.anchorlib.environmentmodule.structure.StructureSnapshotTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-10-20T16:40:23" hostname="cb70a91ba574" time="0.534">
+  <properties/>
+  <testcase name="benchmark75And93HasZeroRunningRescansAndBoundedRegionalResume()" classname="com.taremon.anchorlib.environmentmodule.structure.StructureSnapshotTest" time="0.475"/>
+  <testcase name="internalClimatePatchDoesNotTriggerGlobalRebuildOrFreezeDynamicTime()" classname="com.taremon.anchorlib.environmentmodule.structure.StructureSnapshotTest" time="0.012"/>
+  <testcase name="publicationIsAtomicAndEditsCoalesceWithoutRebuildingPerBlock()" classname="com.taremon.anchorlib.environmentmodule.structure.StructureSnapshotTest" time="0.011"/>
+  <testcase name="exactLegacyBoundaryAndClippedBoundsNeverBecomeABox()" classname="com.taremon.anchorlib.environmentmodule.structure.StructureSnapshotTest" time="0.017"/>
+  <testcase name="unloadedChunksAreUnknownAndReappearThroughExplicitInvalidation()" classname="com.taremon.anchorlib.environmentmodule.structure.StructureSnapshotTest" time="0.019"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

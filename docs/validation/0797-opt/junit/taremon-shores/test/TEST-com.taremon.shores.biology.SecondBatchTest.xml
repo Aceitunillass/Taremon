@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.biology.SecondBatchTest" tests="13" skipped="0" failures="0" errors="0" timestamp="2026-10-22T18:57:58" hostname="4a294ee7be38" time="0.057">
+  <properties/>
+  <testcase name="biomassInspectionReportsStatsWithoutInventingPlanktonHP()" classname="com.taremon.shores.biology.SecondBatchTest" time="0.006"/>
+  <testcase name="newVerticesWaitForRealLightAndDarknessIsValid()" classname="com.taremon.shores.biology.SecondBatchTest" time="0.003"/>
+  <testcase name="coralFormsAreSeededConnectedAndRetainWholeQuarterUnits()" classname="com.taremon.shores.biology.SecondBatchTest" time="0.037"/>
+  <testcase name="settlementHasLimitingFactorsAndZeroCannotWin()" classname="com.taremon.shores.biology.SecondBatchTest" time="0.001"/>
+  <testcase name="saturatedReserveCannotDuplicateIngestedMass()" classname="com.taremon.shores.biology.SecondBatchTest" time="0.001"/>
+  <testcase name="changingCameraAndMeshDoesNotRestartLightQueue()" classname="com.taremon.shores.biology.SecondBatchTest" time="0.001"/>
+  <testcase name="tenAnimalsDoNotEmptyASupportedCellInFiveMinutes()" classname="com.taremon.shores.biology.SecondBatchTest" time="0.005"/>
+  <testcase name="animalRespirationConsumesOxygenAndPaidReserveReturnsMinerals()" classname="com.taremon.shores.biology.SecondBatchTest" time="0.0"/>
+  <testcase name="digestionConservesMassAndNoMealMeansNoFreeWaste()" classname="com.taremon.shores.biology.SecondBatchTest" time="0.0"/>
+  <testcase name="propaguleIsPaidPersistentAndSettlementCannotDuplicate()" classname="com.taremon.shores.biology.SecondBatchTest" time="0.001"/>
+  <testcase name="unavailableChunkCannotOverwriteLastKnownLightWithBlack()" classname="com.taremon.shores.biology.SecondBatchTest" time="0.0"/>
+  <testcase name="failedPropaguleReturnsOnlyItsPaidMassOnce()" classname="com.taremon.shores.biology.SecondBatchTest" time="0.001"/>
+  <testcase name="visibilityDependsOnChunksNotDistanceOrDirection()" classname="com.taremon.shores.biology.SecondBatchTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

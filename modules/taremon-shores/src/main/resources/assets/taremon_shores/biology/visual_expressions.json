@@ -1,0 +1,1022 @@
+{
+  "CLAM": [
+    {
+      "name": "cirri_basket_gather",
+      "actions": [
+        "FEED",
+        "FILTER",
+        "BUILD_SHELL"
+      ],
+      "bones": [
+        "cirrus_*",
+        "veil",
+        "mantle"
+      ],
+      "axis": "X",
+      "degrees": 24
+    },
+    {
+      "name": "foot_sand_taste",
+      "actions": [
+        "EXPLORE",
+        "HABITAT",
+        "SEARCH",
+        "INSPECT"
+      ],
+      "bones": [
+        "foot",
+        "left_feeler"
+      ],
+      "axis": "Z",
+      "degrees": 15
+    }
+  ],
+  "MUSSEL": [
+    {
+      "name": "byssal_feeler_fan",
+      "actions": [
+        "FEED",
+        "FILTER",
+        "BUILD_SHELL"
+      ],
+      "bones": [
+        "cirrus_*",
+        "veil",
+        "mantle"
+      ],
+      "axis": "Z",
+      "degrees": 22
+    },
+    {
+      "name": "mantle_double_twitch",
+      "actions": [
+        "SOCIAL",
+        "EXPLORE",
+        "HABITAT",
+        "INSPECT"
+      ],
+      "bones": [
+        "fringe",
+        "left_feeler",
+        "right_feeler",
+        "byssus",
+        "foot"
+      ],
+      "axis": "X",
+      "degrees": 18
+    }
+  ],
+  "OYSTER": [
+    {
+      "name": "mantle_fringe_wave",
+      "actions": [
+        "FEED",
+        "FILTER",
+        "BUILD_SHELL"
+      ],
+      "bones": [
+        "fringe",
+        "cirrus_*",
+        "veil",
+        "frill"
+      ],
+      "axis": "Z",
+      "degrees": 25
+    },
+    {
+      "name": "feeler_touch_test",
+      "actions": [
+        "EXPLORE",
+        "HABITAT",
+        "SEARCH",
+        "INSPECT"
+      ],
+      "bones": [
+        "left_feeler",
+        "right_feeler",
+        "foot"
+      ],
+      "axis": "Y",
+      "degrees": 20
+    }
+  ],
+  "URCHIN": [
+    {
+      "name": "tube_foot_collect",
+      "actions": [
+        "FEED",
+        "GRAZE",
+        "FILTER"
+      ],
+      "bones": [
+        "foot"
+      ],
+      "axis": "Z",
+      "degrees": 18
+    },
+    {
+      "name": "tube_foot_reach",
+      "actions": [
+        "EXPLORE",
+        "HABITAT",
+        "INSPECT"
+      ],
+      "bones": [
+        "foot"
+      ],
+      "axis": "X",
+      "degrees": 26
+    }
+  ],
+  "RAZOR_LIMPET": [
+    {
+      "name": "vertical_cirri_comb",
+      "actions": [
+        "FEED",
+        "FILTER",
+        "BUILD_SHELL"
+      ],
+      "bones": [
+        "cirrus_*",
+        "veil",
+        "mantle"
+      ],
+      "axis": "X",
+      "degrees": 26
+    },
+    {
+      "name": "foot_anchor_tap",
+      "actions": [
+        "EXPLORE",
+        "HABITAT",
+        "INSPECT"
+      ],
+      "bones": [
+        "foot",
+        "segment_1",
+        "segment_2"
+      ],
+      "axis": "X",
+      "degrees": 17
+    }
+  ],
+  "TURBAN_SNAIL": [
+    {
+      "name": "radula_double_dip",
+      "actions": [
+        "FEED",
+        "GRAZE",
+        "FORAGE"
+      ],
+      "bones": [
+        "head",
+        "left_feeler",
+        "right_feeler"
+      ],
+      "axis": "X",
+      "degrees": 18
+    },
+    {
+      "name": "rhinophore_curious_fan",
+      "actions": [
+        "EXPLORE",
+        "HABITAT",
+        "INSPECT",
+        "SOCIAL"
+      ],
+      "bones": [
+        "left_eye_unit",
+        "right_eye_unit",
+        "left_feeler",
+        "right_feeler"
+      ],
+      "axis": "Y",
+      "degrees": 26
+    }
+  ],
+  "MUREX": [
+    {
+      "name": "proboscis_rasp",
+      "actions": [
+        "FEED",
+        "DRILL",
+        "HUNT"
+      ],
+      "bones": [
+        "head",
+        "left_feeler",
+        "right_feeler"
+      ],
+      "axis": "X",
+      "degrees": 23
+    },
+    {
+      "name": "prey_scent_vane",
+      "actions": [
+        "EXPLORE",
+        "HABITAT",
+        "INSPECT",
+        "SEARCH"
+      ],
+      "bones": [
+        "left_eye_unit",
+        "right_eye_unit",
+        "left_feeler",
+        "right_feeler"
+      ],
+      "axis": "Y",
+      "degrees": 28
+    }
+  ],
+  "HERMIT_CRAB": [
+    {
+      "name": "mouth_arm_combing",
+      "actions": [
+        "FEED",
+        "FORAGE",
+        "EAT"
+      ],
+      "bones": [
+        "left_mouth_arm",
+        "right_mouth_arm",
+        "left_claw"
+      ],
+      "axis": "X",
+      "degrees": 27
+    },
+    {
+      "name": "claw_greeting_drums",
+      "actions": [
+        "SOCIAL",
+        "INSPECT",
+        "EXPLORE"
+      ],
+      "bones": [
+        "left_claw",
+        "right_claw",
+        "left_antenna_*"
+      ],
+      "axis": "Z",
+      "degrees": 25
+    }
+  ],
+  "CHONKY_SHRIMP": [
+    {
+      "name": "maxilliped_basket",
+      "actions": [
+        "FEED",
+        "FORAGE",
+        "EAT"
+      ],
+      "bones": [
+        "left_mouth_arm",
+        "right_mouth_arm",
+        "left_feeler",
+        "right_feeler",
+        "head"
+      ],
+      "axis": "X",
+      "degrees": 30
+    },
+    {
+      "name": "tail_fan_salute",
+      "actions": [
+        "SOCIAL",
+        "INSPECT",
+        "EXPLORE"
+      ],
+      "bones": [
+        "tail",
+        "left_antenna_tip",
+        "right_antenna_tip"
+      ],
+      "axis": "Z",
+      "degrees": 24
+    }
+  ],
+  "SEA_SLUG": [
+    {
+      "name": "cerata_food_fan",
+      "actions": [
+        "FEED",
+        "GRAZE",
+        "FORAGE"
+      ],
+      "bones": [
+        "cerata_*",
+        "head"
+      ],
+      "axis": "X",
+      "degrees": 23
+    },
+    {
+      "name": "anemone_mimic_crown",
+      "actions": [
+        "DISGUISE",
+        "CAMOUFLAGE",
+        "MIMIC",
+        "INSPECT"
+      ],
+      "bones": [
+        "cerata_*",
+        "left_feeler",
+        "right_feeler"
+      ],
+      "axis": "Z",
+      "degrees": 25
+    }
+  ],
+  "SEA_STAR": [
+    {
+      "name": "arm_tip_food_curl",
+      "actions": [
+        "FEED",
+        "FORAGE",
+        "HUNT"
+      ],
+      "bones": [
+        "arm_tip_*",
+        "tube_feet_*"
+      ],
+      "axis": "X",
+      "degrees": 26
+    },
+    {
+      "name": "five_arm_tiptoe_probe",
+      "actions": [
+        "EXPLORE",
+        "HABITAT",
+        "INSPECT"
+      ],
+      "bones": [
+        "arm_tip_*",
+        "arm_*"
+      ],
+      "axis": "Z",
+      "degrees": 17
+    }
+  ],
+  "SEA_CUCUMBER": [
+    {
+      "name": "oral_tentacle_reel",
+      "actions": [
+        "FEED",
+        "FORAGE"
+      ],
+      "bones": [
+        "oral_tentacle_*",
+        "oral"
+      ],
+      "axis": "X",
+      "degrees": 33
+    },
+    {
+      "name": "oral_compass_sweep",
+      "actions": [
+        "EXPLORE",
+        "HABITAT",
+        "INSPECT"
+      ],
+      "bones": [
+        "oral",
+        "oral_tentacle_*"
+      ],
+      "axis": "Y",
+      "degrees": 25
+    }
+  ],
+  "SHORE_CRAB": [
+    {
+      "name": "maxilliped_brush",
+      "actions": [
+        "FEED",
+        "FORAGE",
+        "HUNT"
+      ],
+      "bones": [
+        "left_mouth_feeler",
+        "right_mouth_feeler",
+        "left_feeler",
+        "right_feeler"
+      ],
+      "axis": "X",
+      "degrees": 32
+    },
+    {
+      "name": "claw_tip_castanet",
+      "actions": [
+        "SOCIAL",
+        "INSPECT",
+        "EXPLORE"
+      ],
+      "bones": [
+        "left_claw_finger",
+        "right_claw_finger",
+        "left_claw",
+        "right_claw"
+      ],
+      "axis": "Z",
+      "degrees": 28
+    }
+  ],
+  "SEAHORSE": [
+    {
+      "name": "feeding_fin_brake",
+      "actions": [
+        "FEED",
+        "FORAGE",
+        "HUNT"
+      ],
+      "bones": [
+        "left_pectoral",
+        "right_pectoral",
+        "head"
+      ],
+      "axis": "Y",
+      "degrees": 24
+    },
+    {
+      "name": "tail_greeting_curl",
+      "actions": [
+        "SOCIAL",
+        "INSPECT",
+        "EXPLORE"
+      ],
+      "bones": [
+        "tail_3",
+        "tail_4"
+      ],
+      "axis": "X",
+      "degrees": 29
+    }
+  ],
+  "FORAGER_FISH": [
+    {
+      "name": "bottom_tasting_double_peck",
+      "actions": [
+        "FEED",
+        "FORAGE",
+        "HUNT"
+      ],
+      "bones": [
+        "head",
+        "jaw"
+      ],
+      "axis": "X",
+      "degrees": 18
+    },
+    {
+      "name": "social_pelvic_fan",
+      "actions": [
+        "SOCIAL",
+        "INSPECT",
+        "EXPLORE"
+      ],
+      "bones": [
+        "left_pectoral",
+        "right_pectoral",
+        "pectoral_*",
+        "pelvic_*"
+      ],
+      "axis": "Z",
+      "degrees": 25
+    }
+  ],
+  "HAGFISH": [
+    {
+      "name": "keratin_plate_ratchet",
+      "actions": [
+        "FEED",
+        "HUNT",
+        "NIBBLE",
+        "KNOT",
+        "MOUTH_EXPAND"
+      ],
+      "bones": [
+        "tooth_*"
+      ],
+      "axis": "Z",
+      "degrees": 24
+    },
+    {
+      "name": "six_barbel_probe",
+      "actions": [
+        "EXPLORE",
+        "HABITAT",
+        "INSPECT",
+        "FORAGE"
+      ],
+      "bones": [
+        "feeler_*"
+      ],
+      "axis": "Y",
+      "degrees": 18
+    }
+  ],
+  "BLUE_WHALE": [
+    {
+      "name": "filter_flipper_cup",
+      "actions": [
+        "FEED",
+        "FILTER",
+        "LUNGE"
+      ],
+      "bones": [
+        "pectoral_*"
+      ],
+      "axis": "Z",
+      "degrees": 22
+    },
+    {
+      "name": "social_flipper_greeting",
+      "actions": [
+        "SOCIAL",
+        "MOTHER_CALF",
+        "NURSE",
+        "INSPECT"
+      ],
+      "bones": [
+        "pectoral_*",
+        "flukes"
+      ],
+      "axis": "X",
+      "degrees": 19
+    }
+  ],
+  "STINGRAY": [
+    {
+      "name": "cephalic_unroll",
+      "actions": [
+        "FEED",
+        "HUNT",
+        "FORAGE"
+      ],
+      "bones": [
+        "cephalic_*"
+      ],
+      "axis": "X",
+      "degrees": 30
+    },
+    {
+      "name": "wing_tip_greeting",
+      "actions": [
+        "SOCIAL",
+        "INSPECT",
+        "HABITAT"
+      ],
+      "bones": [
+        "wing_*"
+      ],
+      "axis": "Z",
+      "degrees": 16
+    }
+  ],
+  "ZOOID_COPEPOD": [
+    {
+      "name": "feeding_comb",
+      "actions": [
+        "FEED",
+        "FORAGE"
+      ],
+      "bones": [
+        "swimmer_*",
+        "cilia_*"
+      ],
+      "axis": "X",
+      "degrees": 20
+    },
+    {
+      "name": "escape_power_stroke",
+      "actions": [
+        "FLEE",
+        "HURT"
+      ],
+      "bones": [
+        "swimmer_*",
+        "tail",
+        "cilia_*"
+      ],
+      "axis": "X",
+      "degrees": 34
+    }
+  ],
+  "ZOOID_OSTRACOD": [
+    {
+      "name": "food_appendage_sweep",
+      "actions": [
+        "FEED",
+        "FORAGE"
+      ],
+      "bones": [
+        "rower_*",
+        "cilia_*"
+      ],
+      "axis": "Z",
+      "degrees": 24
+    },
+    {
+      "name": "oar_relocation_stroke",
+      "actions": [
+        "EXPLORE",
+        "HABITAT",
+        "INSPECT"
+      ],
+      "bones": [
+        "rower_*",
+        "antenna_*",
+        "cilia_*"
+      ],
+      "axis": "X",
+      "degrees": 27
+    }
+  ],
+  "ZOOID_KRILL": [
+    {
+      "name": "metachronal_food_basket",
+      "actions": [
+        "FEED",
+        "FORAGE"
+      ],
+      "bones": [
+        "pleopod_*",
+        "cilia_*"
+      ],
+      "axis": "X",
+      "degrees": 25
+    },
+    {
+      "name": "tail_escape_flick",
+      "actions": [
+        "FLEE",
+        "HURT"
+      ],
+      "bones": [
+        "tail",
+        "pleopod_*",
+        "cilia_*"
+      ],
+      "axis": "X",
+      "degrees": 38
+    }
+  ],
+  "ZOOID_SEA_BUTTERFLY": [
+    {
+      "name": "feeding_parapodia_cup",
+      "actions": [
+        "FEED",
+        "FORAGE"
+      ],
+      "bones": [
+        "wing_*",
+        "sensory_*",
+        "cilia_*"
+      ],
+      "axis": "Z",
+      "degrees": 27
+    },
+    {
+      "name": "escape_parapodia_snap",
+      "actions": [
+        "FLEE",
+        "HURT"
+      ],
+      "bones": [
+        "wing_*",
+        "cilia_*"
+      ],
+      "axis": "Z",
+      "degrees": 37
+    }
+  ],
+  "GULL": [
+    {
+      "name": "grounded_wing_stretch",
+      "actions": [
+        "SOCIAL",
+        "INSPECT"
+      ],
+      "bones": [
+        "left_wing",
+        "right_wing",
+        "left_leg",
+        "right_leg"
+      ],
+      "axis": "Z",
+      "degrees": 27
+    },
+    {
+      "name": "bill_side_clean",
+      "actions": [
+        "EAT",
+        "FEED_CHICK",
+        "PREEN"
+      ],
+      "bones": [
+        "head",
+        "bill_lower"
+      ],
+      "axis": "Y",
+      "degrees": 24
+    }
+  ],
+  "ANEMONE": [
+    {
+      "name": "prey_gather_crown",
+      "actions": [
+        "FEED"
+      ],
+      "bones": [
+        "tentacle_*",
+        "cirrus_*"
+      ],
+      "axis": "X",
+      "degrees": 34
+    },
+    {
+      "name": "alert_crown_fan",
+      "actions": [
+        "EMERGE",
+        "INSPECT"
+      ],
+      "bones": [
+        "tentacle_*",
+        "cirrus_*"
+      ],
+      "axis": "Z",
+      "degrees": 27
+    }
+  ],
+  "JELLYFISH": [
+    {
+      "name": "oral_arm_food_fold",
+      "actions": [
+        "FEED"
+      ],
+      "bones": [
+        "tentacle_*",
+        "oral_*"
+      ],
+      "axis": "X",
+      "degrees": 23
+    },
+    {
+      "name": "alarm_tentacle_stream",
+      "actions": [
+        "FLEE"
+      ],
+      "bones": [
+        "tentacle_*",
+        "oral_*",
+        "cirrus_*"
+      ],
+      "axis": "Z",
+      "degrees": 28
+    }
+  ],
+  "BARNACLE_COLONY": [
+    {
+      "name": "cirral_basket_reel",
+      "actions": [
+        "FEED",
+        "FILTER"
+      ],
+      "bones": [
+        "cirrus_*"
+      ],
+      "axis": "X",
+      "degrees": 37
+    },
+    {
+      "name": "plate_guard_fan",
+      "actions": [
+        "EMERGE",
+        "INSPECT"
+      ],
+      "bones": [
+        "plate_*"
+      ],
+      "axis": "Z",
+      "degrees": 18
+    }
+  ],
+  "BORING_SPONGE": [
+    {
+      "name": "osculum_filter_fan",
+      "actions": [
+        "FEED"
+      ],
+      "bones": [
+        "pore_lips"
+      ]
+    },
+    {
+      "name": "pore_recovery_close",
+      "actions": [
+        "REST"
+      ],
+      "bones": [
+        "pore_lips"
+      ]
+    }
+  ],
+  "CORAL": [
+    {
+      "name": "polyp_surface_fan",
+      "actions": [
+        "HEALTHY_SURFACE"
+      ],
+      "bones": [
+        "surface_polyps"
+      ]
+    },
+    {
+      "name": "polyp_protective_fold",
+      "actions": [
+        "LOW_CONDITION"
+      ],
+      "bones": [
+        "surface_polyps"
+      ]
+    }
+  ],
+  "REEF_ECHINODERM": [
+    {
+      "name": "reef_food_cirral_cup",
+      "actions": "FEED",
+      "bones": "tentacle_*",
+      "axis": 0,
+      "degrees": 24,
+      "pattern": 2
+    },
+    {
+      "name": "reef_current_pinnule_fan",
+      "actions": "REEF_MAINTAIN",
+      "bones": "tentacle_*,pinna_*",
+      "axis": 2,
+      "degrees": 22,
+      "pattern": 4
+    }
+  ],
+  "MANTIS_SHRIMP": [
+    {
+      "name": "mantis_shrimp_maxilliped_basket",
+      "actions": [
+        "FEED",
+        "FORAGE",
+        "EAT"
+      ],
+      "bones": [
+        "left_mouth_arm",
+        "right_mouth_arm",
+        "left_feeler",
+        "right_feeler",
+        "head"
+      ],
+      "axis": "X",
+      "degrees": 30
+    },
+    {
+      "name": "mantis_shrimp_tail_fan_salute",
+      "actions": [
+        "SOCIAL",
+        "INSPECT",
+        "EXPLORE"
+      ],
+      "bones": [
+        "tail",
+        "left_antenna_tip",
+        "right_antenna_tip"
+      ],
+      "axis": "Z",
+      "degrees": 24
+    }
+  ],
+  "PRAWN": [
+    {
+      "name": "prawn_maxilliped_basket",
+      "actions": [
+        "FEED",
+        "FORAGE",
+        "EAT"
+      ],
+      "bones": [
+        "left_mouth_arm",
+        "right_mouth_arm",
+        "left_feeler",
+        "right_feeler",
+        "head"
+      ],
+      "axis": "X",
+      "degrees": 30
+    },
+    {
+      "name": "prawn_tail_fan_salute",
+      "actions": [
+        "SOCIAL",
+        "INSPECT",
+        "EXPLORE"
+      ],
+      "bones": [
+        "tail",
+        "left_antenna_tip",
+        "right_antenna_tip"
+      ],
+      "axis": "Z",
+      "degrees": 24
+    }
+  ],
+  "CRAYFISH": [
+    {
+      "name": "crayfish_maxilliped_basket",
+      "actions": [
+        "FEED",
+        "FORAGE",
+        "EAT"
+      ],
+      "bones": [
+        "left_mouth_arm",
+        "right_mouth_arm",
+        "left_feeler",
+        "right_feeler",
+        "head"
+      ],
+      "axis": "X",
+      "degrees": 30
+    },
+    {
+      "name": "crayfish_tail_fan_salute",
+      "actions": [
+        "SOCIAL",
+        "INSPECT",
+        "EXPLORE"
+      ],
+      "bones": [
+        "tail",
+        "left_antenna_tip",
+        "right_antenna_tip"
+      ],
+      "axis": "Z",
+      "degrees": 24
+    }
+  ],
+  "DEEP_HAGFISH": [
+    {
+      "name": "deep_hagfish_keratin_plate_ratchet",
+      "actions": [
+        "FEED",
+        "HUNT",
+        "NIBBLE",
+        "KNOT",
+        "MOUTH_EXPAND"
+      ],
+      "bones": [
+        "tooth_*"
+      ],
+      "axis": "Z",
+      "degrees": 24
+    },
+    {
+      "name": "deep_hagfish_six_barbel_probe",
+      "actions": [
+        "EXPLORE",
+        "HABITAT",
+        "INSPECT",
+        "FORAGE"
+      ],
+      "bones": [
+        "feeler_*"
+      ],
+      "axis": "Y",
+      "degrees": 18
+    }
+  ],
+  "DEEP_SEA_CUCUMBER": [
+    {
+      "name": "deep_sea_cucumber_oral_tentacle_reel",
+      "actions": [
+        "FEED",
+        "FORAGE"
+      ],
+      "bones": [
+        "oral_tentacle_*",
+        "oral"
+      ],
+      "axis": "X",
+      "degrees": 33
+    },
+    {
+      "name": "deep_sea_cucumber_oral_compass_sweep",
+      "actions": [
+        "EXPLORE",
+        "HABITAT",
+        "INSPECT"
+      ],
+      "bones": [
+        "oral",
+        "oral_tentacle_*"
+      ],
+      "axis": "Y",
+      "degrees": 25
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.biology.AnimalPerceptionTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-10-20T16:49:44" hostname="cb70a91ba574" time="0.008">
+  <properties/>
+  <testcase name="memoryCannotRevealAnUnvisitedCellAndExpires()" classname="com.taremon.shores.biology.AnimalPerceptionTest" time="0.001"/>
+  <testcase name="memoryHasFiniteObservationBudget()" classname="com.taremon.shores.biology.AnimalPerceptionTest" time="0.001"/>
+  <testcase name="eyesExcludeRearAndDistantTargets()" classname="com.taremon.shores.biology.AnimalPerceptionTest" time="0.005"/>
+  <testcase name="peripheralVisionRetainsNearbySideAndBelow()" classname="com.taremon.shores.biology.AnimalPerceptionTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

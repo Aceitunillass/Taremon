@@ -1,0 +1,7 @@
+{
+  "changedMainResources": [
+    "modules/taremon-shores/src/main/resources/META-INF/neoforge.mods.toml",
+    "modules/anchorlib-biology/src/main/resources/META-INF/neoforge.mods.toml"
+  ],
+  "existingModelsTexturesAnimationsSpritesUnchanged": true
+}

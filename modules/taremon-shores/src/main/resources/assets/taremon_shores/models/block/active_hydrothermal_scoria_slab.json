@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "taremon_shores:block/active_hydrothermal_scoria",
+    "top": "taremon_shores:block/active_hydrothermal_scoria",
+    "side": "taremon_shores:block/active_hydrothermal_scoria"
+  }
+}

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.fauna.SeahorsePhenotypeTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-10-20T10:17:51" hostname="3b2630a0f42d" time="0.024">
+  <properties/>
+  <testcase name="anatomicalFormsHaveNativePixelsAndDifferentSpineTailCounts()" classname="com.taremon.shores.fauna.SeahorsePhenotypeTest" time="0.001"/>
+  <testcase name="allTwentyFourLivingAndCorpseSkinsExistAndPalettesDiffer()" classname="com.taremon.shores.fauna.SeahorsePhenotypeTest" time="0.023"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,121 @@
+{
+  "changes": [
+    {
+      "path": "modules/anchorlib/src/main/java/com/taremon/anchorlib/environment/CellLayout3D.java",
+      "status": "modified",
+      "sha256": "b1156daf14c384e03ae2e1c66c8b0346d9a683e9f80e085a26a6f8853ea65a21"
+    },
+    {
+      "path": "modules/anchorlib/src/main/java/com/taremon/anchorlib/environment/EnvironmentalGrid3D.java",
+      "status": "modified",
+      "sha256": "0af1b05f50110afe9a3cab5f07e9e212e33341289e54d2b43a0445a9b0ca3a5b"
+    },
+    {
+      "path": "modules/anchorlib/src/main/resources/META-INF/neoforge.mods.toml",
+      "status": "modified",
+      "sha256": "6f5bfad37d36d588d8d29f33916892a794a3fd1b6270c38a9fb8035c56d90cb1"
+    },
+    {
+      "path": "modules/anchorlib/src/test/java/com/taremon/anchorlib/environment/Grid3DTest.java",
+      "status": "modified",
+      "sha256": "b7de56ed012cab568c6f8e60ae428bc0ba1f12d4446af63124ecef054a81f01e"
+    },
+    {
+      "path": "modules/anchorlib-biology/src/main/java/com/taremon/anchorlib/biology/ai/AdaptiveExperience.java",
+      "status": "modified",
+      "sha256": "d71f79217f9d03254108864544c36ffea5b1a62063dc0d6d90812fa9b60859e9"
+    },
+    {
+      "path": "modules/anchorlib-biology/src/main/java/com/taremon/anchorlib/biology/inspection/MindProvider.java",
+      "status": "modified",
+      "sha256": "6f3c75039276e6e46c0569fb288f6c5c60e1a0c74e16b381771d050339a3fd3f"
+    },
+    {
+      "path": "modules/anchorlib-biology/src/main/resources/META-INF/neoforge.mods.toml",
+      "status": "modified",
+      "sha256": "0e619a5e1f6c1286a2021df2f710a6fc1485cccaf8dd4849f7c4de92a9ae3000"
+    },
+    {
+      "path": "modules/anchorlib-biology/src/test/java/com/taremon/anchorlib/biology/ai/AssociativeLearningTest.java",
+      "status": "modified",
+      "sha256": "8efff436fd6b3c1696a3a8cea3426a261ed79625826f333cc879d4bbdff66776"
+    },
+    {
+      "path": "modules/anchorlib-environment/src/main/java/com/taremon/anchorlib/environmentmodule/ocean/WaterInventory.java",
+      "status": "modified",
+      "sha256": "f7d2c973d7f5ba80cfd55d740ab4835413b072a7685a99102e8d5ada7cc49509"
+    },
+    {
+      "path": "modules/anchorlib-environment/src/main/resources/META-INF/neoforge.mods.toml",
+      "status": "modified",
+      "sha256": "94bb02c197d440b602cf8c3e59fcaa8fb79d655087aab4dd8143fd9f5cab6a8e"
+    },
+    {
+      "path": "modules/anchorlib-environment/src/test/java/com/taremon/anchorlib/environmentmodule/ocean/SourceBalance061Test.java",
+      "status": "added",
+      "sha256": "080b4fb34ff35442be086e4f14a2b774d331860e5c1385fc7e9110517b70dfc5"
+    },
+    {
+      "path": "modules/taremon-shores/src/gameTest/java/com/taremon/shores/test/Hotfix061GameTests.java",
+      "status": "added",
+      "sha256": "65a9cd28d4a9eebeb300ba96c1e596a26e321a5354800e12178858a7ac9f4bcb"
+    },
+    {
+      "path": "modules/taremon-shores/src/gameTest/resources/data/taremon_hotfix061_qa/structure/empty.nbt",
+      "status": "added",
+      "sha256": "76ea3ef93b7ff242675a8e6e6d66da5332bc388ef4ea1cb98620819345ae846e"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/TaremonShores.java",
+      "status": "modified",
+      "sha256": "c57be91b252483c3f1f12a896a5d44e85f738649e5af5e3f25da8eaf8e3aeba7"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/biology/BiologyRates.java",
+      "status": "modified",
+      "sha256": "c93d52975cfb471df350b33c15eb35925a032c97acbd7370c2a6d76f39e1a7c1"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/biology/SessileOrganism.java",
+      "status": "modified",
+      "sha256": "dfbbe34b8c5876eb67a529b40b4afe30173010566be2d51824965ee5ef1e6d7f"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/biology/SpatialEcosystem.java",
+      "status": "modified",
+      "sha256": "d3c94dba4f22d87c4a038b5c740dfb5f33d3c4a3dc68831400bd0d12394992d1"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/entity/FlightBody.java",
+      "status": "modified",
+      "sha256": "f50260d0b2aa1d85157108fd0765b24b785f581ae41fa40c60e01b98ba78c675"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/fauna/MetabolicBody.java",
+      "status": "modified",
+      "sha256": "163ab428d2f97ae44130888433f660a16efdf8fe542c67ce591ed68501346b36"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/inspection/ShoreWorkspace.java",
+      "status": "modified",
+      "sha256": "2a01ad3f30ee9829aa5973278be0d2d01654f39b554bac490765d41bcd7d67ea"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/java/com/taremon/shores/network/InspectorNetwork.java",
+      "status": "modified",
+      "sha256": "a26142986ff7f20022f7cef5f042ed4ec4b5a47af44ceb78b51e2f0a6571b87a"
+    },
+    {
+      "path": "modules/taremon-shores/src/main/resources/META-INF/neoforge.mods.toml",
+      "status": "modified",
+      "sha256": "f2515b711f9fa0f87a90950a59eeade483eab2d1bb0868cce477e0133ebc14a9"
+    },
+    {
+      "path": "modules/taremon-shores/src/test/java/com/taremon/shores/biology/AlgalTolerance061Test.java",
+      "status": "added",
+      "sha256": "c58d0d385a3a5a5ecc427f5da6c8e8bc1e83e136d8de170f73b5985808295351"
+    }
+  ],
+  "removed": [],
+  "changedVisualResources": []
+}

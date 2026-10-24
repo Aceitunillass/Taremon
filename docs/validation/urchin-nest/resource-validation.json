@@ -1,0 +1,28 @@
+{
+  "sea_urchin": {
+    "fragments": 360,
+    "juvenile_count": null,
+    "new_flat_spines": 114,
+    "native_uv": true,
+    "saved_masks_and_counts_preserved": true
+  },
+  "baby_sea_urchin": {
+    "fragments": 2108,
+    "juvenile_count": 92,
+    "new_flat_spines": 304,
+    "native_uv": true,
+    "saved_masks_and_counts_preserved": true
+  },
+  "changed_runtime_resources": [
+    "modules/taremon-shores/src/main/resources/assets/taremon_shores/shell_growth/baby_sea_urchin.json",
+    "modules/taremon-shores/src/main/resources/assets/taremon_shores/shell_growth/sea_urchin.json",
+    "modules/taremon-shores/src/main/resources/assets/taremon_shores/textures/entity/sea_urchin.png",
+    "modules/taremon-shores/src/main/resources/assets/taremon_shores/textures/entity/gull_nest_straw_closed.png",
+    "modules/taremon-shores/src/main/resources/assets/taremon_shores/textures/entity/baby_sea_urchin.png",
+    "modules/taremon-shores/src/main/resources/assets/taremon_shores/textures/entity/eggs_hermit.png",
+    "modules/taremon-shores/src/main/resources/assets/taremon_shores/textures/entity/eggs_gastropod.png",
+    "modules/taremon-shores/src/main/resources/assets/taremon_shores/textures/entity/gull_nest_straw.png",
+    "modules/taremon-shores/src/main/resources/assets/taremon_shores/textures/entity/eggs_chonky.png"
+  ],
+  "unrelated_runtime_resources_byte_identical": 5761
+}

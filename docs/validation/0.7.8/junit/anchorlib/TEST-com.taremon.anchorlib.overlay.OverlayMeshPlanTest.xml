@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.anchorlib.overlay.OverlayMeshPlanTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-10-20T16:38:46" hostname="cb70a91ba574" time="0.746">
+  <properties/>
+  <testcase name="compactFarArrowsKeepBothPlanesVerticalDirectionAndStrength()" classname="com.taremon.anchorlib.overlay.OverlayMeshPlanTest" time="0.143"/>
+  <testcase name="cameraDistanceChangesNeverModifyPhysicalOrRetainedData()" classname="com.taremon.anchorlib.overlay.OverlayMeshPlanTest" time="0.122"/>
+  <testcase name="equivalentInteriorFacesAreRemovedButWholeAnchorExteriorRemains()" classname="com.taremon.anchorlib.overlay.OverlayMeshPlanTest" time="0.07"/>
+  <testcase name="fineMotionNeedsNoGeometryRebuildAndNoDataCanArrivePartially()" classname="com.taremon.anchorlib.overlay.OverlayMeshPlanTest" time="0.08"/>
+  <testcase name="geometricNeighborsMatchTheOldFormulaForEveryCellAndShape()" classname="com.taremon.anchorlib.overlay.OverlayMeshPlanTest" time="0.03"/>
+  <testcase name="clockOnlySnapshotsReuseBuffersAndDoNotRebuildRegions()" classname="com.taremon.anchorlib.overlay.OverlayMeshPlanTest" time="0.063"/>
+  <testcase name="nearbyInteriorIsReadableAndDifferentValuesKeepTheirBoundary()" classname="com.taremon.anchorlib.overlay.OverlayMeshPlanTest" time="0.026"/>
+  <testcase name="deltaUpdatesOnlyTheChangedRegionsAndTheirBoundaryNeighbors()" classname="com.taremon.anchorlib.overlay.OverlayMeshPlanTest" time="0.021"/>
+  <testcase name="exactOriginalFacesAreAvailableAtAnyCameraPosition()" classname="com.taremon.anchorlib.overlay.OverlayMeshPlanTest" time="0.029"/>
+  <testcase name="adaptiveOrderingIsExactAndReusesTheIndexArray()" classname="com.taremon.anchorlib.overlay.OverlayMeshPlanTest" time="0.153"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

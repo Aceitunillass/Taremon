@@ -1,0 +1,177 @@
+[
+  {
+    "path": "README.md",
+    "new": false,
+    "sha256": "deba2a3095f9bc47d3b2c5cb86cd1f90b688b5fd6069f00558a36f933094d034"
+  },
+  {
+    "path": "RELEASE_0_7_9.md",
+    "new": true,
+    "sha256": "4b27ea2661abeb654f783e8829a01bd8fe5fea02e061fbc9c77eba9b2c2edf0f"
+  },
+  {
+    "path": "modules/anchorlib/build.gradle",
+    "new": false,
+    "sha256": "ee281fb1dbdfc8d122d7b1002cebb1d3ff29e14d64d731375a9293a0217714e6"
+  },
+  {
+    "path": "modules/anchorlib/src/main/java/com/taremon/anchorlib/ai/FailedTargetMemory.java",
+    "new": false,
+    "sha256": "05371f21c44b774b20e73f9d8c223ea0fd91b8e9192080b1bff7949b34a3612a"
+  },
+  {
+    "path": "modules/anchorlib/src/main/java/com/taremon/anchorlib/ai/SpatialIndex.java",
+    "new": false,
+    "sha256": "269389d2b698027770bb735f1ee58510cec3fc081612cc581d5ba4f8048bd6ca"
+  },
+  {
+    "path": "modules/anchorlib/src/main/java/com/taremon/anchorlib/ai/UtilityEngine.java",
+    "new": false,
+    "sha256": "31a1fd0a1a10e746188ae5f86ab722841b76264d7dc18218c3617e7e0a1975c1"
+  },
+  {
+    "path": "modules/anchorlib/src/main/resources/META-INF/neoforge.mods.toml",
+    "new": false,
+    "sha256": "6e65e4d6114a5e34d06c2026f566ac6962f109054f8fe7e2106373693b912bba"
+  },
+  {
+    "path": "modules/anchorlib/src/test/java/com/taremon/anchorlib/ai/Audit079Benchmark.java",
+    "new": true,
+    "sha256": "fcb8ddd6990791a11016ae83fc2ad417145c1fddeb71d686b2a5b3ae77f372bc"
+  },
+  {
+    "path": "modules/anchorlib/src/test/java/com/taremon/anchorlib/ai/Audit079Test.java",
+    "new": true,
+    "sha256": "9a7e3cde3bd7354ff8f9269ff57d6df8278db56c0096dee097f886ab34912027"
+  },
+  {
+    "path": "modules/anchorlib-biology/build.gradle",
+    "new": false,
+    "sha256": "757847fe4eaeb126380a517fcde5c2d09dac3e46f15bd0cf8df2ece7d9c1ff33"
+  },
+  {
+    "path": "modules/anchorlib-biology/src/main/java/com/taremon/anchorlib/biology/ai/AnimalBrain.java",
+    "new": false,
+    "sha256": "af2ff812c71abb18481046596856b3eba96bdee5b1e96cf15bd450c127700783"
+  },
+  {
+    "path": "modules/anchorlib-biology/src/main/java/com/taremon/anchorlib/biology/ai/GoalExecution.java",
+    "new": false,
+    "sha256": "503001426a06ae4e10a717a198d03dc9635063d2cb5442631d0585692dd9e999"
+  },
+  {
+    "path": "modules/anchorlib-biology/src/main/java/com/taremon/anchorlib/biology/ai/LocalAttention.java",
+    "new": false,
+    "sha256": "267e888e4f6c09011c1f5d510d0371dca07a70b8428c9d1207c75913879cd721"
+  },
+  {
+    "path": "modules/anchorlib-biology/src/main/resources/META-INF/neoforge.mods.toml",
+    "new": false,
+    "sha256": "1775cbd72c734eb5f461d6bef55ed1806a7873717019ca833e8c45979a99ab1b"
+  },
+  {
+    "path": "modules/anchorlib-biology/src/test/java/com/taremon/anchorlib/biology/ai/Audit079Test.java",
+    "new": true,
+    "sha256": "c75308d80126143df0c67391d3440f3b118097b39e885b9f9dca10f91c797482"
+  },
+  {
+    "path": "modules/taremon-shores/build.gradle",
+    "new": false,
+    "sha256": "b9c4e2f813e9eaf13f46f95e27030444c9678f12d9fc58b47af5c13c88cb09ff"
+  },
+  {
+    "path": "modules/taremon-shores/src/gameTest/java/com/taremon/shores/test/Audit079GameTests.java",
+    "new": true,
+    "sha256": "cd47ebf2c8c198ec47e9a48863139896a571fad4ee180982fbededf84c921ed6"
+  },
+  {
+    "path": "modules/taremon-shores/src/gameTest/resources/data/taremon_audit079_qa/structure/empty.nbt",
+    "new": true,
+    "sha256": "76ea3ef93b7ff242675a8e6e6d66da5332bc388ef4ea1cb98620819345ae846e"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/java/com/taremon/shores/TaremonShores.java",
+    "new": false,
+    "sha256": "8db20703ead78902a8af945bf37b1ceaedb9d3d99be73babbe1bdfbe97511c81"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/java/com/taremon/shores/biology/BodyClearance.java",
+    "new": false,
+    "sha256": "7a679d98b6a7dc22cb9d2bb0960183174aa6ffb51e8cfc986996cba8c9480c18"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/java/com/taremon/shores/biology/CoordinatedScene.java",
+    "new": false,
+    "sha256": "fd79872ea84417b61a211cc5af8807d54c7daf65c7b897ccb0da9ceda491263e"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/java/com/taremon/shores/biology/HabitatMemory.java",
+    "new": false,
+    "sha256": "06ed4ff807409d8bc57d7742a2c20a3eb9be7da949495f7167820823415938e9"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/java/com/taremon/shores/biology/OrganismObstacles.java",
+    "new": false,
+    "sha256": "3f60744f565488c0cacd074665c831152a0393fc8156be1a06ce782c914eeb95"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/java/com/taremon/shores/client/CarcassRenderer.java",
+    "new": false,
+    "sha256": "599d6b735c44b146f0fea4fb306e800ff46bfd47f3cc7cd6813e198fbfaee91b"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/java/com/taremon/shores/client/CoordinatedPose.java",
+    "new": false,
+    "sha256": "280079470a73b32490c82367ea68e8a8aa6166cf696a924fa601f27600d9654b"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/java/com/taremon/shores/client/GuideClient.java",
+    "new": false,
+    "sha256": "bda6b5db7cb557fae47dde4d445a40211156edeef94ff4fb186b1b2bf39d3e82"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/java/com/taremon/shores/client/ShoreClient.java",
+    "new": false,
+    "sha256": "4219cf561e04a0f60441733a2a3e4cf5cbb67ce5de686760e31b4b058b5abc58"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/java/com/taremon/shores/client/TranslucentCreaturePass.java",
+    "new": false,
+    "sha256": "cb05537bffa5c317325049ba88bbd36afc8e56f3a7ab73eefdac553e268aa602"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/java/com/taremon/shores/fauna/FaunaRouteMemory.java",
+    "new": false,
+    "sha256": "6f75e9b1fb81103c2de15fd1fd9f71affca828e019d7d1679e000e8781d98cad"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/java/com/taremon/shores/fauna/MetabolicBody.java",
+    "new": false,
+    "sha256": "273e3be5d13a3533324a29d8f690b958e42729741d6b169aff6385c85554f98b"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/resources/META-INF/neoforge.mods.toml",
+    "new": false,
+    "sha256": "9008a9634cc0222c904e156540a856bb3999722d4460f2605b8f636a8432cb6c"
+  },
+  {
+    "path": "modules/taremon-shores/src/test/java/com/taremon/shores/biology/Memory079Test.java",
+    "new": true,
+    "sha256": "91dc9d760c868fbbf29bbd654bfa2e7903d0571de91696acd41edc7096331bc2"
+  },
+  {
+    "path": "modules/taremon-shores/src/test/java/com/taremon/shores/client/DeferredPose079Test.java",
+    "new": true,
+    "sha256": "da9959d5a6b4996e2564cd64016736876ba0846ce1f8d036bd06eba0bae945b5"
+  },
+  {
+    "path": "tests/fixtures/runtime-resource-contract.json",
+    "new": false,
+    "sha256": "1a2a01bd3d6ff14eabd1b6995003efc911f13b9eef260a57a0f1f7f6ad928b2b"
+  },
+  {
+    "path": "tools/validation/audit079_compare.py",
+    "new": true,
+    "sha256": "d41556989b2aaab9cd6bffb292313ab6cc086dfe96f86c0601698a1c3a11bde4"
+  }
+]

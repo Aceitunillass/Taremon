@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.anchorlib.psychology.MemoryHotfixParityTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-10-20T16:40:27" hostname="cb70a91ba574" time="1.324">
+  <properties/>
+  <testcase name="randomEventsReadsRewindsAndLoadsMatchOriginalExactly()" classname="com.taremon.anchorlib.psychology.MemoryHotfixParityTest" time="1.118"/>
+  <testcase name="repeatedReadsDoNotRescanAllMemoriesAtTheSameTime()" classname="com.taremon.anchorlib.psychology.MemoryHotfixParityTest" time="0.003"/>
+  <testcase name="localPerceptionReadBatchKeepsResultsAndMeasuresAllocation()" classname="com.taremon.anchorlib.psychology.MemoryHotfixParityTest" time="0.202"/>
+  <system-out><![CDATA[MEMORY_COMPONENT_BENCH
+observers,neighbors,reference_ns,current_ns,reference_allocated_bytes,current_allocated_bytes
+0,128,4705,185,32,32
+100,128,1616708,2026622,1136032,18432
+300,128,4457191,5993706,3408032,55232
+600,128,13956771,11431020,6816032,110432
+800,128,10593924,9188609,9088032,147232
+1000,128,12905895,13515267,11360032,184096
+
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

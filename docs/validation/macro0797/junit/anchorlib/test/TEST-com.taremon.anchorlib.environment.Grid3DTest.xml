@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.anchorlib.environment.Grid3DTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-10-22T19:58:10" hostname="4a294ee7be38" time="0.057">
+  <properties/>
+  <testcase name="signedPackedLimitsRoundTrip()" classname="com.taremon.anchorlib.environment.Grid3DTest" time="0.001"/>
+  <testcase name="configurableOddSizesAndInvalidCoordinates()" classname="com.taremon.anchorlib.environment.Grid3DTest" time="0.001"/>
+  <testcase name="randomizedKeysCannotAliasAxes()" classname="com.taremon.anchorlib.environment.Grid3DTest" time="0.007"/>
+  <testcase name="sixNeighborsChangeExactlyOneAxis()" classname="com.taremon.anchorlib.environment.Grid3DTest" time="0.001"/>
+  <testcase name="sparseDirtyTombstonesAreScopedAndBounded()" classname="com.taremon.anchorlib.environment.Grid3DTest" time="0.001"/>
+  <testcase name="membershipMatchesThrowingReferenceAtWorldAndPackedBoundaries()" classname="com.taremon.anchorlib.environment.Grid3DTest" time="0.038"/>
+  <testcase name="centralBoundsHaveRealBlockCenter()" classname="com.taremon.anchorlib.environment.Grid3DTest" time="0.0"/>
+  <testcase name="negativeBoundariesFloorRelativeToOrigin()" classname="com.taremon.anchorlib.environment.Grid3DTest" time="0.0"/>
+  <testcase name="visitingCountsRejectedCandidatesWithinBudget()" classname="com.taremon.anchorlib.environment.Grid3DTest" time="0.002"/>
+  <testcase name="neighboringCellsHaveNoGapsOrOverlap()" classname="com.taremon.anchorlib.environment.Grid3DTest" time="0.0"/>
+  <testcase name="sparseVolumeStoreIsLazyAndCapacityBounded()" classname="com.taremon.anchorlib.environment.Grid3DTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

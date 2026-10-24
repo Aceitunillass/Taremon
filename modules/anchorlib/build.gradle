@@ -1,0 +1,13 @@
+version='2.0.11'
+base { archivesName='AnchorLib' }
+neoForge { mods { anchorlib { sourceSet sourceSets.main; if (providers.gradleProperty('gameTests').isPresent()) sourceSet sourceSets.gameTest } } }
+
+dependencies { api 'com.google.code.gson:gson:2.10.1' }
+
+dependencies { api 'it.unimi.dsi:fastutil:8.5.12' }
+
+// Tests use actual packet codecs, client math and Minecraft sorting classes.
+sourceSets.test.compileClasspath += sourceSets.main.compileClasspath
+sourceSets.test.runtimeClasspath += sourceSets.main.compileClasspath
+
+jar { manifest { attributes('Taremon-Hotfix': '0.7.9') } }

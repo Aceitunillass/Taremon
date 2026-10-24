@@ -1,0 +1,137 @@
+[
+  {
+    "path": "modules/taremon-shores/src/main/java/com/taremon/shores/ShoreContent.java",
+    "status": "modified",
+    "sha256": "c5a04d4ad71b90dbcfa69460cff45f92c5c1998111f7ac2f9ea5d18bae647018"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/java/com/taremon/shores/ShoreCreativeTab.java",
+    "status": "modified",
+    "sha256": "9ed7936ea43f2de41d8033090cbaa0951b068d777702f594caf9b20f7b5a2a3c"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/java/com/taremon/shores/TaremonShores.java",
+    "status": "modified",
+    "sha256": "c746c8f09bfcb2f3c9d5e88a34bec00b3c4d47d51245d9f7a3402db717838759"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/java/com/taremon/shores/client/InspectorClientData.java",
+    "status": "modified",
+    "sha256": "b226314d86ade79fccc5c4ffd23fb9f357120fb277b389428308f66f867bef10"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/java/com/taremon/shores/client/InspectorScreen.java",
+    "status": "modified",
+    "sha256": "1535695b91dd4895ce7f241918ba9fee692707fee2df7791b8cd4941d1cf2e10"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/java/com/taremon/shores/client/CreatureInspectorScreen.java",
+    "status": "modified",
+    "sha256": "be609a70c5eb443ac4d8ca8966c279a8aee1d23ae3099b2820ee6c3037291c3d"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/java/com/taremon/shores/client/FieldClockClient.java",
+    "status": "added",
+    "sha256": "ac6e9db47867509d520f1f61c6074e4cea6be2336c08489e78b41a746c2f80bd"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/java/com/taremon/shores/client/ShoreClient.java",
+    "status": "modified",
+    "sha256": "22cf2bb89b63ba3c634ce41c261d2a871035690ebe489c7935c57956e96616d7"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/java/com/taremon/shores/inspection/ShoreWorkspace.java",
+    "status": "modified",
+    "sha256": "dee650ed14692775d5b5c39f9dcd98a578c424c83d2d0c5ed9d195cc96647d6f"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/java/com/taremon/shores/inspection/FieldClockItem.java",
+    "status": "added",
+    "sha256": "ec818c38e561e79f098787cdf462e45fbf4d1a2b26b851a3fd7a51a0d36d8fe1"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/java/com/taremon/shores/inspection/EcosystemDashboard.java",
+    "status": "added",
+    "sha256": "d9df0d9f8c1e3950cc84f24fad7ef89ad7cb4ad3102a869a2b3eeb128076fc8d"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/java/com/taremon/shores/inspection/ClimateObservatory.java",
+    "status": "added",
+    "sha256": "acafac03139bfe615e3cbeecdf8d15536b251179d6e708c1b0b9ef38a4b9766c"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/java/com/taremon/shores/inspection/InspectorPresentation.java",
+    "status": "added",
+    "sha256": "0183571492f372fd7663b33272a8f9d0e53a9f4ed2259e6bd8323a29de0a26a1"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/java/com/taremon/shores/inspection/ShoreObservations.java",
+    "status": "modified",
+    "sha256": "7243df4649cba3db4094fb3ec3fcfdb48255b99ac7a11d183644c189f379d155"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/java/com/taremon/shores/network/InspectorNetwork.java",
+    "status": "modified",
+    "sha256": "cfbf272dca97a177bdd7c01b3568481ce810c3bd2918766cfda482abae614dd6"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/java/com/taremon/shores/ecology/EcosystemData.java",
+    "status": "modified",
+    "sha256": "74b3e0a6ed8c2d8a7c04311796661276732bb24ba0813a9b4ac8bc273b064b11"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/resources/META-INF/neoforge.mods.toml",
+    "status": "modified",
+    "sha256": "767f4474b3e5aa9ede14e53ccb007fdc876177a1ca6f6f7c68376c1e6bac0d65"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/resources/assets/taremon_shores/lang/es_es.json",
+    "status": "modified",
+    "sha256": "063d5f58ae136097a892a7fdb6e223fd0013d12a30caf5ce57fefcef5f1c082a"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/resources/assets/taremon_shores/lang/en_us.json",
+    "status": "modified",
+    "sha256": "d608ff15cc0277c408e5e7df4f2f504d81d3ea2d26de262ce5479a0ad1002f89"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/resources/assets/taremon_shores/models/item/field_clock.json",
+    "status": "added",
+    "sha256": "12a3ec0a4578bacd24532466e8827b352a98a5c1405ed4e8680c01a030e65172"
+  },
+  {
+    "path": "modules/taremon-shores/src/main/resources/data/taremon_shores/recipe/field_clock.json",
+    "status": "added",
+    "sha256": "24f2acb272ba7b3c827c86cc635e3f20213ef27def888e84b66ac4697bc97864"
+  },
+  {
+    "path": "modules/anchorlib/src/main/java/com/taremon/anchorlib/inspection/client/InspectorDashboardView.java",
+    "status": "added",
+    "sha256": "54438172f7ada7cf5f30723d207d70130e6db836d6ac36c3c9d6632d464492ae"
+  },
+  {
+    "path": "modules/anchorlib/src/main/java/com/taremon/anchorlib/inspection/client/InspectorWorkspaceScreen.java",
+    "status": "modified",
+    "sha256": "8d686755d5e45cd7a2d24e2408cbf10d18ef4b8f68f4f6be6233e17eeb39ae35"
+  },
+  {
+    "path": "modules/anchorlib/src/main/java/com/taremon/anchorlib/inspection/workspace/SubjectRegistry.java",
+    "status": "modified",
+    "sha256": "1117c6d33328285cac79c44fa10734f420321174c8d2749067bc710a13802f5f"
+  },
+  {
+    "path": "modules/anchorlib/src/main/java/com/taremon/anchorlib/inspection/workspace/InspectableSubject.java",
+    "status": "modified",
+    "sha256": "bda7e2e660962770a5f14bd17eda71ab62871e2a270a16eac0c6ac5d9dc165b2"
+  },
+  {
+    "path": "modules/anchorlib/src/main/java/com/taremon/anchorlib/inspection/protocol/InspectorSectionCache.java",
+    "status": "modified",
+    "sha256": "983202366ec11de3723c260c1ab7bc26e5d98daccc84f22bb7a2423e15fa8982"
+  },
+  {
+    "path": "modules/anchorlib/src/main/resources/META-INF/neoforge.mods.toml",
+    "status": "modified",
+    "sha256": "2179a5cf085a5986011760e33877369ca28da102954fcd7bba733ffbd7a4d456"
+  }
+]

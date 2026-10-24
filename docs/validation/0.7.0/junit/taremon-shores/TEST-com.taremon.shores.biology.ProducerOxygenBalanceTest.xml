@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.biology.ProducerOxygenBalanceTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-10-19T06:34:26" hostname="8fa19fbc06c0" time="0.007">
+  <properties/>
+  <testcase name="nineConsumersCanBeSupportedButDarknessAndProducerLossRemainDangerous()" classname="com.taremon.shores.biology.ProducerOxygenBalanceTest" time="0.005"/>
+  <testcase name="daylightWakesExhaustedProducerWithoutBoostingBasalRespiration()" classname="com.taremon.shores.biology.ProducerOxygenBalanceTest" time="0.0"/>
+  <testcase name="everyAerobicSinkIsBoundedByAvailableOxygen()" classname="com.taremon.shores.biology.ProducerOxygenBalanceTest" time="0.001"/>
+  <testcase name="lightGradientHasNoDarkPhotosynthesisAndContinuousNetProduction()" classname="com.taremon.shores.biology.ProducerOxygenBalanceTest" time="0.0"/>
+  <testcase name="algaeRespireInLightDarknessAndRestWithEqualBasalRate()" classname="com.taremon.shores.biology.ProducerOxygenBalanceTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

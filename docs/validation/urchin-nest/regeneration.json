@@ -1,0 +1,23 @@
+{
+  "executed_generators": [
+    "shrimp",
+    "baby_shrimp_reference",
+    "juvenile_anatomy",
+    "shrimp_bounds",
+    "abyssal",
+    "native_anatomy",
+    "contact_markers",
+    "surface_repairs",
+    "carcass_detail",
+    "remains_bounds",
+    "shell_surfaces",
+    "juvenile_shells",
+    "baby_eggs",
+    "urchin_nest_brood"
+  ],
+  "different_resource_data": [],
+  "serialization_order_only_restored": [
+    "modules/taremon-shores/src/main/resources/assets/taremon_shores/biology/remains_bounds.json"
+  ],
+  "ok": true
+}

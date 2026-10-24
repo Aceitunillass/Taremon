@@ -1,0 +1,83 @@
+{
+  "copy_world": "El Kariba / KaribaCopy",
+  "original_world_modified": false,
+  "resolution": [
+    1280,
+    800
+  ],
+  "renderer": "llvmpipe / Mesa 25.2.8",
+  "fps_limit": 30,
+  "samples": [
+    {
+      "tick": 950,
+      "screen": "InspectorScreen",
+      "width": 640,
+      "height": 400,
+      "glError": 0,
+      "fps": 27
+    },
+    {
+      "tick": 1030,
+      "screen": "InspectorScreen",
+      "width": 640,
+      "height": 400,
+      "glError": 0,
+      "fps": 25
+    },
+    {
+      "tick": 1080,
+      "screen": "InspectorScreen",
+      "width": 640,
+      "height": 400,
+      "glError": 0,
+      "fps": 27
+    },
+    {
+      "tick": 1160,
+      "screen": "CreatureInspectorScreen",
+      "width": 640,
+      "height": 400,
+      "glError": 0,
+      "fps": 25
+    },
+    {
+      "tick": 1230,
+      "screen": "CreatureInspectorScreen",
+      "width": 427,
+      "height": 267,
+      "glError": 0,
+      "fps": 29
+    },
+    {
+      "tick": 1340,
+      "screen": "InspectorScreen",
+      "width": 640,
+      "height": 400,
+      "glError": 0,
+      "fps": 30
+    },
+    {
+      "tick": 1410,
+      "screen": "InspectorScreen",
+      "width": 640,
+      "height": 400,
+      "glError": 0,
+      "fps": 29
+    },
+    {
+      "tick": 1480,
+      "screen": "InspectorScreen",
+      "width": 640,
+      "height": 400,
+      "glError": 0,
+      "fps": 30
+    }
+  ],
+  "filtered_observations": 107,
+  "filtered_first_page": 32,
+  "left_click_cancelled": true,
+  "right_click_remote_anchor": true,
+  "weather_history": true,
+  "complete": true,
+  "note": "Software rendering; FPS do not estimate user hardware."
+}

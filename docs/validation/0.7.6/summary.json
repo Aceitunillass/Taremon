@@ -1,0 +1,59 @@
+{
+  "junit": [
+    {
+      "module": "anchorlib",
+      "tests": 193,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "anchorlib-environment",
+      "tests": 165,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "anchorlib-psychology",
+      "tests": 52,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "anchorlib-biology",
+      "tests": 132,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "taremon-shores",
+      "tests": 1010,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "total_tests": 1552,
+  "native_gametest": {
+    "passed": 2,
+    "failed": 0,
+    "shutdown": "Interrupted after successful completion; chunk-unload shutdown stalled"
+  },
+  "render_benchmark": {
+    "measured_frames": 40,
+    "median": {
+      "control_cpu_ns": 2067568,
+      "current_cpu_ns": 1426656,
+      "control_allocated": 1812648,
+      "current_allocated": 710696,
+      "control_vertex_bytes": 112320,
+      "current_vertex_bytes": 12096,
+      "control_gpu_ns": 59209,
+      "current_gpu_ns": 53117
+    },
+    "scope": "Offscreen EGL, software/host GPU; same production geometry in reference and cached renderer. Not a personal-world FPS measurement."
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "world_visual_resources_identical": 5365,
+  "changed_production_resources": [
+    "modules/anchorlib/src/main/resources/META-INF/neoforge.mods.toml",
+    "modules/taremon-shores/src/main/resources/META-INF/neoforge.mods.toml",
+    "modules/taremon-shores/src/main/resources/assets/taremon_shores/guide/sprites.json",
+    "modules/taremon-shores/src/main/resources/assets/taremon_shores/guide/biology.json",
+    "modules/taremon-shores/src/main/resources/assets/taremon_shores/lang/en_us.json",
+    "modules/taremon-shores/src/main/resources/assets/taremon_shores/textures/gui/guide/mantis_shrimp_young.png",
+    "modules/taremon-shores/src/main/resources/assets/taremon_shores/textures/gui/guide/phenotypes.png",
+    "modules/taremon-shores/src/main/resources/assets/taremon_shores/textures/gui/guide/seahorse.png",
+    "modules/taremon-shores/src/main/resources/assets/taremon_shores/textures/gui/guide/chonky_shrimp.png",
+    "modules/taremon-shores/src/main/resources/assets/taremon_shores/textures/gui/guide/stingray_young.png",
+    "modules/taremon-shores/src/main/resources/assets/taremon_shores/textures/gui/guide/stingray.png",
+    "modules/taremon-shores/src/main/resources/assets/taremon_shores/textures/gui/guide/sea_slug.png",
+    "modules/taremon-shores/src/main/resources/assets/taremon_shores/textures/gui/guide/phenotypes.png.mcmeta",
+    "modules/taremon-shores/src/main/resources/assets/taremon_shores/textures/gui/guide/murex.png",
+    "modules/taremon-shores/src/main/resources/assets/taremon_shores/textures/gui/guide/sprites.png",
+    "modules/anchorlib-biology/src/main/resources/META-INF/neoforge.mods.toml",
+    "modules/anchorlib-environment/src/main/resources/META-INF/neoforge.mods.toml"
+  ],
+  "base_portraits_changed": 7,
+  "base_portraits_unchanged": 70,
+  "phenotype_slots": 688
+}

@@ -1,0 +1,1032 @@
+{
+  "models": 357,
+  "native_uv_faces": 31555,
+  "shader_views": 104,
+  "graphical_minecraft_launched": false,
+  "draw_order_evidence": [
+    {
+      "model": "bivalve_body",
+      "closed": false,
+      "angle": 0,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "bivalve_body",
+      "closed": false,
+      "angle": 90,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "bivalve_body",
+      "closed": false,
+      "angle": 180,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "bivalve_body",
+      "closed": false,
+      "angle": 270,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "bivalve_body",
+      "closed": true,
+      "angle": 0,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "bivalve_body",
+      "closed": true,
+      "angle": 90,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "bivalve_body",
+      "closed": true,
+      "angle": 180,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "bivalve_body",
+      "closed": true,
+      "angle": 270,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "oyster_body",
+      "closed": false,
+      "angle": 0,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "oyster_body",
+      "closed": false,
+      "angle": 90,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "oyster_body",
+      "closed": false,
+      "angle": 180,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "oyster_body",
+      "closed": false,
+      "angle": 270,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "oyster_body",
+      "closed": true,
+      "angle": 0,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "oyster_body",
+      "closed": true,
+      "angle": 90,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "oyster_body",
+      "closed": true,
+      "angle": 180,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "oyster_body",
+      "closed": true,
+      "angle": 270,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "urchin_body",
+      "closed": false,
+      "angle": 0,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "urchin_body",
+      "closed": false,
+      "angle": 90,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "urchin_body",
+      "closed": false,
+      "angle": 180,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "urchin_body",
+      "closed": false,
+      "angle": 270,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "urchin_body",
+      "closed": true,
+      "angle": 0,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "urchin_body",
+      "closed": true,
+      "angle": 90,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "urchin_body",
+      "closed": true,
+      "angle": 180,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "urchin_body",
+      "closed": true,
+      "angle": 270,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "razor_limpet_body",
+      "closed": false,
+      "angle": 0,
+      "draw_order_pixels": 1,
+      "boundary_evidence": [
+        {
+          "pixel": [
+            442,
+            225
+          ],
+          "surfaces": [
+            [
+              [
+                "body",
+                "north",
+                true
+              ],
+              0.0,
+              [
+                0.0,
+                0.0,
+                -1.0
+              ],
+              34.04425947311664
+            ],
+            [
+              [
+                "foot",
+                "up",
+                false
+              ],
+              6.660452180895504e-07,
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              0.00011414065713826877
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "model": "razor_limpet_body",
+      "closed": false,
+      "angle": 90,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "razor_limpet_body",
+      "closed": false,
+      "angle": 180,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "razor_limpet_body",
+      "closed": false,
+      "angle": 270,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "razor_limpet_body",
+      "closed": true,
+      "angle": 0,
+      "draw_order_pixels": 1,
+      "boundary_evidence": [
+        {
+          "pixel": [
+            442,
+            225
+          ],
+          "surfaces": [
+            [
+              [
+                "body",
+                "north",
+                true
+              ],
+              0.0,
+              [
+                0.0,
+                0.0,
+                -1.0
+              ],
+              34.04425947311664
+            ],
+            [
+              [
+                "foot",
+                "up",
+                false
+              ],
+              6.660452180895504e-07,
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              0.00011414065713826877
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "model": "razor_limpet_body",
+      "closed": true,
+      "angle": 90,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "razor_limpet_body",
+      "closed": true,
+      "angle": 180,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "razor_limpet_body",
+      "closed": true,
+      "angle": 270,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "prawn",
+      "closed": false,
+      "angle": 0,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "prawn",
+      "closed": false,
+      "angle": 90,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "prawn",
+      "closed": false,
+      "angle": 180,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "prawn",
+      "closed": false,
+      "angle": 270,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "prawn",
+      "closed": true,
+      "angle": 0,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "prawn",
+      "closed": true,
+      "angle": 90,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "prawn",
+      "closed": true,
+      "angle": 180,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "prawn",
+      "closed": true,
+      "angle": 270,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "baby/prawn",
+      "closed": false,
+      "angle": 0,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "baby/prawn",
+      "closed": false,
+      "angle": 90,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "baby/prawn",
+      "closed": false,
+      "angle": 180,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "baby/prawn",
+      "closed": false,
+      "angle": 270,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "baby/prawn",
+      "closed": true,
+      "angle": 0,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "baby/prawn",
+      "closed": true,
+      "angle": 90,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "baby/prawn",
+      "closed": true,
+      "angle": 180,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "baby/prawn",
+      "closed": true,
+      "angle": 270,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "stingray_p0",
+      "closed": false,
+      "angle": 0,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "stingray_p0",
+      "closed": false,
+      "angle": 90,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "stingray_p0",
+      "closed": false,
+      "angle": 180,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "stingray_p0",
+      "closed": false,
+      "angle": 270,
+      "draw_order_pixels": 1,
+      "boundary_evidence": [
+        {
+          "pixel": [
+            260,
+            192
+          ],
+          "surfaces": [
+            [
+              [
+                "crown",
+                "north",
+                true
+              ],
+              4.432747097382617e-06,
+              [
+                1.0,
+                0.0,
+                1.8369701987210297e-16
+              ],
+              0.00015709634611131058
+            ],
+            [
+              [
+                "crown",
+                "up",
+                true
+              ],
+              0.0,
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              0.00015709634611131058
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "model": "stingray_p0",
+      "closed": true,
+      "angle": 0,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "stingray_p0",
+      "closed": true,
+      "angle": 90,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "stingray_p0",
+      "closed": true,
+      "angle": 180,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "stingray_p0",
+      "closed": true,
+      "angle": 270,
+      "draw_order_pixels": 1,
+      "boundary_evidence": [
+        {
+          "pixel": [
+            260,
+            192
+          ],
+          "surfaces": [
+            [
+              [
+                "crown",
+                "north",
+                true
+              ],
+              4.432747097382617e-06,
+              [
+                1.0,
+                0.0,
+                1.8369701987210297e-16
+              ],
+              0.00015709634611131058
+            ],
+            [
+              [
+                "crown",
+                "up",
+                true
+              ],
+              0.0,
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              0.00015709634611131058
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "model": "stingray_baby_p0",
+      "closed": false,
+      "angle": 0,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "stingray_baby_p0",
+      "closed": false,
+      "angle": 90,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "stingray_baby_p0",
+      "closed": false,
+      "angle": 180,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "stingray_baby_p0",
+      "closed": false,
+      "angle": 270,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "stingray_baby_p0",
+      "closed": true,
+      "angle": 0,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "stingray_baby_p0",
+      "closed": true,
+      "angle": 90,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "stingray_baby_p0",
+      "closed": true,
+      "angle": 180,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "stingray_baby_p0",
+      "closed": true,
+      "angle": 270,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "gull",
+      "closed": false,
+      "angle": 0,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "gull",
+      "closed": false,
+      "angle": 90,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "gull",
+      "closed": false,
+      "angle": 180,
+      "draw_order_pixels": 1,
+      "boundary_evidence": [
+        {
+          "pixel": [
+            261,
+            277
+          ],
+          "surfaces": [
+            [
+              [
+                "body",
+                "south",
+                true
+              ],
+              0.0,
+              [
+                1.2246467991473532e-16,
+                0.0,
+                -1.0
+              ],
+              0.0007436770941970854
+            ],
+            [
+              [
+                "body",
+                "up",
+                true
+              ],
+              9.040792747327941e-06,
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              0.0007436770941970854
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "model": "gull",
+      "closed": false,
+      "angle": 270,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "gull",
+      "closed": true,
+      "angle": 0,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "gull",
+      "closed": true,
+      "angle": 90,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "gull",
+      "closed": true,
+      "angle": 180,
+      "draw_order_pixels": 1,
+      "boundary_evidence": [
+        {
+          "pixel": [
+            261,
+            277
+          ],
+          "surfaces": [
+            [
+              [
+                "body",
+                "south",
+                true
+              ],
+              0.0,
+              [
+                1.2246467991473532e-16,
+                0.0,
+                -1.0
+              ],
+              0.0007436770941970854
+            ],
+            [
+              [
+                "body",
+                "up",
+                true
+              ],
+              9.040792747327941e-06,
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              0.0007436770941970854
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "model": "gull",
+      "closed": true,
+      "angle": 270,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "blue_whale_p0",
+      "closed": false,
+      "angle": 0,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "blue_whale_p0",
+      "closed": false,
+      "angle": 90,
+      "draw_order_pixels": 1,
+      "boundary_evidence": [
+        {
+          "pixel": [
+            208,
+            352
+          ],
+          "surfaces": [
+            [
+              [
+                "body",
+                "east",
+                true
+              ],
+              1.1920211776761391e-05,
+              [
+                6.123233995736766e-17,
+                0.0,
+                -1.0
+              ],
+              0.00021886879603483738
+            ],
+            [
+              [
+                "body",
+                "up",
+                true
+              ],
+              0.0,
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              0.00021886879603483738
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "model": "blue_whale_p0",
+      "closed": false,
+      "angle": 180,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "blue_whale_p0",
+      "closed": false,
+      "angle": 270,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "blue_whale_p0",
+      "closed": true,
+      "angle": 0,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "blue_whale_p0",
+      "closed": true,
+      "angle": 90,
+      "draw_order_pixels": 1,
+      "boundary_evidence": [
+        {
+          "pixel": [
+            208,
+            352
+          ],
+          "surfaces": [
+            [
+              [
+                "body",
+                "east",
+                true
+              ],
+              1.1920211776761391e-05,
+              [
+                6.123233995736766e-17,
+                0.0,
+                -1.0
+              ],
+              0.00021886879603483738
+            ],
+            [
+              [
+                "body",
+                "up",
+                true
+              ],
+              0.0,
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              0.00021886879603483738
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "model": "blue_whale_p0",
+      "closed": true,
+      "angle": 180,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "blue_whale_p0",
+      "closed": true,
+      "angle": 270,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "forager_fish_p0",
+      "closed": false,
+      "angle": 0,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "forager_fish_p0",
+      "closed": false,
+      "angle": 90,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "forager_fish_p0",
+      "closed": false,
+      "angle": 180,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "forager_fish_p0",
+      "closed": false,
+      "angle": 270,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "forager_fish_p0",
+      "closed": true,
+      "angle": 0,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "forager_fish_p0",
+      "closed": true,
+      "angle": 90,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "forager_fish_p0",
+      "closed": true,
+      "angle": 180,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "forager_fish_p0",
+      "closed": true,
+      "angle": 270,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "hagfish_p0",
+      "closed": false,
+      "angle": 0,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "hagfish_p0",
+      "closed": false,
+      "angle": 90,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "hagfish_p0",
+      "closed": false,
+      "angle": 180,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "hagfish_p0",
+      "closed": false,
+      "angle": 270,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "hagfish_p0",
+      "closed": true,
+      "angle": 0,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "hagfish_p0",
+      "closed": true,
+      "angle": 90,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "hagfish_p0",
+      "closed": true,
+      "angle": 180,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "hagfish_p0",
+      "closed": true,
+      "angle": 270,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "deep_hagfish_p0",
+      "closed": false,
+      "angle": 0,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "deep_hagfish_p0",
+      "closed": false,
+      "angle": 90,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "deep_hagfish_p0",
+      "closed": false,
+      "angle": 180,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "deep_hagfish_p0",
+      "closed": false,
+      "angle": 270,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "deep_hagfish_p0",
+      "closed": true,
+      "angle": 0,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "deep_hagfish_p0",
+      "closed": true,
+      "angle": 90,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "deep_hagfish_p0",
+      "closed": true,
+      "angle": 180,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "deep_hagfish_p0",
+      "closed": true,
+      "angle": 270,
+      "draw_order_pixels": 0,
+      "boundary_evidence": []
+    }
+  ]
+}

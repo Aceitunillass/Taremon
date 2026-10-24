@@ -1,0 +1,27 @@
+{
+  "junit": {
+    "anchorlib-biology": {
+      "tests": 138,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "taremon-shores": {
+      "tests": 84,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "gametests": {
+    "required": 74,
+    "passed": 74,
+    "clean_exit": false,
+    "interrupted_after_results": true,
+    "focused_required": 33,
+    "focused_passed": 33,
+    "focused_clean_exit": true
+  },
+  "interactive_client": false,
+  "annual_run": false
+}

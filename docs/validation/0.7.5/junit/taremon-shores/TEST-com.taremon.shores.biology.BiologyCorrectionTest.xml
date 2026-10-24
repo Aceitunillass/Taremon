@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.biology.BiologyCorrectionTest" tests="15" skipped="0" failures="0" errors="0" timestamp="2026-10-20T08:36:07" hostname="e3220f57d1b3" time="0.829">
+  <properties/>
+  <testcase name="movedMassAndPigmentSurviveSaveLoadWithoutSchemaMigration()" classname="com.taremon.shores.biology.BiologyCorrectionTest" time="0.001"/>
+  <testcase name="planktonShaderHasActiveBodyAndAppendageMotion()" classname="com.taremon.shores.biology.BiologyCorrectionTest" time="0.002"/>
+  <testcase name="lightProbeCacheIsBoundedEvictsStalePositionsAndNeverDefaultsToFullbright()" classname="com.taremon.shores.biology.BiologyCorrectionTest" time="0.706"/>
+  <testcase name="bloomZooPatchesHaveIndependentPhases()" classname="com.taremon.shores.biology.BiologyCorrectionTest" time="0.004"/>
+  <testcase name="seagrassBaseIsPinnedWithDistinctPhasesAndPauseIsExact()" classname="com.taremon.shores.biology.BiologyCorrectionTest" time="0.001"/>
+  <testcase name="salinityProgressionIsContinuousAndEndpointRemainsTurquoise()" classname="com.taremon.shores.biology.BiologyCorrectionTest" time="0.001"/>
+  <testcase name="pigmentIsContinuousPausedAndSharedWithMacroalgae()" classname="com.taremon.shores.biology.BiologyCorrectionTest" time="0.084"/>
+  <testcase name="actualVboFormatHasLightmapAndMotionFieldsAtExpectedOffsets()" classname="com.taremon.shores.biology.BiologyCorrectionTest" time="0.018"/>
+  <testcase name="bothPlanktonReallyTransferToAnotherCellAndConserveMass()" classname="com.taremon.shores.biology.BiologyCorrectionTest" time="0.0"/>
+  <testcase name="lowSourceCountsCannotSaturateScalarOrPalette()" classname="com.taremon.shores.biology.BiologyCorrectionTest" time="0.001"/>
+  <testcase name="transfersCannotMoveToDryUnknownOrSameCell()" classname="com.taremon.shores.biology.BiologyCorrectionTest" time="0.001"/>
+  <testcase name="aquaticNeighborsMustShareAnOpenWaterBoundary()" classname="com.taremon.shores.biology.BiologyCorrectionTest" time="0.003"/>
+  <testcase name="migrationNeverMovesSessileIdsOrAnchors()" classname="com.taremon.shores.biology.BiologyCorrectionTest" time="0.001"/>
+  <testcase name="retiredDestinationCeilingCannotBlockMassTransfer()" classname="com.taremon.shores.biology.BiologyCorrectionTest" time="0.001"/>
+  <testcase name="animatedMicrofaunaCannotLeaveAnIsolatedWetBlock()" classname="com.taremon.shores.biology.BiologyCorrectionTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

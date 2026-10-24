@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.fauna.FaunaContractTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-10-19T11:43:21" hostname="25fd4afe8598" time="4.12">
+  <properties/>
+  <testcase name="realHatchingEligibilityAndWeightedThreeMorphProportions()" classname="com.taremon.shores.fauna.FaunaContractTest" time="4.12"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,14 @@
+TAREMON SHORES 0.8.0-pre.1 — BUILD
+
+Requirements: JDK 21, Gradle wrapper 8.12, internet for Maven/NeoForge dependencies.
+From the extracted project root:
+  gradlew.bat clean build -PwithPsychology
+or on Linux/macOS:
+  bash gradlew clean build -PwithPsychology
+
+All five JARs are produced in modules/<module>/build/libs/.
+The normal build executes the unit suite. Opt-in native graphics validation:
+  gradlew.bat :anchorlib-environment:nativeGraphicsTest :taremon-shores:nativeGraphicsTest
+The native tasks require a working OpenGL/EGL setup and Minecraft client resources.
+See docs/audit/0.8.0-pre.1/INSTALL.md for full reproduction, GameTest and profiling commands.
+Historical 0796 compilation helpers retain historical names; use these commands for this prerelease.

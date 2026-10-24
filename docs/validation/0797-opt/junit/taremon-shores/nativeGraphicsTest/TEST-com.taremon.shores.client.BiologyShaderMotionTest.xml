@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.client.BiologyShaderMotionTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-10-22T18:58:33" hostname="4a294ee7be38" time="5.963">
+  <properties/>
+  <testcase name="gpuMotionMatchesActualCpuLightingPositionsForBiomassAndEveryCoralFace()" classname="com.taremon.shores.client.BiologyShaderMotionTest" time="5.963"/>
+  <system-out><![CDATA[WARN StatusConsoleListener Advanced terminal features are not available in this environment
+[13:58:34] [Test worker/WARN] [minecraft/DetectedVersion]: Missing version information!
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

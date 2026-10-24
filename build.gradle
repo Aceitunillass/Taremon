@@ -1,0 +1,48 @@
+plugins { id 'net.neoforged.moddev' version '2.0.148' apply false }
+ext.releaseVersion = '0.8.0-pre.1'
+ext.releaseRevision = providers.gradleProperty('releaseRevision').getOrElse(
+    file('RELEASE_REVISION').isFile() ? file('RELEASE_REVISION').text.trim() : 'unversioned-local-build')
+version = releaseVersion
+subprojects {
+ apply plugin: 'java-library'
+ apply plugin: 'net.neoforged.moddev'
+ group='com.taremon'
+ java.toolchain.languageVersion=JavaLanguageVersion.of(21)
+ repositories { mavenCentral(); maven { url='https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' } }
+ neoForge { version='21.1.249' }
+ dependencies { testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'; testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.11.4' }
+ tasks.withType(JavaCompile).configureEach { options.encoding='UTF-8' }
+ // Copy tasks can leave deleted source resources behind in an incremental build.
+ tasks.withType(ProcessResources).configureEach {
+  exclude "**/.*", "**/.*/**"
+  doFirst { project.delete(destinationDir) }
+ }
+ test { useJUnitPlatform() }
+ tasks.withType(AbstractArchiveTask).configureEach { preserveFileTimestamps=false; reproducibleFileOrder=true }
+ tasks.named('jar') {
+  manifest { attributes('Taremon-Build': rootProject.releaseVersion,
+      'Taremon-Release': rootProject.releaseVersion, 'Taremon-Revision': rootProject.releaseRevision) }
+ }
+}
+
+// Dependency direction is a build invariant, even when modules are disabled.
+tasks.register('architectureCheck') {
+ doLast {
+  def forbidden=['anchorlib':['com.taremon.anchorlib.environmentmodule','com.taremon.anchorlib.biology','com.taremon.anchorlib.psychology','com.taremon.shores'], 'anchorlib-environment':['com.taremon.anchorlib.biology','com.taremon.anchorlib.psychology','com.taremon.shores'], 'anchorlib-biology':['com.taremon.anchorlib.psychology','com.taremon.shores'], 'anchorlib-psychology':['com.taremon.shores']]
+  forbidden.each { module, prefixes ->
+   fileTree("${rootDir}/modules/${module}/src/main/java").matching { include '**/*.java' }.each { source ->
+    prefixes.each { prefix -> if (source.text.contains(prefix)) throw new GradleException("Forbidden dependency ${module}: ${source} -> ${prefix}") }
+   }
+  }
+  ['FlightBody','ArticulatedBody'].each { name ->
+   def source=file("${rootDir}/modules/taremon-shores/src/main/java/com/taremon/shores/entity/${name}.java")
+   if (!source.text.contains('intentRegistry.decide') || source.text.contains('NormalizedUtility.choose(')) throw new GradleException("Private top-level selector in ${name}")
+  }
+  if (!file("${rootDir}/modules/anchorlib-biology/src/main/java/com/taremon/anchorlib/biology/ai/NormalizedUtility.java").text.contains('UtilityEngine.select')) throw new GradleException('Biology must delegate to Core Utility API')
+ }
+}
+subprojects { tasks.named('check') { dependsOn rootProject.tasks.named('architectureCheck') } }
+
+apply from: 'gradle/testing.gradle'
+
+apply from: 'gradle/audit-benchmarks.gradle'

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.anchorlib.biology.inspection.InspectorGenomeTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-10-19T11:41:25" hostname="25fd4afe8598" time="3.694">
+  <properties/>
+  <testcase name="compactSeventeenAllelesReconstructExactly()" classname="com.taremon.anchorlib.biology.inspection.InspectorGenomeTest" time="3.617"/>
+  <testcase name="aggregateUtilityReadsOnlyCachedDecisionAndPaginates()" classname="com.taremon.anchorlib.biology.inspection.InspectorGenomeTest" time="0.03"/>
+  <testcase name="inspectingEmptyPopulationDoesNotInitializeOrChoose()" classname="com.taremon.anchorlib.biology.inspection.InspectorGenomeTest" time="0.002"/>
+  <testcase name="maximumCohortsUseTwoCompletePagesWithoutProse()" classname="com.taremon.anchorlib.biology.inspection.InspectorGenomeTest" time="0.042"/>
+  <system-out><![CDATA[WARN StatusConsoleListener Advanced terminal features are not available in this environment
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

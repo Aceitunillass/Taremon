@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.anchorlib.environmentmodule.client.WeatherVisibilityTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-10-19T06:34:04" hostname="8fa19fbc06c0" time="0.038">
+  <properties/>
+  <testcase name="realRainAndSnowAreShortIndependentSpritesWithCroppedVanillaTextures()" classname="com.taremon.anchorlib.environmentmodule.client.WeatherVisibilityTest" time="0.033"/>
+  <testcase name="realLightningHasVisibleCrossPlanesFromBothHorizontalAxes()" classname="com.taremon.anchorlib.environmentmodule.client.WeatherVisibilityTest" time="0.001"/>
+  <testcase name="particleMotionFallsAndHasIndependentPhasesAndPausedPositions()" classname="com.taremon.anchorlib.environmentmodule.client.WeatherVisibilityTest" time="0.002"/>
+  <testcase name="newlyPlacedCoversRejectWaterWithoutWaitingForTheSurfaceCache()" classname="com.taremon.anchorlib.environmentmodule.client.WeatherVisibilityTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

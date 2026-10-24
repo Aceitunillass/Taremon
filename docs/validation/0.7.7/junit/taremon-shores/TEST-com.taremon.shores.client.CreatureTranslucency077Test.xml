@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.client.CreatureTranslucency077Test" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-10-20T13:46:17" hostname="cb70a91ba574" time="0.143">
+  <properties/>
+  <testcase name="skinKeepsTerrainDepthTestWithoutWritingAnOpaqueDepthWall()" classname="com.taremon.shores.client.CreatureTranslucency077Test" time="0.104"/>
+  <testcase name="textureStateIsCachedAndReloadInvalidatesIt()" classname="com.taremon.shores.client.CreatureTranslucency077Test" time="0.038"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

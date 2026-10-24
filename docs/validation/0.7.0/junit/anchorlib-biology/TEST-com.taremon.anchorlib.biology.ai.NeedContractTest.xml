@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.anchorlib.biology.ai.NeedContractTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-10-19T06:33:04" hostname="8fa19fbc06c0" time="0.005">
+  <properties/>
+  <testcase name="oneCriticalNeedCannotTriggerMultiNeedCrisis()" classname="com.taremon.anchorlib.biology.ai.NeedContractTest" time="0.001"/>
+  <testcase name="riskChangesAlarmCurveNotActualThreat()" classname="com.taremon.anchorlib.biology.ai.NeedContractTest" time="0.001"/>
+  <testcase name="decisionTraceContainsConcreteMathAndIdentity()" classname="com.taremon.anchorlib.biology.ai.NeedContractTest" time="0.001"/>
+  <testcase name="neutralGeneticHysteresisIsExact()" classname="com.taremon.anchorlib.biology.ai.NeedContractTest" time="0.0"/>
+  <testcase name="needsHaveRequestedEndpoints()" classname="com.taremon.anchorlib.biology.ai.NeedContractTest" time="0.001"/>
+  <testcase name="happinessAndHealthStayIndependent()" classname="com.taremon.anchorlib.biology.ai.NeedContractTest" time="0.0"/>
+  <testcase name="reproductiveReadinessDampensRatherThanForcesPriority()" classname="com.taremon.anchorlib.biology.ai.NeedContractTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

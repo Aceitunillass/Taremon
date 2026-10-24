@@ -1,0 +1,75 @@
+{
+  "build": "0.7.7-20261020-SURFACE-R2",
+  "junit": {
+    "modules": {
+      "anchorlib": {
+        "tests": 193,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "anchorlib-environment": {
+        "tests": 165,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "anchorlib-biology": {
+        "tests": 132,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "anchorlib-psychology": {
+        "tests": 52,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "taremon-shores": {
+        "tests": 1035,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "total": {
+      "tests": 1577,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "gametest": {
+    "required": 5,
+    "passed": 5,
+    "failed": 0,
+    "shell_bearing_morphs_tested": 8,
+    "world_tick_rate": 1000,
+    "shutdown": "post-result chunk unload stalled; SIGINT exit 130; not a clean shutdown"
+  },
+  "geometry": {
+    "neutral_models": 87,
+    "total_pose_samples": 738,
+    "same_facing_coplanar_overlaps": [],
+    "limits": "Representative poses, not every continuous pose or a full gameplay run. Opposite planula UV faces are covered by native GL culling tests."
+  },
+  "sprites": {
+    "native_size": [
+      32,
+      32
+    ],
+    "phenotypes_updated": 26,
+    "unrelated_phenotype_atlas_tiles_preserved": 998
+  },
+  "video": {
+    "duration_seconds": 196.766633,
+    "fps": 30,
+    "sampling": "394 half-second frames across full duration plus selected full-resolution frames; not every 30fps frame",
+    "sha256": "17ec9a2018c05496af74404570a07b6a6022285a27ece0739754052ef869e6b7"
+  },
+  "limits": {
+    "full_interactive_original_save_test": false,
+    "fps_benchmark": false
+  }
+}

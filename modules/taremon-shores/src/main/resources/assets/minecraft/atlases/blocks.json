@@ -1,0 +1,2229 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/macroalgae_propagule",
+      "sprite": "taremon_shores:block/macroalgae_propagule"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/coral_planula",
+      "sprite": "taremon_shores:block/coral_planula"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/biomass_haze",
+      "sprite": "taremon_shores:block/biomass_haze"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/ulva_p0",
+      "sprite": "taremon_shores:block/algae/ulva_p0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/ulva_mat_p0",
+      "sprite": "taremon_shores:block/algae/ulva_mat_p0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/ulva_tile_p0",
+      "sprite": "taremon_shores:block/algae/ulva_tile_p0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/ulva_p1",
+      "sprite": "taremon_shores:block/algae/ulva_p1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/ulva_mat_p1",
+      "sprite": "taremon_shores:block/algae/ulva_mat_p1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/ulva_tile_p1",
+      "sprite": "taremon_shores:block/algae/ulva_tile_p1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/ulva_p2",
+      "sprite": "taremon_shores:block/algae/ulva_p2"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/ulva_mat_p2",
+      "sprite": "taremon_shores:block/algae/ulva_mat_p2"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/ulva_tile_p2",
+      "sprite": "taremon_shores:block/algae/ulva_tile_p2"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/ulva_p3",
+      "sprite": "taremon_shores:block/algae/ulva_p3"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/ulva_mat_p3",
+      "sprite": "taremon_shores:block/algae/ulva_mat_p3"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/ulva_tile_p3",
+      "sprite": "taremon_shores:block/algae/ulva_tile_p3"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/ulva_p4",
+      "sprite": "taremon_shores:block/algae/ulva_p4"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/ulva_mat_p4",
+      "sprite": "taremon_shores:block/algae/ulva_mat_p4"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/ulva_tile_p4",
+      "sprite": "taremon_shores:block/algae/ulva_tile_p4"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/ulva_p5",
+      "sprite": "taremon_shores:block/algae/ulva_p5"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/ulva_mat_p5",
+      "sprite": "taremon_shores:block/algae/ulva_mat_p5"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/ulva_tile_p5",
+      "sprite": "taremon_shores:block/algae/ulva_tile_p5"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/ulva_p6",
+      "sprite": "taremon_shores:block/algae/ulva_p6"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/ulva_mat_p6",
+      "sprite": "taremon_shores:block/algae/ulva_mat_p6"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/ulva_tile_p6",
+      "sprite": "taremon_shores:block/algae/ulva_tile_p6"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/ulva_p7",
+      "sprite": "taremon_shores:block/algae/ulva_p7"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/ulva_mat_p7",
+      "sprite": "taremon_shores:block/algae/ulva_mat_p7"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/ulva_tile_p7",
+      "sprite": "taremon_shores:block/algae/ulva_tile_p7"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/ulva_p8",
+      "sprite": "taremon_shores:block/algae/ulva_p8"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/ulva_mat_p8",
+      "sprite": "taremon_shores:block/algae/ulva_mat_p8"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/ulva_tile_p8",
+      "sprite": "taremon_shores:block/algae/ulva_tile_p8"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/ulva_p9",
+      "sprite": "taremon_shores:block/algae/ulva_p9"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/ulva_mat_p9",
+      "sprite": "taremon_shores:block/algae/ulva_mat_p9"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/ulva_tile_p9",
+      "sprite": "taremon_shores:block/algae/ulva_tile_p9"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/ulva_p10",
+      "sprite": "taremon_shores:block/algae/ulva_p10"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/ulva_mat_p10",
+      "sprite": "taremon_shores:block/algae/ulva_mat_p10"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/ulva_tile_p10",
+      "sprite": "taremon_shores:block/algae/ulva_tile_p10"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/ulva_p11",
+      "sprite": "taremon_shores:block/algae/ulva_p11"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/ulva_mat_p11",
+      "sprite": "taremon_shores:block/algae/ulva_mat_p11"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/ulva_tile_p11",
+      "sprite": "taremon_shores:block/algae/ulva_tile_p11"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/ulva_p12",
+      "sprite": "taremon_shores:block/algae/ulva_p12"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/ulva_mat_p12",
+      "sprite": "taremon_shores:block/algae/ulva_mat_p12"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/ulva_tile_p12",
+      "sprite": "taremon_shores:block/algae/ulva_tile_p12"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/ulva_p13",
+      "sprite": "taremon_shores:block/algae/ulva_p13"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/ulva_mat_p13",
+      "sprite": "taremon_shores:block/algae/ulva_mat_p13"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/ulva_tile_p13",
+      "sprite": "taremon_shores:block/algae/ulva_tile_p13"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/ulva_p14",
+      "sprite": "taremon_shores:block/algae/ulva_p14"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/ulva_mat_p14",
+      "sprite": "taremon_shores:block/algae/ulva_mat_p14"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/ulva_tile_p14",
+      "sprite": "taremon_shores:block/algae/ulva_tile_p14"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/ulva_p15",
+      "sprite": "taremon_shores:block/algae/ulva_p15"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/ulva_mat_p15",
+      "sprite": "taremon_shores:block/algae/ulva_mat_p15"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/ulva_tile_p15",
+      "sprite": "taremon_shores:block/algae/ulva_tile_p15"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/ulva_p16",
+      "sprite": "taremon_shores:block/algae/ulva_p16"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/ulva_mat_p16",
+      "sprite": "taremon_shores:block/algae/ulva_mat_p16"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/ulva_tile_p16",
+      "sprite": "taremon_shores:block/algae/ulva_tile_p16"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/ulva_p17",
+      "sprite": "taremon_shores:block/algae/ulva_p17"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/ulva_mat_p17",
+      "sprite": "taremon_shores:block/algae/ulva_mat_p17"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/ulva_tile_p17",
+      "sprite": "taremon_shores:block/algae/ulva_tile_p17"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/ulva_p18",
+      "sprite": "taremon_shores:block/algae/ulva_p18"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/ulva_mat_p18",
+      "sprite": "taremon_shores:block/algae/ulva_mat_p18"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/ulva_tile_p18",
+      "sprite": "taremon_shores:block/algae/ulva_tile_p18"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/ulva_p19",
+      "sprite": "taremon_shores:block/algae/ulva_p19"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/ulva_mat_p19",
+      "sprite": "taremon_shores:block/algae/ulva_mat_p19"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/ulva_tile_p19",
+      "sprite": "taremon_shores:block/algae/ulva_tile_p19"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/ulva_p20",
+      "sprite": "taremon_shores:block/algae/ulva_p20"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/ulva_mat_p20",
+      "sprite": "taremon_shores:block/algae/ulva_mat_p20"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/ulva_tile_p20",
+      "sprite": "taremon_shores:block/algae/ulva_tile_p20"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/ulva_p21",
+      "sprite": "taremon_shores:block/algae/ulva_p21"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/ulva_mat_p21",
+      "sprite": "taremon_shores:block/algae/ulva_mat_p21"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/ulva_tile_p21",
+      "sprite": "taremon_shores:block/algae/ulva_tile_p21"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/ulva_p22",
+      "sprite": "taremon_shores:block/algae/ulva_p22"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/ulva_mat_p22",
+      "sprite": "taremon_shores:block/algae/ulva_mat_p22"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/ulva_tile_p22",
+      "sprite": "taremon_shores:block/algae/ulva_tile_p22"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/ulva_p23",
+      "sprite": "taremon_shores:block/algae/ulva_p23"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/ulva_mat_p23",
+      "sprite": "taremon_shores:block/algae/ulva_mat_p23"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/ulva_tile_p23",
+      "sprite": "taremon_shores:block/algae/ulva_tile_p23"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/ulva_p24",
+      "sprite": "taremon_shores:block/algae/ulva_p24"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/ulva_mat_p24",
+      "sprite": "taremon_shores:block/algae/ulva_mat_p24"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/ulva_tile_p24",
+      "sprite": "taremon_shores:block/algae/ulva_tile_p24"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/ulva_p25",
+      "sprite": "taremon_shores:block/algae/ulva_p25"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/ulva_mat_p25",
+      "sprite": "taremon_shores:block/algae/ulva_mat_p25"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/ulva_tile_p25",
+      "sprite": "taremon_shores:block/algae/ulva_tile_p25"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/fucus_p0",
+      "sprite": "taremon_shores:block/algae/fucus_p0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/fucus_mat_p0",
+      "sprite": "taremon_shores:block/algae/fucus_mat_p0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/fucus_tile_p0",
+      "sprite": "taremon_shores:block/algae/fucus_tile_p0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/fucus_p1",
+      "sprite": "taremon_shores:block/algae/fucus_p1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/fucus_mat_p1",
+      "sprite": "taremon_shores:block/algae/fucus_mat_p1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/fucus_tile_p1",
+      "sprite": "taremon_shores:block/algae/fucus_tile_p1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/fucus_p2",
+      "sprite": "taremon_shores:block/algae/fucus_p2"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/fucus_mat_p2",
+      "sprite": "taremon_shores:block/algae/fucus_mat_p2"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/fucus_tile_p2",
+      "sprite": "taremon_shores:block/algae/fucus_tile_p2"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/fucus_p3",
+      "sprite": "taremon_shores:block/algae/fucus_p3"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/fucus_mat_p3",
+      "sprite": "taremon_shores:block/algae/fucus_mat_p3"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/fucus_tile_p3",
+      "sprite": "taremon_shores:block/algae/fucus_tile_p3"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/fucus_p4",
+      "sprite": "taremon_shores:block/algae/fucus_p4"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/fucus_mat_p4",
+      "sprite": "taremon_shores:block/algae/fucus_mat_p4"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/fucus_tile_p4",
+      "sprite": "taremon_shores:block/algae/fucus_tile_p4"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/fucus_p5",
+      "sprite": "taremon_shores:block/algae/fucus_p5"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/fucus_mat_p5",
+      "sprite": "taremon_shores:block/algae/fucus_mat_p5"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/fucus_tile_p5",
+      "sprite": "taremon_shores:block/algae/fucus_tile_p5"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/fucus_p6",
+      "sprite": "taremon_shores:block/algae/fucus_p6"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/fucus_mat_p6",
+      "sprite": "taremon_shores:block/algae/fucus_mat_p6"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/fucus_tile_p6",
+      "sprite": "taremon_shores:block/algae/fucus_tile_p6"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/fucus_p7",
+      "sprite": "taremon_shores:block/algae/fucus_p7"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/fucus_mat_p7",
+      "sprite": "taremon_shores:block/algae/fucus_mat_p7"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/fucus_tile_p7",
+      "sprite": "taremon_shores:block/algae/fucus_tile_p7"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/fucus_p8",
+      "sprite": "taremon_shores:block/algae/fucus_p8"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/fucus_mat_p8",
+      "sprite": "taremon_shores:block/algae/fucus_mat_p8"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/fucus_tile_p8",
+      "sprite": "taremon_shores:block/algae/fucus_tile_p8"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/fucus_p9",
+      "sprite": "taremon_shores:block/algae/fucus_p9"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/fucus_mat_p9",
+      "sprite": "taremon_shores:block/algae/fucus_mat_p9"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/fucus_tile_p9",
+      "sprite": "taremon_shores:block/algae/fucus_tile_p9"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/fucus_p10",
+      "sprite": "taremon_shores:block/algae/fucus_p10"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/fucus_mat_p10",
+      "sprite": "taremon_shores:block/algae/fucus_mat_p10"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/fucus_tile_p10",
+      "sprite": "taremon_shores:block/algae/fucus_tile_p10"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/fucus_p11",
+      "sprite": "taremon_shores:block/algae/fucus_p11"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/fucus_mat_p11",
+      "sprite": "taremon_shores:block/algae/fucus_mat_p11"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/fucus_tile_p11",
+      "sprite": "taremon_shores:block/algae/fucus_tile_p11"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/fucus_p12",
+      "sprite": "taremon_shores:block/algae/fucus_p12"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/fucus_mat_p12",
+      "sprite": "taremon_shores:block/algae/fucus_mat_p12"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/fucus_tile_p12",
+      "sprite": "taremon_shores:block/algae/fucus_tile_p12"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/fucus_p13",
+      "sprite": "taremon_shores:block/algae/fucus_p13"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/fucus_mat_p13",
+      "sprite": "taremon_shores:block/algae/fucus_mat_p13"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/fucus_tile_p13",
+      "sprite": "taremon_shores:block/algae/fucus_tile_p13"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/fucus_p14",
+      "sprite": "taremon_shores:block/algae/fucus_p14"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/fucus_mat_p14",
+      "sprite": "taremon_shores:block/algae/fucus_mat_p14"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/fucus_tile_p14",
+      "sprite": "taremon_shores:block/algae/fucus_tile_p14"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/fucus_p15",
+      "sprite": "taremon_shores:block/algae/fucus_p15"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/fucus_mat_p15",
+      "sprite": "taremon_shores:block/algae/fucus_mat_p15"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/fucus_tile_p15",
+      "sprite": "taremon_shores:block/algae/fucus_tile_p15"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/fucus_p16",
+      "sprite": "taremon_shores:block/algae/fucus_p16"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/fucus_mat_p16",
+      "sprite": "taremon_shores:block/algae/fucus_mat_p16"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/fucus_tile_p16",
+      "sprite": "taremon_shores:block/algae/fucus_tile_p16"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/fucus_p17",
+      "sprite": "taremon_shores:block/algae/fucus_p17"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/fucus_mat_p17",
+      "sprite": "taremon_shores:block/algae/fucus_mat_p17"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/fucus_tile_p17",
+      "sprite": "taremon_shores:block/algae/fucus_tile_p17"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/fucus_p18",
+      "sprite": "taremon_shores:block/algae/fucus_p18"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/fucus_mat_p18",
+      "sprite": "taremon_shores:block/algae/fucus_mat_p18"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/fucus_tile_p18",
+      "sprite": "taremon_shores:block/algae/fucus_tile_p18"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/fucus_p19",
+      "sprite": "taremon_shores:block/algae/fucus_p19"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/fucus_mat_p19",
+      "sprite": "taremon_shores:block/algae/fucus_mat_p19"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/fucus_tile_p19",
+      "sprite": "taremon_shores:block/algae/fucus_tile_p19"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/fucus_p20",
+      "sprite": "taremon_shores:block/algae/fucus_p20"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/fucus_mat_p20",
+      "sprite": "taremon_shores:block/algae/fucus_mat_p20"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/fucus_tile_p20",
+      "sprite": "taremon_shores:block/algae/fucus_tile_p20"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/fucus_p21",
+      "sprite": "taremon_shores:block/algae/fucus_p21"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/fucus_mat_p21",
+      "sprite": "taremon_shores:block/algae/fucus_mat_p21"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/fucus_tile_p21",
+      "sprite": "taremon_shores:block/algae/fucus_tile_p21"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/fucus_p22",
+      "sprite": "taremon_shores:block/algae/fucus_p22"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/fucus_mat_p22",
+      "sprite": "taremon_shores:block/algae/fucus_mat_p22"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/fucus_tile_p22",
+      "sprite": "taremon_shores:block/algae/fucus_tile_p22"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/fucus_p23",
+      "sprite": "taremon_shores:block/algae/fucus_p23"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/fucus_mat_p23",
+      "sprite": "taremon_shores:block/algae/fucus_mat_p23"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/fucus_tile_p23",
+      "sprite": "taremon_shores:block/algae/fucus_tile_p23"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/fucus_p24",
+      "sprite": "taremon_shores:block/algae/fucus_p24"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/fucus_mat_p24",
+      "sprite": "taremon_shores:block/algae/fucus_mat_p24"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/fucus_tile_p24",
+      "sprite": "taremon_shores:block/algae/fucus_tile_p24"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/fucus_p25",
+      "sprite": "taremon_shores:block/algae/fucus_p25"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/fucus_mat_p25",
+      "sprite": "taremon_shores:block/algae/fucus_mat_p25"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/fucus_tile_p25",
+      "sprite": "taremon_shores:block/algae/fucus_tile_p25"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/palmaria_p0",
+      "sprite": "taremon_shores:block/algae/palmaria_p0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/palmaria_mat_p0",
+      "sprite": "taremon_shores:block/algae/palmaria_mat_p0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/palmaria_tile_p0",
+      "sprite": "taremon_shores:block/algae/palmaria_tile_p0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/palmaria_p1",
+      "sprite": "taremon_shores:block/algae/palmaria_p1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/palmaria_mat_p1",
+      "sprite": "taremon_shores:block/algae/palmaria_mat_p1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/palmaria_tile_p1",
+      "sprite": "taremon_shores:block/algae/palmaria_tile_p1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/palmaria_p2",
+      "sprite": "taremon_shores:block/algae/palmaria_p2"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/palmaria_mat_p2",
+      "sprite": "taremon_shores:block/algae/palmaria_mat_p2"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/palmaria_tile_p2",
+      "sprite": "taremon_shores:block/algae/palmaria_tile_p2"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/palmaria_p3",
+      "sprite": "taremon_shores:block/algae/palmaria_p3"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/palmaria_mat_p3",
+      "sprite": "taremon_shores:block/algae/palmaria_mat_p3"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/palmaria_tile_p3",
+      "sprite": "taremon_shores:block/algae/palmaria_tile_p3"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/palmaria_p4",
+      "sprite": "taremon_shores:block/algae/palmaria_p4"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/palmaria_mat_p4",
+      "sprite": "taremon_shores:block/algae/palmaria_mat_p4"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/palmaria_tile_p4",
+      "sprite": "taremon_shores:block/algae/palmaria_tile_p4"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/palmaria_p5",
+      "sprite": "taremon_shores:block/algae/palmaria_p5"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/palmaria_mat_p5",
+      "sprite": "taremon_shores:block/algae/palmaria_mat_p5"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/palmaria_tile_p5",
+      "sprite": "taremon_shores:block/algae/palmaria_tile_p5"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/palmaria_p6",
+      "sprite": "taremon_shores:block/algae/palmaria_p6"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/palmaria_mat_p6",
+      "sprite": "taremon_shores:block/algae/palmaria_mat_p6"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/palmaria_tile_p6",
+      "sprite": "taremon_shores:block/algae/palmaria_tile_p6"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/palmaria_p7",
+      "sprite": "taremon_shores:block/algae/palmaria_p7"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/palmaria_mat_p7",
+      "sprite": "taremon_shores:block/algae/palmaria_mat_p7"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/palmaria_tile_p7",
+      "sprite": "taremon_shores:block/algae/palmaria_tile_p7"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/palmaria_p8",
+      "sprite": "taremon_shores:block/algae/palmaria_p8"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/palmaria_mat_p8",
+      "sprite": "taremon_shores:block/algae/palmaria_mat_p8"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/palmaria_tile_p8",
+      "sprite": "taremon_shores:block/algae/palmaria_tile_p8"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/palmaria_p9",
+      "sprite": "taremon_shores:block/algae/palmaria_p9"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/palmaria_mat_p9",
+      "sprite": "taremon_shores:block/algae/palmaria_mat_p9"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/palmaria_tile_p9",
+      "sprite": "taremon_shores:block/algae/palmaria_tile_p9"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/palmaria_p10",
+      "sprite": "taremon_shores:block/algae/palmaria_p10"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/palmaria_mat_p10",
+      "sprite": "taremon_shores:block/algae/palmaria_mat_p10"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/palmaria_tile_p10",
+      "sprite": "taremon_shores:block/algae/palmaria_tile_p10"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/palmaria_p11",
+      "sprite": "taremon_shores:block/algae/palmaria_p11"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/palmaria_mat_p11",
+      "sprite": "taremon_shores:block/algae/palmaria_mat_p11"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/palmaria_tile_p11",
+      "sprite": "taremon_shores:block/algae/palmaria_tile_p11"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/palmaria_p12",
+      "sprite": "taremon_shores:block/algae/palmaria_p12"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/palmaria_mat_p12",
+      "sprite": "taremon_shores:block/algae/palmaria_mat_p12"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/palmaria_tile_p12",
+      "sprite": "taremon_shores:block/algae/palmaria_tile_p12"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/palmaria_p13",
+      "sprite": "taremon_shores:block/algae/palmaria_p13"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/palmaria_mat_p13",
+      "sprite": "taremon_shores:block/algae/palmaria_mat_p13"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/palmaria_tile_p13",
+      "sprite": "taremon_shores:block/algae/palmaria_tile_p13"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/palmaria_p14",
+      "sprite": "taremon_shores:block/algae/palmaria_p14"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/palmaria_mat_p14",
+      "sprite": "taremon_shores:block/algae/palmaria_mat_p14"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/palmaria_tile_p14",
+      "sprite": "taremon_shores:block/algae/palmaria_tile_p14"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/palmaria_p15",
+      "sprite": "taremon_shores:block/algae/palmaria_p15"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/palmaria_mat_p15",
+      "sprite": "taremon_shores:block/algae/palmaria_mat_p15"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/palmaria_tile_p15",
+      "sprite": "taremon_shores:block/algae/palmaria_tile_p15"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/palmaria_p16",
+      "sprite": "taremon_shores:block/algae/palmaria_p16"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/palmaria_mat_p16",
+      "sprite": "taremon_shores:block/algae/palmaria_mat_p16"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/palmaria_tile_p16",
+      "sprite": "taremon_shores:block/algae/palmaria_tile_p16"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/palmaria_p17",
+      "sprite": "taremon_shores:block/algae/palmaria_p17"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/palmaria_mat_p17",
+      "sprite": "taremon_shores:block/algae/palmaria_mat_p17"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/palmaria_tile_p17",
+      "sprite": "taremon_shores:block/algae/palmaria_tile_p17"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/palmaria_p18",
+      "sprite": "taremon_shores:block/algae/palmaria_p18"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/palmaria_mat_p18",
+      "sprite": "taremon_shores:block/algae/palmaria_mat_p18"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/palmaria_tile_p18",
+      "sprite": "taremon_shores:block/algae/palmaria_tile_p18"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/palmaria_p19",
+      "sprite": "taremon_shores:block/algae/palmaria_p19"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/palmaria_mat_p19",
+      "sprite": "taremon_shores:block/algae/palmaria_mat_p19"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/palmaria_tile_p19",
+      "sprite": "taremon_shores:block/algae/palmaria_tile_p19"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/palmaria_p20",
+      "sprite": "taremon_shores:block/algae/palmaria_p20"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/palmaria_mat_p20",
+      "sprite": "taremon_shores:block/algae/palmaria_mat_p20"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/palmaria_tile_p20",
+      "sprite": "taremon_shores:block/algae/palmaria_tile_p20"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/palmaria_p21",
+      "sprite": "taremon_shores:block/algae/palmaria_p21"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/palmaria_mat_p21",
+      "sprite": "taremon_shores:block/algae/palmaria_mat_p21"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/palmaria_tile_p21",
+      "sprite": "taremon_shores:block/algae/palmaria_tile_p21"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/palmaria_p22",
+      "sprite": "taremon_shores:block/algae/palmaria_p22"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/palmaria_mat_p22",
+      "sprite": "taremon_shores:block/algae/palmaria_mat_p22"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/palmaria_tile_p22",
+      "sprite": "taremon_shores:block/algae/palmaria_tile_p22"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/palmaria_p23",
+      "sprite": "taremon_shores:block/algae/palmaria_p23"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/palmaria_mat_p23",
+      "sprite": "taremon_shores:block/algae/palmaria_mat_p23"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/palmaria_tile_p23",
+      "sprite": "taremon_shores:block/algae/palmaria_tile_p23"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/palmaria_p24",
+      "sprite": "taremon_shores:block/algae/palmaria_p24"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/palmaria_mat_p24",
+      "sprite": "taremon_shores:block/algae/palmaria_mat_p24"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/palmaria_tile_p24",
+      "sprite": "taremon_shores:block/algae/palmaria_tile_p24"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/palmaria_p25",
+      "sprite": "taremon_shores:block/algae/palmaria_p25"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/palmaria_mat_p25",
+      "sprite": "taremon_shores:block/algae/palmaria_mat_p25"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/palmaria_tile_p25",
+      "sprite": "taremon_shores:block/algae/palmaria_tile_p25"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/codium_mat_p0",
+      "sprite": "taremon_shores:block/algae/codium_mat_p0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/codium_tile_p0",
+      "sprite": "taremon_shores:block/algae/codium_tile_p0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/codium_mat_p1",
+      "sprite": "taremon_shores:block/algae/codium_mat_p1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/codium_tile_p1",
+      "sprite": "taremon_shores:block/algae/codium_tile_p1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/codium_mat_p2",
+      "sprite": "taremon_shores:block/algae/codium_mat_p2"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/codium_tile_p2",
+      "sprite": "taremon_shores:block/algae/codium_tile_p2"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/codium_mat_p3",
+      "sprite": "taremon_shores:block/algae/codium_mat_p3"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/codium_tile_p3",
+      "sprite": "taremon_shores:block/algae/codium_tile_p3"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/codium_mat_p4",
+      "sprite": "taremon_shores:block/algae/codium_mat_p4"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/codium_tile_p4",
+      "sprite": "taremon_shores:block/algae/codium_tile_p4"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/codium_mat_p5",
+      "sprite": "taremon_shores:block/algae/codium_mat_p5"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/codium_tile_p5",
+      "sprite": "taremon_shores:block/algae/codium_tile_p5"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/codium_mat_p6",
+      "sprite": "taremon_shores:block/algae/codium_mat_p6"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/codium_tile_p6",
+      "sprite": "taremon_shores:block/algae/codium_tile_p6"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/codium_mat_p7",
+      "sprite": "taremon_shores:block/algae/codium_mat_p7"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/codium_tile_p7",
+      "sprite": "taremon_shores:block/algae/codium_tile_p7"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/codium_mat_p8",
+      "sprite": "taremon_shores:block/algae/codium_mat_p8"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/codium_tile_p8",
+      "sprite": "taremon_shores:block/algae/codium_tile_p8"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/codium_mat_p9",
+      "sprite": "taremon_shores:block/algae/codium_mat_p9"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/codium_tile_p9",
+      "sprite": "taremon_shores:block/algae/codium_tile_p9"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/codium_mat_p10",
+      "sprite": "taremon_shores:block/algae/codium_mat_p10"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/codium_tile_p10",
+      "sprite": "taremon_shores:block/algae/codium_tile_p10"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/codium_mat_p11",
+      "sprite": "taremon_shores:block/algae/codium_mat_p11"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/codium_tile_p11",
+      "sprite": "taremon_shores:block/algae/codium_tile_p11"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/codium_mat_p12",
+      "sprite": "taremon_shores:block/algae/codium_mat_p12"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/codium_tile_p12",
+      "sprite": "taremon_shores:block/algae/codium_tile_p12"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/codium_mat_p13",
+      "sprite": "taremon_shores:block/algae/codium_mat_p13"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/codium_tile_p13",
+      "sprite": "taremon_shores:block/algae/codium_tile_p13"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/codium_mat_p14",
+      "sprite": "taremon_shores:block/algae/codium_mat_p14"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/codium_tile_p14",
+      "sprite": "taremon_shores:block/algae/codium_tile_p14"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/codium_mat_p15",
+      "sprite": "taremon_shores:block/algae/codium_mat_p15"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/codium_tile_p15",
+      "sprite": "taremon_shores:block/algae/codium_tile_p15"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/codium_mat_p16",
+      "sprite": "taremon_shores:block/algae/codium_mat_p16"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/codium_tile_p16",
+      "sprite": "taremon_shores:block/algae/codium_tile_p16"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/codium_mat_p17",
+      "sprite": "taremon_shores:block/algae/codium_mat_p17"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/codium_tile_p17",
+      "sprite": "taremon_shores:block/algae/codium_tile_p17"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/codium_mat_p18",
+      "sprite": "taremon_shores:block/algae/codium_mat_p18"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/codium_tile_p18",
+      "sprite": "taremon_shores:block/algae/codium_tile_p18"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/codium_mat_p19",
+      "sprite": "taremon_shores:block/algae/codium_mat_p19"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/codium_tile_p19",
+      "sprite": "taremon_shores:block/algae/codium_tile_p19"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/codium_mat_p20",
+      "sprite": "taremon_shores:block/algae/codium_mat_p20"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/codium_tile_p20",
+      "sprite": "taremon_shores:block/algae/codium_tile_p20"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/codium_mat_p21",
+      "sprite": "taremon_shores:block/algae/codium_mat_p21"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/codium_tile_p21",
+      "sprite": "taremon_shores:block/algae/codium_tile_p21"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/codium_mat_p22",
+      "sprite": "taremon_shores:block/algae/codium_mat_p22"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/codium_tile_p22",
+      "sprite": "taremon_shores:block/algae/codium_tile_p22"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/codium_mat_p23",
+      "sprite": "taremon_shores:block/algae/codium_mat_p23"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/codium_tile_p23",
+      "sprite": "taremon_shores:block/algae/codium_tile_p23"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/codium_mat_p24",
+      "sprite": "taremon_shores:block/algae/codium_mat_p24"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/codium_tile_p24",
+      "sprite": "taremon_shores:block/algae/codium_tile_p24"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/codium_mat_p25",
+      "sprite": "taremon_shores:block/algae/codium_mat_p25"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/codium_tile_p25",
+      "sprite": "taremon_shores:block/algae/codium_tile_p25"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/dictyota_mat_p0",
+      "sprite": "taremon_shores:block/algae/dictyota_mat_p0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/dictyota_tile_p0",
+      "sprite": "taremon_shores:block/algae/dictyota_tile_p0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/dictyota_mat_p1",
+      "sprite": "taremon_shores:block/algae/dictyota_mat_p1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/dictyota_tile_p1",
+      "sprite": "taremon_shores:block/algae/dictyota_tile_p1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/dictyota_mat_p2",
+      "sprite": "taremon_shores:block/algae/dictyota_mat_p2"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/dictyota_tile_p2",
+      "sprite": "taremon_shores:block/algae/dictyota_tile_p2"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/dictyota_mat_p3",
+      "sprite": "taremon_shores:block/algae/dictyota_mat_p3"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/dictyota_tile_p3",
+      "sprite": "taremon_shores:block/algae/dictyota_tile_p3"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/dictyota_mat_p4",
+      "sprite": "taremon_shores:block/algae/dictyota_mat_p4"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/dictyota_tile_p4",
+      "sprite": "taremon_shores:block/algae/dictyota_tile_p4"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/dictyota_mat_p5",
+      "sprite": "taremon_shores:block/algae/dictyota_mat_p5"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/dictyota_tile_p5",
+      "sprite": "taremon_shores:block/algae/dictyota_tile_p5"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/dictyota_mat_p6",
+      "sprite": "taremon_shores:block/algae/dictyota_mat_p6"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/dictyota_tile_p6",
+      "sprite": "taremon_shores:block/algae/dictyota_tile_p6"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/dictyota_mat_p7",
+      "sprite": "taremon_shores:block/algae/dictyota_mat_p7"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/dictyota_tile_p7",
+      "sprite": "taremon_shores:block/algae/dictyota_tile_p7"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/dictyota_mat_p8",
+      "sprite": "taremon_shores:block/algae/dictyota_mat_p8"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/dictyota_tile_p8",
+      "sprite": "taremon_shores:block/algae/dictyota_tile_p8"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/dictyota_mat_p9",
+      "sprite": "taremon_shores:block/algae/dictyota_mat_p9"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/dictyota_tile_p9",
+      "sprite": "taremon_shores:block/algae/dictyota_tile_p9"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/dictyota_mat_p10",
+      "sprite": "taremon_shores:block/algae/dictyota_mat_p10"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/dictyota_tile_p10",
+      "sprite": "taremon_shores:block/algae/dictyota_tile_p10"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/dictyota_mat_p11",
+      "sprite": "taremon_shores:block/algae/dictyota_mat_p11"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/dictyota_tile_p11",
+      "sprite": "taremon_shores:block/algae/dictyota_tile_p11"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/dictyota_mat_p12",
+      "sprite": "taremon_shores:block/algae/dictyota_mat_p12"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/dictyota_tile_p12",
+      "sprite": "taremon_shores:block/algae/dictyota_tile_p12"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/dictyota_mat_p13",
+      "sprite": "taremon_shores:block/algae/dictyota_mat_p13"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/dictyota_tile_p13",
+      "sprite": "taremon_shores:block/algae/dictyota_tile_p13"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/dictyota_mat_p14",
+      "sprite": "taremon_shores:block/algae/dictyota_mat_p14"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/dictyota_tile_p14",
+      "sprite": "taremon_shores:block/algae/dictyota_tile_p14"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/dictyota_mat_p15",
+      "sprite": "taremon_shores:block/algae/dictyota_mat_p15"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/dictyota_tile_p15",
+      "sprite": "taremon_shores:block/algae/dictyota_tile_p15"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/dictyota_mat_p16",
+      "sprite": "taremon_shores:block/algae/dictyota_mat_p16"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/dictyota_tile_p16",
+      "sprite": "taremon_shores:block/algae/dictyota_tile_p16"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/dictyota_mat_p17",
+      "sprite": "taremon_shores:block/algae/dictyota_mat_p17"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/dictyota_tile_p17",
+      "sprite": "taremon_shores:block/algae/dictyota_tile_p17"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/dictyota_mat_p18",
+      "sprite": "taremon_shores:block/algae/dictyota_mat_p18"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/dictyota_tile_p18",
+      "sprite": "taremon_shores:block/algae/dictyota_tile_p18"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/dictyota_mat_p19",
+      "sprite": "taremon_shores:block/algae/dictyota_mat_p19"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/dictyota_tile_p19",
+      "sprite": "taremon_shores:block/algae/dictyota_tile_p19"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/dictyota_mat_p20",
+      "sprite": "taremon_shores:block/algae/dictyota_mat_p20"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/dictyota_tile_p20",
+      "sprite": "taremon_shores:block/algae/dictyota_tile_p20"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/dictyota_mat_p21",
+      "sprite": "taremon_shores:block/algae/dictyota_mat_p21"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/dictyota_tile_p21",
+      "sprite": "taremon_shores:block/algae/dictyota_tile_p21"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/dictyota_mat_p22",
+      "sprite": "taremon_shores:block/algae/dictyota_mat_p22"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/dictyota_tile_p22",
+      "sprite": "taremon_shores:block/algae/dictyota_tile_p22"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/dictyota_mat_p23",
+      "sprite": "taremon_shores:block/algae/dictyota_mat_p23"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/dictyota_tile_p23",
+      "sprite": "taremon_shores:block/algae/dictyota_tile_p23"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/dictyota_mat_p24",
+      "sprite": "taremon_shores:block/algae/dictyota_mat_p24"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/dictyota_tile_p24",
+      "sprite": "taremon_shores:block/algae/dictyota_tile_p24"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/dictyota_mat_p25",
+      "sprite": "taremon_shores:block/algae/dictyota_mat_p25"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/dictyota_tile_p25",
+      "sprite": "taremon_shores:block/algae/dictyota_tile_p25"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/corallina_mat_p0",
+      "sprite": "taremon_shores:block/algae/corallina_mat_p0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/corallina_tile_p0",
+      "sprite": "taremon_shores:block/algae/corallina_tile_p0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/corallina_mat_p1",
+      "sprite": "taremon_shores:block/algae/corallina_mat_p1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/corallina_tile_p1",
+      "sprite": "taremon_shores:block/algae/corallina_tile_p1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/corallina_mat_p2",
+      "sprite": "taremon_shores:block/algae/corallina_mat_p2"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/corallina_tile_p2",
+      "sprite": "taremon_shores:block/algae/corallina_tile_p2"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/corallina_mat_p3",
+      "sprite": "taremon_shores:block/algae/corallina_mat_p3"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/corallina_tile_p3",
+      "sprite": "taremon_shores:block/algae/corallina_tile_p3"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/corallina_mat_p4",
+      "sprite": "taremon_shores:block/algae/corallina_mat_p4"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/corallina_tile_p4",
+      "sprite": "taremon_shores:block/algae/corallina_tile_p4"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/corallina_mat_p5",
+      "sprite": "taremon_shores:block/algae/corallina_mat_p5"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/corallina_tile_p5",
+      "sprite": "taremon_shores:block/algae/corallina_tile_p5"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/corallina_mat_p6",
+      "sprite": "taremon_shores:block/algae/corallina_mat_p6"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/corallina_tile_p6",
+      "sprite": "taremon_shores:block/algae/corallina_tile_p6"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/corallina_mat_p7",
+      "sprite": "taremon_shores:block/algae/corallina_mat_p7"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/corallina_tile_p7",
+      "sprite": "taremon_shores:block/algae/corallina_tile_p7"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/corallina_mat_p8",
+      "sprite": "taremon_shores:block/algae/corallina_mat_p8"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/corallina_tile_p8",
+      "sprite": "taremon_shores:block/algae/corallina_tile_p8"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/corallina_mat_p9",
+      "sprite": "taremon_shores:block/algae/corallina_mat_p9"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/corallina_tile_p9",
+      "sprite": "taremon_shores:block/algae/corallina_tile_p9"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/corallina_mat_p10",
+      "sprite": "taremon_shores:block/algae/corallina_mat_p10"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/corallina_tile_p10",
+      "sprite": "taremon_shores:block/algae/corallina_tile_p10"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/corallina_mat_p11",
+      "sprite": "taremon_shores:block/algae/corallina_mat_p11"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/corallina_tile_p11",
+      "sprite": "taremon_shores:block/algae/corallina_tile_p11"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/corallina_mat_p12",
+      "sprite": "taremon_shores:block/algae/corallina_mat_p12"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/corallina_tile_p12",
+      "sprite": "taremon_shores:block/algae/corallina_tile_p12"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/corallina_mat_p13",
+      "sprite": "taremon_shores:block/algae/corallina_mat_p13"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/corallina_tile_p13",
+      "sprite": "taremon_shores:block/algae/corallina_tile_p13"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/corallina_mat_p14",
+      "sprite": "taremon_shores:block/algae/corallina_mat_p14"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/corallina_tile_p14",
+      "sprite": "taremon_shores:block/algae/corallina_tile_p14"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/corallina_mat_p15",
+      "sprite": "taremon_shores:block/algae/corallina_mat_p15"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/corallina_tile_p15",
+      "sprite": "taremon_shores:block/algae/corallina_tile_p15"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/corallina_mat_p16",
+      "sprite": "taremon_shores:block/algae/corallina_mat_p16"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/corallina_tile_p16",
+      "sprite": "taremon_shores:block/algae/corallina_tile_p16"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/corallina_mat_p17",
+      "sprite": "taremon_shores:block/algae/corallina_mat_p17"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/corallina_tile_p17",
+      "sprite": "taremon_shores:block/algae/corallina_tile_p17"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/corallina_mat_p18",
+      "sprite": "taremon_shores:block/algae/corallina_mat_p18"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/corallina_tile_p18",
+      "sprite": "taremon_shores:block/algae/corallina_tile_p18"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/corallina_mat_p19",
+      "sprite": "taremon_shores:block/algae/corallina_mat_p19"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/corallina_tile_p19",
+      "sprite": "taremon_shores:block/algae/corallina_tile_p19"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/corallina_mat_p20",
+      "sprite": "taremon_shores:block/algae/corallina_mat_p20"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/corallina_tile_p20",
+      "sprite": "taremon_shores:block/algae/corallina_tile_p20"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/corallina_mat_p21",
+      "sprite": "taremon_shores:block/algae/corallina_mat_p21"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/corallina_tile_p21",
+      "sprite": "taremon_shores:block/algae/corallina_tile_p21"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/corallina_mat_p22",
+      "sprite": "taremon_shores:block/algae/corallina_mat_p22"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/corallina_tile_p22",
+      "sprite": "taremon_shores:block/algae/corallina_tile_p22"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/corallina_mat_p23",
+      "sprite": "taremon_shores:block/algae/corallina_mat_p23"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/corallina_tile_p23",
+      "sprite": "taremon_shores:block/algae/corallina_tile_p23"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/corallina_mat_p24",
+      "sprite": "taremon_shores:block/algae/corallina_mat_p24"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/corallina_tile_p24",
+      "sprite": "taremon_shores:block/algae/corallina_tile_p24"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/corallina_mat_p25",
+      "sprite": "taremon_shores:block/algae/corallina_mat_p25"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/corallina_tile_p25",
+      "sprite": "taremon_shores:block/algae/corallina_tile_p25"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/cladophora_mat_p0",
+      "sprite": "taremon_shores:block/algae/cladophora_mat_p0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/cladophora_tile_p0",
+      "sprite": "taremon_shores:block/algae/cladophora_tile_p0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/cladophora_mat_p1",
+      "sprite": "taremon_shores:block/algae/cladophora_mat_p1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/cladophora_tile_p1",
+      "sprite": "taremon_shores:block/algae/cladophora_tile_p1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/cladophora_mat_p2",
+      "sprite": "taremon_shores:block/algae/cladophora_mat_p2"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/cladophora_tile_p2",
+      "sprite": "taremon_shores:block/algae/cladophora_tile_p2"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/cladophora_mat_p3",
+      "sprite": "taremon_shores:block/algae/cladophora_mat_p3"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/cladophora_tile_p3",
+      "sprite": "taremon_shores:block/algae/cladophora_tile_p3"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/cladophora_mat_p4",
+      "sprite": "taremon_shores:block/algae/cladophora_mat_p4"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/cladophora_tile_p4",
+      "sprite": "taremon_shores:block/algae/cladophora_tile_p4"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/cladophora_mat_p5",
+      "sprite": "taremon_shores:block/algae/cladophora_mat_p5"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/cladophora_tile_p5",
+      "sprite": "taremon_shores:block/algae/cladophora_tile_p5"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/cladophora_mat_p6",
+      "sprite": "taremon_shores:block/algae/cladophora_mat_p6"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/cladophora_tile_p6",
+      "sprite": "taremon_shores:block/algae/cladophora_tile_p6"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/cladophora_mat_p7",
+      "sprite": "taremon_shores:block/algae/cladophora_mat_p7"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/cladophora_tile_p7",
+      "sprite": "taremon_shores:block/algae/cladophora_tile_p7"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/cladophora_mat_p8",
+      "sprite": "taremon_shores:block/algae/cladophora_mat_p8"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/cladophora_tile_p8",
+      "sprite": "taremon_shores:block/algae/cladophora_tile_p8"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/cladophora_mat_p9",
+      "sprite": "taremon_shores:block/algae/cladophora_mat_p9"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/cladophora_tile_p9",
+      "sprite": "taremon_shores:block/algae/cladophora_tile_p9"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/cladophora_mat_p10",
+      "sprite": "taremon_shores:block/algae/cladophora_mat_p10"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/cladophora_tile_p10",
+      "sprite": "taremon_shores:block/algae/cladophora_tile_p10"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/cladophora_mat_p11",
+      "sprite": "taremon_shores:block/algae/cladophora_mat_p11"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/cladophora_tile_p11",
+      "sprite": "taremon_shores:block/algae/cladophora_tile_p11"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/cladophora_mat_p12",
+      "sprite": "taremon_shores:block/algae/cladophora_mat_p12"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/cladophora_tile_p12",
+      "sprite": "taremon_shores:block/algae/cladophora_tile_p12"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/cladophora_mat_p13",
+      "sprite": "taremon_shores:block/algae/cladophora_mat_p13"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/cladophora_tile_p13",
+      "sprite": "taremon_shores:block/algae/cladophora_tile_p13"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/cladophora_mat_p14",
+      "sprite": "taremon_shores:block/algae/cladophora_mat_p14"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/cladophora_tile_p14",
+      "sprite": "taremon_shores:block/algae/cladophora_tile_p14"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/cladophora_mat_p15",
+      "sprite": "taremon_shores:block/algae/cladophora_mat_p15"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/cladophora_tile_p15",
+      "sprite": "taremon_shores:block/algae/cladophora_tile_p15"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/cladophora_mat_p16",
+      "sprite": "taremon_shores:block/algae/cladophora_mat_p16"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/cladophora_tile_p16",
+      "sprite": "taremon_shores:block/algae/cladophora_tile_p16"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/cladophora_mat_p17",
+      "sprite": "taremon_shores:block/algae/cladophora_mat_p17"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/cladophora_tile_p17",
+      "sprite": "taremon_shores:block/algae/cladophora_tile_p17"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/cladophora_mat_p18",
+      "sprite": "taremon_shores:block/algae/cladophora_mat_p18"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/cladophora_tile_p18",
+      "sprite": "taremon_shores:block/algae/cladophora_tile_p18"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/cladophora_mat_p19",
+      "sprite": "taremon_shores:block/algae/cladophora_mat_p19"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/cladophora_tile_p19",
+      "sprite": "taremon_shores:block/algae/cladophora_tile_p19"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/cladophora_mat_p20",
+      "sprite": "taremon_shores:block/algae/cladophora_mat_p20"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/cladophora_tile_p20",
+      "sprite": "taremon_shores:block/algae/cladophora_tile_p20"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/cladophora_mat_p21",
+      "sprite": "taremon_shores:block/algae/cladophora_mat_p21"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/cladophora_tile_p21",
+      "sprite": "taremon_shores:block/algae/cladophora_tile_p21"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/cladophora_mat_p22",
+      "sprite": "taremon_shores:block/algae/cladophora_mat_p22"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/cladophora_tile_p22",
+      "sprite": "taremon_shores:block/algae/cladophora_tile_p22"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/cladophora_mat_p23",
+      "sprite": "taremon_shores:block/algae/cladophora_mat_p23"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/cladophora_tile_p23",
+      "sprite": "taremon_shores:block/algae/cladophora_tile_p23"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/cladophora_mat_p24",
+      "sprite": "taremon_shores:block/algae/cladophora_mat_p24"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/cladophora_tile_p24",
+      "sprite": "taremon_shores:block/algae/cladophora_tile_p24"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/cladophora_mat_p25",
+      "sprite": "taremon_shores:block/algae/cladophora_mat_p25"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "taremon_shores:block/algae/cladophora_tile_p25",
+      "sprite": "taremon_shores:block/algae/cladophora_tile_p25"
+    }
+  ]
+}

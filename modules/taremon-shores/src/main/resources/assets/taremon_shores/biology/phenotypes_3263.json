@@ -1,0 +1,606 @@
+{
+  "shore_crab": [
+    {
+      "allele": 0,
+      "inspiration": "Carcinus olive",
+      "pattern": 0,
+      "planar_setae": false
+    },
+    {
+      "allele": 1,
+      "inspiration": "Carcinus russet",
+      "pattern": 0,
+      "planar_setae": false
+    },
+    {
+      "allele": 2,
+      "inspiration": "Pachygrapsus marbled",
+      "pattern": 0,
+      "planar_setae": false
+    },
+    {
+      "allele": 3,
+      "inspiration": "Hemigrapsus banded",
+      "pattern": 0,
+      "planar_setae": false
+    },
+    {
+      "allele": 4,
+      "inspiration": "Necora velvet",
+      "pattern": 0,
+      "planar_setae": true
+    },
+    {
+      "allele": 5,
+      "inspiration": "Cancer sand rose",
+      "pattern": 0,
+      "planar_setae": true
+    },
+    {
+      "allele": 6,
+      "inspiration": "Rock crab slate",
+      "pattern": 0,
+      "planar_setae": false
+    },
+    {
+      "allele": 7,
+      "inspiration": "Shore crab ochre",
+      "pattern": 0,
+      "planar_setae": false
+    },
+    {
+      "allele": 8,
+      "inspiration": "Carcinus olive",
+      "pattern": 1,
+      "planar_setae": false
+    },
+    {
+      "allele": 9,
+      "inspiration": "Carcinus russet",
+      "pattern": 1,
+      "planar_setae": false
+    },
+    {
+      "allele": 10,
+      "inspiration": "Pachygrapsus marbled",
+      "pattern": 1,
+      "planar_setae": false
+    },
+    {
+      "allele": 11,
+      "inspiration": "Hemigrapsus banded",
+      "pattern": 1,
+      "planar_setae": false
+    },
+    {
+      "allele": 12,
+      "inspiration": "Necora velvet",
+      "pattern": 1,
+      "planar_setae": true
+    },
+    {
+      "allele": 13,
+      "inspiration": "Cancer sand rose",
+      "pattern": 1,
+      "planar_setae": true
+    },
+    {
+      "allele": 14,
+      "inspiration": "Rock crab slate",
+      "pattern": 1,
+      "planar_setae": false
+    },
+    {
+      "allele": 15,
+      "inspiration": "Shore crab ochre",
+      "pattern": 1,
+      "planar_setae": false
+    },
+    {
+      "allele": 16,
+      "inspiration": "Carcinus olive",
+      "pattern": 2,
+      "planar_setae": false
+    },
+    {
+      "allele": 17,
+      "inspiration": "Carcinus russet",
+      "pattern": 2,
+      "planar_setae": false
+    },
+    {
+      "allele": 18,
+      "inspiration": "Pachygrapsus marbled",
+      "pattern": 2,
+      "planar_setae": false
+    },
+    {
+      "allele": 19,
+      "inspiration": "Hemigrapsus banded",
+      "pattern": 2,
+      "planar_setae": false
+    },
+    {
+      "allele": 20,
+      "inspiration": "Necora velvet",
+      "pattern": 2,
+      "planar_setae": true
+    },
+    {
+      "allele": 21,
+      "inspiration": "Cancer sand rose",
+      "pattern": 2,
+      "planar_setae": true
+    },
+    {
+      "allele": 22,
+      "inspiration": "Rock crab slate",
+      "pattern": 2,
+      "planar_setae": false
+    },
+    {
+      "allele": 23,
+      "inspiration": "Shore crab ochre",
+      "pattern": 2,
+      "planar_setae": false
+    },
+    {
+      "allele": 24,
+      "inspiration": "Carcinus olive",
+      "pattern": 3,
+      "planar_setae": false
+    },
+    {
+      "allele": 25,
+      "inspiration": "Carcinus russet",
+      "pattern": 3,
+      "planar_setae": false
+    }
+  ],
+  "hermit_crab": [
+    {
+      "allele": 0,
+      "inspiration": "Pagurus bernhardus",
+      "pattern": 0,
+      "planar_setae": false
+    },
+    {
+      "allele": 1,
+      "inspiration": "Pagurus samuelis",
+      "pattern": 0,
+      "planar_setae": false
+    },
+    {
+      "allele": 2,
+      "inspiration": "Clibanarius erythropus",
+      "pattern": 0,
+      "planar_setae": false
+    },
+    {
+      "allele": 3,
+      "inspiration": "Blue band hermit",
+      "pattern": 0,
+      "planar_setae": false
+    },
+    {
+      "allele": 4,
+      "inspiration": "Striped tidepool hermit",
+      "pattern": 0,
+      "planar_setae": true
+    },
+    {
+      "allele": 5,
+      "inspiration": "Hairy Pagurus",
+      "pattern": 0,
+      "planar_setae": true
+    },
+    {
+      "allele": 6,
+      "inspiration": "Dark claw hermit",
+      "pattern": 0,
+      "planar_setae": false
+    },
+    {
+      "allele": 7,
+      "inspiration": "Red leg hermit",
+      "pattern": 0,
+      "planar_setae": false
+    },
+    {
+      "allele": 8,
+      "inspiration": "Pagurus bernhardus",
+      "pattern": 1,
+      "planar_setae": false
+    },
+    {
+      "allele": 9,
+      "inspiration": "Pagurus samuelis",
+      "pattern": 1,
+      "planar_setae": false
+    },
+    {
+      "allele": 10,
+      "inspiration": "Clibanarius erythropus",
+      "pattern": 1,
+      "planar_setae": false
+    },
+    {
+      "allele": 11,
+      "inspiration": "Blue band hermit",
+      "pattern": 1,
+      "planar_setae": false
+    },
+    {
+      "allele": 12,
+      "inspiration": "Striped tidepool hermit",
+      "pattern": 1,
+      "planar_setae": true
+    },
+    {
+      "allele": 13,
+      "inspiration": "Hairy Pagurus",
+      "pattern": 1,
+      "planar_setae": true
+    },
+    {
+      "allele": 14,
+      "inspiration": "Dark claw hermit",
+      "pattern": 1,
+      "planar_setae": false
+    },
+    {
+      "allele": 15,
+      "inspiration": "Red leg hermit",
+      "pattern": 1,
+      "planar_setae": false
+    },
+    {
+      "allele": 16,
+      "inspiration": "Pagurus bernhardus",
+      "pattern": 2,
+      "planar_setae": false
+    },
+    {
+      "allele": 17,
+      "inspiration": "Pagurus samuelis",
+      "pattern": 2,
+      "planar_setae": false
+    },
+    {
+      "allele": 18,
+      "inspiration": "Clibanarius erythropus",
+      "pattern": 2,
+      "planar_setae": false
+    },
+    {
+      "allele": 19,
+      "inspiration": "Blue band hermit",
+      "pattern": 2,
+      "planar_setae": false
+    },
+    {
+      "allele": 20,
+      "inspiration": "Striped tidepool hermit",
+      "pattern": 2,
+      "planar_setae": true
+    },
+    {
+      "allele": 21,
+      "inspiration": "Hairy Pagurus",
+      "pattern": 2,
+      "planar_setae": true
+    },
+    {
+      "allele": 22,
+      "inspiration": "Dark claw hermit",
+      "pattern": 2,
+      "planar_setae": false
+    },
+    {
+      "allele": 23,
+      "inspiration": "Red leg hermit",
+      "pattern": 2,
+      "planar_setae": false
+    },
+    {
+      "allele": 24,
+      "inspiration": "Pagurus bernhardus",
+      "pattern": 3,
+      "planar_setae": false
+    },
+    {
+      "allele": 25,
+      "inspiration": "Pagurus samuelis",
+      "pattern": 3,
+      "planar_setae": false
+    }
+  ],
+  "jellyfish": [
+    {
+      "allele": 0,
+      "inspiration": "Aurelia moon",
+      "bell_width_pixels": 8,
+      "bell_height_pixels": 3,
+      "belt": false,
+      "belt_height": 0,
+      "curled": false,
+      "tentacle_length_pixels": 5,
+      "variant": 0
+    },
+    {
+      "allele": 1,
+      "inspiration": "Chrysaora Pacific nettle",
+      "bell_width_pixels": 8,
+      "bell_height_pixels": 5,
+      "belt": true,
+      "belt_height": 1,
+      "curled": true,
+      "tentacle_length_pixels": 13,
+      "variant": 0
+    },
+    {
+      "allele": 2,
+      "inspiration": "Chrysaora black nettle",
+      "bell_width_pixels": 8,
+      "bell_height_pixels": 5,
+      "belt": true,
+      "belt_height": 1,
+      "curled": true,
+      "tentacle_length_pixels": 13,
+      "variant": 0
+    },
+    {
+      "allele": 3,
+      "inspiration": "Chrysaora purple stripes",
+      "bell_width_pixels": 8,
+      "bell_height_pixels": 4,
+      "belt": true,
+      "belt_height": 1,
+      "curled": false,
+      "tentacle_length_pixels": 12,
+      "variant": 0
+    },
+    {
+      "allele": 4,
+      "inspiration": "Cyanea lions mane",
+      "bell_width_pixels": 10,
+      "bell_height_pixels": 5,
+      "belt": false,
+      "belt_height": 0,
+      "curled": true,
+      "tentacle_length_pixels": 12,
+      "variant": 0
+    },
+    {
+      "allele": 5,
+      "inspiration": "Phacellophora egg yolk",
+      "bell_width_pixels": 10,
+      "bell_height_pixels": 3,
+      "belt": false,
+      "belt_height": 0,
+      "curled": false,
+      "tentacle_length_pixels": 11,
+      "variant": 0
+    },
+    {
+      "allele": 6,
+      "inspiration": "Mastigias spotted",
+      "bell_width_pixels": 8,
+      "bell_height_pixels": 5,
+      "belt": false,
+      "belt_height": 0,
+      "curled": false,
+      "tentacle_length_pixels": 8,
+      "variant": 0
+    },
+    {
+      "allele": 7,
+      "inspiration": "Olindias flower hat",
+      "bell_width_pixels": 8,
+      "bell_height_pixels": 4,
+      "belt": true,
+      "belt_height": 1,
+      "curled": true,
+      "tentacle_length_pixels": 9,
+      "variant": 0
+    },
+    {
+      "allele": 8,
+      "inspiration": "Crossota psychedelic",
+      "bell_width_pixels": 6,
+      "bell_height_pixels": 6,
+      "belt": false,
+      "belt_height": 0,
+      "curled": true,
+      "tentacle_length_pixels": 12,
+      "variant": 0
+    },
+    {
+      "allele": 9,
+      "inspiration": "Benthocodon crimson",
+      "bell_width_pixels": 6,
+      "bell_height_pixels": 5,
+      "belt": true,
+      "belt_height": 1,
+      "curled": false,
+      "tentacle_length_pixels": 10,
+      "variant": 0
+    },
+    {
+      "allele": 10,
+      "inspiration": "Atolla crown",
+      "bell_width_pixels": 8,
+      "bell_height_pixels": 5,
+      "belt": true,
+      "belt_height": 1,
+      "curled": false,
+      "tentacle_length_pixels": 12,
+      "variant": 0
+    },
+    {
+      "allele": 11,
+      "inspiration": "Rhizostoma barrel",
+      "bell_width_pixels": 10,
+      "bell_height_pixels": 6,
+      "belt": false,
+      "belt_height": 0,
+      "curled": true,
+      "tentacle_length_pixels": 8,
+      "variant": 0
+    },
+    {
+      "allele": 12,
+      "inspiration": "Cotylorhiza golden",
+      "bell_width_pixels": 10,
+      "bell_height_pixels": 3,
+      "belt": true,
+      "belt_height": 1,
+      "curled": true,
+      "tentacle_length_pixels": 7,
+      "variant": 0
+    },
+    {
+      "allele": 13,
+      "inspiration": "Aurelia moon",
+      "bell_width_pixels": 8,
+      "bell_height_pixels": 3,
+      "belt": false,
+      "belt_height": 0,
+      "curled": false,
+      "tentacle_length_pixels": 5,
+      "variant": 1
+    },
+    {
+      "allele": 14,
+      "inspiration": "Chrysaora Pacific nettle",
+      "bell_width_pixels": 8,
+      "bell_height_pixels": 5,
+      "belt": true,
+      "belt_height": 2,
+      "curled": true,
+      "tentacle_length_pixels": 13,
+      "variant": 1
+    },
+    {
+      "allele": 15,
+      "inspiration": "Chrysaora black nettle",
+      "bell_width_pixels": 8,
+      "bell_height_pixels": 5,
+      "belt": true,
+      "belt_height": 2,
+      "curled": true,
+      "tentacle_length_pixels": 13,
+      "variant": 1
+    },
+    {
+      "allele": 16,
+      "inspiration": "Chrysaora purple stripes",
+      "bell_width_pixels": 8,
+      "bell_height_pixels": 4,
+      "belt": true,
+      "belt_height": 2,
+      "curled": false,
+      "tentacle_length_pixels": 12,
+      "variant": 1
+    },
+    {
+      "allele": 17,
+      "inspiration": "Cyanea lions mane",
+      "bell_width_pixels": 10,
+      "bell_height_pixels": 5,
+      "belt": false,
+      "belt_height": 0,
+      "curled": true,
+      "tentacle_length_pixels": 12,
+      "variant": 1
+    },
+    {
+      "allele": 18,
+      "inspiration": "Phacellophora egg yolk",
+      "bell_width_pixels": 10,
+      "bell_height_pixels": 3,
+      "belt": false,
+      "belt_height": 0,
+      "curled": false,
+      "tentacle_length_pixels": 11,
+      "variant": 1
+    },
+    {
+      "allele": 19,
+      "inspiration": "Mastigias spotted",
+      "bell_width_pixels": 8,
+      "bell_height_pixels": 5,
+      "belt": false,
+      "belt_height": 0,
+      "curled": false,
+      "tentacle_length_pixels": 8,
+      "variant": 1
+    },
+    {
+      "allele": 20,
+      "inspiration": "Olindias flower hat",
+      "bell_width_pixels": 8,
+      "bell_height_pixels": 4,
+      "belt": true,
+      "belt_height": 2,
+      "curled": true,
+      "tentacle_length_pixels": 9,
+      "variant": 1
+    },
+    {
+      "allele": 21,
+      "inspiration": "Crossota psychedelic",
+      "bell_width_pixels": 6,
+      "bell_height_pixels": 6,
+      "belt": false,
+      "belt_height": 0,
+      "curled": true,
+      "tentacle_length_pixels": 12,
+      "variant": 1
+    },
+    {
+      "allele": 22,
+      "inspiration": "Benthocodon crimson",
+      "bell_width_pixels": 6,
+      "bell_height_pixels": 5,
+      "belt": true,
+      "belt_height": 2,
+      "curled": false,
+      "tentacle_length_pixels": 10,
+      "variant": 1
+    },
+    {
+      "allele": 23,
+      "inspiration": "Atolla crown",
+      "bell_width_pixels": 8,
+      "bell_height_pixels": 5,
+      "belt": true,
+      "belt_height": 2,
+      "curled": false,
+      "tentacle_length_pixels": 12,
+      "variant": 1
+    },
+    {
+      "allele": 24,
+      "inspiration": "Rhizostoma barrel",
+      "bell_width_pixels": 10,
+      "bell_height_pixels": 6,
+      "belt": false,
+      "belt_height": 0,
+      "curled": true,
+      "tentacle_length_pixels": 8,
+      "variant": 1
+    },
+    {
+      "allele": 25,
+      "inspiration": "Cotylorhiza golden",
+      "bell_width_pixels": 10,
+      "bell_height_pixels": 3,
+      "belt": true,
+      "belt_height": 2,
+      "curled": true,
+      "tentacle_length_pixels": 7,
+      "variant": 1
+    }
+  ]
+}

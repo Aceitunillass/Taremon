@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.expansion.Visual3262Test" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-10-19T06:34:44" hostname="8fa19fbc06c0" time="0.016">
+  <properties/>
+  <testcase name="whalesHaveSolidPectoralFinsAndConservativeJawAngle()" classname="com.taremon.shores.expansion.Visual3262Test" time="0.012"/>
+  <testcase name="larvaeAreFourDistinctNativeMeshes()" classname="com.taremon.shores.expansion.Visual3262Test" time="0.001"/>
+  <testcase name="mantaKeepsTwoDiscreetPixelEyesAndButterflyNoEyeVoxels()" classname="com.taremon.shores.expansion.Visual3262Test" time="0.001"/>
+  <testcase name="blackIconPreservesVanillaSizeAndAlpha()" classname="com.taremon.shores.expansion.Visual3262Test" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

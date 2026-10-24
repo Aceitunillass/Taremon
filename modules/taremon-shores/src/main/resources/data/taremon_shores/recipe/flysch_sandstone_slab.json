@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "taremon_shores:flysch_sandstone"
+    }
+  },
+  "result": {
+    "id": "taremon_shores:flysch_sandstone_slab",
+    "count": 6
+  }
+}

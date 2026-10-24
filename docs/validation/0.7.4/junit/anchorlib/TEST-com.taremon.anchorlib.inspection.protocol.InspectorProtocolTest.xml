@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.anchorlib.inspection.protocol.InspectorProtocolTest" tests="19" skipped="0" failures="0" errors="0" timestamp="2026-10-19T19:49:06" hostname="b958eef29ca6" time="1.315">
+  <properties/>
+  <testcase name="utilityNextPageHasRemainingCandidates()" classname="com.taremon.anchorlib.inspection.protocol.InspectorProtocolTest" time="0.068"/>
+  <testcase name="changingViewInvalidatesPagesAndPendingOnlyForItsTarget()" classname="com.taremon.anchorlib.inspection.protocol.InspectorProtocolTest" time="0.031"/>
+  <testcase name="reproducesLegacyOverflowAndRejectsSafely()" classname="com.taremon.anchorlib.inspection.protocol.InspectorProtocolTest" time="1.145"/>
+  <testcase name="sectionHardBudgetUsesBytesNotCharacters()" classname="com.taremon.anchorlib.inspection.protocol.InspectorProtocolTest" time="0.011"/>
+  <testcase name="guardCallsSenderExactlyOnceWithSafeError()" classname="com.taremon.anchorlib.inspection.protocol.InspectorProtocolTest" time="0.005"/>
+  <testcase name="unchangedStaticRevisionSuppressesResend()" classname="com.taremon.anchorlib.inspection.protocol.InspectorProtocolTest" time="0.001"/>
+  <testcase name="baseContainsOnlySummaryAndRevisionIds()" classname="com.taremon.anchorlib.inspection.protocol.InspectorProtocolTest" time="0.011"/>
+  <testcase name="localAndRemoteUseSameBoundedCodec()" classname="com.taremon.anchorlib.inspection.protocol.InspectorProtocolTest" time="0.001"/>
+  <testcase name="thirtyTwoRelativeRoutePointsUseThreeFloatsEach()" classname="com.taremon.anchorlib.inspection.protocol.InspectorProtocolTest" time="0.002"/>
+  <testcase name="unicodeSurrogatesNeverCrashEncoding()" classname="com.taremon.anchorlib.inspection.protocol.InspectorProtocolTest" time="0.002"/>
+  <testcase name="allRequiredCollectionBudgetsArePageSizes()" classname="com.taremon.anchorlib.inspection.protocol.InspectorProtocolTest" time="0.001"/>
+  <testcase name="tagsRoundTripWithoutDiagnosticStrings()" classname="com.taremon.anchorlib.inspection.protocol.InspectorProtocolTest" time="0.005"/>
+  <testcase name="baseOverBudgetShortensSafely()" classname="com.taremon.anchorlib.inspection.protocol.InspectorProtocolTest" time="0.005"/>
+  <testcase name="unloadedTargetReturnsSmallTypedError()" classname="com.taremon.anchorlib.inspection.protocol.InspectorProtocolTest" time="0.002"/>
+  <testcase name="iteratorOnlyReadsRequestedSemanticPage()" classname="com.taremon.anchorlib.inspection.protocol.InspectorProtocolTest" time="0.001"/>
+  <testcase name="duplicatePendingRequestsCoalesce()" classname="com.taremon.anchorlib.inspection.protocol.InspectorProtocolTest" time="0.001"/>
+  <testcase name="requestUsesTypedUuidRevisionAndPage()" classname="com.taremon.anchorlib.inspection.protocol.InspectorProtocolTest" time="0.004"/>
+  <testcase name="semanticTargetIsBounded()" classname="com.taremon.anchorlib.inspection.protocol.InspectorProtocolTest" time="0.001"/>
+  <testcase name="unchangedReplyRetainsCachedData()" classname="com.taremon.anchorlib.inspection.protocol.InspectorProtocolTest" time="0.001"/>
+  <system-out><![CDATA[WARN StatusConsoleListener Advanced terminal features are not available in this environment
+[21:49:07] [Test worker/WARN] [co.ta.an.in.pr.InspectorPayloadGuard/]: Inspector bounded response target=00000000-0000-0000-0000-000000000123 section=history originalBytes=98305 sentBytes=56 status=SECTION_TOO_LARGE
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

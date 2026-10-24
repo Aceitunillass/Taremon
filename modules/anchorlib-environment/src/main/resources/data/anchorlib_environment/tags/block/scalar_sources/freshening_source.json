@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#taremon_shores:scalar_sources/freshening_source",
+      "required": false
+    }
+  ]
+}

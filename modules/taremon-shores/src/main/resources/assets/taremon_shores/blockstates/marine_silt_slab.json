@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "taremon_shores:block/marine_silt_slab"
+    },
+    "type=top": {
+      "model": "taremon_shores:block/marine_silt_slab_top"
+    },
+    "type=double": {
+      "model": "taremon_shores:block/marine_silt"
+    }
+  }
+}

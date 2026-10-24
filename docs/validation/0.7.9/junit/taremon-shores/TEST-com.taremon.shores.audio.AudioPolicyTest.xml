@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.audio.AudioPolicyTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-10-20T17:26:16" hostname="cb70a91ba574" time="0.014">
+  <properties/>
+  <testcase name="sixTrackShuffleHasNoRepeatsAndIncludesEveryTrack()" classname="com.taremon.shores.audio.AudioPolicyTest" time="0.002"/>
+  <testcase name="weatherCrossfadesRainIntoStormAndDoesNotTreatSnowAsRain()" classname="com.taremon.shores.audio.AudioPolicyTest" time="0.001"/>
+  <testcase name="silenceStartsAfterSongsAndHonorsConfiguredBounds()" classname="com.taremon.shores.audio.AudioPolicyTest" time="0.001"/>
+  <testcase name="vocalBeakHasAnEnvelopeAndReturnsToClosed()" classname="com.taremon.shores.audio.AudioPolicyTest" time="0.001"/>
+  <testcase name="ambientBedDoesNotDependOnMusicAndHabitatLoopsNeedNearbySources()" classname="com.taremon.shores.audio.AudioPolicyTest" time="0.001"/>
+  <testcase name="dawnUsesLocalPhaseWithoutAForcedNewAIAction()" classname="com.taremon.shores.audio.AudioPolicyTest" time="0.001"/>
+  <testcase name="bubblesRequireWaterAndActualFeeding()" classname="com.taremon.shores.audio.AudioPolicyTest" time="0.0"/>
+  <testcase name="fadesAreBoundedReversibleAndFinite()" classname="com.taremon.shores.audio.AudioPolicyTest" time="0.0"/>
+  <testcase name="sleepingBirdsAreQuietButRealDangerCanInterrupt()" classname="com.taremon.shores.audio.AudioPolicyTest" time="0.001"/>
+  <testcase name="everySuppliedFaunaClipHasAnActualContext()" classname="com.taremon.shores.audio.AudioPolicyTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

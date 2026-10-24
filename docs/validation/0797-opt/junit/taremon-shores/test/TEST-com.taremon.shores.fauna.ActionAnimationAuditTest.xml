@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.fauna.ActionAnimationAuditTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-10-22T18:58:11" hostname="4a294ee7be38" time="0.386">
+  <properties/>
+  <testcase name="cnidarianLocalActionsAreNeverVoluntaryRoutes()" classname="com.taremon.shores.fauna.ActionAnimationAuditTest" time="0.0"/>
+  <testcase name="restfulStatesAlwaysBlockVoluntaryPropulsionButTravelStatesDoNot()" classname="com.taremon.shores.fauna.ActionAnimationAuditTest" time="0.0"/>
+  <testcase name="producerInspectorReportsPaidPhotosynthesisDuringRecovery()" classname="com.taremon.shores.fauna.ActionAnimationAuditTest" time="0.026"/>
+  <testcase name="restingPlanktonCannotHaveAnActiveVoluntaryMigrationTarget()" classname="com.taremon.shores.fauna.ActionAnimationAuditTest" time="0.001"/>
+  <testcase name="coastalRestAssessmentAndLocomotionClipsExistForEveryAdult()" classname="com.taremon.shores.fauna.ActionAnimationAuditTest" time="0.006"/>
+  <testcase name="everyNewMorphAndBabyHasItsResolvedRuntimeClips()" classname="com.taremon.shores.fauna.ActionAnimationAuditTest" time="0.352"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

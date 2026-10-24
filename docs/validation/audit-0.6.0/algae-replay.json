@@ -1,0 +1,210 @@
+{
+  "baseline051": {
+    "componentCpuMs": 47.286876,
+    "individuals": 64,
+    "initialPlantBiomass": 57.699915936827054,
+    "externalFixation": 0.0010434427875443278,
+    "controlledLight": 0.3,
+    "controlledTemperatureC": 14,
+    "controlledDepthMetres": 3,
+    "originalCellsAndIndividualPhysiology": true,
+    "waterAndAttachmentAssumedValid": true,
+    "fullWorldRun": false,
+    "samples": [
+      {
+        "tick": 20,
+        "survivors": 64,
+        "healthMean": 0.30364843749999926,
+        "biomass": 57.63195181377996
+      },
+      {
+        "tick": 420,
+        "survivors": 46,
+        "healthMean": 0.2088578124999994,
+        "biomass": 56.55650040849812
+      },
+      {
+        "tick": 820,
+        "survivors": 17,
+        "healthMean": 0.15082812499999984,
+        "biomass": 55.90790163504524
+      },
+      {
+        "tick": 1220,
+        "survivors": 17,
+        "healthMean": 0.11895312499999981,
+        "biomass": 55.58995810806323
+      },
+      {
+        "tick": 1620,
+        "survivors": 17,
+        "healthMean": 0.08707812499999978,
+        "biomass": 55.24104166033755
+      },
+      {
+        "tick": 2020,
+        "survivors": 17,
+        "healthMean": 0.055203124999999756,
+        "biomass": 54.86349213385666
+      },
+      {
+        "tick": 2420,
+        "survivors": 17,
+        "healthMean": 0.023328124999999724,
+        "biomass": 54.45979875844091
+      },
+      {
+        "tick": 2820,
+        "survivors": 0,
+        "healthMean": 0.0,
+        "biomass": 54.13654795212395
+      },
+      {
+        "tick": 3220,
+        "survivors": 0,
+        "healthMean": 0.0,
+        "biomass": 54.13654795212395
+      },
+      {
+        "tick": 3620,
+        "survivors": 0,
+        "healthMean": 0.0,
+        "biomass": 54.13654795212395
+      },
+      {
+        "tick": 4020,
+        "survivors": 0,
+        "healthMean": 0.0,
+        "biomass": 54.13654795212395
+      },
+      {
+        "tick": 4420,
+        "survivors": 0,
+        "healthMean": 0.0,
+        "biomass": 54.13654795212395
+      },
+      {
+        "tick": 4820,
+        "survivors": 0,
+        "healthMean": 0.0,
+        "biomass": 54.13654795212395
+      },
+      {
+        "tick": 5220,
+        "survivors": 0,
+        "healthMean": 0.0,
+        "biomass": 54.13654795212395
+      },
+      {
+        "tick": 5600,
+        "survivors": 0,
+        "healthMean": 0.0,
+        "biomass": 54.13654795212395
+      }
+    ]
+  },
+  "experience060": {
+    "componentCpuMs": 93.475548,
+    "individuals": 64,
+    "initialPlantBiomass": 57.699915936827054,
+    "externalFixation": 0.020058578151466906,
+    "controlledLight": 0.3,
+    "controlledTemperatureC": 14,
+    "controlledDepthMetres": 3,
+    "originalCellsAndIndividualPhysiology": true,
+    "waterAndAttachmentAssumedValid": true,
+    "fullWorldRun": false,
+    "samples": [
+      {
+        "tick": 20,
+        "survivors": 64,
+        "healthMean": 0.309599689831877,
+        "biomass": 57.63237085535198
+      },
+      {
+        "tick": 420,
+        "survivors": 64,
+        "healthMean": 0.30862634916667536,
+        "biomass": 56.29852860275535
+      },
+      {
+        "tick": 820,
+        "survivors": 64,
+        "healthMean": 0.30765607368387404,
+        "biomass": 54.99662594482844
+      },
+      {
+        "tick": 1220,
+        "survivors": 64,
+        "healthMean": 0.30668885371626703,
+        "biomass": 53.72586745865879
+      },
+      {
+        "tick": 1620,
+        "survivors": 64,
+        "healthMean": 0.3057246796271786,
+        "biomass": 52.48547822624536
+      },
+      {
+        "tick": 2020,
+        "survivors": 64,
+        "healthMean": 0.3047635418103668,
+        "biomass": 51.27470329334902
+      },
+      {
+        "tick": 2420,
+        "survivors": 64,
+        "healthMean": 0.3038054306899273,
+        "biomass": 50.09280714286315
+      },
+      {
+        "tick": 2820,
+        "survivors": 64,
+        "healthMean": 0.30285033672019745,
+        "biomass": 48.9390731823012
+      },
+      {
+        "tick": 3220,
+        "survivors": 64,
+        "healthMean": 0.30189825038566026,
+        "biomass": 47.812803245010564
+      },
+      {
+        "tick": 3620,
+        "survivors": 64,
+        "healthMean": 0.3009491622008498,
+        "biomass": 46.71331710473444
+      },
+      {
+        "tick": 4020,
+        "survivors": 64,
+        "healthMean": 0.3000030627102555,
+        "biomass": 45.63995200315483
+      },
+      {
+        "tick": 4420,
+        "survivors": 64,
+        "healthMean": 0.299059942488228,
+        "biomass": 44.59206219006095
+      },
+      {
+        "tick": 4820,
+        "survivors": 64,
+        "healthMean": 0.29811979213888434,
+        "biomass": 43.56901847579815
+      },
+      {
+        "tick": 5220,
+        "survivors": 64,
+        "healthMean": 0.29718260229601395,
+        "biomass": 42.57020779566245
+      },
+      {
+        "tick": 5600,
+        "survivors": 64,
+        "healthMean": 0.296295005610151,
+        "biomass": 41.643239236005385
+      }
+    ]
+  }
+}

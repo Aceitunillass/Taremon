@@ -1,0 +1,9 @@
+{
+  "shader": "rendertype_entity_translucent",
+  "renderer": "llvmpipe (LLVM 20.1.2, 256 bits)",
+  "submission_order_independent": true,
+  "later_water_cannot_overwrite_front_skin": true,
+  "opaque_anatomy_retained": true,
+  "regression_detected": true,
+  "limitations": "Depth-sorted translucent surfaces cannot exactly resolve every intersecting translucent volume; no order-independent transparency claim."
+}

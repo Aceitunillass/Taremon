@@ -1,0 +1,14 @@
+{
+  "ok": true,
+  "architecture": "UTILITY_REACTIVE_051",
+  "animalAdapters": [
+    "CoastalCreature",
+    "GullEntity",
+    "NewFaunaEntity",
+    "CnidarianCycle",
+    "BarnacleBiology",
+    "SpongeCycle"
+  ],
+  "aggregateRepresentation": "Plancton conserva cohortes y el n\u00facleo num\u00e9rico Utility; no se crean cerebros ni entidades por part\u00edcula. ReefSymbiont es una microalga, no fauna.",
+  "errors": []
+}

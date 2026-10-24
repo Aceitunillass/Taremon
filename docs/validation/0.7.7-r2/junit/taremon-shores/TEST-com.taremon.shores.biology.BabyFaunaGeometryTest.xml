@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.biology.BabyFaunaGeometryTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-10-20T15:48:06" hostname="cb70a91ba574" time="0.86">
+  <properties/>
+  <testcase name="exportActualJuvenilePosesForOffscreen()" classname="com.taremon.shores.biology.BabyFaunaGeometryTest" time="0.481"/>
+  <testcase name="juvenileMurexVariantsAreRealTexturesAndAdultMappingPreserved()" classname="com.taremon.shores.biology.BabyFaunaGeometryTest" time="0.003"/>
+  <testcase name="razorIsWormAndChonkyHasItsOwnTail()" classname="com.taremon.shores.biology.BabyFaunaGeometryTest" time="0.003"/>
+  <testcase name="everyMorphHasOwnNativeGeometryAndDeliberateTexture()" classname="com.taremon.shores.biology.BabyFaunaGeometryTest" time="0.037"/>
+  <testcase name="movementRestAndFeedingAreDistinctAndPauseFrozen()" classname="com.taremon.shores.biology.BabyFaunaGeometryTest" time="0.032"/>
+  <testcase name="adultCarcassesPreserveSpeciesAnatomyWithDeliberateWoundsAndOwnSkin()" classname="com.taremon.shores.biology.BabyFaunaGeometryTest" time="0.051"/>
+  <testcase name="nativeCorpsePreservesAnatomyAndHasDedicatedWoundsAndSkin()" classname="com.taremon.shores.biology.BabyFaunaGeometryTest" time="0.036"/>
+  <testcase name="morphSpecificDimensionsAreSmallPositive()" classname="com.taremon.shores.biology.BabyFaunaGeometryTest" time="0.001"/>
+  <testcase name="bivalveShellHasSpecificJuvenilePrefixThenPersistentAdultGrowth()" classname="com.taremon.shores.biology.BabyFaunaGeometryTest" time="0.202"/>
+  <testcase name="nativeWholeUnitsPlanesAndSimpleBoneBudget()" classname="com.taremon.shores.biology.BabyFaunaGeometryTest" time="0.008"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

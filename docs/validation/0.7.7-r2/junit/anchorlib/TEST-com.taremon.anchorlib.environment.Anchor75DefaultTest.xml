@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.anchorlib.environment.Anchor75DefaultTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-10-20T13:21:38" hostname="cb70a91ba574" time="0.1">
+  <properties/>
+  <testcase name="freshDefaultCreates75BlocksAnd15625Cells()" classname="com.taremon.anchorlib.environment.Anchor75DefaultTest" time="0.064"/>
+  <testcase name="savedAnchorsAndEvery75CellKeepTheirExactGeometry()" classname="com.taremon.anchorlib.environment.Anchor75DefaultTest" time="0.017"/>
+  <testcase name="chosenSizeAfterMigrationAndLegacySettingRemainValid()" classname="com.taremon.anchorlib.environment.Anchor75DefaultTest" time="0.008"/>
+  <testcase name="previousDefaultMigratesOnceWithoutChangingCustomBudgets()" classname="com.taremon.anchorlib.environment.Anchor75DefaultTest" time="0.006"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

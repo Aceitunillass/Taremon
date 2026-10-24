@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.anchorlib.environmentmodule.field.OceanIntegrationTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-10-19T06:34:04" hostname="8fa19fbc06c0" time="0.065">
+  <properties/>
+  <testcase name="actualEnvironmentOwnsConservativePhaseAndPauseAndInvalidation()" classname="com.taremon.anchorlib.environmentmodule.field.OceanIntegrationTest" time="0.008"/>
+  <testcase name="managedOceanRequiresModuleAndDoesNotCatchUpInactiveSalinity()" classname="com.taremon.anchorlib.environmentmodule.field.OceanIntegrationTest" time="0.003"/>
+  <testcase name="airAndLegacySamplerEvolutionRemainBitExact()" classname="com.taremon.anchorlib.environmentmodule.field.OceanIntegrationTest" time="0.053"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

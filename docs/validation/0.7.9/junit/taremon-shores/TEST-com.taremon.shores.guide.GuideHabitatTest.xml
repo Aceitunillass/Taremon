@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.guide.GuideHabitatTest" tests="15" skipped="0" failures="0" errors="0" timestamp="2026-10-20T17:27:06" hostname="cb70a91ba574" time="0.007">
+  <properties/>
+  <testcase name="everyShoreMorphUsesItsRuntimeProfileWithTheCorrectDietInputs()" classname="com.taremon.shores.guide.GuideHabitatTest" time="0.002"/>
+  <testcase name="airBreathingWhalesDoNotNeedDissolvedOxygenButFishDo()" classname="com.taremon.shores.guide.GuideHabitatTest" time="0.0"/>
+  <testcase name="zooCannotStandInForMurexPrey()" classname="com.taremon.shores.guide.GuideHabitatTest" time="0.001"/>
+  <testcase name="everyFaunaMorphUsesItsRuntimeProfileIncludingVisiblePrey()" classname="com.taremon.shores.guide.GuideHabitatTest" time="0.0"/>
+  <testcase name="foodAndMineralShortagesRemainLimitingEvenWithFavourableClimate()" classname="com.taremon.shores.guide.GuideHabitatTest" time="0.001"/>
+  <testcase name="everyCatalogAdultIsClassifiedWithoutANumericGenericFallback()" classname="com.taremon.shores.guide.GuideHabitatTest" time="0.001"/>
+  <testcase name="unknownPreyIsNotAbsentPreyOrDefaultForaging()" classname="com.taremon.shores.guide.GuideHabitatTest" time="0.0"/>
+  <testcase name="unknownLightIsNotSilentlyDroppedFromAnOtherwiseHighScore()" classname="com.taremon.shores.guide.GuideHabitatTest" time="0.001"/>
+  <testcase name="algaeRequireActualWaterNotHumidAir()" classname="com.taremon.shores.guide.GuideHabitatTest" time="0.0"/>
+  <testcase name="unknownOxygenAndUnknownLivingCoverAreNotFavourableDefaults()" classname="com.taremon.shores.guide.GuideHabitatTest" time="0.0"/>
+  <testcase name="cnidariansCountZooplanktonAndAttachmentAsTheirRuntimeDoes()" classname="com.taremon.shores.guide.GuideHabitatTest" time="0.0"/>
+  <testcase name="spongeCountsOxygenAndItsActualMixedFoodSupply()" classname="com.taremon.shores.guide.GuideHabitatTest" time="0.001"/>
+  <testcase name="birdOnLandDoesNotRequireAquaticCellDepthLightSalinityOrOxygen()" classname="com.taremon.shores.guide.GuideHabitatTest" time="0.0"/>
+  <testcase name="unsupportedBiologyNeverFallsBackToLightAndMinerals()" classname="com.taremon.shores.guide.GuideHabitatTest" time="0.0"/>
+  <testcase name="abyssalWaterExcludesGullsWithoutAnInventedFoodSurvey()" classname="com.taremon.shores.guide.GuideHabitatTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

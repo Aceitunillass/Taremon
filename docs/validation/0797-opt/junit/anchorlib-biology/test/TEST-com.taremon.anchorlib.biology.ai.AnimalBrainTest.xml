@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.anchorlib.biology.ai.AnimalBrainTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-10-22T18:54:01" hostname="4a294ee7be38" time="0.078">
+  <properties/>
+  <testcase name="everyAdapterSharesFailureMemoryAndSingleOutcome()" classname="com.taremon.anchorlib.biology.ai.AnimalBrainTest" time="0.006"/>
+  <testcase name="motorReplacementCannotBePunishedOrRewardedAsOldGoal()" classname="com.taremon.anchorlib.biology.ai.AnimalBrainTest" time="0.003"/>
+  <testcase name="physicalContactCompletionUsesSharedHabituationAndSurvivesSave()" classname="com.taremon.anchorlib.biology.ai.AnimalBrainTest" time="0.022"/>
+  <testcase name="alreadySatisfiedRestDoesNotGenerateFreePsychologyRewards()" classname="com.taremon.anchorlib.biology.ai.AnimalBrainTest" time="0.018"/>
+  <testcase name="replacementWithReusedIdStartsFreshAndHandlingHasNoDeadline()" classname="com.taremon.anchorlib.biology.ai.AnimalBrainTest" time="0.003"/>
+  <testcase name="habituationDoesNotStripCircadianOrEmergencyMetadata()" classname="com.taremon.anchorlib.biology.ai.AnimalBrainTest" time="0.003"/>
+  <testcase name="boundedAttentionRotatesAndKeepsTheCommittedTarget()" classname="com.taremon.anchorlib.biology.ai.AnimalBrainTest" time="0.014"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

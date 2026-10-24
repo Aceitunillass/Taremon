@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.ecology.D20BoundaryTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-10-20T13:46:19" hostname="cb70a91ba574" time="0.029">
+  <properties/>
+  <testcase name="migratedSerializedIdsAndNumericProjectionUseCoreContracts()" classname="com.taremon.shores.ecology.D20BoundaryTest" time="0.002"/>
+  <testcase name="shoresMorphsUseTheOneCoreRegistry()" classname="com.taremon.shores.ecology.D20BoundaryTest" time="0.001"/>
+  <testcase name="uuidRemainsTechnicalButOrdinaryUiUsesLabelsAndCoreFormatter()" classname="com.taremon.shores.ecology.D20BoundaryTest" time="0.01"/>
+  <testcase name="coreHasNoReverseSourceDependencyAndShoreHasRealProjectDependency()" classname="com.taremon.shores.ecology.D20BoundaryTest" time="0.016"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

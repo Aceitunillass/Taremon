@@ -1,0 +1,23 @@
+{
+  "build": "0.2.0-20261018-SHELLS3",
+  "tests": [
+    {
+      "class": "Wip131VisualTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "ShellPigmentIntegrationTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "graphical_client_started": false,
+  "full_suite_repeated": false,
+  "clam_original_json_uv_and_texture_exact": true,
+  "baby_mantis_and_snail_unchanged": true
+}

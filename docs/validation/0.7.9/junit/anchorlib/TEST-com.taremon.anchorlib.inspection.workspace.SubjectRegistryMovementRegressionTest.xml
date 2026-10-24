@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.anchorlib.inspection.workspace.SubjectRegistryMovementRegressionTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-10-20T17:24:19" hostname="cb70a91ba574" time="2.393">
+  <properties/>
+  <testcase name="fullSavedAnchorCanRefreshAllLivingSubjectsWithoutQuadraticEvictionScan()" classname="com.taremon.anchorlib.inspection.workspace.SubjectRegistryMovementRegressionTest" time="0.398"/>
+  <testcase name="tombstoneEvictionKeepsRegistrationOrderEvenWhenDeathsArriveInReverse()" classname="com.taremon.anchorlib.inspection.workspace.SubjectRegistryMovementRegressionTest" time="0.037"/>
+  <testcase name="reloadingClearsOldEvictionIndexAndPreservesRevivedSubjects()" classname="com.taremon.anchorlib.inspection.workspace.SubjectRegistryMovementRegressionTest" time="0.008"/>
+  <testcase name="indexedCleanupMatchesOriginalForUpdatesDeathsResurrectionsDepartureAndReload()" classname="com.taremon.anchorlib.inspection.workspace.SubjectRegistryMovementRegressionTest" time="1.948"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

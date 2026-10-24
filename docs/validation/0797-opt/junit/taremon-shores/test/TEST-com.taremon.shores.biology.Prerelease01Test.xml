@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.biology.Prerelease01Test" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-10-22T18:57:58" hostname="4a294ee7be38" time="0.205">
+  <properties/>
+  <testcase name="nativeSolidFacesAndTheirAtlasCoordinatesAreNeverDeleted()" classname="com.taremon.shores.biology.Prerelease01Test" time="0.186"/>
+  <testcase name="autonomousSymbiontProducesNetOxygenInLightAndConsumesItInDarkness()" classname="com.taremon.shores.biology.Prerelease01Test" time="0.001"/>
+  <testcase name="oralFlowIsFrontalFiniteAndStopsAtZeroTime()" classname="com.taremon.shores.biology.Prerelease01Test" time="0.001"/>
+  <testcase name="floatingGullFoldsBothLegsAndLooksIntoWater()" classname="com.taremon.shores.biology.Prerelease01Test" time="0.001"/>
+  <testcase name="nativeEggsAreActuallySixteenPixelsAndHaveNoSecondTintLayer()" classname="com.taremon.shores.biology.Prerelease01Test" time="0.012"/>
+  <testcase name="currentAidAndResistanceChangeEffortAndPassiveDriftIsFree()" classname="com.taremon.shores.biology.Prerelease01Test" time="0.001"/>
+  <testcase name="hostedAlgaeIndexReloadAndReleaseKeepIdentityAndMatter()" classname="com.taremon.shores.biology.Prerelease01Test" time="0.001"/>
+  <testcase name="thinNativeRemainsKeepTheirOriginWhileYawRotatesTheirBounds()" classname="com.taremon.shores.biology.Prerelease01Test" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.ecology.HabitatProfilesTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-10-19T19:49:42" hostname="b958eef29ca6" time="0.038">
+  <properties/>
+  <testcase name="fictionalUrchinAndHydrothermalRazorHaveDifferentRealPreferences()" classname="com.taremon.shores.ecology.HabitatProfilesTest" time="0.026"/>
+  <testcase name="larvalGastropodsRequireDetritusAndStructuralMinerals()" classname="com.taremon.shores.ecology.HabitatProfilesTest" time="0.001"/>
+  <testcase name="unsuitableSettlementHasZeroWeight()" classname="com.taremon.shores.ecology.HabitatProfilesTest" time="0.003"/>
+  <testcase name="hatchlingsUseJuvenileDietNotAdultFoodPool()" classname="com.taremon.shores.ecology.HabitatProfilesTest" time="0.001"/>
+  <testcase name="oxygenHardGateCannotBeCompensatedByEverythingElse()" classname="com.taremon.shores.ecology.HabitatProfilesTest" time="0.0"/>
+  <testcase name="allMorphContextsStayBoundedAndReportLimitingFactor()" classname="com.taremon.shores.ecology.HabitatProfilesTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

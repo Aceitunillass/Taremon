@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "taremon_shores:bedded_limestone"
+    }
+  },
+  "result": {
+    "id": "taremon_shores:bedded_limestone_slab",
+    "count": 6
+  }
+}

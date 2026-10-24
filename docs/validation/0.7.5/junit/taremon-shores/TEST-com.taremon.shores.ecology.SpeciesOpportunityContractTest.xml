@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.ecology.SpeciesOpportunityContractTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-10-20T08:36:48" hostname="e3220f57d1b3" time="0.02">
+  <properties/>
+  <testcase name="[1] CLAM" classname="com.taremon.shores.ecology.SpeciesOpportunityContractTest" time="0.002"/>
+  <testcase name="[2] MUSSEL" classname="com.taremon.shores.ecology.SpeciesOpportunityContractTest" time="0.001"/>
+  <testcase name="[3] OYSTER" classname="com.taremon.shores.ecology.SpeciesOpportunityContractTest" time="0.001"/>
+  <testcase name="[4] URCHIN" classname="com.taremon.shores.ecology.SpeciesOpportunityContractTest" time="0.001"/>
+  <testcase name="[5] RAZOR_LIMPET" classname="com.taremon.shores.ecology.SpeciesOpportunityContractTest" time="0.0"/>
+  <testcase name="[6] TURBAN_SNAIL" classname="com.taremon.shores.ecology.SpeciesOpportunityContractTest" time="0.0"/>
+  <testcase name="[7] MUREX" classname="com.taremon.shores.ecology.SpeciesOpportunityContractTest" time="0.0"/>
+  <testcase name="[8] HERMIT_CRAB" classname="com.taremon.shores.ecology.SpeciesOpportunityContractTest" time="0.0"/>
+  <testcase name="[9] CHONKY_SHRIMP" classname="com.taremon.shores.ecology.SpeciesOpportunityContractTest" time="0.001"/>
+  <testcase name="[10] SEA_SLUG" classname="com.taremon.shores.ecology.SpeciesOpportunityContractTest" time="0.0"/>
+  <testcase name="[11] MANTIS_SHRIMP" classname="com.taremon.shores.ecology.SpeciesOpportunityContractTest" time="0.0"/>
+  <testcase name="[12] PRAWN" classname="com.taremon.shores.ecology.SpeciesOpportunityContractTest" time="0.001"/>
+  <testcase name="[13] CRAYFISH" classname="com.taremon.shores.ecology.SpeciesOpportunityContractTest" time="0.001"/>
+  <testcase name="intactAndPartialShellsHaveDistinctHandling()" classname="com.taremon.shores.ecology.SpeciesOpportunityContractTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

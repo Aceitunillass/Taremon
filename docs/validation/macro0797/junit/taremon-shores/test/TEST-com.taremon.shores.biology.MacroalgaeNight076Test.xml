@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.biology.MacroalgaeNight076Test" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-10-22T19:59:54" hostname="4a294ee7be38" time="0.179">
+  <properties/>
+  <testcase name="multipleCyclesRetainLivingTissueWithAvailableResources()" classname="com.taremon.shores.biology.MacroalgaeNight076Test" time="0.148"/>
+  <testcase name="controlledHealthyNightDoesNotKillAnImmersedMarineColony()" classname="com.taremon.shores.biology.MacroalgaeNight076Test" time="0.014"/>
+  <testcase name="replaySeparatesDarknessFromEmersionAndOxygenShortage()" classname="com.taremon.shores.biology.MacroalgaeNight076Test" time="0.01"/>
+  <testcase name="finiteMoistureAndSaveMigration()" classname="com.taremon.shores.biology.MacroalgaeNight076Test" time="0.005"/>
+  <system-out><![CDATA[ALGAE076_NIGHT morph=ULVA health=1.00000000 energy=0.58427049 biomass=0.93239382 oxygen=0.89989984
+ALGAE076_NIGHT morph=FUCUS health=1.00000000 energy=0.68151334 biomass=0.93239382 oxygen=0.89989984
+ALGAE076_NIGHT morph=PALMARIA health=1.00000000 energy=0.65408587 biomass=0.93239382 oxygen=0.89989984
+ALGAE076_NIGHT morph=CODIUM health=1.00000000 energy=0.65408587 biomass=0.93239382 oxygen=0.89989984
+ALGAE076_NIGHT morph=DICTYOTA health=1.00000000 energy=0.61568741 biomass=0.93239382 oxygen=0.89989984
+ALGAE076_NIGHT morph=CORALLINA health=1.00000000 energy=0.68151334 biomass=0.93239382 oxygen=0.89989984
+ALGAE076_NIGHT morph=CLADOPHORA health=1.00000000 energy=0.61568741 biomass=0.93239382 oxygen=0.89989984
+ALGAE076_DIAGNOSIS scenario=marine-night health=1.00000000 energy=0.35611547 biomass=0.86935824
+ALGAE076_DIAGNOSIS scenario=air-night health=0.95618870 energy=0.80000000 biomass=0.96637697
+ALGAE076_DIAGNOSIS scenario=anoxic-night health=0.95618870 energy=0.80000000 biomass=0.96637697
+ALGAE076_DIAGNOSIS scenario=fresh-night health=0.95618870 energy=0.35611547 biomass=0.86398378
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

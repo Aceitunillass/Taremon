@@ -1,0 +1,6 @@
+{
+  "baseline": "0.2.0-20261018-SHELLS3",
+  "resources_compared": 5844,
+  "changed": [],
+  "scope": "All runtime resources except mod version descriptors; includes geometry, textures, shaders, sounds, rates and habitat data."
+}

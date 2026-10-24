@@ -1,0 +1,67 @@
+{
+  "baseline051": {
+    "java": "21.0.12.1",
+    "cpu": 8,
+    "benchmark": {
+      "scoreCpuNsMedian": 49.59694,
+      "scoreAllocatedBytesPerOp": 32.0,
+      "eventCpuNsPerOp": 386.65765,
+      "eventAllocatedBytesPerOp": 128.00176
+    }
+  },
+  "experience060": {
+    "java": "21.0.12.1",
+    "cpu": 8,
+    "benchmark": {
+      "scoreCpuNsMedian": 44.737295,
+      "scoreAllocatedBytesPerOp": 32.0,
+      "eventCpuNsPerOp": 799.71469,
+      "eventAllocatedBytesPerOp": 399.26672
+    },
+    "withoutLearning": {
+      "enabled": false,
+      "seeds": 32,
+      "trialsPerSeed": 800,
+      "stableAccuracy": 0.5118750000000003,
+      "reversedAccuracy": 0.5031250000000003,
+      "foodMean": 60.32343749999961,
+      "damageMean": 23.870624999999876,
+      "reversalWindowLatencyMean": 61.78125,
+      "retentionReloadAtTrial": 400
+    },
+    "withLearning": {
+      "enabled": true,
+      "seeds": 32,
+      "trialsPerSeed": 800,
+      "stableAccuracy": 1.0000000000000007,
+      "reversedAccuracy": 1.0000000000000007,
+      "foodMean": 119.25000000000166,
+      "damageMean": 0.3,
+      "reversalWindowLatencyMean": 20.0,
+      "retentionReloadAtTrial": 400
+    },
+    "scaling": [
+      {
+        "population": 100,
+        "allDecisionsCpuMs": 0.539669,
+        "staggered200AnimalsCpuMs": 1.079338,
+        "candidateScores": 2400,
+        "perAnimalSavedBytes": 1301
+      },
+      {
+        "population": 1000,
+        "allDecisionsCpuMs": 6.17232,
+        "staggered200AnimalsCpuMs": 1.234464,
+        "candidateScores": 24000,
+        "perAnimalSavedBytes": 1301
+      },
+      {
+        "population": 10000,
+        "allDecisionsCpuMs": 30.83819,
+        "staggered200AnimalsCpuMs": 0.6167638,
+        "candidateScores": 240000,
+        "perAnimalSavedBytes": 1301
+      }
+    ]
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "retrieved": "2026-10-18",
+  "repository": "https://github.com/libgdx/gdx-ai",
+  "revision": {
+    "sha": "6726e345248ddcad7cec0737f6ad83e4e028266d",
+    "date": "2024-10-01T16:56:54Z",
+    "url": "https://github.com/libgdx/gdx-ai/commit/6726e345248ddcad7cec0737f6ad83e4e028266d"
+  },
+  "files": [
+    {
+      "file": "LICENSE",
+      "sha256": "0cec06e0e55fbc3dc5cee4fca9b607f66cb8f4e4dbcf3b3c013594dd156732e9",
+      "bytes": 10173
+    },
+    {
+      "file": "gdx-ai_src_com_badlogic_gdx_ai_btree_branch_Sequence.java",
+      "sha256": "21660de9e3b2b3e6506a73c382312f774aa794a4ee32e8e11cf27b205424aba1",
+      "bytes": 2180
+    },
+    {
+      "file": "build.gradle",
+      "sha256": "b3afb609112e84f03eb051bebd69406bfaac25acf9504f610fd49a5692955d7e",
+      "bytes": 2220
+    },
+    {
+      "file": "gdx-ai_src_com_badlogic_gdx_ai_sched_LoadBalancingScheduler.java",
+      "sha256": "811a6202b974269cf181a7ae581ba1c3dfadfc28db65d84870e6a15908eb8558",
+      "bytes": 5924
+    },
+    {
+      "file": "gdx-ai_build.gradle",
+      "sha256": "e6015b86c1f2d856db777b12bb96f438639e42fd4eb440b104277d96065c8c3f",
+      "bytes": 513
+    },
+    {
+      "file": "gdx-ai_src_com_badlogic_gdx_ai_steer_behaviors_FollowPath.java",
+      "sha256": "c70307b809529f85c6ec6551146d75ac02da323bf5f4a27ebcd4192e96129432",
+      "bytes": 9380
+    },
+    {
+      "file": "gdx-ai_src_com_badlogic_gdx_ai_pfa_HierarchicalPathFinder.java",
+      "sha256": "921c1d280d39f3e0ea5fa2471a85843e9fbce5d9607a2073ea8b93a914d77ad0",
+      "bytes": 10877
+    },
+    {
+      "file": "gdx-ai_src_com_badlogic_gdx_ai_pfa_indexed_IndexedAStarPathFinder.java",
+      "sha256": "03603b6e0f32c328ab09229b3713e66df711818cd42218ec0debafa06548e03c",
+      "bytes": 13903
+    }
+  ]
+}

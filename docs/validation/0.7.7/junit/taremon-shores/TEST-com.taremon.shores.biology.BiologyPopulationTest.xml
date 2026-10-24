@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.biology.BiologyPopulationTest" tests="20" skipped="0" failures="0" errors="0" timestamp="2026-10-20T13:45:35" hostname="cb70a91ba574" time="2.854">
+  <properties/>
+  <testcase name="transferAnimationIsConservativePausedAndDoesNotReplay()" classname="com.taremon.shores.biology.BiologyPopulationTest" time="0.007"/>
+  <testcase name="consumptionProgressAndDensityUseTheSamePoolWithoutASecondCounter()" classname="com.taremon.shores.biology.BiologyPopulationTest" time="0.001"/>
+  <testcase name="allBiomassesCoexistWithoutAnimatedBodyIntersections()" classname="com.taremon.shores.biology.BiologyPopulationTest" time="0.022"/>
+  <testcase name="allSweptEnvelopesContainAllActionsAndAppendages()" classname="com.taremon.shores.biology.BiologyPopulationTest" time="2.545"/>
+  <testcase name="exportActualActionsCoexistenceAndMigrationForOpenGl()" classname="com.taremon.shores.biology.BiologyPopulationTest" time="0.064"/>
+  <testcase name="migratedHappinessIsWeightedByActuallyPaidMass()" classname="com.taremon.shores.biology.BiologyPopulationTest" time="0.001"/>
+  <testcase name="actionPosesDifferAndRestIsQuieterThanSwimming()" classname="com.taremon.shores.biology.BiologyPopulationTest" time="0.001"/>
+  <testcase name="aNewColonyCancelsAnObstructedTransitWithoutDeletingMassOrReplay()" classname="com.taremon.shores.biology.BiologyPopulationTest" time="0.001"/>
+  <testcase name="narrowWaterKeepsSmallBloomPatchesInsideWetBlocks()" classname="com.taremon.shores.biology.BiologyPopulationTest" time="0.009"/>
+  <testcase name="ordinaryTransfersAreInvisibleButKeepConservativePresentation()" classname="com.taremon.shores.biology.BiologyPopulationTest" time="0.001"/>
+  <testcase name="closedBoundaryCannotRenderATransferThroughDrySpace()" classname="com.taremon.shores.biology.BiologyPopulationTest" time="0.001"/>
+  <testcase name="migrationCorridorAvoidsCoralAndReservesBothEndpointLayouts()" classname="com.taremon.shores.biology.BiologyPopulationTest" time="0.006"/>
+  <testcase name="eatenDestinationCannotLeaveGhostLivingMass()" classname="com.taremon.shores.biology.BiologyPopulationTest" time="0.002"/>
+  <testcase name="eightSmallSpeciesUseRealPixelsAndDistinctUnscaledGeometry()" classname="com.taremon.shores.biology.BiologyPopulationTest" time="0.002"/>
+  <testcase name="aggregatePatchStaysInsideReservedEnvelopeInEveryAction()" classname="com.taremon.shores.biology.BiologyPopulationTest" time="0.17"/>
+  <testcase name="oldHealthTagsCannotKillBiomassOrReplaceItsProgress()" classname="com.taremon.shores.biology.BiologyPopulationTest" time="0.001"/>
+  <testcase name="completeBehaviorAndTransferPayloadRoundTrip()" classname="com.taremon.shores.biology.BiologyPopulationTest" time="0.007"/>
+  <testcase name="neighboringCoralCannotBeEnteredAcrossTheCellBoundary()" classname="com.taremon.shores.biology.BiologyPopulationTest" time="0.001"/>
+  <testcase name="happinessRespondsGraduallyToComfortAndPredationAndPersists()" classname="com.taremon.shores.biology.BiologyPopulationTest" time="0.002"/>
+  <testcase name="visualGeometryCannotChangeBiomassStatsIdsOrSaveLoad()" classname="com.taremon.shores.biology.BiologyPopulationTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

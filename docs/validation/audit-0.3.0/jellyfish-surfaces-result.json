@@ -1,0 +1,5111 @@
+{
+  "views": 312,
+  "phenotypes": 26,
+  "graphical_minecraft_launched": false,
+  "comparisons": [
+    {
+      "model": "cnidarian_jellyfish_v0",
+      "clip": "bind",
+      "time": 0,
+      "angle": 0,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v0",
+      "clip": "bind",
+      "time": 0,
+      "angle": 90,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v0",
+      "clip": "bind",
+      "time": 0,
+      "angle": 180,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v0",
+      "clip": "bind",
+      "time": 0,
+      "angle": 270,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v0",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 0,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v0",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 90,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v0",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 180,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v0",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 270,
+      "edge_pixels": 2,
+      "boundary_evidence": [
+        {
+          "pixel": [
+            170,
+            263
+          ],
+          "surfaces": [
+            [
+              [
+                "bell",
+                "west",
+                true
+              ],
+              5.71228660817269e-07,
+              [
+                1.7818610927593988e-16,
+                0.0,
+                -0.97
+              ],
+              29.748366355289356
+            ],
+            [
+              [
+                "cirrus_0",
+                "west",
+                false
+              ],
+              0.0,
+              [
+                -0.015361395716143382,
+                -0.014811448571608196,
+                -0.9597717686133259
+              ],
+              3.5443395647006195
+            ]
+          ]
+        },
+        {
+          "pixel": [
+            171,
+            262
+          ],
+          "surfaces": [
+            [
+              [
+                "bell",
+                "west",
+                true
+              ],
+              1.7670140715964067e-05,
+              [
+                1.7818610927593988e-16,
+                0.0,
+                -0.97
+              ],
+              28.957870606261498
+            ],
+            [
+              [
+                "belt",
+                "up",
+                true
+              ],
+              0.0,
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              0.3501827932683868
+            ],
+            [
+              [
+                "cirrus_0",
+                "west",
+                false
+              ],
+              6.504995182510243e-07,
+              [
+                -0.015361395716143382,
+                -0.014811448571608196,
+                -0.9597717686133259
+              ],
+              2.6427667093208873
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "model": "cnidarian_jellyfish_v0",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 0,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v0",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 90,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v0",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 180,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v0",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 270,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v1",
+      "clip": "bind",
+      "time": 0,
+      "angle": 0,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v1",
+      "clip": "bind",
+      "time": 0,
+      "angle": 90,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v1",
+      "clip": "bind",
+      "time": 0,
+      "angle": 180,
+      "edge_pixels": 1,
+      "boundary_evidence": [
+        {
+          "pixel": [
+            91,
+            286
+          ],
+          "surfaces": [
+            [
+              [
+                "bell",
+                "up",
+                true
+              ],
+              6.03754115147126e-07,
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              9.429845973617885
+            ],
+            [
+              [
+                "bell",
+                "south",
+                true
+              ],
+              0.0,
+              [
+                1.2246467991473532e-16,
+                0.0,
+                -1.0
+              ],
+              7.388554636019786e-05
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "model": "cnidarian_jellyfish_v1",
+      "clip": "bind",
+      "time": 0,
+      "angle": 270,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v1",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 0,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v1",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 90,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v1",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 180,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v1",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 270,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v1",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 0,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v1",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 90,
+      "edge_pixels": 1,
+      "boundary_evidence": [
+        {
+          "pixel": [
+            83,
+            182
+          ],
+          "surfaces": [
+            [
+              [
+                "bell",
+                "up",
+                true
+              ],
+              1.7749319871640523e-06,
+              [
+                0.0,
+                0.9881666666666666,
+                0.0
+              ],
+              14.279650742859467
+            ],
+            [
+              [
+                "bell",
+                "south",
+                true
+              ],
+              0.0,
+              [
+                1.0118333333333334,
+                0.0,
+                6.195692264686318e-17
+              ],
+              0.0001950445528683649
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "model": "cnidarian_jellyfish_v1",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 180,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v1",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 270,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v2",
+      "clip": "bind",
+      "time": 0,
+      "angle": 0,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v2",
+      "clip": "bind",
+      "time": 0,
+      "angle": 90,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v2",
+      "clip": "bind",
+      "time": 0,
+      "angle": 180,
+      "edge_pixels": 1,
+      "boundary_evidence": [
+        {
+          "pixel": [
+            91,
+            286
+          ],
+          "surfaces": [
+            [
+              [
+                "bell",
+                "up",
+                true
+              ],
+              6.03754115147126e-07,
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              9.429845973617885
+            ],
+            [
+              [
+                "bell",
+                "south",
+                true
+              ],
+              0.0,
+              [
+                1.2246467991473532e-16,
+                0.0,
+                -1.0
+              ],
+              7.388554636019786e-05
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "model": "cnidarian_jellyfish_v2",
+      "clip": "bind",
+      "time": 0,
+      "angle": 270,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v2",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 0,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v2",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 90,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v2",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 180,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v2",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 270,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v2",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 0,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v2",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 90,
+      "edge_pixels": 1,
+      "boundary_evidence": [
+        {
+          "pixel": [
+            83,
+            182
+          ],
+          "surfaces": [
+            [
+              [
+                "bell",
+                "up",
+                true
+              ],
+              1.7749319871640523e-06,
+              [
+                0.0,
+                0.9881666666666666,
+                0.0
+              ],
+              14.279650742859467
+            ],
+            [
+              [
+                "bell",
+                "south",
+                true
+              ],
+              0.0,
+              [
+                1.0118333333333334,
+                0.0,
+                6.195692264686318e-17
+              ],
+              0.0001950445528683649
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "model": "cnidarian_jellyfish_v2",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 180,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v2",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 270,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v3",
+      "clip": "bind",
+      "time": 0,
+      "angle": 0,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v3",
+      "clip": "bind",
+      "time": 0,
+      "angle": 90,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v3",
+      "clip": "bind",
+      "time": 0,
+      "angle": 180,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v3",
+      "clip": "bind",
+      "time": 0,
+      "angle": 270,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v3",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 0,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v3",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 90,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v3",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 180,
+      "edge_pixels": 1,
+      "boundary_evidence": [
+        {
+          "pixel": [
+            37,
+            304
+          ],
+          "surfaces": [
+            [
+              [
+                "bell",
+                "east",
+                true
+              ],
+              4.822183443664585e-07,
+              [
+                -0.97,
+                0.0,
+                -1.1879073951729327e-16
+              ],
+              5.93179656127264e-05
+            ],
+            [
+              [
+                "bell",
+                "up",
+                true
+              ],
+              0.0,
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              5.931796561897657e-05
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "model": "cnidarian_jellyfish_v3",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 270,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v3",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 0,
+      "edge_pixels": 1,
+      "boundary_evidence": [
+        {
+          "pixel": [
+            234,
+            225
+          ],
+          "surfaces": [
+            [
+              [
+                "belt",
+                "east",
+                true
+              ],
+              0.0,
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              0.00011812839572925708
+            ],
+            [
+              [
+                "belt",
+                "down",
+                true
+              ],
+              9.578327206938297e-07,
+              [
+                0.0,
+                -1.0,
+                0.0
+              ],
+              0.00011812839572925708
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "model": "cnidarian_jellyfish_v3",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 90,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v3",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 180,
+      "edge_pixels": 1,
+      "boundary_evidence": [
+        {
+          "pixel": [
+            234,
+            225
+          ],
+          "surfaces": [
+            [
+              [
+                "belt",
+                "west",
+                true
+              ],
+              0.0,
+              [
+                1.0,
+                0.0,
+                1.2246467991473532e-16
+              ],
+              0.00011812839575425778
+            ],
+            [
+              [
+                "belt",
+                "down",
+                true
+              ],
+              9.578327215820082e-07,
+              [
+                0.0,
+                -1.0,
+                0.0
+              ],
+              0.00011812839575425778
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "model": "cnidarian_jellyfish_v3",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 270,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v4",
+      "clip": "bind",
+      "time": 0,
+      "angle": 0,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v4",
+      "clip": "bind",
+      "time": 0,
+      "angle": 90,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v4",
+      "clip": "bind",
+      "time": 0,
+      "angle": 180,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v4",
+      "clip": "bind",
+      "time": 0,
+      "angle": 270,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v4",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 0,
+      "edge_pixels": 1,
+      "boundary_evidence": [
+        {
+          "pixel": [
+            161,
+            147
+          ],
+          "surfaces": [
+            [
+              [
+                "bell",
+                "east",
+                true
+              ],
+              0.0,
+              [
+                0.97,
+                0.0,
+                0.0
+              ],
+              21.134969240539334
+            ],
+            [
+              [
+                "belt",
+                "up",
+                true
+              ],
+              1.208359360127531e-06,
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              0.5634630720624899
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "model": "cnidarian_jellyfish_v4",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 90,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v4",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 180,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v4",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 270,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v4",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 0,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v4",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 90,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v4",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 180,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v4",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 270,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v5",
+      "clip": "bind",
+      "time": 0,
+      "angle": 0,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v5",
+      "clip": "bind",
+      "time": 0,
+      "angle": 90,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v5",
+      "clip": "bind",
+      "time": 0,
+      "angle": 180,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v5",
+      "clip": "bind",
+      "time": 0,
+      "angle": 270,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v5",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 0,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v5",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 90,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v5",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 180,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v5",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 270,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v5",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 0,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v5",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 90,
+      "edge_pixels": 1,
+      "boundary_evidence": [
+        {
+          "pixel": [
+            351,
+            262
+          ],
+          "surfaces": [
+            [
+              [
+                "oral_3",
+                "east",
+                false
+              ],
+              0.0,
+              [
+                0.05480805312330615,
+                0.0860204729994272,
+                -0.994784677976992
+              ],
+              9.051843399002303
+            ],
+            [
+              [
+                "cirrus_4",
+                "east",
+                false
+              ],
+              2.615604479672129e-07,
+              [
+                -0.033759887111435086,
+                -0.073462033296977,
+                -0.9967264417512444
+              ],
+              6.757605244711085
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "model": "cnidarian_jellyfish_v5",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 180,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v5",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 270,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v6",
+      "clip": "bind",
+      "time": 0,
+      "angle": 0,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v6",
+      "clip": "bind",
+      "time": 0,
+      "angle": 90,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v6",
+      "clip": "bind",
+      "time": 0,
+      "angle": 180,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v6",
+      "clip": "bind",
+      "time": 0,
+      "angle": 270,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v6",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 0,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v6",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 90,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v6",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 180,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v6",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 270,
+      "edge_pixels": 1,
+      "boundary_evidence": [
+        {
+          "pixel": [
+            200,
+            259
+          ],
+          "surfaces": [
+            [
+              [
+                "bell",
+                "west",
+                true
+              ],
+              2.6132281227830845e-07,
+              [
+                1.7818610927593988e-16,
+                0.0,
+                -0.97
+              ],
+              36.43035780798121
+            ],
+            [
+              [
+                "cirrus_0",
+                "east",
+                false
+              ],
+              0.0,
+              [
+                0.015361395716143382,
+                0.014811448571608196,
+                0.9597717686133259
+              ],
+              5.758352723121111
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "model": "cnidarian_jellyfish_v6",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 0,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v6",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 90,
+      "edge_pixels": 1,
+      "boundary_evidence": [
+        {
+          "pixel": [
+            288,
+            223
+          ],
+          "surfaces": [
+            [
+              [
+                "belt",
+                "south",
+                true
+              ],
+              0.0,
+              [
+                1.0,
+                0.0,
+                6.123233995736766e-17
+              ],
+              7.693484489224169e-05
+            ],
+            [
+              [
+                "belt",
+                "down",
+                true
+              ],
+              5.404401557385086e-07,
+              [
+                0.0,
+                -1.0,
+                0.0
+              ],
+              7.693484489224169e-05
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "model": "cnidarian_jellyfish_v6",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 180,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v6",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 270,
+      "edge_pixels": 1,
+      "boundary_evidence": [
+        {
+          "pixel": [
+            422,
+            269
+          ],
+          "surfaces": [
+            [
+              [
+                "oral_7",
+                "east",
+                false
+              ],
+              0.0,
+              [
+                0.051116636038058896,
+                -0.06780618812435948,
+                0.9963881825735371
+              ],
+              6.009180378994545
+            ],
+            [
+              [
+                "cirrus_0",
+                "east",
+                false
+              ],
+              9.6669965099494e-07,
+              [
+                -0.03017448901787314,
+                0.07622488598494057,
+                0.996633968400181
+              ],
+              5.153415686466279
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "model": "cnidarian_jellyfish_v7",
+      "clip": "bind",
+      "time": 0,
+      "angle": 0,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v7",
+      "clip": "bind",
+      "time": 0,
+      "angle": 90,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v7",
+      "clip": "bind",
+      "time": 0,
+      "angle": 180,
+      "edge_pixels": 1,
+      "boundary_evidence": [
+        {
+          "pixel": [
+            202,
+            397
+          ],
+          "surfaces": [
+            [
+              [
+                "belt",
+                "south",
+                true
+              ],
+              0.0,
+              [
+                1.2246467991473532e-16,
+                0.0,
+                -1.0
+              ],
+              0.00024588938016094125
+            ],
+            [
+              [
+                "belt",
+                "down",
+                true
+              ],
+              1.5368522179315391e-06,
+              [
+                0.0,
+                -1.0,
+                0.0
+              ],
+              0.00024588938016094125
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "model": "cnidarian_jellyfish_v7",
+      "clip": "bind",
+      "time": 0,
+      "angle": 270,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v7",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 0,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v7",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 90,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v7",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 180,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v7",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 270,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v7",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 0,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v7",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 90,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v7",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 180,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v7",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 270,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v8",
+      "clip": "bind",
+      "time": 0,
+      "angle": 0,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v8",
+      "clip": "bind",
+      "time": 0,
+      "angle": 90,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v8",
+      "clip": "bind",
+      "time": 0,
+      "angle": 180,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v8",
+      "clip": "bind",
+      "time": 0,
+      "angle": 270,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v8",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 0,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v8",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 90,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v8",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 180,
+      "edge_pixels": 1,
+      "boundary_evidence": [
+        {
+          "pixel": [
+            185,
+            235
+          ],
+          "surfaces": [
+            [
+              [
+                "bell",
+                "west",
+                true
+              ],
+              0.0,
+              [
+                0.97,
+                0.0,
+                1.1879073951729327e-16
+              ],
+              1.7990390341315061
+            ],
+            [
+              [
+                "cirrus_0",
+                "east",
+                false
+              ],
+              2.1799000027300508e-07,
+              [
+                -0.9597717686133259,
+                0.014811448571608196,
+                0.015361395716143441
+              ],
+              3.3437630533549534
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "model": "cnidarian_jellyfish_v8",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 270,
+      "edge_pixels": 1,
+      "boundary_evidence": [
+        {
+          "pixel": [
+            213,
+            256
+          ],
+          "surfaces": [
+            [
+              [
+                "belt",
+                "west",
+                true
+              ],
+              1.610031992171912e-07,
+              [
+                1.7634913907721887e-16,
+                0.0,
+                -0.9600000000000001
+              ],
+              18.152656352860816
+            ],
+            [
+              [
+                "cirrus_0",
+                "east",
+                false
+              ],
+              0.0,
+              [
+                0.015361395716143382,
+                0.014811448571608196,
+                0.9597717686133259
+              ],
+              3.441692606231861
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "model": "cnidarian_jellyfish_v8",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 0,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v8",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 90,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v8",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 180,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v8",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 270,
+      "edge_pixels": 2,
+      "boundary_evidence": [
+        {
+          "pixel": [
+            175,
+            210
+          ],
+          "surfaces": [
+            [
+              [
+                "bell",
+                "north",
+                true
+              ],
+              0.0,
+              [
+                1.0118333333333334,
+                0.0,
+                1.8587076794058953e-16
+              ],
+              6.53468485376257
+            ],
+            [
+              [
+                "cirrus_2",
+                "north",
+                false
+              ],
+              6.179621436785965e-08,
+              [
+                0.974578880864965,
+                0.2212605828562701,
+                -0.03521021792173244
+              ],
+              2.2469246333232786
+            ]
+          ]
+        },
+        {
+          "pixel": [
+            207,
+            289
+          ],
+          "surfaces": [
+            [
+              [
+                "belt",
+                "west",
+                true
+              ],
+              0.0,
+              [
+                1.8369701987210297e-16,
+                0.0,
+                -1.0
+              ],
+              10.938237950398012
+            ],
+            [
+              [
+                "cirrus_0",
+                "east",
+                false
+              ],
+              1.6057969212113221e-06,
+              [
+                -0.03017448901787314,
+                0.07622488598494057,
+                0.996633968400181
+              ],
+              2.384381294975504
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "model": "cnidarian_jellyfish_v9",
+      "clip": "bind",
+      "time": 0,
+      "angle": 0,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v9",
+      "clip": "bind",
+      "time": 0,
+      "angle": 90,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v9",
+      "clip": "bind",
+      "time": 0,
+      "angle": 180,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v9",
+      "clip": "bind",
+      "time": 0,
+      "angle": 270,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v9",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 0,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v9",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 90,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v9",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 180,
+      "edge_pixels": 1,
+      "boundary_evidence": [
+        {
+          "pixel": [
+            164,
+            215
+          ],
+          "surfaces": [
+            [
+              [
+                "bell",
+                "west",
+                true
+              ],
+              4.43425830276567e-07,
+              [
+                0.97,
+                0.0,
+                1.1879073951729327e-16
+              ],
+              20.92559745506469
+            ],
+            [
+              [
+                "cirrus_0",
+                "east",
+                false
+              ],
+              0.0,
+              [
+                -0.9597717686133259,
+                0.014811448571608196,
+                0.015361395716143441
+              ],
+              1.226210719874438
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "model": "cnidarian_jellyfish_v9",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 270,
+      "edge_pixels": 4,
+      "boundary_evidence": [
+        {
+          "pixel": [
+            176,
+            158
+          ],
+          "surfaces": [
+            [
+              [
+                "bell",
+                "north",
+                true
+              ],
+              0.0,
+              [
+                0.97,
+                0.0,
+                1.7818610927593988e-16
+              ],
+              5.686069567744482
+            ],
+            [
+              [
+                "cirrus_2",
+                "north",
+                false
+              ],
+              1.8949076618923755e-06,
+              [
+                0.9552656676707054,
+                0.08872398593574744,
+                -0.042576038221659215
+              ],
+              4.930477727309477
+            ]
+          ]
+        },
+        {
+          "pixel": [
+            179,
+            160
+          ],
+          "surfaces": [
+            [
+              [
+                "bell",
+                "north",
+                true
+              ],
+              0.0,
+              [
+                0.97,
+                0.0,
+                1.7818610927593988e-16
+              ],
+              4.052870173054742
+            ],
+            [
+              [
+                "cirrus_2",
+                "north",
+                false
+              ],
+              4.788607190775451e-07,
+              [
+                0.9552656676707054,
+                0.08872398593574744,
+                -0.042576038221659215
+              ],
+              6.95278051378
+            ]
+          ]
+        },
+        {
+          "pixel": [
+            193,
+            243
+          ],
+          "surfaces": [
+            [
+              [
+                "bell",
+                "west",
+                true
+              ],
+              2.634311382365695e-07,
+              [
+                1.7818610927593988e-16,
+                0.0,
+                -0.97
+              ],
+              10.410922920497551
+            ],
+            [
+              [
+                "cirrus_0",
+                "east",
+                false
+              ],
+              0.0,
+              [
+                0.015361395716143382,
+                0.014811448571608196,
+                0.9597717686133259
+              ],
+              11.023445224734763
+            ]
+          ]
+        },
+        {
+          "pixel": [
+            249,
+            230
+          ],
+          "surfaces": [
+            [
+              [
+                "belt",
+                "west",
+                true
+              ],
+              0.0,
+              [
+                1.7634913907721887e-16,
+                0.0,
+                -0.9600000000000001
+              ],
+              10.599482044675653
+            ],
+            [
+              [
+                "cirrus_0",
+                "east",
+                false
+              ],
+              9.244239098649132e-07,
+              [
+                0.015361395716143382,
+                0.014811448571608196,
+                0.9597717686133259
+              ],
+              4.087786485472522
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "model": "cnidarian_jellyfish_v9",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 0,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v9",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 90,
+      "edge_pixels": 1,
+      "boundary_evidence": [
+        {
+          "pixel": [
+            229,
+            274
+          ],
+          "surfaces": [
+            [
+              [
+                "belt",
+                "east",
+                true
+              ],
+              0.0,
+              [
+                6.123233995736766e-17,
+                0.0,
+                -1.0
+              ],
+              23.12619391887091
+            ],
+            [
+              [
+                "oral_3",
+                "east",
+                false
+              ],
+              8.054109406074872e-07,
+              [
+                0.05480805312330615,
+                0.0860204729994272,
+                -0.994784677976992
+              ],
+              9.704686306306083
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "model": "cnidarian_jellyfish_v9",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 180,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v9",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 270,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v10",
+      "clip": "bind",
+      "time": 0,
+      "angle": 0,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v10",
+      "clip": "bind",
+      "time": 0,
+      "angle": 90,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v10",
+      "clip": "bind",
+      "time": 0,
+      "angle": 180,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v10",
+      "clip": "bind",
+      "time": 0,
+      "angle": 270,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v10",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 0,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v10",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 90,
+      "edge_pixels": 1,
+      "boundary_evidence": [
+        {
+          "pixel": [
+            95,
+            251
+          ],
+          "surfaces": [
+            [
+              [
+                "bell",
+                "up",
+                true
+              ],
+              2.5554824718554414e-06,
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              13.519514807346702
+            ],
+            [
+              [
+                "bell",
+                "south",
+                true
+              ],
+              0.0,
+              [
+                0.97,
+                0.0,
+                5.939536975864663e-17
+              ],
+              0.00027733380361479124
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "model": "cnidarian_jellyfish_v10",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 180,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v10",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 270,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v10",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 0,
+      "edge_pixels": 1,
+      "boundary_evidence": [
+        {
+          "pixel": [
+            173,
+            287
+          ],
+          "surfaces": [
+            [
+              [
+                "bell",
+                "north",
+                true
+              ],
+              0.0,
+              [
+                0.0,
+                0.0,
+                -1.0118333333333334
+              ],
+              23.40470138124925
+            ],
+            [
+              [
+                "belt",
+                "up",
+                true
+              ],
+              5.754099596799733e-08,
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              0.3323396693540836
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "model": "cnidarian_jellyfish_v10",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 90,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v10",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 180,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v10",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 270,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v11",
+      "clip": "bind",
+      "time": 0,
+      "angle": 0,
+      "edge_pixels": 1,
+      "boundary_evidence": [
+        {
+          "pixel": [
+            84,
+            401
+          ],
+          "surfaces": [
+            [
+              [
+                "bell",
+                "west",
+                true
+              ],
+              1.6603380181834382e-07,
+              [
+                -1.0,
+                0.0,
+                0.0
+              ],
+              2.2009601025215286e-05
+            ],
+            [
+              [
+                "bell",
+                "up",
+                true
+              ],
+              0.0,
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              2.2009601037715632e-05
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "model": "cnidarian_jellyfish_v11",
+      "clip": "bind",
+      "time": 0,
+      "angle": 90,
+      "edge_pixels": 1,
+      "boundary_evidence": [
+        {
+          "pixel": [
+            84,
+            401
+          ],
+          "surfaces": [
+            [
+              [
+                "bell",
+                "north",
+                true
+              ],
+              1.660338009301654e-07,
+              [
+                -1.0,
+                0.0,
+                -6.123233995736766e-17
+              ],
+              2.2009601025215286e-05
+            ],
+            [
+              [
+                "bell",
+                "up",
+                true
+              ],
+              0.0,
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              2.2009601037715632e-05
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "model": "cnidarian_jellyfish_v11",
+      "clip": "bind",
+      "time": 0,
+      "angle": 180,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v11",
+      "clip": "bind",
+      "time": 0,
+      "angle": 270,
+      "edge_pixels": 1,
+      "boundary_evidence": [
+        {
+          "pixel": [
+            84,
+            401
+          ],
+          "surfaces": [
+            [
+              [
+                "bell",
+                "south",
+                true
+              ],
+              1.660338009301654e-07,
+              [
+                -1.0,
+                0.0,
+                -1.8369701987210297e-16
+              ],
+              2.2009601037715632e-05
+            ],
+            [
+              [
+                "bell",
+                "up",
+                true
+              ],
+              0.0,
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              2.2009601037715632e-05
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "model": "cnidarian_jellyfish_v11",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 0,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v11",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 90,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v11",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 180,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v11",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 270,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v11",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 0,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v11",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 90,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v11",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 180,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v11",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 270,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v12",
+      "clip": "bind",
+      "time": 0,
+      "angle": 0,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v12",
+      "clip": "bind",
+      "time": 0,
+      "angle": 90,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v12",
+      "clip": "bind",
+      "time": 0,
+      "angle": 180,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v12",
+      "clip": "bind",
+      "time": 0,
+      "angle": 270,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v12",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 0,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v12",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 90,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v12",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 180,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v12",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 270,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v12",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 0,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v12",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 90,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v12",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 180,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v12",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 270,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v13",
+      "clip": "bind",
+      "time": 0,
+      "angle": 0,
+      "edge_pixels": 1,
+      "boundary_evidence": [
+        {
+          "pixel": [
+            130,
+            210
+          ],
+          "surfaces": [
+            [
+              [
+                "bell",
+                "east",
+                true
+              ],
+              8.468551007112524e-07,
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              0.00013005418582643952
+            ],
+            [
+              [
+                "bell",
+                "up",
+                true
+              ],
+              0.0,
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              0.00013005418581292069
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "model": "cnidarian_jellyfish_v13",
+      "clip": "bind",
+      "time": 0,
+      "angle": 90,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v13",
+      "clip": "bind",
+      "time": 0,
+      "angle": 180,
+      "edge_pixels": 1,
+      "boundary_evidence": [
+        {
+          "pixel": [
+            130,
+            210
+          ],
+          "surfaces": [
+            [
+              [
+                "bell",
+                "west",
+                true
+              ],
+              8.468550998230739e-07,
+              [
+                1.0,
+                0.0,
+                1.2246467991473532e-16
+              ],
+              0.00013005418580143882
+            ],
+            [
+              [
+                "bell",
+                "up",
+                true
+              ],
+              0.0,
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              0.00013005418578791999
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "model": "cnidarian_jellyfish_v13",
+      "clip": "bind",
+      "time": 0,
+      "angle": 270,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v13",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 0,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v13",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 90,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v13",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 180,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v13",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 270,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v13",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 0,
+      "edge_pixels": 1,
+      "boundary_evidence": [
+        {
+          "pixel": [
+            159,
+            284
+          ],
+          "surfaces": [
+            [
+              [
+                "bell",
+                "north",
+                true
+              ],
+              5.998393959316672e-07,
+              [
+                0.0,
+                0.0,
+                -1.0118333333333334
+              ],
+              31.9541056102121
+            ],
+            [
+              [
+                "belt",
+                "up",
+                true
+              ],
+              0.0,
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              0.4705508903175375
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "model": "cnidarian_jellyfish_v13",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 90,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v13",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 180,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v13",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 270,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v14",
+      "clip": "bind",
+      "time": 0,
+      "angle": 0,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v14",
+      "clip": "bind",
+      "time": 0,
+      "angle": 90,
+      "edge_pixels": 1,
+      "boundary_evidence": [
+        {
+          "pixel": [
+            136,
+            156
+          ],
+          "surfaces": [
+            [
+              [
+                "belt",
+                "south",
+                true
+              ],
+              4.1506891372833365e-06,
+              [
+                1.0,
+                0.0,
+                6.123233995736766e-17
+              ],
+              0.0004551957164470562
+            ],
+            [
+              [
+                "belt",
+                "up",
+                true
+              ],
+              0.0,
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              0.0004551957164470562
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "model": "cnidarian_jellyfish_v14",
+      "clip": "bind",
+      "time": 0,
+      "angle": 180,
+      "edge_pixels": 1,
+      "boundary_evidence": [
+        {
+          "pixel": [
+            91,
+            286
+          ],
+          "surfaces": [
+            [
+              [
+                "bell",
+                "up",
+                true
+              ],
+              6.03754115147126e-07,
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              9.429845973617885
+            ],
+            [
+              [
+                "bell",
+                "south",
+                true
+              ],
+              0.0,
+              [
+                1.2246467991473532e-16,
+                0.0,
+                -1.0
+              ],
+              7.388554636019786e-05
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "model": "cnidarian_jellyfish_v14",
+      "clip": "bind",
+      "time": 0,
+      "angle": 270,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v14",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 0,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v14",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 90,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v14",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 180,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v14",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 270,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v14",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 0,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v14",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 90,
+      "edge_pixels": 1,
+      "boundary_evidence": [
+        {
+          "pixel": [
+            83,
+            182
+          ],
+          "surfaces": [
+            [
+              [
+                "bell",
+                "up",
+                true
+              ],
+              1.7749319871640523e-06,
+              [
+                0.0,
+                0.9881666666666666,
+                0.0
+              ],
+              14.279650742859467
+            ],
+            [
+              [
+                "bell",
+                "south",
+                true
+              ],
+              0.0,
+              [
+                1.0118333333333334,
+                0.0,
+                6.195692264686318e-17
+              ],
+              0.0001950445528683649
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "model": "cnidarian_jellyfish_v14",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 180,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v14",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 270,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v15",
+      "clip": "bind",
+      "time": 0,
+      "angle": 0,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v15",
+      "clip": "bind",
+      "time": 0,
+      "angle": 90,
+      "edge_pixels": 1,
+      "boundary_evidence": [
+        {
+          "pixel": [
+            136,
+            156
+          ],
+          "surfaces": [
+            [
+              [
+                "belt",
+                "south",
+                true
+              ],
+              4.1506891372833365e-06,
+              [
+                1.0,
+                0.0,
+                6.123233995736766e-17
+              ],
+              0.0004551957164470562
+            ],
+            [
+              [
+                "belt",
+                "up",
+                true
+              ],
+              0.0,
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              0.0004551957164470562
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "model": "cnidarian_jellyfish_v15",
+      "clip": "bind",
+      "time": 0,
+      "angle": 180,
+      "edge_pixels": 1,
+      "boundary_evidence": [
+        {
+          "pixel": [
+            91,
+            286
+          ],
+          "surfaces": [
+            [
+              [
+                "bell",
+                "up",
+                true
+              ],
+              6.03754115147126e-07,
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              9.429845973617885
+            ],
+            [
+              [
+                "bell",
+                "south",
+                true
+              ],
+              0.0,
+              [
+                1.2246467991473532e-16,
+                0.0,
+                -1.0
+              ],
+              7.388554636019786e-05
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "model": "cnidarian_jellyfish_v15",
+      "clip": "bind",
+      "time": 0,
+      "angle": 270,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v15",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 0,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v15",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 90,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v15",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 180,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v15",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 270,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v15",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 0,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v15",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 90,
+      "edge_pixels": 1,
+      "boundary_evidence": [
+        {
+          "pixel": [
+            83,
+            182
+          ],
+          "surfaces": [
+            [
+              [
+                "bell",
+                "up",
+                true
+              ],
+              1.7749319871640523e-06,
+              [
+                0.0,
+                0.9881666666666666,
+                0.0
+              ],
+              14.279650742859467
+            ],
+            [
+              [
+                "bell",
+                "south",
+                true
+              ],
+              0.0,
+              [
+                1.0118333333333334,
+                0.0,
+                6.195692264686318e-17
+              ],
+              0.0001950445528683649
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "model": "cnidarian_jellyfish_v15",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 180,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v15",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 270,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v16",
+      "clip": "bind",
+      "time": 0,
+      "angle": 0,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v16",
+      "clip": "bind",
+      "time": 0,
+      "angle": 90,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v16",
+      "clip": "bind",
+      "time": 0,
+      "angle": 180,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v16",
+      "clip": "bind",
+      "time": 0,
+      "angle": 270,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v16",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 0,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v16",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 90,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v16",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 180,
+      "edge_pixels": 1,
+      "boundary_evidence": [
+        {
+          "pixel": [
+            37,
+            304
+          ],
+          "surfaces": [
+            [
+              [
+                "bell",
+                "east",
+                true
+              ],
+              4.822183443664585e-07,
+              [
+                -0.97,
+                0.0,
+                -1.1879073951729327e-16
+              ],
+              5.93179656127264e-05
+            ],
+            [
+              [
+                "bell",
+                "up",
+                true
+              ],
+              0.0,
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              5.931796561897657e-05
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "model": "cnidarian_jellyfish_v16",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 270,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v16",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 0,
+      "edge_pixels": 1,
+      "boundary_evidence": [
+        {
+          "pixel": [
+            234,
+            225
+          ],
+          "surfaces": [
+            [
+              [
+                "belt",
+                "east",
+                true
+              ],
+              0.0,
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              0.00011812839572925708
+            ],
+            [
+              [
+                "belt",
+                "down",
+                true
+              ],
+              9.578327206938297e-07,
+              [
+                0.0,
+                -1.0,
+                0.0
+              ],
+              0.00011812839572925708
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "model": "cnidarian_jellyfish_v16",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 90,
+      "edge_pixels": 1,
+      "boundary_evidence": [
+        {
+          "pixel": [
+            110,
+            170
+          ],
+          "surfaces": [
+            [
+              [
+                "bell",
+                "south",
+                true
+              ],
+              0.0,
+              [
+                1.0118333333333334,
+                0.0,
+                6.195692264686318e-17
+              ],
+              22.91440228865396
+            ],
+            [
+              [
+                "belt",
+                "up",
+                true
+              ],
+              6.64787718207549e-08,
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              0.5622600385426831
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "model": "cnidarian_jellyfish_v16",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 180,
+      "edge_pixels": 1,
+      "boundary_evidence": [
+        {
+          "pixel": [
+            234,
+            225
+          ],
+          "surfaces": [
+            [
+              [
+                "belt",
+                "west",
+                true
+              ],
+              0.0,
+              [
+                1.0,
+                0.0,
+                1.2246467991473532e-16
+              ],
+              0.00011812839575425778
+            ],
+            [
+              [
+                "belt",
+                "down",
+                true
+              ],
+              9.578327215820082e-07,
+              [
+                0.0,
+                -1.0,
+                0.0
+              ],
+              0.00011812839575425778
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "model": "cnidarian_jellyfish_v16",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 270,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v17",
+      "clip": "bind",
+      "time": 0,
+      "angle": 0,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v17",
+      "clip": "bind",
+      "time": 0,
+      "angle": 90,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v17",
+      "clip": "bind",
+      "time": 0,
+      "angle": 180,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v17",
+      "clip": "bind",
+      "time": 0,
+      "angle": 270,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v17",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 0,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v17",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 90,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v17",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 180,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v17",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 270,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v17",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 0,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v17",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 90,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v17",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 180,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v17",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 270,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v18",
+      "clip": "bind",
+      "time": 0,
+      "angle": 0,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v18",
+      "clip": "bind",
+      "time": 0,
+      "angle": 90,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v18",
+      "clip": "bind",
+      "time": 0,
+      "angle": 180,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v18",
+      "clip": "bind",
+      "time": 0,
+      "angle": 270,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v18",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 0,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v18",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 90,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v18",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 180,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v18",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 270,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v18",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 0,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v18",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 90,
+      "edge_pixels": 1,
+      "boundary_evidence": [
+        {
+          "pixel": [
+            351,
+            262
+          ],
+          "surfaces": [
+            [
+              [
+                "oral_3",
+                "east",
+                false
+              ],
+              0.0,
+              [
+                0.05480805312330615,
+                0.0860204729994272,
+                -0.994784677976992
+              ],
+              9.051843399002303
+            ],
+            [
+              [
+                "cirrus_4",
+                "east",
+                false
+              ],
+              2.615604479672129e-07,
+              [
+                -0.033759887111435086,
+                -0.073462033296977,
+                -0.9967264417512444
+              ],
+              6.757605244711085
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "model": "cnidarian_jellyfish_v18",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 180,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v18",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 270,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v19",
+      "clip": "bind",
+      "time": 0,
+      "angle": 0,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v19",
+      "clip": "bind",
+      "time": 0,
+      "angle": 90,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v19",
+      "clip": "bind",
+      "time": 0,
+      "angle": 180,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v19",
+      "clip": "bind",
+      "time": 0,
+      "angle": 270,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v19",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 0,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v19",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 90,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v19",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 180,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v19",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 270,
+      "edge_pixels": 1,
+      "boundary_evidence": [
+        {
+          "pixel": [
+            200,
+            259
+          ],
+          "surfaces": [
+            [
+              [
+                "bell",
+                "west",
+                true
+              ],
+              2.6132281227830845e-07,
+              [
+                1.7818610927593988e-16,
+                0.0,
+                -0.97
+              ],
+              36.43035780798121
+            ],
+            [
+              [
+                "cirrus_0",
+                "east",
+                false
+              ],
+              0.0,
+              [
+                0.015361395716143382,
+                0.014811448571608196,
+                0.9597717686133259
+              ],
+              5.758352723121111
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "model": "cnidarian_jellyfish_v19",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 0,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v19",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 90,
+      "edge_pixels": 1,
+      "boundary_evidence": [
+        {
+          "pixel": [
+            288,
+            223
+          ],
+          "surfaces": [
+            [
+              [
+                "belt",
+                "south",
+                true
+              ],
+              0.0,
+              [
+                1.0,
+                0.0,
+                6.123233995736766e-17
+              ],
+              7.693484489224169e-05
+            ],
+            [
+              [
+                "belt",
+                "down",
+                true
+              ],
+              5.404401557385086e-07,
+              [
+                0.0,
+                -1.0,
+                0.0
+              ],
+              7.693484489224169e-05
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "model": "cnidarian_jellyfish_v19",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 180,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v19",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 270,
+      "edge_pixels": 1,
+      "boundary_evidence": [
+        {
+          "pixel": [
+            422,
+            269
+          ],
+          "surfaces": [
+            [
+              [
+                "oral_7",
+                "east",
+                false
+              ],
+              0.0,
+              [
+                0.051116636038058896,
+                -0.06780618812435948,
+                0.9963881825735371
+              ],
+              6.009180378994545
+            ],
+            [
+              [
+                "cirrus_0",
+                "east",
+                false
+              ],
+              9.6669965099494e-07,
+              [
+                -0.03017448901787314,
+                0.07622488598494057,
+                0.996633968400181
+              ],
+              5.153415686466279
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "model": "cnidarian_jellyfish_v20",
+      "clip": "bind",
+      "time": 0,
+      "angle": 0,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v20",
+      "clip": "bind",
+      "time": 0,
+      "angle": 90,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v20",
+      "clip": "bind",
+      "time": 0,
+      "angle": 180,
+      "edge_pixels": 1,
+      "boundary_evidence": [
+        {
+          "pixel": [
+            202,
+            397
+          ],
+          "surfaces": [
+            [
+              [
+                "belt",
+                "south",
+                true
+              ],
+              0.0,
+              [
+                1.2246467991473532e-16,
+                0.0,
+                -1.0
+              ],
+              0.00024588938016094125
+            ],
+            [
+              [
+                "belt",
+                "down",
+                true
+              ],
+              1.5368522179315391e-06,
+              [
+                0.0,
+                -1.0,
+                0.0
+              ],
+              0.00024588938016094125
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "model": "cnidarian_jellyfish_v20",
+      "clip": "bind",
+      "time": 0,
+      "angle": 270,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v20",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 0,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v20",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 90,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v20",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 180,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v20",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 270,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v20",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 0,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v20",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 90,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v20",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 180,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v20",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 270,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v21",
+      "clip": "bind",
+      "time": 0,
+      "angle": 0,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v21",
+      "clip": "bind",
+      "time": 0,
+      "angle": 90,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v21",
+      "clip": "bind",
+      "time": 0,
+      "angle": 180,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v21",
+      "clip": "bind",
+      "time": 0,
+      "angle": 270,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v21",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 0,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v21",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 90,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v21",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 180,
+      "edge_pixels": 1,
+      "boundary_evidence": [
+        {
+          "pixel": [
+            185,
+            235
+          ],
+          "surfaces": [
+            [
+              [
+                "bell",
+                "west",
+                true
+              ],
+              0.0,
+              [
+                0.97,
+                0.0,
+                1.1879073951729327e-16
+              ],
+              1.7990390341315061
+            ],
+            [
+              [
+                "cirrus_0",
+                "east",
+                false
+              ],
+              2.1799000027300508e-07,
+              [
+                -0.9597717686133259,
+                0.014811448571608196,
+                0.015361395716143441
+              ],
+              3.3437630533549534
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "model": "cnidarian_jellyfish_v21",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 270,
+      "edge_pixels": 1,
+      "boundary_evidence": [
+        {
+          "pixel": [
+            213,
+            256
+          ],
+          "surfaces": [
+            [
+              [
+                "belt",
+                "west",
+                true
+              ],
+              1.610031992171912e-07,
+              [
+                1.7634913907721887e-16,
+                0.0,
+                -0.9600000000000001
+              ],
+              18.152656352860816
+            ],
+            [
+              [
+                "cirrus_0",
+                "east",
+                false
+              ],
+              0.0,
+              [
+                0.015361395716143382,
+                0.014811448571608196,
+                0.9597717686133259
+              ],
+              3.441692606231861
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "model": "cnidarian_jellyfish_v21",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 0,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v21",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 90,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v21",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 180,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v21",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 270,
+      "edge_pixels": 2,
+      "boundary_evidence": [
+        {
+          "pixel": [
+            175,
+            210
+          ],
+          "surfaces": [
+            [
+              [
+                "bell",
+                "north",
+                true
+              ],
+              0.0,
+              [
+                1.0118333333333334,
+                0.0,
+                1.8587076794058953e-16
+              ],
+              6.53468485376257
+            ],
+            [
+              [
+                "cirrus_2",
+                "north",
+                false
+              ],
+              6.179621436785965e-08,
+              [
+                0.974578880864965,
+                0.2212605828562701,
+                -0.03521021792173244
+              ],
+              2.2469246333232786
+            ]
+          ]
+        },
+        {
+          "pixel": [
+            207,
+            289
+          ],
+          "surfaces": [
+            [
+              [
+                "belt",
+                "west",
+                true
+              ],
+              0.0,
+              [
+                1.8369701987210297e-16,
+                0.0,
+                -1.0
+              ],
+              10.938237950398012
+            ],
+            [
+              [
+                "cirrus_0",
+                "east",
+                false
+              ],
+              1.6057969212113221e-06,
+              [
+                -0.03017448901787314,
+                0.07622488598494057,
+                0.996633968400181
+              ],
+              2.384381294975504
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "model": "cnidarian_jellyfish_v22",
+      "clip": "bind",
+      "time": 0,
+      "angle": 0,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v22",
+      "clip": "bind",
+      "time": 0,
+      "angle": 90,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v22",
+      "clip": "bind",
+      "time": 0,
+      "angle": 180,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v22",
+      "clip": "bind",
+      "time": 0,
+      "angle": 270,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v22",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 0,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v22",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 90,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v22",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 180,
+      "edge_pixels": 1,
+      "boundary_evidence": [
+        {
+          "pixel": [
+            164,
+            215
+          ],
+          "surfaces": [
+            [
+              [
+                "bell",
+                "west",
+                true
+              ],
+              4.43425830276567e-07,
+              [
+                0.97,
+                0.0,
+                1.1879073951729327e-16
+              ],
+              20.92559745506469
+            ],
+            [
+              [
+                "cirrus_0",
+                "east",
+                false
+              ],
+              0.0,
+              [
+                -0.9597717686133259,
+                0.014811448571608196,
+                0.015361395716143441
+              ],
+              1.226210719874438
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "model": "cnidarian_jellyfish_v22",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 270,
+      "edge_pixels": 4,
+      "boundary_evidence": [
+        {
+          "pixel": [
+            176,
+            158
+          ],
+          "surfaces": [
+            [
+              [
+                "bell",
+                "north",
+                true
+              ],
+              0.0,
+              [
+                0.97,
+                0.0,
+                1.7818610927593988e-16
+              ],
+              5.686069567744482
+            ],
+            [
+              [
+                "cirrus_2",
+                "north",
+                false
+              ],
+              1.8949076618923755e-06,
+              [
+                0.9552656676707054,
+                0.08872398593574744,
+                -0.042576038221659215
+              ],
+              4.930477727309477
+            ]
+          ]
+        },
+        {
+          "pixel": [
+            179,
+            160
+          ],
+          "surfaces": [
+            [
+              [
+                "bell",
+                "north",
+                true
+              ],
+              0.0,
+              [
+                0.97,
+                0.0,
+                1.7818610927593988e-16
+              ],
+              4.052870173054742
+            ],
+            [
+              [
+                "cirrus_2",
+                "north",
+                false
+              ],
+              4.788607190775451e-07,
+              [
+                0.9552656676707054,
+                0.08872398593574744,
+                -0.042576038221659215
+              ],
+              6.95278051378
+            ]
+          ]
+        },
+        {
+          "pixel": [
+            193,
+            243
+          ],
+          "surfaces": [
+            [
+              [
+                "bell",
+                "west",
+                true
+              ],
+              2.634311382365695e-07,
+              [
+                1.7818610927593988e-16,
+                0.0,
+                -0.97
+              ],
+              10.410922920497551
+            ],
+            [
+              [
+                "cirrus_0",
+                "east",
+                false
+              ],
+              0.0,
+              [
+                0.015361395716143382,
+                0.014811448571608196,
+                0.9597717686133259
+              ],
+              11.023445224734763
+            ]
+          ]
+        },
+        {
+          "pixel": [
+            249,
+            230
+          ],
+          "surfaces": [
+            [
+              [
+                "belt",
+                "west",
+                true
+              ],
+              0.0,
+              [
+                1.7634913907721887e-16,
+                0.0,
+                -0.9600000000000001
+              ],
+              10.599482044675653
+            ],
+            [
+              [
+                "cirrus_0",
+                "east",
+                false
+              ],
+              9.244239098649132e-07,
+              [
+                0.015361395716143382,
+                0.014811448571608196,
+                0.9597717686133259
+              ],
+              4.087786485472522
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "model": "cnidarian_jellyfish_v22",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 0,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v22",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 90,
+      "edge_pixels": 1,
+      "boundary_evidence": [
+        {
+          "pixel": [
+            229,
+            274
+          ],
+          "surfaces": [
+            [
+              [
+                "belt",
+                "east",
+                true
+              ],
+              0.0,
+              [
+                6.123233995736766e-17,
+                0.0,
+                -1.0
+              ],
+              23.12619391887091
+            ],
+            [
+              [
+                "oral_3",
+                "east",
+                false
+              ],
+              8.054109406074872e-07,
+              [
+                0.05480805312330615,
+                0.0860204729994272,
+                -0.994784677976992
+              ],
+              9.704686306306083
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "model": "cnidarian_jellyfish_v22",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 180,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v22",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 270,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v23",
+      "clip": "bind",
+      "time": 0,
+      "angle": 0,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v23",
+      "clip": "bind",
+      "time": 0,
+      "angle": 90,
+      "edge_pixels": 1,
+      "boundary_evidence": [
+        {
+          "pixel": [
+            100,
+            286
+          ],
+          "surfaces": [
+            [
+              [
+                "bell",
+                "east",
+                true
+              ],
+              1.31846422517512e-05,
+              [
+                6.123233995736766e-17,
+                0.0,
+                -1.0
+              ],
+              0.001594914216563211
+            ],
+            [
+              [
+                "bell",
+                "up",
+                true
+              ],
+              0.0,
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              0.001594914216563211
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "model": "cnidarian_jellyfish_v23",
+      "clip": "bind",
+      "time": 0,
+      "angle": 180,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v23",
+      "clip": "bind",
+      "time": 0,
+      "angle": 270,
+      "edge_pixels": 1,
+      "boundary_evidence": [
+        {
+          "pixel": [
+            100,
+            286
+          ],
+          "surfaces": [
+            [
+              [
+                "bell",
+                "west",
+                true
+              ],
+              1.31846422517512e-05,
+              [
+                1.8369701987210297e-16,
+                0.0,
+                -1.0
+              ],
+              0.00159491421657716
+            ],
+            [
+              [
+                "bell",
+                "up",
+                true
+              ],
+              0.0,
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              0.00159491421657716
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "model": "cnidarian_jellyfish_v23",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 0,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v23",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 90,
+      "edge_pixels": 2,
+      "boundary_evidence": [
+        {
+          "pixel": [
+            95,
+            251
+          ],
+          "surfaces": [
+            [
+              [
+                "bell",
+                "up",
+                true
+              ],
+              2.5554824718554414e-06,
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              13.519514807346702
+            ],
+            [
+              [
+                "bell",
+                "south",
+                true
+              ],
+              0.0,
+              [
+                0.97,
+                0.0,
+                5.939536975864663e-17
+              ],
+              0.00027733380361479124
+            ]
+          ]
+        },
+        {
+          "pixel": [
+            137,
+            382
+          ],
+          "surfaces": [
+            [
+              [
+                "belt",
+                "south",
+                true
+              ],
+              0.0,
+              [
+                0.9600000000000001,
+                0.0,
+                5.878304635907296e-17
+              ],
+              1.0695525510307984e-05
+            ],
+            [
+              [
+                "belt",
+                "up",
+                true
+              ],
+              9.855353955146029e-08,
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              1.0695525510307984e-05
+            ],
+            [
+              [
+                "belt",
+                "up",
+                true
+              ],
+              9.855353955146029e-08,
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              1.0695525510307984e-05
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "model": "cnidarian_jellyfish_v23",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 180,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v23",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 270,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v23",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 0,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v23",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 90,
+      "edge_pixels": 1,
+      "boundary_evidence": [
+        {
+          "pixel": [
+            146,
+            215
+          ],
+          "surfaces": [
+            [
+              [
+                "bell",
+                "south",
+                true
+              ],
+              0.0,
+              [
+                1.0118333333333334,
+                0.0,
+                6.195692264686318e-17
+              ],
+              19.939366543211094
+            ],
+            [
+              [
+                "belt",
+                "up",
+                true
+              ],
+              6.21414326218428e-07,
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              0.49631733316351845
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "model": "cnidarian_jellyfish_v23",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 180,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v23",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 270,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v24",
+      "clip": "bind",
+      "time": 0,
+      "angle": 0,
+      "edge_pixels": 1,
+      "boundary_evidence": [
+        {
+          "pixel": [
+            84,
+            401
+          ],
+          "surfaces": [
+            [
+              [
+                "bell",
+                "west",
+                true
+              ],
+              1.6603380181834382e-07,
+              [
+                -1.0,
+                0.0,
+                0.0
+              ],
+              2.2009601025215286e-05
+            ],
+            [
+              [
+                "bell",
+                "up",
+                true
+              ],
+              0.0,
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              2.2009601037715632e-05
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "model": "cnidarian_jellyfish_v24",
+      "clip": "bind",
+      "time": 0,
+      "angle": 90,
+      "edge_pixels": 1,
+      "boundary_evidence": [
+        {
+          "pixel": [
+            84,
+            401
+          ],
+          "surfaces": [
+            [
+              [
+                "bell",
+                "north",
+                true
+              ],
+              1.660338009301654e-07,
+              [
+                -1.0,
+                0.0,
+                -6.123233995736766e-17
+              ],
+              2.2009601025215286e-05
+            ],
+            [
+              [
+                "bell",
+                "up",
+                true
+              ],
+              0.0,
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              2.2009601037715632e-05
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "model": "cnidarian_jellyfish_v24",
+      "clip": "bind",
+      "time": 0,
+      "angle": 180,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v24",
+      "clip": "bind",
+      "time": 0,
+      "angle": 270,
+      "edge_pixels": 1,
+      "boundary_evidence": [
+        {
+          "pixel": [
+            84,
+            401
+          ],
+          "surfaces": [
+            [
+              [
+                "bell",
+                "south",
+                true
+              ],
+              1.660338009301654e-07,
+              [
+                -1.0,
+                0.0,
+                -1.8369701987210297e-16
+              ],
+              2.2009601037715632e-05
+            ],
+            [
+              [
+                "bell",
+                "up",
+                true
+              ],
+              0.0,
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              2.2009601037715632e-05
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "model": "cnidarian_jellyfish_v24",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 0,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v24",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 90,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v24",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 180,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v24",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 270,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v24",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 0,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v24",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 90,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v24",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 180,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v24",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 270,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v25",
+      "clip": "bind",
+      "time": 0,
+      "angle": 0,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v25",
+      "clip": "bind",
+      "time": 0,
+      "angle": 90,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v25",
+      "clip": "bind",
+      "time": 0,
+      "angle": 180,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v25",
+      "clip": "bind",
+      "time": 0,
+      "angle": 270,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v25",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 0,
+      "edge_pixels": 1,
+      "boundary_evidence": [
+        {
+          "pixel": [
+            141,
+            342
+          ],
+          "surfaces": [
+            [
+              [
+                "bell",
+                "north",
+                true
+              ],
+              0.0,
+              [
+                0.0,
+                0.0,
+                -0.97
+              ],
+              40.05197807961623
+            ],
+            [
+              [
+                "belt",
+                "up",
+                true
+              ],
+              1.2585754474159216e-06,
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              0.6405741598824639
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "model": "cnidarian_jellyfish_v25",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 90,
+      "edge_pixels": 1,
+      "boundary_evidence": [
+        {
+          "pixel": [
+            141,
+            342
+          ],
+          "surfaces": [
+            [
+              [
+                "bell",
+                "east",
+                true
+              ],
+              0.0,
+              [
+                5.939536975864663e-17,
+                0.0,
+                -0.97
+              ],
+              40.05197807961623
+            ],
+            [
+              [
+                "belt",
+                "up",
+                true
+              ],
+              1.2585754465277432e-06,
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              0.640574159882436
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "model": "cnidarian_jellyfish_v25",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 180,
+      "edge_pixels": 1,
+      "boundary_evidence": [
+        {
+          "pixel": [
+            141,
+            342
+          ],
+          "surfaces": [
+            [
+              [
+                "bell",
+                "south",
+                true
+              ],
+              0.0,
+              [
+                1.1879073951729327e-16,
+                0.0,
+                -0.97
+              ],
+              40.05197807961623
+            ],
+            [
+              [
+                "belt",
+                "up",
+                true
+              ],
+              1.2585754474159216e-06,
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              0.640574159882436
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "model": "cnidarian_jellyfish_v25",
+      "clip": "swim",
+      "time": 0.37,
+      "angle": 270,
+      "edge_pixels": 1,
+      "boundary_evidence": [
+        {
+          "pixel": [
+            141,
+            342
+          ],
+          "surfaces": [
+            [
+              [
+                "bell",
+                "west",
+                true
+              ],
+              0.0,
+              [
+                1.7818610927593988e-16,
+                0.0,
+                -0.97
+              ],
+              40.05197807961624
+            ],
+            [
+              [
+                "belt",
+                "up",
+                true
+              ],
+              1.2585754465277432e-06,
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              0.640574159882436
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "model": "cnidarian_jellyfish_v25",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 0,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v25",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 90,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v25",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 180,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    },
+    {
+      "model": "cnidarian_jellyfish_v25",
+      "clip": "rest",
+      "time": 0.71,
+      "angle": 270,
+      "edge_pixels": 0,
+      "boundary_evidence": []
+    }
+  ]
+}

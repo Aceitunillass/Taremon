@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.anchorlib.environmentmodule.client.NativeGpuParityTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-10-20T08:34:33" hostname="e3220f57d1b3" time="3.001">
+  <properties/>
+  <testcase name="actualPersistentWaveWritesNeverProduceStaleBuffers()" classname="com.taremon.anchorlib.environmentmodule.client.NativeGpuParityTest" time="2.257"/>
+  <testcase name="actualCloudShaderAndGlSubmissionMatchWholeAnimatedSequence()" classname="com.taremon.anchorlib.environmentmodule.client.NativeGpuParityTest" time="0.743"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

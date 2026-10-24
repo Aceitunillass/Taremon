@@ -1,0 +1,35 @@
+{
+  "ok": true,
+  "jars": [
+    {
+      "module": "taremon-shores",
+      "jar": "TAREMON_SHORES_PRERELEASE_0_6_0.jar",
+      "bytes": 34525940,
+      "sha256": "d64b7f49fa31e0a981510fe3bb3b2c1cb2af3b8517a09fc4bf0fab6036ba95da"
+    },
+    {
+      "module": "anchorlib-environment",
+      "jar": "AnchorLibEnvironment-2.0.6.jar",
+      "bytes": 459113,
+      "sha256": "6d065c076a4a4095fc6d564054801ae156d87cb64ba143c0441873a7ebe8c4d6"
+    },
+    {
+      "module": "anchorlib",
+      "jar": "AnchorLib-2.0.2.jar",
+      "bytes": 288632,
+      "sha256": "c591abfeb18d6ddcb354520b63c07a6a6adbccaa5fdaa98caec3f274eae1c9a1"
+    },
+    {
+      "module": "anchorlib-psychology",
+      "jar": "AnchorLibPsychology-2.0.1.jar",
+      "bytes": 60616,
+      "sha256": "7f5d55a39407d1c7f3656c1ae0b8cb4bc0006bfb4e6f9c2357aea577c5dcd89e"
+    },
+    {
+      "module": "anchorlib-biology",
+      "jar": "AnchorLibBiology-2.3.0.jar",
+      "bytes": 206431,
+      "sha256": "b78a6d5ac723734eccb8c6c7418fee317807b6d9e4630626c7148b4eab126a1c"
+    }
+  ]
+}

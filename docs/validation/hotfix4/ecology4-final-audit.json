@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "runtime_resources": 6392,
+  "unchanged_runtime_resources": 3131,
+  "removed_resources": 33,
+  "modified_resources": 2599,
+  "added_resources": 662,
+  "parsed_json": 1989,
+  "resolved_model_texture_sound_references": 635,
+  "production_archives_checked": [
+    "AnchorLib-2.0.10.jar",
+    "AnchorLibBiology-2.3.7.jar",
+    "AnchorLibEnvironment-2.0.10.jar",
+    "TAREMON_SHORES_PRERELEASE_0_7_9_HOTFIX_4.jar",
+    "AnchorLibPsychology-2.0.2.jar"
+  ],
+  "errors": []
+}

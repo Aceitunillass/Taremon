@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.environment.DominantWaterBodyTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-10-20T08:36:48" hostname="e3220f57d1b3" time="0.009">
+  <properties/>
+  <testcase name="waterfallIsConnectedButDoesNotVoteForFalseSurface()" classname="com.taremon.shores.environment.DominantWaterBodyTest" time="0.001"/>
+  <testcase name="fullyFloodedPocketDoesNotInventSurface()" classname="com.taremon.shores.environment.DominantWaterBodyTest" time="0.0"/>
+  <testcase name="cellsOutsideWaterDoNotBorrowAnotherBody()" classname="com.taremon.shores.environment.DominantWaterBodyTest" time="0.001"/>
+  <testcase name="smallHighPocketCannotOverrideTheQueriedBody()" classname="com.taremon.shores.environment.DominantWaterBodyTest" time="0.0"/>
+  <testcase name="singleBlockPondHasItsOwnSurfaceAndVolume()" classname="com.taremon.shores.environment.DominantWaterBodyTest" time="0.0"/>
+  <testcase name="caveAndAquiferAreIndependentOfTheSeaAbove()" classname="com.taremon.shores.environment.DominantWaterBodyTest" time="0.0"/>
+  <testcase name="deepPoolHasGreaterVolumePerExposedSurface()" classname="com.taremon.shores.environment.DominantWaterBodyTest" time="0.002"/>
+  <testcase name="steppedConnectedBodyUsesSurfaceCoverage()" classname="com.taremon.shores.environment.DominantWaterBodyTest" time="0.001"/>
+  <testcase name="malformedOrUnboundedSamplesAreRejected()" classname="com.taremon.shores.environment.DominantWaterBodyTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

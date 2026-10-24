@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.anchorlib.inspection.workspace.InspectorFieldFormatTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-10-22T19:58:10" hostname="4a294ee7be38" time="0.005">
+  <properties/>
+  <testcase name="nestedGeneticsCannotCrashFields()" classname="com.taremon.anchorlib.inspection.workspace.InspectorFieldFormatTest" time="0.003"/>
+  <testcase name="ordinaryStatsAndCountsRetainTheirFormats()" classname="com.taremon.anchorlib.inspection.workspace.InspectorFieldFormatTest" time="0.001"/>
+  <testcase name="nullAndLabelsAreReadable()" classname="com.taremon.anchorlib.inspection.workspace.InspectorFieldFormatTest" time="0.001"/>
+  <testcase name="smallFluxIsReadableWithoutChangingItsTypedValue()" classname="com.taremon.anchorlib.inspection.workspace.InspectorFieldFormatTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

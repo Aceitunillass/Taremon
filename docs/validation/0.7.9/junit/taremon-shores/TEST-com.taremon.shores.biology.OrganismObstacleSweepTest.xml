@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.shores.biology.OrganismObstacleSweepTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-10-20T17:26:32" hostname="cb70a91ba574" time="0.002">
+  <properties/>
+  <testcase name="thinObstacleCannotBeSkippedByAFastStep()" classname="com.taremon.shores.biology.OrganismObstacleSweepTest" time="0.0"/>
+  <testcase name="negativeAndVerticalSweepsAreSymmetric()" classname="com.taremon.shores.biology.OrganismObstacleSweepTest" time="0.001"/>
+  <testcase name="touchingFloorDoesNotPreventHorizontalTravel()" classname="com.taremon.shores.biology.OrganismObstacleSweepTest" time="0.0"/>
+  <testcase name="aSmallBodyFullyInsideALargerObstacleCanStartLeaving()" classname="com.taremon.shores.biology.OrganismObstacleSweepTest" time="0.0"/>
+  <testcase name="existingOverlapCanBeEscapedButCannotBeDeepened()" classname="com.taremon.shores.biology.OrganismObstacleSweepTest" time="0.0"/>
+  <testcase name="diagonalEnvelopeDoesNotBlockAClearDiagonal()" classname="com.taremon.shores.biology.OrganismObstacleSweepTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.anchorlib.biology.ai.AdaptiveExperienceTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-10-21T16:46:08" hostname="886dc20d593b" time="0.021">
+  <properties/>
+  <testcase name="malformedMemoryIsIgnoredAndCapacityIsPerBrainNotPerPopulation()" classname="com.taremon.anchorlib.biology.ai.AdaptiveExperienceTest" time="0.001"/>
+  <testcase name="failureIsBoundedAndFadesWhileNoBenefitCompletionIsNotRewarded()" classname="com.taremon.anchorlib.biology.ai.AdaptiveExperienceTest" time="0.005"/>
+  <testcase name="learnedActionCannotBypassPhysicalGateOrCreateASatiatedNeed()" classname="com.taremon.anchorlib.biology.ai.AdaptiveExperienceTest" time="0.005"/>
+  <testcase name="physiologyProgressTrainsButPauseAndClockRollbackCannotTrain()" classname="com.taremon.anchorlib.biology.ai.AdaptiveExperienceTest" time="0.006"/>
+  <testcase name="realNutritionLearnsInContextAndPersistsWithoutCrossIndividualLeakage()" classname="com.taremon.anchorlib.biology.ai.AdaptiveExperienceTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.taremon.anchorlib.biology.BiologyArchitectureTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-10-20T19:23:43" hostname="cb70a91ba574" time="0.72">
+  <properties/>
+  <testcase name="flightFreezeDoesNotMoveOrAdvanceStage()" classname="com.taremon.anchorlib.biology.BiologyArchitectureTest" time="0.044"/>
+  <testcase name="exactSeventeenStableDiscreteLociAndRoundtrip()" classname="com.taremon.anchorlib.biology.BiologyArchitectureTest" time="0.02"/>
+  <testcase name="flightGainsAltitudeAndCompletesThreeDimensionalLanding()" classname="com.taremon.anchorlib.biology.BiologyArchitectureTest" time="0.539"/>
+  <testcase name="unresolvedAttachmentDefersAdultStageWithoutLosingDevelopment()" classname="com.taremon.anchorlib.biology.BiologyArchitectureTest" time="0.004"/>
+  <testcase name="suitabilityCachesUseWorldBudgetAndRetainActualLimitingTrace()" classname="com.taremon.anchorlib.biology.BiologyArchitectureTest" time="0.005"/>
+  <testcase name="deterministicBirthIdentityAndFiniteShare()" classname="com.taremon.anchorlib.biology.BiologyArchitectureTest" time="0.008"/>
+  <testcase name="populationRetainsCohortWeightsAndVariants()" classname="com.taremon.anchorlib.biology.BiologyArchitectureTest" time="0.025"/>
+  <testcase name="failedRoutesExpireAndAreBoundedAcrossReload()" classname="com.taremon.anchorlib.biology.BiologyArchitectureTest" time="0.001"/>
+  <testcase name="libraryLayersNeverImportConsumers()" classname="com.taremon.anchorlib.biology.BiologyArchitectureTest" time="0.031"/>
+  <testcase name="maturationDetachesOncePersistsIdentityAndRejectsReplay()" classname="com.taremon.anchorlib.biology.BiologyArchitectureTest" time="0.027"/>
+  <testcase name="aerialClearanceAndSurfaceToleranceAreRealPhysicalGates()" classname="com.taremon.anchorlib.biology.BiologyArchitectureTest" time="0.001"/>
+  <testcase name="composedMovementRejectsAbsentCapabilitiesAndChoosesPhysicalFallback()" classname="com.taremon.anchorlib.biology.BiologyArchitectureTest" time="0.006"/>
+  <system-out><![CDATA[WARN StatusConsoleListener Advanced terminal features are not available in this environment
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
