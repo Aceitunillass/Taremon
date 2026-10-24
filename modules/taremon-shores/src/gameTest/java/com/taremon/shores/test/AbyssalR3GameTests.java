@@ -192,7 +192,12 @@ public final class AbyssalR3GameTests {
 
   @GameTest(template = "empty", templateNamespace = "taremon_coordinated019_qa", timeoutTicks = 80)
   public static void unattachedCnidarianOutsideAnchorStillFallsInAir(GameTestHelper h) {
-    var a = Movement019GameTests.arena(h);
+    // External body remains in the GameTest server's already ticking chunks.
+    var center = h.absolutePos(new BlockPos(32, 20, 32));
+    var a = EcosystemData.get(h.getLevel()).add(center,
+        new com.taremon.anchorlib.environment.AnchorGeometry(
+            com.taremon.anchorlib.environment.AnchorShape.CUBE, 3, 1));
+    a.simulationRate(0);
     var l = h.getLevel();
     var p = a.pos.offset(12, 0, 0);
     for (int x = -1; x <= 1; x++)
@@ -210,9 +215,9 @@ public final class AbyssalR3GameTests {
     e.setPos(Vec3.atBottomCenterOf(p).add(0, 3, 0));
     l.addFreshEntity(e);
     h.assertTrue(!a.contains(e.getX(), e.getY(), e.getZ()), "fixture outside every Anchor");
-    h.runAfterDelay(
-        50,
+    h.succeedWhen(
         () -> {
+          h.assertTrue(e.tickCount >= 20, "Forced chunk has delivered real entity ticks");
           h.assertTrue(
               e.getY() < p.getY() + .15,
               "unanchored unattached animal falls instead of freezing in air: " + e.position());

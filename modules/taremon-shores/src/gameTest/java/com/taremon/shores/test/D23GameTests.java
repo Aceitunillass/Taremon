@@ -303,6 +303,8 @@ public final class D23GameTests {
         40,
         () -> {
           for (int i = 0; i < shell.total() * 2 && shell.mineralFragments() > 0; i++) {
+            // Isolate conversion from the paid reproduction measurement below.
+            sponge.cycle.matureTicks = 0;
             sponge.cycleStats(500, 900, 800);
             sponge.cycle.tick(sponge, h.getLevel(), a, 20);
           }

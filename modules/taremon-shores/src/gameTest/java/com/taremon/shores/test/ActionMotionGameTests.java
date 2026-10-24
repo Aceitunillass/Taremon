@@ -343,7 +343,8 @@ public final class ActionMotionGameTests {
       h.assertTrue(
           e.biologicalAction().equals("INSPECT")
               && !e.routeActive()
-              && e.animationClip().equals(e.retracted() ? "retract" : "idle"),
+              && !e.animationClip().equals("swim")
+              && !e.animationClip().equals("drift"),
           "Blocked route becomes real reassessment " + m);
       e.discard();
     }

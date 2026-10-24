@@ -319,11 +319,13 @@ public final class DietOxygenGameTests {
   @GameTest(template = "empty", templateNamespace = "taremon_ai_focus", timeoutTicks = 1000)
   public static void gullCourtDeadlineAndPoorHabitatPregnancyReachPersistentNest(GameTestHelper h) {
     var a = arena(h);
+    a.simulationRate(0);
     for (int x = -8; x <= 8; x++)
       for (int z = -8; z <= 8; z++)
         for (int y = 0; y <= 3; y++)
           h.getLevel().setBlock(a.pos.offset(x, y, z), Blocks.AIR.defaultBlockState(), 2);
     a.environment(h.getLevel()).invalidateAll();
+    TerrainFixture.resume(h.getLevel(), a, 2);
     var mother = ShoreContent.GULL.get().create(h.getLevel());
     var father = ShoreContent.GULL.get().create(h.getLevel());
     for (var bird : List.of(mother, father)) {

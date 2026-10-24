@@ -329,7 +329,9 @@ public final class ShoreGameTests {
   @GameTest(template = "empty", timeoutTicks = 180)
   public static void buriedStatePersistsBeyondBurrowClip(GameTestHelper h) {
     var a = arena(h, false);
+    a.simulationRate(0);
     h.setBlock(new BlockPos(30, 0, 30), Blocks.SAND);
+    TerrainFixture.resume(h.getLevel(), a, 2);
     var clam = spawn(h, a, ShoreMorph.CLAM, 30, 30);
     clam.setState(
         "BURROWING",
@@ -339,10 +341,10 @@ public final class ShoreGameTests {
         70,
         () -> {
           h.assertTrue(
-              clam.state().equals("BURIED"),
+              com.taremon.shores.ecology.BurrowPose.buried(clam.state()) && clam.burial() >= .95,
               "BURROWING must terminate in the persistent BURIED logical state");
           h.assertTrue(
-              clam.animation().equals("burrow"),
+              clam.animation().equals(clam.actualFiltering() ? "filter_cirri" : "burrow"),
               "BURIED must keep the burrow hold pose instead of returning to idle");
           h.assertTrue(
               clam.actualFiltering(),
@@ -352,7 +354,7 @@ public final class ShoreGameTests {
         95,
         () -> {
           h.assertTrue(
-              clam.state().equals("BURIED"),
+              com.taremon.shores.ecology.BurrowPose.buried(clam.state()) && clam.burial() >= .95,
               "BURIED must outlive the authored clip and subsequent sensor cycles before ordinary emergence policy applies");
           done(h, a);
         });

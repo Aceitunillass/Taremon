@@ -85,6 +85,34 @@ public final class BehaviorHotfixGameTests {
   }
 
   @GameTest(template = "empty", templateNamespace = "taremon_ai_focus", timeoutTicks = 20)
+  public static void reserveLossReleasesReciprocalUnpaidCourtsAcrossMorphs(GameTestHelper h) {
+    var a = arena(h, true);
+    int id = 100;
+    for (var morph : ShoreMorph.values()) {
+      var actor = animal(h, a, morph, id++);
+      var peer = animal(h, a, morph, id++);
+      actor.reproduction.mate = peer.getUUID();
+      peer.reproduction.mate = actor.getUUID();
+      actor.setState("COURTSHIP", "courtship", "QA paid readiness lost after contact");
+      peer.setState("RECEPTIVE", "courtship", "QA reciprocal unpaid contact");
+      actor.metabolism.reserve = 0;
+      h.assertTrue(!AnimalReproductionController.decide(actor, a), "No unpaid brood: " + morph);
+      h.assertTrue(actor.reproduction.mate == null && peer.reproduction.mate == null,
+          "Both unpaid links released when actor loses readiness: " + morph);
+      h.assertTrue(actor.state().equals("IDLE") && peer.state().equals("IDLE"),
+          "Both unpaid poses released: " + morph);
+      peer.reproduction.reservedMass = 1;
+      peer.reproduction.fertilize(actor.genetics.genome(), actor.getUUID(), false);
+      AnimalReproductionController.cancelCourt(actor, peer);
+      h.assertTrue(peer.reproduction.fertilized && peer.reproduction.reservedMass == 1,
+          "Readiness cleanup retains paid internal brood: " + morph);
+      actor.discard();
+      peer.discard();
+    }
+    done(h, a);
+  }
+
+  @GameTest(template = "empty", templateNamespace = "taremon_ai_focus", timeoutTicks = 20)
   public static void losingSuitorCannotCancelAcceptedGestator(GameTestHelper h) {
     var a = arena(h, true);
     var winner = animal(h, a, ShoreMorph.CLAM, 1);

@@ -64,10 +64,12 @@ public final class D23BehaviorGameTests {
   @GameTest(template = "empty", timeoutTicks = 2400)
   public static void gastropodContactFertilizationPaysAndPersistsClutch(GameTestHelper h) {
     var a = arena(h);
+    a.simulationRate(0);
     for (int x = -1; x <= 4; x++)
       for (int z = -1; z <= 1; z++)
         h.getLevel().setBlock(a.pos.offset(x, 2, z), Blocks.AIR.defaultBlockState(), 2);
     a.environment(h.getLevel()).invalidateAll();
+    TerrainFixture.resume(h.getLevel(), a, 2);
     var cell = a.biology.cell(0);
     cell.phyto = 1000;
     cell.detritus = 1000;

@@ -51,10 +51,11 @@ public final class AnimalReproductionController {
       if (r.gestation < 600) return false;
       return lay(c, a, level, selectedSupport);
     }
-    if (!ready(c)) return false;
     var mate =
         r.mate != null && level.getEntity(r.mate) instanceof ArticulatedBody other ? other : null;
-    if (mate == null
+    // Readiness can disappear after commitment; release reciprocal unpaid links.
+    if (!ready(c)
+        || mate == null
         || !ready(mate)
         || !c.morph().sameBreedingMorph(mate.morph())
         || !c.hasLineOfSight(mate)

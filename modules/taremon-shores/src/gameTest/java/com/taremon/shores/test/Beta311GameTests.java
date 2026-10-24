@@ -293,7 +293,7 @@ public final class Beta311GameTests {
     var tag = e.saveWithoutId(new CompoundTag());
     tag.putFloat("Burial", 1);
     e.load(tag);
-    call(e, ArticulatedBody.class, "tickActions", new Class[] {long.class}, e.simulationNow() + 24);
+    call(e, ArticulatedBody.class, "tickTransitions", new Class[] {long.class}, e.simulationNow() + 24);
     h.assertTrue(e.state().equals("BURIED"), "Finite burrow reaches persistent hidden state");
     field(
         e,

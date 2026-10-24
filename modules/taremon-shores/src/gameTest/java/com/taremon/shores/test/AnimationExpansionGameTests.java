@@ -248,7 +248,8 @@ public final class AnimationExpansionGameTests {
     h.assertTrue(
         c.biologicalIntent().equals("REST") && !c.state().equals("IDLE"),
         "Exhaustion must execute recovery, not unaffordable food or idle");
-    invoke(c, "tickActions", new Class[] {long.class}, c.simulationNow() + 16);
+    // Complete the physical shelter transition before integrating needs, as tick() does.
+    invoke(c, "tickTransitions", new Class[] {long.class}, c.simulationNow() + 16);
     int before = c.energy;
     invoke(c, "needs", new Class[] {});
     h.assertTrue(c.energy > before, "Actual existing rest metabolism restores energy");
