@@ -1,0 +1,36 @@
+name: Compilar Taremon - JARs y pruebas
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.12'
+      - name: Compilar JAR
+        run: |
+          chmod +x ./gradlew
+          ./gradlew --no-daemon --stacktrace -PwithPsychology -PreleaseRevision="$GITHUB_SHA" clean assemble
+      - name: Pruebas
+        id: tests
+        run: ./gradlew --no-daemon -PwithPsychology -PreleaseRevision="$GITHUB_SHA" architectureCheck test
+      - name: Publicar JAR compilados
+        uses: actions/upload-artifact@v4
+        with:
+          name: taremon-jars-${{ github.sha }}
+          if-no-files-found: error
+          retention-days: 7
+          path: |
+            modules/anchorlib/build/libs/*.jar
+            modules/anchorlib-environment/build/libs/*.jar
+            modules/anchorlib-biology/build/libs/*.jar
+            modules/anchorlib-psychology/build/libs/*.jar
+            modules/taremon-shores/build/libs/*.jar
