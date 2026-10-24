@@ -1,0 +1,197 @@
+{
+  "production_revision": "01ff3afa9936581e88ae39548fb8c7d76c7588a4",
+  "base_revision": "17db7368fda04d80a76b12171bed218e49428efb",
+  "pdf_revision": "74ea3c7e69c5113bc4d324f93665c45bd74fedc5",
+  "pdf_sha256": "5e89418fb4ad2fb255f85f1fbbaf0ed8ba58a758a64a94d883e547bc7842592b",
+  "audited_source_files_identical_before_change": 101,
+  "command": "./gradlew -PwithPsychology -PreleaseRevision=01ff3afa9936581e88ae39548fb8c7d76c7588a4 build architectureCheck",
+  "build": "SUCCESS",
+  "toolchain": {
+    "java": "21.0.2",
+    "gradle": "8.12",
+    "neoforge": "21.1.249",
+    "minecraft": "1.21.1"
+  },
+  "normal": {
+    "tests": 1708,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 36
+  },
+  "normal_executed": 1672,
+  "new_junit_tests": 14,
+  "negative_controls": [
+    {
+      "suite": "com.taremon.anchorlib.psychology.LearningPolicyConfiguration227Test",
+      "tests": 3,
+      "failures": 1,
+      "errors": 0,
+      "cases": [
+        {
+          "name": "invalidAndMissingNumbersKeepDocumentedDefaults(Path)",
+          "failed": false
+        },
+        {
+          "name": "malformedPropertiesDoNotPartiallyChangeExistingCalibration(Path)",
+          "failed": false
+        },
+        {
+          "name": "filenameWithoutParentCreatesAndLoadsThePolicy()",
+          "failed": true
+        }
+      ]
+    },
+    {
+      "suite": "com.taremon.anchorlib.inspection.workspace.TrendStoreInputRegressionTest",
+      "tests": 3,
+      "failures": 2,
+      "errors": 0,
+      "cases": [
+        {
+          "name": "oneMissingMetricCannotDiscardValidSamplesOrCrashTheInspector()",
+          "failed": true
+        },
+        {
+          "name": "ordinaryNormalizationAndImmutabilityRemainExact()",
+          "failed": false
+        },
+        {
+          "name": "finiteExtremeMetricsNeverProduceNaNOrCollapsedRanges()",
+          "failed": true
+        }
+      ]
+    },
+    {
+      "suite": "com.taremon.shores.ecology.ShellGeometryDocument227Test",
+      "tests": 2,
+      "failures": 1,
+      "errors": 0,
+      "cases": [
+        {
+          "name": "validCoordinatesIndicesAndPearlClassificationRemainExact()",
+          "failed": false
+        },
+        {
+          "name": "missingOrWrongVoxelArrayHasAnExplicitDiagnosticInsteadOfANullPointer()",
+          "failed": true
+        }
+      ]
+    }
+  ],
+  "native_graphics": {
+    "executed": false,
+    "reason": "No X server or OpenGL context available in this environment",
+    "pending": [
+      "com.taremon.anchorlib.environmentmodule.client.CoastalGroundRegressionTest#waveUnderCeilingKeepsItsSurfaceOwnershipForTheWholeAnimation()",
+      "com.taremon.anchorlib.environmentmodule.client.CoastalGroundRegressionTest#crestAboveOneBlockWallRetainsItsVisibleSide()",
+      "com.taremon.anchorlib.environmentmodule.client.CoastalGroundRegressionTest#realRendererBuildsAnimatedCoastWithSparseBuffers()",
+      "com.taremon.anchorlib.environmentmodule.client.CoastalGroundRegressionTest#floatingFilmDoesNotHideSidesBelowOneBlock()",
+      "com.taremon.anchorlib.environmentmodule.client.CoastalGroundRegressionTest#opaqueInvisibleLightBarrierRetainsTheWholeVisibleWaveWall()",
+      "com.taremon.anchorlib.environmentmodule.client.CoastalGroundRegressionTest#unevenCoastHasOneCoherentSurfacePerColumn()",
+      "com.taremon.anchorlib.environmentmodule.client.CoastalGroundRegressionTest#joinsUnmodifiedWaterOutsideTheWaveFootprintWithoutAOnePixelGap()",
+      "com.taremon.anchorlib.environmentmodule.client.CoastalGroundRegressionTest#vanillaBarrierRetainsTheWholeVisibleWaveWall()",
+      "com.taremon.anchorlib.environmentmodule.client.CoastalGroundRegressionTest#voidCliffClosesVanillaCornerSeamAndRetainsWarmCaches()",
+      "com.taremon.anchorlib.environmentmodule.client.CoastalGroundRegressionTest#crestAboveSlabRetainsItsVisibleSide()",
+      "com.taremon.anchorlib.environmentmodule.client.WaterSeam018GraphicsTest#continuousWaterMatchesTerrainMaterialAtEveryLightLevel()",
+      "com.taremon.anchorlib.environmentmodule.client.OceanNativeEvidenceTest#visibleTracersUseConservativeSimulatorVectorsAndRealShader()",
+      "com.taremon.anchorlib.environmentmodule.client.NativeGraphicsDisposalTest#retiringGpuObjectsCannotExecutePendingLogicalResetsInsideAnActiveIterator()",
+      "com.taremon.anchorlib.environmentmodule.client.NativeGraphicsDisposalTest#resourceReloadRetiresGpuBuffersButKeepsIncrementalTidalTopology()",
+      "com.taremon.anchorlib.environmentmodule.client.NativeGraphicsDisposalTest#pendingUnloadCannotReenterDirectSurfaceReset()",
+      "com.taremon.anchorlib.environmentmodule.client.NativeGraphicsDisposalTest#noContextMeansNoDeletionUntilRenderContextReturns()",
+      "com.taremon.anchorlib.environmentmodule.client.NativeGraphicsDisposalTest#shutdownDeletesBeforeContextReleaseAndIgnoresLateRequests()",
+      "com.taremon.anchorlib.environmentmodule.client.NativeGraphicsDisposalTest#failedFencePollCannotBeSilentlyTreatedAsABusyStore()",
+      "com.taremon.anchorlib.environmentmodule.client.NativeGraphicsDisposalTest#serverThreadRetiresPersistentBuffersAndFencesWithoutOpenGlCalls()",
+      "com.taremon.anchorlib.environmentmodule.client.NativeGraphicsDisposalTest#cloudUniformBuffersAndFencesAreAlsoDeferredFromServerThread()",
+      "com.taremon.anchorlib.environmentmodule.client.NativeGpuParityTest#actualPersistentWaveWritesNeverProduceStaleBuffers()",
+      "com.taremon.anchorlib.environmentmodule.client.NativeGpuParityTest#actualCloudShaderAndGlSubmissionMatchWholeAnimatedSequence()",
+      "com.taremon.shores.client.NativeMacroCullingTest#opaquePagesCullWithoutChangingPixelsAtAllAnchorSides()",
+      "com.taremon.shores.client.NativeAlgalRender050Test#realFrondAtlasReusesResidentVbosWhilePropaguleMoves()",
+      "com.taremon.shores.client.Beta3245NativeBiologyParityTest#completeAnimatedSequencesKeepExactVerticesAndFramebuffersWithFewerCellBuilds()",
+      "com.taremon.shores.client.NativeCreatureBatchParityTest#overlappingSkinOrgansAndFixedLayersKeepIdenticalPixels()",
+      "com.taremon.shores.client.OpaqueVegetationRecoveryTest#opaqueFrondsKeepExactPixelsWithoutCameraIndexResorts()",
+      "com.taremon.shores.client.CreatureTranslucency077Test#planulaDrawsOnlyTheFacingSideOfItsDoubleSidedPlanes()",
+      "com.taremon.shores.client.CreatureTranslucency077Test#deferredSkinRetainsDepthAgainstLaterWater()",
+      "com.taremon.shores.client.CreatureTranslucency077Test#bivalveVolumeCullsBackfacesButItsFootAndCirriStayVisibleFromBothSides()",
+      "com.taremon.shores.client.CreatureTranslucency077Test#textureStateIsCachedAndReloadInvalidatesIt()",
+      "com.taremon.shores.client.NativeSnailLayeringTest#allIndividualsOpaqueAnatomyPrecedesAnyEnclosingSkin()",
+      "com.taremon.shores.client.NativeSnailLayeringTest#anOutlinedShellCannotBeFlushedBeforeItsNonOutlinedSoftBody()",
+      "com.taremon.shores.client.NativeSnailLayeringTest#shellFirstReproducesLostInteriorAndCompoundOrderingKeepsItForEitherSubmissionOrder()",
+      "com.taremon.shores.client.NativeSnailLayeringTest#earlyOutlineBoundaryPreparesAnatomyOnceAndDoesNotRepeatItAtTheNormalBoundary()",
+      "com.taremon.shores.client.BiologyShaderMotionTest#gpuMotionMatchesActualCpuLightingPositionsForBiomassAndEveryCoralFace()"
+    ]
+  },
+  "client": "NOT_RUN",
+  "game_tests": "NOT_RERUN; existing integration failures remain open",
+  "unchanged_packaged_resources_excluding_generated_manifest": 6391,
+  "unchanged_packaged_assets": 6258,
+  "el_kariba": "NOT_OPENED_OR_MODIFIED",
+  "audit_status_counts": {
+    "CAMBIO_VALIDADO": 9,
+    "PENDIENTE_REPRODUCCION": 15,
+    "PENDIENTE_MEDICION": 100,
+    "CONSERVAR_CONTRATO": 102,
+    "PARCIAL": 1
+  },
+  "modules": [
+    {
+      "module": "anchorlib",
+      "jar": "AnchorLib-2.0.11.jar",
+      "sha256": "12d845a4d9f93d01d0329cc42cf064666639be46c4bb47d5f0b86f5468c311fc",
+      "size": 350184,
+      "normal_tests": {
+        "tests": 209,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "module": "anchorlib-environment",
+      "jar": "AnchorLibEnvironment-2.0.11.jar",
+      "sha256": "cd142ef441f76b9c281fb99c509e45613cc8439a4be4d8fc7f1348c1658d219b",
+      "size": 472393,
+      "normal_tests": {
+        "tests": 185,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 22
+      }
+    },
+    {
+      "module": "anchorlib-biology",
+      "jar": "AnchorLibBiology-2.3.11.jar",
+      "sha256": "1e4561d38a029fec1ee962dd0e0e9e3e6988b1911e086973f4e7668b91d1a044",
+      "size": 220361,
+      "normal_tests": {
+        "tests": 157,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "module": "anchorlib-psychology",
+      "jar": "AnchorLibPsychology-2.0.2.jar",
+      "sha256": "79c3aad7ebdf9bdaf668c9e78cef642960791ae36c882351fba0deb960ae839f",
+      "size": 61151,
+      "normal_tests": {
+        "tests": 56,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "module": "taremon-shores",
+      "jar": "TaremonShores-0.8.0-pre.1.jar",
+      "sha256": "587bbda24e55adfd5809ee171a118cc615e3a77b7b9d070f0771544cb3342a42",
+      "size": 35546947,
+      "normal_tests": {
+        "tests": 1101,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 14
+      }
+    }
+  ]
+}
