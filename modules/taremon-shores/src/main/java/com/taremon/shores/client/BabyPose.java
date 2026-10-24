@@ -117,7 +117,11 @@ public final class BabyPose {
     if (rest) {
       p.put("veil", new Part(0, 0, 0, 0, true));
       p.put("head", new Part(.12f, referenceShrimp(morph) ? .006f : 0, 0, 0, false));
-      p.put("eyes", new Part(0, 0, 0, 0, morph != ShoreMorph.MANTIS_SHRIMP));
+      // The snail already closes its eyes via Blink's closed texture. Hiding this
+      // parent also hides its opaque pupils, leaving empty holes instead of eyelids.
+      // Full sheltered retraction still hides the anatomy in the branch above.
+      p.put("eyes", new Part(0, 0, 0, 0,
+          morph != ShoreMorph.MANTIS_SHRIMP && morph != ShoreMorph.TURBAN_SNAIL));
       return p;
     }
     p.put("left_feeler", new Part(b * .22f, b * .36f, 0, 0, false));

@@ -54,8 +54,24 @@ class BabySnailPoseIsolationTest {
   @Test void startleAndRecoveryRestoreEyesWithoutChangingDeliberateRestAndRetraction() {
     for(String state:List.of("STARTLE","EXPLORE","FLEE"))
       assertFalse(BabyPose.at(ShoreMorph.TURBAN_SNAIL,state,3,false,false).get("eyes").hidden(),state);
-    assertTrue(BabyPose.at(ShoreMorph.TURBAN_SNAIL,"REST",3,false,false).get("eyes").hidden());
+    for (String state : List.of("REST", "SLEEP", "BABY_REST", "LARVAL_REST", "ACTION_RECOVERY"))
+      assertFalse(BabyPose.at(ShoreMorph.TURBAN_SNAIL,state,3,false,false).get("eyes").hidden(),
+          "Closed-eye texture retains the pupil geometry during ordinary rest: " + state);
     assertTrue(BabyPose.at(ShoreMorph.TURBAN_SNAIL,"RETRACTED",3,false,false).get("eyes").hidden(),
         "Actual shelter retraction remains unchanged");
+  }
+  @Test void closedSnailTextureNeverMakesTheBodyOrPupilsTransparent() throws Exception {
+    var base = Path.of("src/main/resources/assets/taremon_shores/textures/entity/baby");
+    var open = javax.imageio.ImageIO.read(base.resolve("turban_snail.png").toFile());
+    var closed = javax.imageio.ImageIO.read(base.resolve("turban_snail_closed.png").toFile());
+    assertEquals(open.getWidth(), closed.getWidth());
+    assertEquals(open.getHeight(), closed.getHeight());
+    int changed = 0;
+    for (int y = 0; y < open.getHeight(); y++) for (int x = 0; x < open.getWidth(); x++) {
+      int a = open.getRGB(x, y), b = closed.getRGB(x, y);
+      assertEquals(a >>> 24, b >>> 24, "Eye closure cannot punch transparent holes at " + x + "," + y);
+      if (a != b) changed++;
+    }
+    assertTrue(changed > 0, "The closed-eye texture really supplies the eyelid appearance");
   }
 }
