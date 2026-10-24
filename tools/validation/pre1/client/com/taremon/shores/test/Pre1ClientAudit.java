@@ -30,6 +30,8 @@ public final class Pre1ClientAudit {
   private static final BlockPos CENTER=new BlockPos(0,64,0);
   private static int ticks, startup;
   private static volatile int stage;
+  private static volatile boolean attackComplete;
+  private static volatile int attackAtClientTick;
   private static CompletableFuture<Void> reload;
   private static final List<UUID> babies=new ArrayList<>();
   private static UUID anchor;
@@ -117,8 +119,17 @@ public final class Pre1ClientAudit {
       }catch(ReflectiveOperationException failure){throw new IllegalStateException(failure);}
       shot("pre1_arena_before_reload");server(()->{var s=m.getSingleplayerServer();var p=s.getPlayerList().getPlayers().getFirst();InspectorNetwork.open(p,CENTER);});}
     if(stage==0&&ticks==160){if(!(m.screen instanceof InspectorWorkspaceScreen))throw new IllegalStateException("Inspector payload did not open workspace");shot("pre1_inspector");m.setScreen(null);}
-    if(stage==0&&ticks==180){server(()->{var l=m.getSingleplayerServer().overworld();var b=l.getEntity(babies.getFirst());if(b!=null)b.hurt(l.damageSources().playerAttack(m.getSingleplayerServer().getPlayerList().getPlayers().getFirst()),.1f);});}
-    if(stage==0&&ticks==200){shot("pre1_snail_after_attack");reload=m.reloadResourcePacks();stage=1;ticks=0;System.out.println("PRE1_RELOAD_STARTED");}
+    if(stage==0&&ticks==180){server(()->EcosystemData.get(m.getSingleplayerServer().overworld()).anchors.get(anchor).simulationRate(2));}
+    if(stage==0&&ticks>=190&&ticks%10==0&&!attackComplete){server(()->{
+      if(attackComplete)return;
+      var l=m.getSingleplayerServer().overworld();var a=EcosystemData.get(l).anchors.get(anchor);
+      if(a.paused()||a.structure().preparing())return;
+      var b=l.getEntity(babies.getFirst());if(b==null)throw new IllegalStateException("Missing juvenile attack subject");
+      b.hurt(l.damageSources().playerAttack(m.getSingleplayerServer().getPlayerList().getPlayers().getFirst()),.1f);
+      attackAtClientTick=ticks;attackComplete=true;System.out.println("PRE1_PLAYER_ATTACK_COMPLETED running="+!a.paused());
+    });}
+    if(stage==0&&ticks>1200&&!attackComplete)throw new IllegalStateException("Real Anchor preparation did not finish before the client audit deadline");
+    if(stage==0&&attackComplete&&ticks>=attackAtClientTick+20){shot("pre1_snail_after_attack");reload=m.reloadResourcePacks();stage=1;ticks=0;System.out.println("PRE1_RELOAD_STARTED");}
     if(stage==1&&reload.isDone()){reload.join();stage=2;ticks=0;System.out.println("PRE1_RELOAD_COMPLETED");}
     if(stage==2&&ticks==80){shot("pre1_after_reload");server(()->{var s=m.getSingleplayerServer();var p=s.getPlayerList().getPlayers().getFirst();p.changeDimension(new net.minecraft.world.level.portal.DimensionTransition(s.getLevel(Level.NETHER),new Vec3(0,90,0),Vec3.ZERO,0,0,net.minecraft.world.level.portal.DimensionTransition.DO_NOTHING));});stage=3;ticks=0;}
     if(stage==3&&m.level.dimension().equals(Level.NETHER)&&ticks>50){System.out.println("PRE1_NETHER_LOADED");server(()->{var s=m.getSingleplayerServer();var p=s.getPlayerList().getPlayers().getFirst();p.changeDimension(new net.minecraft.world.level.portal.DimensionTransition(s.overworld(),new Vec3(0,65,-4),Vec3.ZERO,0,12,net.minecraft.world.level.portal.DimensionTransition.DO_NOTHING));});stage=4;ticks=0;}
