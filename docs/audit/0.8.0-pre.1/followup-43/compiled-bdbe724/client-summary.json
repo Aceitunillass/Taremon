@@ -1,0 +1,14 @@
+{
+  "PRE1_ARENA_READY": true,
+  "PRE1_SCREENSHOT pre1_inspector": true,
+  "PRE1_PLAYER_ATTACK_COMPLETED running=true": true,
+  "PRE1_RELOAD_COMPLETED": true,
+  "PRE1_NETHER_LOADED": true,
+  "PRE1_DIMENSION_RETURNED": true,
+  "PRE1_CLIENT_SUCCESS saved-disconnected": true,
+  "exit": 0,
+  "body_flicker_resolved": false,
+  "platform": "Linux, software OpenGL (Mesa), disposable world; not Windows/NVIDIA full user modpack",
+  "qa_commit": "7fb9fe161b2ce51eae87ba2c310b902f88b1f42c",
+  "audio_warning": "OpenAL Unqueue buffers: Invalid name parameter observed during reload; no terminal exception in final run"
+}

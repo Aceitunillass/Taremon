@@ -1,0 +1,36 @@
+{
+  "modules": [
+    {
+      "module": "anchorlib",
+      "asset_files": 3,
+      "missing_or_changed": [],
+      "zip_integrity_error": null
+    },
+    {
+      "module": "anchorlib-biology",
+      "asset_files": 0,
+      "missing_or_changed": [],
+      "zip_integrity_error": null
+    },
+    {
+      "module": "anchorlib-environment",
+      "asset_files": 18,
+      "missing_or_changed": [],
+      "zip_integrity_error": null
+    },
+    {
+      "module": "anchorlib-psychology",
+      "asset_files": 0,
+      "missing_or_changed": [],
+      "zip_integrity_error": null
+    },
+    {
+      "module": "taremon-shores",
+      "asset_files": 6237,
+      "missing_or_changed": [],
+      "zip_integrity_error": null
+    }
+  ],
+  "assets_checked": 6258,
+  "errors": 0
+}
