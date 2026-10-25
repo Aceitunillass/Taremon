@@ -26,3 +26,11 @@ tras demostrar cobertura global, conservación de consecuencias y compatibilidad
 Implementado y probado en b37b75e: BrainProfile/BrainProfiles y sus presets explícitos.
 Pruebas de dominio, curva, registro real y tipo desconocido correctas. Continúa pendiente
 conectar perfiles al contexto/árbitro; no se afirma que cambien ya la conducta.
+
+## CP02b — contratos implementados
+
+Añadidos DecisionContext, InstinctSignals, ActionArbiter, BrainPipeline y ActionExecution
+en Biology, con 32 pruebas nuevas. BrainProfile admite curva configurable manteniendo
+la referencia por defecto y sus invariantes. UtilityEngine/GoalExecution se reutilizan.
+La captura desde cuerpos, conexión de recuerdos existentes, persistencia y reemplazo de
+autoridad se realizarán en CP03/CP04: ningún organismo usa aún un segundo selector.

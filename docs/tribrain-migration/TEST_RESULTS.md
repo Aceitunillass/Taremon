@@ -58,3 +58,24 @@ Verificación binaria: respecto al baseline, solo cambian manifiestos y se añad
 BrainProfile.class, BrainProfile$InfluenceWeights.class y BrainProfiles.class. Ninguna
 clase existente cambia. 6383 entradas assets/data idénticas. Ningún JAR contiene clases
 QA ni HostAgent. Los cinco manifiestos apuntan a b37b75e.
+
+## CP02b — contexto, emergencias y ciclo de ejecución
+
+Código: 02642f32ff6bf40bd0d91e9143c51bd6c2750c81. Build de los cinco módulos termina
+con salida 0; el daemon confirma BUILD SUCCESSFUL en 1m16s. El stdout del wrapper
+quedó parcial durante compileJava, por lo que la evidencia conserva salida final,
+resumen del daemon, XML y manifiestos: no se infiere fallo por stdout incompleto.
+
+1730 normales acumulados, cero fallos. Biology pasa de 164 a 196 tests: **32 nuevos**
+en este hito (34 tests de contratos en total contando los 2 de BrainProfile ya existentes).
+Core 210 se reutilizó; Biology196, Environment163, Psychology56 y Shores1105 se
+ejecutaron en este build. 1520 ejecutados +210 reutilizados =1730. Los 36 EGL y
+617 GameTests corresponden a baselines anteriores y no se presentan como reejecutados
+en CP02b: ninguna ruta existente usa todavía estos nuevos contratos.
+
+Cubierto: contexto/scope/versiones/tiempo y colecciones inmutables, límites locales,
+recuerdos futuros rechazados, críticos no degradables incluso C=1, imposibilidad física,
+riesgos leves y aprendizaje básico C=0, curva configurable/normalizada, histéresis,
+READY distinto de RUNNING, suspensión/revalidación/caducidad, terminalidad, deduplicación
+de motor, reloj hacia atrás, errores explícitos y reentrancia.
+No cubierto aún: mundo real usando el árbitro, NBT nuevo y transacciones de escenas migradas.

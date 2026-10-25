@@ -17,3 +17,8 @@ Toolchain, agentes y caches deben permanecer fuera de los JAR y del source de pr
 
 La validación gráfica es EGL offscreen; no sustituye una sesión interactiva en la partida del usuario.
 El Kariba no se abre ni modifica. Los cambios de IA permanecen en la rama de trabajo para revisión.
+
+CP02b implementa y prueba contratos, pero los cuerpos no llaman aún a BrainPipeline ni
+ActionExecution. Los 37 fallos del baseline completo siguen abiertos. La vista MemoryCue
+no es una segunda memoria: el aprendizaje saliente y NBT se integrarán con los sistemas
+existentes. No se han medido mejoras de rendimiento por el nuevo contexto sin adaptadores.

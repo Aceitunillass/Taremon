@@ -1,6 +1,6 @@
 # Arquitectura objetivo — contrato previo a CP02
 
-Estado: diseño; todavía no implementado. Base examinada: 6b8b5e1.
+Estado: contratos ejecutables CP02b implementados y probados; adaptadores de organismos aún pendientes. Base original: 6b8b5e1.
 
 ## Ubicación y autoridad
 
@@ -103,3 +103,34 @@ Fuera de Anchor se conserva la capacidad física local sin inventar pools celula
 Criterio para CP02: contratos numéricos y tipos revisables con tests. Para CP04: todas las rutas de
 AI_COVERAGE verificadas en runtime y ausencia de autoridad antigua independiente. Este diseño por sí
 solo no cumple ninguno de esos checkpoints.
+
+## Implementación CP02b
+
+- DecisionContext: valores inmutables, ámbito/tiempo/revisiones, genética/stats/capacidades,
+  percepción local (16), recursos observados (32) y vistas de asociaciones (48), además
+  de señales fisiológicas tipadas. No contiene mundo, entidades ni NBT mutables. No se
+  ha conectado todavía su captura a los cuerpos; no se afirma reducción del coste actual.
+- InstinctSignals: una evaluación por peligro; NORMAL/ELEVATED/URGENT/CRITICAL, riesgo
+  objetivo, tiempo hasta daño en ticks de simulación y acciones de respuesta del adaptador.
+  Las observaciones críticas no se pueden degradar desde el controlador o el modulador.
+- BrainPipeline: tres funciones puras sobre el mismo objeto de contexto; no crea threads.
+- ActionArbiter: filtra inviables y respuestas a la emergencia antes de ponderar valores
+  de acción normalizados. Reutiliza UtilityEngine.select y su histéresis para negociables.
+  Con varios críticos prioriza plazo físico más próximo, luego riesgo y tipo estable.
+  Si no existe respuesta viable, devuelve NO_FEASIBLE_ACTION; el adaptador debe aplicar
+  su fallback físico explícito, sin fingir éxito ni inventar una ruta.
+- ActionExecution: PROPOSED/READY/RUNNING/SUSPENDED/COMPLETED/FAILED/ABORTED. Reutiliza
+  GoalExecution; deduplica el avance por instante de simulación y mantiene terminalidad.
+  La suspensión pausa su watchdog de progreso, no la caducidad física del objetivo.
+  Reanudar exige validación; objetivo perdido o caducado no se ejecuta.
+
+Los tres valores negociables comparten un dominio de valor de acción previsto: I,D en
+[0,1] y S como ajuste contextual en [-1,1]. Score = clamp(wI*I + wD*D + wS*S).
+No se combinan aquí medidas físicas brutas. La curva por defecto mantiene la referencia;
+se puede inyectar una curva lineal por extremos normalizados, con aprendizaje básico
+positivo en C=0 y duplicación del peso subconsciente en C=1.
+
+ActionExecution evita doble pulso/terminalidad dentro de su instancia; no promete una
+transacción distribuida de mundo/guardado. Pagos discretos, compensación, NBT y evidencia
+committed de escenas deben enlazarse a los contratos existentes en CP03. Las fuerzas físicas
+continuas (gravedad/corrientes incluso descansando) no son una segunda decisión conductual.

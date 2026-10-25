@@ -3,14 +3,14 @@
   "branch": "work/tribrain-global-ai",
   "baseline_commit": "6b8b5e1edc0b83c379a19cf1098916472872f1cd",
   "baseline_tree": "4515dc3983c6c3a291490868873a42d0a874dd09",
-  "checkpoint": "CP02b-physical-observation-contracts-candidate",
-  "validation": "NOT_VALIDATED_CANDIDATE",
+  "checkpoint": "CP02b-contracts-unit-validated",
+  "validation": "CONTRACTS_BUILD_UNIT_PASSED_ORGANISM_INTEGRATION_PENDING",
   "verified_source_blobs": 11033,
   "production_changes": true,
   "migration_complete": false,
   "baseline_build": "PASSED: five modules, 1693 normal +36 EGL",
   "tests_executed_this_session": 1729,
-  "next_action": "Validate expanded CP02 contracts, then connect shared context and execution adapters horizontally",
+  "next_action": "Finish per-stage audit/capture map, then CP03: connect real snapshots, existing learning and universal execution adapters with one authority; persistence remains pending.",
   "audit_complete": false,
   "source_restored_after_reset": true,
   "source_archive_library_id": "libfile_4e2af782943081918aa6cf1c2de7c9bc",
@@ -21,11 +21,11 @@
   "behavior_migration_started": false,
   "baseline_checkpoint_commit": "ae0083036bca0fee1a6256286aad5fe2cc21882d",
   "baseline_evidence_library_id": "libfile_9afb9883facc819195cf1f382c7dac41",
-  "validated_code_commit": "b37b75ebb5935a2d90ae58038947fcbcc1eed480",
+  "validated_code_commit": "02642f32ff6bf40bd0d91e9143c51bd6c2750c81",
   "profile_contracts": 44,
   "runtime_registry_inventory": "PASSED:44",
-  "normal_tests_accumulated": 1698,
-  "normal_tests_executed_last_build": 1488,
+  "normal_tests_accumulated": 1730,
+  "normal_tests_executed_last_build": 1520,
   "normal_tests_reused_last_build": 210,
   "graphics_tests_baseline": 36,
   "gametests_current": {
@@ -33,7 +33,8 @@
     "passed": 580,
     "failed": 37,
     "gradle_exit": 1,
-    "qa_tick_rate": 100
+    "qa_tick_rate": 100,
+    "note": "Historical baseline from b37b75e; not rerun for disconnected CP02b contracts."
   },
   "focused_gametests": {
     "total": 7,
@@ -56,5 +57,6 @@
     "ActionArbiter",
     "BrainPipeline",
     "ActionExecution"
-  ]
+  ],
+  "cp02b_new_tests": 32
 }

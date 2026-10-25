@@ -75,3 +75,12 @@ pruebas nuevas. Se amplía antes de la integración: observaciones acotadas de p
 recursos y asociaciones; señales físicas críticas no degradables; curva configurable con
 normalización y subconsciente positivo en C=0 y doble en C=1. Nuevas pruebas pendientes.
 Los contratos permanecen desconectados del motor actual hasta completar la adaptación horizontal.
+
+## CP02b validado por contratos
+
+Código 02642f32ff6bf40bd0d91e9143c51bd6c2750c81; cinco módulos compilados, 1730
+normales acumulados (1520 ejecutados +210 reutilizados), cero fallos; 32 nuevos.
+Contexto, señales, pipeline, árbitro y ciclo de ejecución funcionales en pruebas de contrato.
+Integración de organismos/NBT/escenas sigue pendiente, por tanto migración global NO VALIDADA.
+Próxima acción: capturar contexto real y conectar adaptadores universales, memoria y ejecución
+sin dos autoridades simultáneas; conservar baseline de 37 fallos y fixtures antiguos.
