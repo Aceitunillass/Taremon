@@ -32,3 +32,14 @@ adaptación exclusiva del arranque local, sin cambios de código de los mods.
 Auditoría: diez hallazgos estructurales, escena/daño/barnacles trazados; contratos objetivo
 y memoria saliente documentados. CP01 sigue en curso por cobertura dinámica e integración.
 Siguiente acción: pruebas del registro real y perfiles inmutables; GameTests/guardados pendientes.
+
+## CP02a candidato — primer contrato de perfiles
+
+Predecesor ae0083036bca0fee1a6256286aad5fe2cc21882d. Estado NOT_VALIDATED_CANDIDATE.
+Añadidos BrainProfile inmutable y BrainProfiles con 44 presets explícitos .50 PROVISIONAL.
+Cinco pruebas nuevas: curva, dominio inválido, presets de tipos reales, tipo desconocido
+y registro real contra AI_COVERAGE. No cambia aún ningún selector ni NBT de organismos.
+CP01 continúa pendiente en sus comprobaciones dinámicas de etapas/efectos e integración;
+se permite este contrato aditivo aislado porque no modifica decisiones ni efectos del juego.
+CP02 completo requiere aún contexto, señales de emergencia, árbitro y estados de ejecución.
+El baseline está resguardado en libfile_9afb9883facc819195cf1f382c7dac41.

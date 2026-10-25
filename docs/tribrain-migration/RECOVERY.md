@@ -20,3 +20,9 @@ Taremon_Tribrain_CP00_Source.zip: libfile_4e2af782943081918aa6cf1c2de7c9bc.
 Re-descargado: CRC correcto y 11033 blobs del baseline idénticos. Incluye docs CP00,
 no los nuevos documentos CP01: obtener estos de la rama de trabajo.
 Toolchain y logs previos ya no están disponibles; no interpretar sus rutas como archivos existentes.
+
+Baseline recompilado: checkpoint ae0083036bca0fee1a6256286aad5fe2cc21882d.
+Evidencia: libfile_9afb9883facc819195cf1f382c7dac41, Taremon_Tribrain_CP00b_Baseline.zip,
+33222509 bytes, SHA256 330846ea69c2cead8d2694df635fc4f57e9adc0e63fee60274dbf644d2518f4b.
+Incluye cinco JAR de baseline, XML, logs, manifiestos y soporte de build local;
+los JAR no contienen ese soporte. El source sigue en GitHub y el ZIP CP00.
