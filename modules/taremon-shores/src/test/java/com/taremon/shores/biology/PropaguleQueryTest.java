@@ -41,8 +41,18 @@ class PropaguleQueryTest {
  @Test void invalidOrVeryLargeCoordinatesUseTheExactFallback(){
   var ps=List.of(p(1,Double.NaN,0,0),p(2,0,0,0));var q=new PropaguleQuery(ps,ORIGIN);
   var b=new AABB(-1,-1,-1,1,1,1).move(ORIGIN.getX(),ORIGIN.getY(),ORIGIN.getZ());
-  assertEquals(naive(ps,b,null),q.intersects(b,null));
   var huge=new AABB(-1e8,-1e8,-1e8,1e8,1e8,1e8);
-  assertEquals(naive(ps,huge,null),q.intersects(huge,null));
+  for(int n=0;n<5;n++) {
+   assertEquals(naive(ps,b,null),q.intersects(b,null));
+   assertEquals(naive(ps,huge,null),q.intersects(huge,null));
+  }
+ }
+ @Test void shortSegmentsAvoidIndexConstructionAndLongSearchesAmortizeIt(){
+  var ps=new ArrayList<SessilePropagule>();for(int n=0;n<100;n++)ps.add(p(n,n,0,0));
+  var query=new PropaguleQuery(ps,ORIGIN);
+  var far=new AABB(-10,-10,-10,-9,-9,-9).move(ORIGIN.getX(),ORIGIN.getY(),ORIGIN.getZ());
+  for(int n=0;n<3;n++)assertFalse(query.intersects(far,null));
+  assertEquals(0,query.indexedOrganisms,"Three isolated route samples never construct the broad phase");
+  assertFalse(query.intersects(far,null));assertEquals(ps.size(),query.indexedOrganisms);
  }
 }

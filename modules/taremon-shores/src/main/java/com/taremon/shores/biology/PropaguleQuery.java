@@ -12,6 +12,7 @@ final class PropaguleQuery {
   private final BlockPos origin;
   private final Map<Long,List<Entry>> buckets = new HashMap<>();
   private boolean indexed, finite = true;
+  private int queries;
   long indexedOrganisms, candidateVisits;
 
   PropaguleQuery(Collection<SessilePropagule> organisms,BlockPos origin) {
@@ -36,7 +37,18 @@ final class PropaguleQuery {
     }
   }
 
+  private boolean scan(AABB world,UUID ignore) {
+    for(var p:organisms) {
+      candidateVisits++;
+      if(!p.id.equals(ignore)&&world.intersects(bounds(p)))return true;
+    }
+    return false;
+  }
+
   boolean intersects(AABB world,UUID ignore) {
+    if(organisms.isEmpty())return false;
+    // A one-point movement segment must not pay to build an index for the entire cohort.
+    if(!indexed && ++queries<4)return scan(world,ignore);
     index();
     double x0=world.minX-origin.getX(),x1=world.maxX-origin.getX(),
         y0=world.minY-origin.getY(),y1=world.maxY-origin.getY(),
@@ -49,11 +61,7 @@ final class PropaguleQuery {
         ||!representable(X0)||!representable(X1)||!representable(Y0)||!representable(Y1)
         ||!representable(Z0)||!representable(Z1)
         ||((long)X1-X0+1)>16||((long)Y1-Y0+1)>16||((long)Z1-Z0+1)>16) {
-      for(var p:organisms) {
-        candidateVisits++;
-        if(!p.id.equals(ignore)&&world.intersects(bounds(p)))return true;
-      }
-      return false;
+      return scan(world,ignore);
     }
     for(int x=X0;x<=X1;x++)for(int y=Y0;y<=Y1;y++)for(int z=Z0;z<=Z1;z++) {
       var list=buckets.get(CellKey3D.pack(x,y,z));if(list==null)continue;

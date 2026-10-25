@@ -57,16 +57,16 @@ public final class SessileClearance {
     if (active != null && active.anchor == a) {
       if (active.propagules.intersects(world, ignore)) return false;
     } else {
-    for (var propagule : a.biology.propagules())
-      if (!propagule.id.equals(ignore)
-          && world.intersects(
-              new AABB(
-                  a.pos.getX() + propagule.x - .25,
-                  a.pos.getY() + propagule.y - .25,
-                  a.pos.getZ() + propagule.z - .25,
-                  a.pos.getX() + propagule.x + .25,
-                  a.pos.getY() + propagule.y + .25,
-                  a.pos.getZ() + propagule.z + .25))) return false;
+      for (var propagule : a.biology.propagules())
+        if (!propagule.id.equals(ignore)
+            && world.intersects(
+                new AABB(
+                    a.pos.getX() + propagule.x - .25,
+                    a.pos.getY() + propagule.y - .25,
+                    a.pos.getZ() + propagule.z - .25,
+                    a.pos.getX() + propagule.x + .25,
+                    a.pos.getY() + propagule.y + .25,
+                    a.pos.getZ() + propagule.z + .25))) return false;
     }
     var body =
         new BiologyLayout.Bounds(

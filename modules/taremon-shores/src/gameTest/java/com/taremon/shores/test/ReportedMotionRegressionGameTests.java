@@ -77,4 +77,32 @@ public final class ReportedMotionRegressionGameTests {
       }
     });
   }
+
+  @GameTest(template="empty",timeoutTicks=50)
+  public static void reefPaidBirthDoesNotDoubleChargeAndCanResumeFiltering(GameTestHelper h) {
+    var a=Reef327GameTests.arena(h);var e=Reef327GameTests.reef(h,a);
+    var c=Reef327GameTests.cell(h,a,e);c.salinity=.65;c.zoo=5;
+    e.geneticState().set(com.taremon.anchorlib.biology.genetics.Genome17.baseline());
+    e.lifeHistoryState().sex(com.taremon.anchorlib.biology.lifecycle.AnimalLifeHistory.Sex.FEMALE);
+    e.metabolism.reserve=.02;
+    Reef327GameTests.field(e,"hunger",.02);Reef327GameTests.field(e,"energy",.9);
+    e.reproduction.reservedMass=.12;
+    e.reproduction.fertilize(com.taremon.anchorlib.biology.genetics.Genome17.baseline(),new java.util.UUID(82,4),false);
+    e.reproduction.gestation=600;
+    double body=e.bodyMass();
+    Reef327GameTests.call(e,"release",new Class<?>[]{EcosystemData.Anchor.class},a);
+    var brood=h.getLevel().getEntity(e.reproduction.brood);
+    h.assertTrue(e.isAlive() && e.bodyMass()==body && e.metabolism.reserve==.02,
+        "Release transfers the already paid brood without charging or killing the parent again");
+    h.assertTrue(brood instanceof EggClutchEntity clutch && Math.abs(clutch.brood.mass-.12)<1e-10,
+        "The real released cohort receives exactly its paid reproductive mass");
+    Reef327GameTests.call(e,"choose",new Class<?>[]{EcosystemData.Anchor.class},a);
+    h.assertTrue(e.biologicalAction().equals("FEED"),
+        "Low reserves after birth must permit actual local feeding even with low hunger: "+e.inspectFields());
+    for(int i=0;i<8;i++)Reef327GameTests.call(e,"runBehavior",new Class<?>[]{EcosystemData.Anchor.class,double.class},a,40.0);
+    h.assertTrue(e.isAlive() && c.zoo<5 && e.metabolism.reserve>.02,
+        "The accepted feeding goal must consume finite plankton and restore reserves: "+e.inspectFields());
+    System.out.println("REPORTS2_REEF_POST_BIRTH reserve="+e.metabolism.reserve+" paidFood="+(5-c.zoo));
+    Reef327GameTests.done(h,a);
+  }
 }
