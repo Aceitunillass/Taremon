@@ -9,7 +9,7 @@ import java.util.*;
 
 /** Clearance over existing organisms and physical bodies; no extra ecological registry. */
 public final class SessileClearance {
-  private record Active(EcosystemData.Anchor anchor, SessileQuery query) {}
+  private record Active(EcosystemData.Anchor anchor, SessileQuery query, PropaguleQuery propagules) {}
 
   private static final ThreadLocal<Active> ACTIVE = new ThreadLocal<>();
 
@@ -26,11 +26,12 @@ public final class SessileClearance {
     }
   }
 
-  /** Caller must not move/grow/consume sessile organisms until this lexical operation closes. */
+  /** Caller must not move/grow/consume/release organisms or propagules until this lexical operation closes. */
   public static Operation operation(EcosystemData.Anchor anchor) {
     var previous = ACTIVE.get();
     if (previous == null || previous.anchor != anchor)
-      ACTIVE.set(new Active(anchor, new SessileQuery(anchor.biology.organisms())));
+      ACTIVE.set(new Active(anchor, new SessileQuery(anchor.biology.organisms()),
+          new PropaguleQuery(anchor.biology.propagules(), anchor.pos)));
     return new Operation(previous);
   }
 
@@ -52,16 +53,21 @@ public final class SessileClearance {
                         || e instanceof CarcassEntity
                         || e instanceof com.taremon.shores.reef.ReefEchinodermEntity))
         .isEmpty()) return false;
-    for (var propagule : a.biology.propagules())
-      if (!propagule.id.equals(ignore)
-          && world.intersects(
-              new AABB(
-                  a.pos.getX() + propagule.x - .25,
-                  a.pos.getY() + propagule.y - .25,
-                  a.pos.getZ() + propagule.z - .25,
-                  a.pos.getX() + propagule.x + .25,
-                  a.pos.getY() + propagule.y + .25,
-                  a.pos.getZ() + propagule.z + .25))) return false;
+    var active = ACTIVE.get();
+    if (active != null && active.anchor == a) {
+      if (active.propagules.intersects(world, ignore)) return false;
+    } else {
+      for (var propagule : a.biology.propagules())
+        if (!propagule.id.equals(ignore)
+            && world.intersects(
+                new AABB(
+                    a.pos.getX() + propagule.x - .25,
+                    a.pos.getY() + propagule.y - .25,
+                    a.pos.getZ() + propagule.z - .25,
+                    a.pos.getX() + propagule.x + .25,
+                    a.pos.getY() + propagule.y + .25,
+                    a.pos.getZ() + propagule.z + .25))) return false;
+    }
     var body =
         new BiologyLayout.Bounds(
             world.minX - a.pos.getX(),
@@ -70,7 +76,6 @@ public final class SessileClearance {
             world.maxX - a.pos.getX(),
             world.maxY - a.pos.getY(),
             world.maxZ - a.pos.getZ());
-    var active = ACTIVE.get();
     var query = active != null && active.anchor == a ? active.query : null;
     for (var o : query == null ? a.biology.organisms() : query.candidates(body)) {
       if (o.id.equals(ignore)

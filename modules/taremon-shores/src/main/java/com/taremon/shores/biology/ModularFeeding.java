@@ -93,6 +93,24 @@ public final class ModularFeeding {
     decisionStatus = "ROUTE_BLOCKED";
   }
 
+  /** Reuse the normal support-seeking intent and motor; selecting a site never moves the body. */
+  public void relocateTo(ModularBody e, ServerLevel l, EcosystemData.Anchor a, Vec3 destination) {
+    e.attachment().detach();
+    supportValid = false;
+    colony.stolons.clear();
+    movementTarget = destination;
+    targetCell = a.grid(l.dimension().location().toString())
+        .cellAt(destination.x, destination.y, destination.z);
+    routeStarted = e.ecologicalAge();
+    decisions.accept(null, e.ecologicalAge());
+    decisionStatus = "SEEKING_PHYSICAL_SUPPORT";
+    e.refreshVisualState();
+  }
+
+  private double routeArrivalDistanceSqr(ModularBody e) {
+    return e.mobile() && (mode == LifeMode.POLYP || mode == LifeMode.STROBILATING) ? 1e-8 : .1;
+  }
+
   public int effectivePolyps() {
     return colony.nodes.size() + colony.shellTentacles.size() / 8;
   }
@@ -319,7 +337,7 @@ public final class ModularFeeding {
         && e.morph() == CnidarianMorph.JELLYFISH
         && mode == LifeMode.POLYP) readyAge += dt;
     if (movementTarget != null
-        && (movementTarget.distanceToSqr(e.position()) < .1
+        && (movementTarget.distanceToSqr(e.position()) < routeArrivalDistanceSqr(e)
             || e.ecologicalAge() - routeStarted > 1000)) {
       routeMemory.visit(movementTarget, e.ecologicalAge());
       movementTarget = null;
@@ -799,7 +817,7 @@ public final class ModularFeeding {
       ModularBody e, ServerLevel l, EcosystemData.Anchor a, long key, boolean larva) {
     if (movementTarget != null
         && e.ecologicalAge() - routeStarted < 1000
-        && movementTarget.distanceToSqr(e.position()) > .1) return;
+        && movementTarget.distanceToSqr(e.position()) > routeArrivalDistanceSqr(e)) return;
     var g = a.grid(l.dimension().location().toString());
     double best = -1;
     for (var hint : PsychologyAwareness.hints(e)) {
