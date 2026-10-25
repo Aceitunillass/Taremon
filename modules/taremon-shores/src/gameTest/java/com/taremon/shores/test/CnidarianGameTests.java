@@ -773,12 +773,13 @@ public final class CnidarianGameTests {
     var id = second.getUUID();
     h.assertTrue(
         !CnidarianSpace.freeEntity(h.getLevel(), second), "Existing exact overlap detected");
+    var beforeRepair = second.position();
     CnidarianSpace.repair(h.getLevel(), second, a);
     h.assertTrue(
-        CnidarianSpace.freeEntity(h.getLevel(), second)
-            && second.getUUID().equals(id)
-            && second.cycle.mass() == mass,
-        "Loaded free support repair preserves identity and paid mass");
+        second.mobile() && second.position().equals(beforeRepair)
+            && second.cycle.movementTarget != null
+            && second.getUUID().equals(id) && second.cycle.mass() == mass,
+        "Overlap recovery starts a physical route without teleporting or changing identity/mass");
     first.cycle.colony.nodes.add(new CnidarianColonyShape.PolypNode(1, 0, 0, 0, .2));
     double originalMass = first.cycle.mass();
     CnidarianSpace.repair(h.getLevel(), first, a);

@@ -675,7 +675,11 @@ public final class ModularBody extends InterpolatedEntity
     if (morph() == CnidarianMorph.ANEMONE && lifeMode() == ModularFeeding.LifeMode.POLYP)
       pulse *= .5;
     if (action.equals("FLEE")) pulse *= 2.5;
-    var propulsion = diff.lengthSqr() < .002 ? Vec3.ZERO : diff.normalize().scale(pulse * rate);
+    boolean preciseSupport = action.equals("SEEK_SUPPORT")
+        && (lifeMode() == ModularFeeding.LifeMode.POLYP
+            || lifeMode() == ModularFeeding.LifeMode.STROBILATING);
+    var propulsion = diff.lengthSqr() < (preciseSupport ? 1e-8 : .002)
+        ? Vec3.ZERO : diff.normalize().scale(preciseSupport ? Math.min(diff.length(), pulse * rate) : pulse * rate);
     var velocity = propulsion.add(exclusion);
     var current =
         com.taremon.anchorlib.biology.environment.FlowLocomotion.sample(

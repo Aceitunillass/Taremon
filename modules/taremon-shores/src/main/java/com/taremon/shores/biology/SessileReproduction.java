@@ -50,11 +50,7 @@ public final class SessileReproduction {
             a.pos.getY() + y + .25,
             a.pos.getZ() + z + .25),
         ignore)) return false;
-    for (var p : store.propagules())
-      if (!p.id.equals(ignore)
-          && Math.abs(p.x - x) < .25
-          && Math.abs(p.y - y) < .25
-          && Math.abs(p.z - z) < .25) return false;
+    // SessileClearance already rejects intersecting propagule volumes (radius .25 each).
     var checked = new HashSet<Long>();
     for (double dx : new double[] {-.25, .25})
       for (double dy : new double[] {-.25, .25})
