@@ -13,6 +13,7 @@ public final class WaveQuadOrder implements IntComparator {
   private float[] distance = new float[0];
   private int[] order = new int[0], baseVertex = new int[0];
   private int count;
+  long geometrySorts, reusedGeometryOrders;
   private float x = Float.NaN, y, z;
   private boolean initialized;
   private int[] lastPhysical = new int[0];
@@ -20,6 +21,7 @@ public final class WaveQuadOrder implements IntComparator {
   private long revision;
 
   public void geometry(ByteBuffer vertices, int vertexCount, float X, float Y, float Z) {
+    boolean sameCount = initialized && count == vertexCount / 4;
     capacity(vertexCount / 4);
     for (int i = 0; i < count; i++) baseVertex[i] = i * 4;
     var floats = vertices.asFloatBuffer();
@@ -29,13 +31,12 @@ public final class WaveQuadOrder implements IntComparator {
           (floats.get(a) + floats.get(b)) / 2f,
           (floats.get(a + 1) + floats.get(b + 1)) / 2f,
           (floats.get(a + 2) + floats.get(b + 2)) / 2f);
-      order[i] = i;
     }
     x = X;
     y = Y;
     z = Z;
     for (int i = 0; i < count; i++) distance[i] = points[i].distanceSquared(x, y, z);
-    IntArrays.quickSort(order, 0, count, this);
+    sortGeometry(sameCount);
     initialized = true;
     markIndices();
   }
@@ -66,6 +67,7 @@ public final class WaveQuadOrder implements IntComparator {
       float X,
       float Y,
       float Z) {
+    boolean sameCount = initialized && count == vertexCount / 4;
     capacity(vertexCount / 4);
     int index = 0;
     for (int i = 0; i < slotCount; i++) {
@@ -74,7 +76,6 @@ public final class WaveQuadOrder implements IntComparator {
       for (int j = 0; j < slot.quadCount(); j++) {
         points[index].set(c[j * 3], c[j * 3 + 1], c[j * 3 + 2]);
         baseVertex[index] = bases == null ? index * 4 : bases[i] + j * 4;
-        order[index] = index;
         index++;
       }
     }
@@ -82,9 +83,23 @@ public final class WaveQuadOrder implements IntComparator {
     y = Y;
     z = Z;
     for (int i = 0; i < count; i++) distance[i] = points[i].distanceSquared(x, y, z);
-    IntArrays.quickSort(order, 0, count, this);
+    sortGeometry(sameCount);
     initialized = true;
     markIndices();
+  }
+
+  /** A strict ordering is unique. Ties always use the original identity-seeded quicksort. */
+  private void sortGeometry(boolean sameCount) {
+    boolean strict = sameCount;
+    for (int i = 1; i < count && strict; i++)
+      strict = Float.compare(distance[order[i - 1]], distance[order[i]]) > 0;
+    if (strict) {
+      reusedGeometryOrders++;
+      return;
+    }
+    for (int i = 0; i < count; i++) order[i] = i;
+    IntArrays.quickSort(order, 0, count, this);
+    geometrySorts++;
   }
 
   public boolean camera(float X, float Y, float Z) {

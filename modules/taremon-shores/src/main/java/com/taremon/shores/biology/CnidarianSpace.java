@@ -61,7 +61,7 @@ public final class CnidarianSpace {
     return true;
   }
 
-  /** Legacy overlapping placed colonies move to a nearby valid loaded support; never delete paid biomass. */
+  /** Legacy overlapping colonies approach a free support physically; never teleport or delete paid biomass. */
   public static void repair(
       ServerLevel l, ModularBody e, com.taremon.shores.ecology.EcosystemData.Anchor a) {
     if (e.mobile() || e.hosted() || e.supportFace() != net.minecraft.core.Direction.UP.ordinal())
@@ -142,12 +142,8 @@ public final class CnidarianSpace {
             }
           }
           if (valid) {
-            e.setPos(origin);
-            e.attachment()
-                .substrate(net.minecraft.core.BlockPos.containing(origin.add(0, -.01, 0)).asLong());
-            e.cycle.buildRoots(e, l);
-            e.refreshVisualState();
-            e.record("PLACEMENT_REPAIR retained colony/matter at free support");
+            e.cycle.relocateTo(e, l, a, origin);
+            e.record("PLACEMENT_RECOVERY physical route to free support; retained colony/matter");
             return;
           }
         }
