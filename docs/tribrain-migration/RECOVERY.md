@@ -50,3 +50,15 @@ Extraer Taremon/ para recuperar el source sin historial; GitHub conserva el hist
 Leer STATUS.json: perfiles implementados; selección y ejecución tricerebro aún pendientes.
 No confundir este checkpoint técnico con una entrega final de migración ni mezclar sus JAR
 con otros de las mismas versiones nominales.
+
+## Paquete CP02b completo
+
+Taremon_Tribrain_CP02b_Source_Jars_Evidence.zip
+Biblioteca: libfile_87cd3731f4648191a56ee66adcba0195.
+177671217 bytes; SHA256 f1734b37b31d3bd161e30e37b4d5805545c2b4f2f4cede402f8fc04bd7f181db.
+Guardado confirmado con metadatos locales aplicados. CRC local correcto: 11065 archivos
+de source/documentación y cinco JAR, XML, manifiestos y soporte de build.
+Checkpoint empaquetado e6728bf794691de37268d33248eace3fd9ad03e8; código compilado
+02642f32ff6bf40bd0d91e9143c51bd6c2750c81. Los baselines gráficos/GameTest anteriores
+conservan sus revisiones y recibos; no atribuirlos a la integración aún pendiente de CP02b.
+Extraer Taremon/ o clonar la rama; leer STATUS.json y CHECKPOINTS.md antes de continuar.

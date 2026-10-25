@@ -22,3 +22,8 @@ CP02b implementa y prueba contratos, pero los cuerpos no llaman aún a BrainPipe
 ActionExecution. Los 37 fallos del baseline completo siguen abiertos. La vista MemoryCue
 no es una segunda memoria: el aprendizaje saliente y NBT se integrarán con los sistemas
 existentes. No se han medido mejoras de rendimiento por el nuevo contexto sin adaptadores.
+
+Al conectar ActionExecution en CP03, el dueño debe retener una instancia por compromiso
+y asignar identidad única por organismo. La deduplicación de este contrato es por instancia;
+no sustituye los marcadores persistentes de pagos/escenas ni da atomicidad de cambios
+de mundo y NBT entre instancias o tras un cierre del proceso.
