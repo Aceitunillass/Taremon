@@ -5,6 +5,8 @@ import com.taremon.anchorlib.ai.TargetKey;
 import com.taremon.anchorlib.ai.DecisionBudget;
 import com.taremon.anchorlib.biology.extension.BiologyExtensions.LearningFrame;
 import com.taremon.anchorlib.biology.organism.CreatureCapabilities;
+import com.taremon.anchorlib.biology.organism.BiologicalOrganism;
+import com.google.gson.JsonObject;
 import java.util.*;
 
 /** One immutable decision sample. Contains values and IDs, never world/entity/NBT references. */
@@ -49,6 +51,57 @@ public record DecisionContext(
     public Versions {
       if (environment < 0 || perception < 0 || memory < 0)
         throw new IllegalArgumentException("Negative observation revision");
+    }
+  }
+
+  /** The biological part of a decision, captured once on its simulation thread. This is
+   * not a reusable scoped context: dimension and sensor/memory revisions must come from
+   * the host adapter before constructing DecisionContext. No revision is invented here. */
+  public record BiologicalInputs(
+      BiologicalSnapshot biology,
+      CreatureCapabilities capabilities,
+      Habitat habitat,
+      LearningFrame learning,
+      String interruption,
+      boolean needsDrinking,
+      OptionalDouble water) {
+    public BiologicalInputs {
+      Objects.requireNonNull(biology);
+      Objects.requireNonNull(capabilities);
+      Objects.requireNonNull(habitat);
+      Objects.requireNonNull(learning);
+      Objects.requireNonNull(interruption);
+      Objects.requireNonNull(water);
+      if (biology.simulationTime() != learning.now())
+        throw new IllegalArgumentException("Biology and learning must share their sample time");
+    }
+
+    public static BiologicalInputs capture(BiologicalOrganism organism) {
+      // Read each scalar once. Neither learning nor per-candidate adaptation may resample it.
+      var habitat = Habitat.fromInspection(organism.biologicalSuitability());
+      long now = (long) organism.ecologicalTime();
+      double hunger = organism.hungerScore(), energy = organism.energyScore(),
+          happiness = organism.happinessScore(), health = organism.healthScore(),
+          threat = organism.threatScore();
+      var hydration = organism.hydrationState();
+      OptionalDouble water = hydration == null ? OptionalDouble.empty() : OptionalDouble.of(hydration.water);
+      var reproduction = organism.reproductionState();
+      var biology = new BiologicalSnapshot(
+          organism.ecologicalId(), now, hunger, energy, happiness, health, threat, habitat.score(),
+          organism.lifeHistoryState().stage().name(),
+          NeedCurves.reproduction(hunger, energy, happiness, habitat.score()),
+          organism.geneticState().profile(), organism.biologicalIntent(),
+          TargetKey.parse(organism.biologicalTarget()),
+          Math.max(0, now - organism.decisionState().commitment.started()),
+          organism.currentLocomotionMode().name(), organism.shellState(), organism.familyState());
+      var learning = new LearningFrame(
+          organism.learningAction(), hunger, energy, health, happiness, threat,
+          habitat.available() ? habitat.score() : -1,
+          reproduction.fertilized, reproduction.brood == null ? "" : reproduction.brood.toString(),
+          now, organism.passiveFlowAvailable(), water.isPresent() ? 1 - water.getAsDouble() : 0,
+          organism.shelterScore(), organism.respiratoryStressScore());
+      return new BiologicalInputs(biology, organism.capabilities(), habitat, learning,
+          organism.physiologicalActionInterrupt(), organism.waterRequirement().needsDrinking(), water);
     }
   }
 
@@ -106,5 +159,37 @@ public record DecisionContext(
     }
 
     public static Habitat unavailable() { return new Habitat(0, false, "", Map.of()); }
+
+    /** Compatibility boundary for existing suitability adapters. Only finite observed
+     * values become factors; missing/malformed data must not create physiological distress. */
+    public static Habitat fromInspection(JsonObject inspection) {
+      Objects.requireNonNull(inspection);
+      var score = number(inspection, "score");
+      var factors = new LinkedHashMap<String, Double>();
+      if (inspection.has("factors") && inspection.get("factors").isJsonObject()) {
+        var source = inspection.getAsJsonObject("factors");
+        for (String key : source.keySet()) {
+          var value = number(source, key);
+          if (value.isPresent()) factors.put(key, UtilityEngine.unit(value.getAsDouble()));
+        }
+      }
+      return new Habitat(score.isPresent() ? UtilityEngine.unit(score.getAsDouble()) : 0,
+          score.isPresent() && !text(inspection, "limitingFactor").equals("unavailable"),
+          text(inspection, "hardGate"), factors);
+    }
+
+    private static String text(JsonObject source, String key) {
+      return source.has(key) && source.get(key).isJsonPrimitive() ? source.get(key).getAsString() : "";
+    }
+
+    private static OptionalDouble number(JsonObject source, String key) {
+      if (!source.has(key) || !source.get(key).isJsonPrimitive()) return OptionalDouble.empty();
+      try {
+        double value = source.get(key).getAsDouble();
+        return Double.isFinite(value) ? OptionalDouble.of(value) : OptionalDouble.empty();
+      } catch (NumberFormatException | UnsupportedOperationException ignored) {
+        return OptionalDouble.empty();
+      }
+    }
   }
 }

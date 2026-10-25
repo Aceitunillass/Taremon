@@ -1,9 +1,10 @@
 path,line,source
 modules/anchorlib/src/main/java/com/taremon/anchorlib/inspection/client/FieldGuideScreen.java,54,private void select(String key) {
+modules/anchorlib-biology/src/main/java/com/taremon/anchorlib/biology/ai/ActionArbiter.java,71,"var selection = UtilityEngine.select(scored, context.commitment(), policy, context.biology().simulationTime());"
 modules/anchorlib-biology/src/main/java/com/taremon/anchorlib/biology/ai/AnimalIntent.java,27,"return NormalizedUtility.choose(candidates(n), genes, incumbent, """");"
 modules/anchorlib-biology/src/main/java/com/taremon/anchorlib/biology/ai/IntentRegistry.java,8,public final class IntentRegistry<C> {
 modules/anchorlib-biology/src/main/java/com/taremon/anchorlib/biology/ai/IntentRegistry.java,18,"public IntentRegistry<C> register(String id, Provider<C> provider) {"
-modules/anchorlib-biology/src/main/java/com/taremon/anchorlib/biology/ai/IntentRegistry.java,138,NormalizedUtility.decide(
+modules/anchorlib-biology/src/main/java/com/taremon/anchorlib/biology/ai/IntentRegistry.java,139,NormalizedUtility.decide(
 modules/anchorlib-biology/src/main/java/com/taremon/anchorlib/biology/ai/NormalizedUtility.java,715,UtilityEngine.select(
 modules/anchorlib-biology/src/main/java/com/taremon/anchorlib/biology/extension/BiologyExtensions.java,197,if (!EXTENSIONS.isEmpty()) com.taremon.anchorlib.biology.ai.IntentRegistry.TELEMETRY.event();
 modules/taremon-shores/src/main/java/com/taremon/shores/biology/LocalFeeding.java,382,"return NormalizedUtility.choose(candidates, genes, ""feed"", incumbent);"

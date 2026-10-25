@@ -31,6 +31,11 @@ public interface BiologicalOrganism extends DecisionAgent {
     return 0;
   }
 
+  /** Capture once per decision; adapters with custom physiology can override this boundary. */
+  default com.taremon.anchorlib.biology.ai.DecisionContext.BiologicalInputs decisionInputs() {
+    return com.taremon.anchorlib.biology.ai.DecisionContext.BiologicalInputs.capture(this);
+  }
+
   default com.taremon.anchorlib.biology.extension.BiologyExtensions.LearningFrame learningFrame() {
     var h = biologicalSuitability();
     double habitat =
@@ -144,10 +149,8 @@ public interface BiologicalOrganism extends DecisionAgent {
   }
 
   default com.taremon.anchorlib.biology.ai.BiologicalSnapshot biologicalSnapshot() {
-    double habitat =
-        biologicalSuitability().has("score")
-            ? biologicalSuitability().get("score").getAsDouble()
-            : 0;
+    var suitability = biologicalSuitability();
+    double habitat = suitability.has("score") ? suitability.get("score").getAsDouble() : 0;
     return new com.taremon.anchorlib.biology.ai.BiologicalSnapshot(
         ecologicalId(),
         (long) ecologicalTime(),

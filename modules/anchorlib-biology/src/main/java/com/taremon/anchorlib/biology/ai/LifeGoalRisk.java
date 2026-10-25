@@ -64,12 +64,18 @@ public final class LifeGoalRisk {
 
   public static NormalizedUtility.Candidate adapt(
       NormalizedUtility.Candidate c, BiologicalOrganism o, boolean foodAvailable) {
+    return adapt(c, o.decisionInputs(), foodAvailable);
+  }
+
+  public static NormalizedUtility.Candidate adapt(
+      NormalizedUtility.Candidate c, DecisionContext.BiologicalInputs inputs, boolean foodAvailable) {
+    var biology = inputs.biology();
     if (c.action().equals("EXPLORE") && !c.hardInterrupt()) {
       double search =
           foodAvailable
-              ? .70 * (1 - .50 * NeedCurves.feed(o.hungerScore()))
-              : .75 + .10 * NeedCurves.forage(o.hungerScore());
-      double urgency = Math.max(.12, search * (.50 + .50 * o.energyScore()));
+              ? .70 * (1 - .50 * NeedCurves.feed(biology.hunger()))
+              : .75 + .10 * NeedCurves.forage(biology.hunger());
+      double urgency = Math.max(.12, search * (.50 + .50 * biology.energy()));
       c =
           new NormalizedUtility.Candidate(
               c.action(),
@@ -92,31 +98,28 @@ public final class LifeGoalRisk {
               c.circadianAffinity(),
               c.circadianMultiplier());
     }
-    if (c.allowed() && c.action().equals("DRINK") && o.waterRequirement().needsDrinking()
-        && o.hydrationState() != null && o.hydrationState().water <= .2
-        && o.threatScore() < .7 && o.physiologicalActionInterrupt().isEmpty())
+    if (c.allowed() && c.action().equals("DRINK") && inputs.needsDrinking()
+        && inputs.water().isPresent() && inputs.water().getAsDouble() <= .2
+        && biology.threat() < .7 && inputs.interruption().isEmpty())
       return immediate(c, "IMMEDIATE_HYDRATION");
-    var habitat = o.biologicalSuitability();
+    var habitat = inputs.habitat();
     var adapted =
         environmental(
             adapt(
                 c,
-                o.hungerScore(),
-                o.energyScore(),
-                o.healthScore(),
-                o.biologicalSnapshot().habitat(),
-                o.threatScore(),
-                o.physiologicalActionInterrupt(),
+                biology.hunger(),
+                biology.energy(),
+                biology.health(),
+                biology.habitat(),
+                biology.threat(),
+                inputs.interruption(),
                 foodAvailable),
             habitat);
-    boolean gated =
-        habitat.has("hardGate")
-            && habitat.get("hardGate").isJsonPrimitive()
-            && !habitat.get("hardGate").getAsString().isEmpty();
+    boolean gated = !habitat.physicalGate().isEmpty();
     return foodAvailable
-            && o.hungerScore() >= .8
-            && o.threatScore() < .7
-            && o.physiologicalActionInterrupt().isEmpty()
+            && biology.hunger() >= .8
+            && biology.threat() < .7
+            && inputs.interruption().isEmpty()
             && !gated
             && nutritionCandidate(c)
         ? immediate(adapted, "IMMEDIATE_NUTRITION")
@@ -181,23 +184,20 @@ public final class LifeGoalRisk {
    * This is a continuous need modifier; physical gates and action commitment remain intact. */
   public static NormalizedUtility.Candidate environmental(
       NormalizedUtility.Candidate c, com.google.gson.JsonObject habitat) {
+    return environmental(c, DecisionContext.Habitat.fromInspection(habitat));
+  }
+
+  public static NormalizedUtility.Candidate environmental(
+      NormalizedUtility.Candidate c, DecisionContext.Habitat habitat) {
     if (c.need() != com.taremon.anchorlib.biology.genetics.Genome17.Primary.ENVIRONMENT
         || c.hardInterrupt()
         || !Set.of("HABITAT", "SEEK_WATER", "SEEK_MOISTURE").contains(c.action())
-        || c.category().equals("SURVIVAL_TRANSIT")
-        || !habitat.has("factors")
-        || !habitat.get("factors").isJsonObject()) return c;
+        || c.category().equals("SURVIVAL_TRANSIT")) return c;
     double pressure = 0;
-    var f = habitat.getAsJsonObject("factors");
     for (String name :
         Set.of("temperature", "depth", "depthLight", "light", "salinity", "moisture", "oxygen")) {
-      if (!f.has(name) || !f.get(name).isJsonPrimitive()) continue;
-      try {
-        double value = f.get(name).getAsDouble();
-        if (Double.isFinite(value))
-          pressure = Math.max(pressure, 1 - Math.max(0, Math.min(1, value)));
-      } catch (RuntimeException ignored) {
-      }
+      var value = habitat.factors().get(name);
+      if (value != null) pressure = Math.max(pressure, 1 - value);
     }
     if (pressure <= .5) return c;
     double urgency = Math.max(c.urgency(), .5 + .5 * pressure);

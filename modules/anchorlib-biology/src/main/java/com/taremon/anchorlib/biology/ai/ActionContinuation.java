@@ -8,8 +8,17 @@ public final class ActionContinuation {
 
   public static NormalizedUtility.Decision apply(
       BiologicalOrganism organism, NormalizedUtility.Decision proposed) {
-    var state = organism.decisionState();
-    state.continuationHealth = organism.healthScore();
+    return apply(organism.decisionState(), organism.healthScore(), proposed);
+  }
+
+  public static NormalizedUtility.Decision apply(
+      BiologicalDecisionState state, BiologicalSnapshot snapshot, NormalizedUtility.Decision proposed) {
+    return apply(state, snapshot.health(), proposed);
+  }
+
+  private static NormalizedUtility.Decision apply(
+      BiologicalDecisionState state, double health, NormalizedUtility.Decision proposed) {
+    state.continuationHealth = health;
     state.continuationPhase =
         proposed.chosen() == null ? "" : proposed.chosen().candidate().circadianPhase();
     if (proposed.chosen() != null) {

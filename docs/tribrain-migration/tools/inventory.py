@@ -6,7 +6,7 @@ OUT=Path(__file__).resolve().parents[1]
 SRC=ROOT/'modules/taremon-shores/src/main/java/com/taremon/shores'
 rows=[]
 def add(ident,origin,line,family,selector,states,scope):
- rows.append(dict(id=ident,origin=str(origin.relative_to(ROOT)),line=line,family=family,current_selector=selector,states_to_verify=states,scope=scope,instinct='NOT_MIGRATED',deliberative='NOT_MIGRATED',subconscious='NOT_MIGRATED',arbiter='NOT_MIGRATED',verification='STATIC_ONLY'))
+ rows.append(dict(id=ident,origin=str(origin.relative_to(ROOT)),line=line,family=family,current_selector=selector,states_to_verify=states,scope=scope,biological_capture='COMMON_INPUTS' if family in {'ArticulatedBody','MetabolicBody','ModularBody/ModularFeeding','FlightBody'} else 'PENDING',capture_validation='SHARED_REGISTRY_UNIT' if family in {'ArticulatedBody','MetabolicBody','ModularBody/ModularFeeding','FlightBody'} else 'PENDING',instinct='NOT_MIGRATED',deliberative='NOT_MIGRATED',subconscious='NOT_MIGRATED',arbiter='NOT_MIGRATED',verification='STATIC_ONLY'))
 spec=[('ecology/ShoreMorph.java','ArticulatedBody','IntentRegistry.decide','BABY/ADULT; body action states','ANIMAL'),('fauna/FaunaMorph.java','MetabolicBody','IntentRegistry.decide','BABY/ADULT; locomotion and effector states','ANIMAL'),('ecology/CnidarianMorph.java','ModularBody/ModularFeeding','IntentRegistry.decide','PLANULA/POLYP/STROBILATING/MEDUSA; applicability to verify','ANIMAL'),('biology/PlanktonMorph.java','CellResources/SpatialEcosystem','PlanktonBehavior.select + PopulationGenetics.choose','IDLE/SEEK_LIGHT/SEEK_FOOD/FEED/REST/FLEE','AGGREGATE'),('reef/ReefSymbiontMorph.java','ReefSymbiontEntity','PopulationGenetics.choose','FREE/HOSTED; PlanktonBehavior','SHARED_PRODUCER'),('biology/AlgalMorph.java','SessileOrganism','derived activity; physiology','support/growth/respiration; not animal decisions','SHARED_PRODUCER')]
 for file,fam,selector,states,scope in spec:
  p=SRC/file
@@ -16,7 +16,12 @@ for file,fam,selector,states,scope in spec:
    ident='taremon_shores:'+m[1].lower()
    if m[1]=='PHYTOPLANKTON':scope='SHARED_PRODUCER'
    if m[1]=='ZOOPLANKTON':scope='AGGREGATE'
-   add(ident,p,n,fam,selector,states,scope)
+   per_type_states = {
+    'ANEMONE': 'PLANULA/POLYP; attached/mobile; BABY/ADULT',
+    'JELLYFISH': 'PLANULA/POLYP/STROBILATING/MEDUSA; BABY/ADULT',
+    'BARNACLE_COLONY': 'PLANULA/POLYP; SettlementFilterFeeding; BABY/ADULT',
+   }.get(m[1], states)
+   add(ident,p,n,fam,selector,per_type_states,scope)
 p=SRC/'ecology/ShoreGuilds.java'
 for n,line in enumerate(p.read_text().splitlines(),1):
  m=re.search(r'return "taremon_shores:(gull|boring_sponge|branching_coral_prototype)";',line)

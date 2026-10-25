@@ -3,18 +3,18 @@
   "branch": "work/tribrain-global-ai",
   "baseline_commit": "6b8b5e1edc0b83c379a19cf1098916472872f1cd",
   "baseline_tree": "4515dc3983c6c3a291490868873a42d0a874dd09",
-  "checkpoint": "CP02b-contracts-unit-validated",
-  "validation": "CONTRACTS_BUILD_UNIT_PASSED_ORGANISM_INTEGRATION_PENDING",
+  "checkpoint": "CP03a-biological-capture-candidate",
+  "validation": "CANDIDATE_FULL_BUILD_AND_GAMETEST_PENDING",
   "verified_source_blobs": 11033,
   "production_changes": true,
   "migration_complete": false,
   "baseline_build": "PASSED: five modules, 1693 normal +36 EGL",
-  "next_action": "Finish per-stage audit/capture map, then CP03: connect real snapshots, existing learning and universal execution adapters with one authority; persistence remains pending.",
+  "next_action": "Validate CP03a build and focused GameTests. Then bind real host scope/revisions/deadlines and existing memories to BrainPipeline; universal execution, persistence and alternative aggregate routes remain pending.",
   "audit_complete": false,
   "source_restored_after_reset": true,
   "source_archive_library_id": "libfile_4e2af782943081918aa6cf1c2de7c9bc",
   "source_archive_sha256": "53151dcaf05b40fa33e805cebac91486fba2ab4f1c6937a4f51d7b1bd62e6efb",
-  "previous_checkpoint_commit": "aada57c948a7200957b86e469062ff1f19c8dcfa",
+  "previous_checkpoint_commit": "ab1fb485663ffa02e7736278957408c095c656ef",
   "catalogue_morphs": 44,
   "catalogue_auxiliary_representations": 5,
   "behavior_migration_started": false,
@@ -69,5 +69,8 @@
       "source_complete": true,
       "jar_count": 5
     }
-  ]
+  ],
+  "biological_capture_connected": true,
+  "common_capture_route_identities": 32,
+  "cp03a_new_tests": 7
 }

@@ -24,27 +24,28 @@ public final class IntentRegistry<C> {
   public NormalizedUtility.Decision decide(BiologicalOrganism organism, C context) {
     long started = System.nanoTime();
     organism.decisionState().adaptation.scope(organism.anchorId());
-    var snapshot = organism.biologicalSnapshot();
+    var inputs = organism.decisionInputs();
+    var snapshot = inputs.biology();
     var supplied = new ArrayList<NormalizedUtility.Candidate>();
     for (var provider : providers.values()) supplied.addAll(provider.candidates(organism, context));
-    var capabilities = organism.capabilities();
+    var capabilities = inputs.capabilities();
     for (int i = 0; i < supplied.size(); i++)
       supplied.set(i, CapabilityRequirements.apply(supplied.get(i), capabilities));
     boolean foodHere = LifeGoalRisk.foodAvailable(supplied);
     for (int i = 0; i < supplied.size(); i++)
-      supplied.set(i, LifeGoalRisk.adapt(supplied.get(i), organism, foodHere));
+      supplied.set(i, LifeGoalRisk.adapt(supplied.get(i), inputs, foodHere));
     if (organism.ecologicalRate() > 0)
       com.taremon.anchorlib.biology.extension.BiologyExtensions.sample(
-          organism.ecologicalId(), organism.learningFrame());
+          snapshot.organismId(), inputs.learning());
     for (int i = 0; i < supplied.size(); i++) {
       var c = supplied.get(i);
       if (c.allowed() && c.action().equals("SOCIAL")) {
         try {
           double information =
               com.taremon.anchorlib.biology.extension.BiologyExtensions.informationValue(
-                  organism.ecologicalId(),
+                  snapshot.organismId(),
                   java.util.UUID.fromString(c.target()),
-                  organism.learningFrame());
+                  inputs.learning());
           if (foodHere) information *= .25;
           if (information > .2) supplied.set(i, c.information(.35 + .6 * information));
         } catch (IllegalArgumentException ignored) {
@@ -52,7 +53,7 @@ public final class IntentRegistry<C> {
       }
     }
     return ActionContinuation.apply(
-        organism,
+        organism.decisionState(), snapshot,
         select(snapshot, organism.decisionState(), organism.orderedLifeGoals(), supplied, started));
   }
 

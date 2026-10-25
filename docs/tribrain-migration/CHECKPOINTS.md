@@ -84,3 +84,13 @@ Contexto, señales, pipeline, árbitro y ciclo de ejecución funcionales en prue
 Integración de organismos/NBT/escenas sigue pendiente, por tanto migración global NO VALIDADA.
 Próxima acción: capturar contexto real y conectar adaptadores universales, memoria y ejecución
 sin dos autoridades simultáneas; conservar baseline de 37 fallos y fixtures antiguos.
+
+## CP03a candidato — captura biológica conectada al registro
+
+Predecesor ab1fb485663ffa02e7736278957408c095c656ef. Primera mejora de la ruta de
+producción: BiologicalInputs inmutable, captura única de hábitat/fisiología y LearningFrame
+compartido por adaptación, información y continuación. Selector, motores y NBT existentes
+se conservan. Mapa de rutas/etapas añadido; 32 identidades llegan al registro común,
+las otras 12 y los auxiliares requieren adaptadores específicos. Siete pruebas nuevas.
+Validación del commit candidato pendiente; un preflight local de Biology pasó 203 pruebas.
+CP03 y migración global continúan incompletos; BrainPipeline no gobierna cuerpos aún.

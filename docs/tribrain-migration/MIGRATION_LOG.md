@@ -34,3 +34,10 @@ en Biology, con 32 pruebas nuevas. BrainProfile admite curva configurable manten
 la referencia por defecto y sus invariantes. UtilityEngine/GoalExecution se reutilizan.
 La captura desde cuerpos, conexión de recuerdos existentes, persistencia y reemplazo de
 autoridad se realizarán en CP03/CP04: ningún organismo usa aún un segundo selector.
+
+## CP03a — primera conexión de captura
+
+Conectado BiologicalInputs al registro existente y al aprendizaje opcional, sin añadir
+selector ni memoria. Mapa de rutas/etapas en DECISION_CAPTURE_MAP.md; CSV distingue captura
+común de migración de los tres sistemas. Siete regresiones nuevas; validación completa pendiente.
+Los motores, consumos, reproducción, assets, genética y esquema NBT no se modifican.

@@ -156,3 +156,19 @@ ejecución de tres sistemas. La ronda completa actual ejecuta 617 GameTests: 580
 37 fallan; ver los dos archivos BASELINE_GAME_TEST_*. La curva y dominio de BrainProfile
 están probados. Quedan contratos/contexto y cobertura de etapas/efectores antes de afirmar
 auditoría/migración global completas. No se altera la política histórica para cerrar los fallos.
+
+## CP03a — primera corrección de AI-001 conectada a producción
+
+El mapa DECISION_CAPTURE_MAP.md distingue las seis entradas técnicas que llegan al registro
+común (32 identidades), las rutas agregadas/porosas/sésiles y los auxiliares. Se precisan
+las etapas de cada cnidario y la entrada separada de barnacles. No es cobertura dinámica total.
+
+IntentRegistry ahora captura DecisionContext.BiologicalInputs una vez. LifeGoalRisk deja
+de consultar al organismo por candidato; el muestreo y la información SOCIAL reciben el
+mismo LearningFrame. continuationHealth usa ese snapshot. La construcción independiente
+de biologicalSnapshot solicita suitability una sola vez. Las lecturas propias de los providers
+no se sustituyen en este paso; tampoco se usa cache entre ciclos ni versiones ficticias.
+DecisionCaptureIntegrationTest comprueba el límite de lecturas con 33 propuestas, tiempo único,
+inmutabilidad, nueva captura por ciclo, umbral exacto de agua, hábitat desconocido, pausa y
+persistencia en la memoria existente. AI-001 queda PARCIALMENTE RESUELTO; AI-002 a AI-010
+siguen abiertos para sus adaptadores, efectos o medidas correspondientes.
