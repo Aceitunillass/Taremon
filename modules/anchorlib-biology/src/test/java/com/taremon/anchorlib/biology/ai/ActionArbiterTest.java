@@ -67,4 +67,30 @@ class ActionArbiterTest {
     assertThrows(IllegalArgumentException.class, () -> new InstinctSignals(List.of(
         signal(DAMAGE,URGENT,.5,20,"HIDE"),signal(DAMAGE,CRITICAL,.8,10,"HIDE"))));
   }
+
+  @Test void measuredCriticalConstraintsSurviveEvenIfAControllerSuppliesNoEmergency() {
+    var measured = new InstinctSignals(List.of(signal(RESPIRATION,CRITICAL,.95,40,"SURFACE")));
+    var c = observed(context(1),new DecisionContext.Observations(measured,List.of(),Map.of(),List.of()));
+    var r = arbiter.resolve(c,InstinctSignals.NONE,
+        List.of(proposal("EXPLORE",1,1),proposal("SURFACE",0,-1)),POLICY);
+    assertEquals("SURFACE",r.selection().chosen().proposal().action());
+  }
+
+  @Test void configuredInfluenceCurveIsUsedWithoutChangingTheTypesFixedConsciousness() {
+    var c=context(.25);
+    var proposals=List.of(new ActionArbiter.Proposal(action("REFLEX",true,false),1,0,0),
+        new ActionArbiter.Proposal(action("INVESTIGATE",true,false),0,1,0));
+    assertEquals("REFLEX",arbiter.resolve(c,InstinctSignals.NONE,proposals,POLICY)
+        .selection().chosen().proposal().action());
+    var curve=new BrainProfile.InfluenceCurve(new BrainProfile.InfluenceWeights(.4,.4,.2),
+        new BrainProfile.InfluenceWeights(.1,.5,.4));
+    assertEquals("INVESTIGATE",new ActionArbiter(curve).resolve(c,InstinctSignals.NONE,proposals,POLICY)
+        .selection().chosen().proposal().action());
+    assertEquals(.25,c.profile().consciousness());
+  }
+  @Test void elementaryAssociationsCanChangeNegotiableChoicesAtZeroConsciousness() {
+    assertEquals("FAMILIAR_FOOD",arbiter.resolve(context(0),InstinctSignals.NONE,
+        List.of(proposal("UNKNOWN_FOOD",.5,-1),proposal("FAMILIAR_FOOD",.5,1)),POLICY)
+        .selection().chosen().proposal().action());
+  }
 }

@@ -45,4 +45,14 @@ public record InstinctSignals(List<Signal> signals) {
             .thenComparing(Comparator.comparingDouble(Signal::objectiveRisk).reversed())
             .thenComparing(Signal::hazard));
   }
+
+  /** Critical measured constraints cannot be downgraded by another decision component. */
+  public InstinctSignals retainCriticalFrom(InstinctSignals physical) {
+    if (physical.signals().stream().noneMatch(s -> s.urgency() == Urgency.CRITICAL)) return this;
+    var merged = new EnumMap<Hazard,Signal>(Hazard.class);
+    for (var signal : signals) merged.put(signal.hazard(),signal);
+    for (var signal : physical.signals())
+      if (signal.urgency() == Urgency.CRITICAL) merged.put(signal.hazard(),signal);
+    return new InstinctSignals(List.copyOf(merged.values()));
+  }
 }

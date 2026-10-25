@@ -24,4 +24,16 @@ class BrainPipelineTest {
         BrainPipeline.BehaviorModulator.NONE);
     assertEquals(ActionArbiter.Status.NO_FEASIBLE_ACTION,pipeline.decide(context(0),POLICY).status());
   }
+
+  @Test void aDowngradedAssessmentCannotHideThePhysicalEmergencyFromOtherSystems() {
+    var physical = signal(InstinctSignals.Hazard.RESPIRATION,InstinctSignals.Urgency.CRITICAL,.9,10,"SURFACE");
+    var c = observed(context(1),new DecisionContext.Observations(new InstinctSignals(List.of(physical)),
+        List.of(),Map.of(),List.of()));
+    var pipeline = new BrainPipeline(x -> InstinctSignals.NONE,
+        (x,signals) -> {
+          assertEquals(physical,signals.emergency().orElseThrow());
+          return List.of(proposal("EXPLORE",1,0),proposal("SURFACE",0,0));
+        },(x,signals,p) -> p.action().action().equals("EXPLORE") ? 1 : -1);
+    assertEquals("SURFACE",pipeline.decide(c,POLICY).selection().chosen().proposal().action());
+  }
 }

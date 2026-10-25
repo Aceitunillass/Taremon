@@ -22,4 +22,18 @@ class BrainProfileTest {
       assertThrows(IllegalArgumentException.class, () -> new BrainProfile("test:animal", c, true));
     assertThrows(IllegalArgumentException.class, () -> new BrainProfile("bad id", .5, true));
   }
+
+  @Test void configuredCurvesKeepNormalizationBasicLearningAndTheDoublingContract() {
+    var curve = new BrainProfile.InfluenceCurve(new BrainProfile.InfluenceWeights(.4,.4,.2),
+        new BrainProfile.InfluenceWeights(.1,.5,.4));
+    for (int n=0;n<=100;n++) {
+      var w=curve.at(n/100.);assertEquals(1,w.instinctive()+w.deliberative()+w.subconscious(),1e-14);
+    }
+    assertEquals(2*curve.at(0).subconscious(),curve.at(1).subconscious());
+    assertThrows(IllegalArgumentException.class, () -> new BrainProfile.InfluenceWeights(.5,.5,.5));
+    assertThrows(IllegalArgumentException.class, () -> new BrainProfile.InfluenceCurve(
+        new BrainProfile.InfluenceWeights(.5,.5,0),new BrainProfile.InfluenceWeights(.2,.8,0)));
+    assertThrows(IllegalArgumentException.class, () -> new BrainProfile.InfluenceCurve(
+        new BrainProfile.InfluenceWeights(.6,.2,.2),new BrainProfile.InfluenceWeights(.2,.5,.3)));
+  }
 }

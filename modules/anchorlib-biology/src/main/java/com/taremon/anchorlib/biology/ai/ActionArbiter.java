@@ -5,6 +5,9 @@ import java.util.*;
 
 /** Single arbitration authority. Physical feasibility and critical remedies precede preferences. */
 public final class ActionArbiter {
+  private final BrainProfile.InfluenceCurve curve;
+  public ActionArbiter() { this(BrainProfile.InfluenceCurve.REFERENCE); }
+  public ActionArbiter(BrainProfile.InfluenceCurve curve) { this.curve = Objects.requireNonNull(curve); }
   /**
    * All three values use the same predicted normalized action-value domain. Instinct/deliberation
    * are [0,1]; the subconscious value is a signed contextual adjustment [-1,1]. Raw oxygen,
@@ -41,8 +44,8 @@ public final class ActionArbiter {
     Objects.requireNonNull(context);
     Objects.requireNonNull(instincts);
     Objects.requireNonNull(policy);
-    var emergency = instincts.emergency();
-    var weights = context.profile().weights();
+    var emergency = instincts.retainCriticalFrom(context.observations().physiology()).emergency();
+    var weights = context.profile().weights(curve);
     var scored = new ArrayList<UtilityEngine.Scored>(proposals.size());
     for (var proposal : proposals) {
       var action = proposal.action();

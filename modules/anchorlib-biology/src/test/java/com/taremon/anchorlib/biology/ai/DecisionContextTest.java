@@ -30,9 +30,30 @@ class DecisionContextTest {
     var c = context(.5);
     var stale = new LearningFrame("REST", .4,.8,.9,.6,.2,.7,false,"",99,true);
     assertThrows(IllegalArgumentException.class, () -> new DecisionContext(c.anchorId(),c.dimensionId(),
-        c.versions(),c.profile(),c.biology(),c.capabilities(),c.habitat(),stale,c.commitment()));
+        c.versions(),c.profile(),c.biology(),c.capabilities(),c.habitat(),stale,c.observations(),c.commitment()));
     assertThrows(IllegalArgumentException.class, () -> new DecisionContext.Versions(-1,0,0));
     assertThrows(IllegalArgumentException.class, () -> new DecisionContext.Habitat(.5,true,"",Map.of("oxygen",Double.NaN)));
     assertThrows(IllegalArgumentException.class, () -> new DecisionContext.Habitat(-.1,false,"",Map.of()));
+  }
+
+  @Test void observationsAreBoundedImmutableValuesAndDoNotNormalizeActualResourceMass() {
+    var resources = new HashMap<String,Double>();resources.put("detritus",12.5);
+    var targets = new ArrayList<DecisionContext.ObservedTarget>();
+    targets.add(new DecisionContext.ObservedTarget(com.taremon.anchorlib.ai.TargetKey.parse("cell:12"),4,.2));
+    var view = new DecisionContext.Observations(InstinctSignals.NONE,targets,resources,List.of());
+    targets.clear();resources.clear();
+    assertEquals(1,view.perception().size());assertEquals(12.5,view.resources().get("detritus"));
+    assertThrows(UnsupportedOperationException.class, () -> view.resources().clear());
+    assertThrows(IllegalArgumentException.class, () -> new DecisionContext.Observations(InstinctSignals.NONE,
+        Collections.nCopies(17,view.perception().getFirst()),Map.of(),List.of()));
+  }
+  @Test void contextualAssociationsCannotContainFutureKnowledgeOrInvalidPhysicalValues() {
+    var target = com.taremon.anchorlib.ai.TargetKey.parse("cell:12");
+    var future = new DecisionContext.MemoryCue("FEED",target,.5,.8,101);
+    var view = new DecisionContext.Observations(InstinctSignals.NONE,List.of(),Map.of(),List.of(future));
+    assertThrows(IllegalArgumentException.class, () -> observed(context(.5),view));
+    assertThrows(IllegalArgumentException.class, () -> new DecisionContext.ObservedTarget(target,-1,.2));
+    assertThrows(IllegalArgumentException.class, () -> new DecisionContext.MemoryCue("FEED",target,2,.8,1));
+    assertFalse(DecisionContext.Observations.EMPTY.resources().containsKey("detritus"));
   }
 }

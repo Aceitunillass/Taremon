@@ -67,3 +67,11 @@ Añadidos contexto inmutable con versiones/ámbito, señales físicas y urgencia
 ejecución que reutiliza GoalExecution. Tests de contrato y escenarios en Biology.
 No se conectan todavía a cuerpos: la autoridad conductual actual permanece única.
 No cambia NBT, recursos, fisiología, escenas o aspecto. Falta validar compilación/tests.
+
+## CP02b revisión de contratos
+
+La primera versión fefe52d6cab49f5916cdb669d4137a9d739d18bb compiló y superó sus 25
+pruebas nuevas. Se amplía antes de la integración: observaciones acotadas de percepción,
+recursos y asociaciones; señales físicas críticas no degradables; curva configurable con
+normalización y subconsciente positivo en C=0 y doble en C=1. Nuevas pruebas pendientes.
+Los contratos permanecen desconectados del motor actual hasta completar la adaptación horizontal.

@@ -20,7 +20,11 @@ final class BrainContractFixtures {
         false, "", 100, true);
     return new DecisionContext(ANCHOR, "test:sea", new DecisionContext.Versions(1, 2, 3),
         new BrainProfile("test:animal", consciousness, true), snapshot, new CreatureCapabilities(0),
-        new DecisionContext.Habitat(.7, true, "", Map.of("oxygen", .8)), learning, commitment);
+        new DecisionContext.Habitat(.7, true, "", Map.of("oxygen", .8)), learning, DecisionContext.Observations.EMPTY, commitment);
+  }
+  static DecisionContext observed(DecisionContext c, DecisionContext.Observations observations) {
+    return new DecisionContext(c.anchorId(),c.dimensionId(),c.versions(),c.profile(),c.biology(),
+        c.capabilities(),c.habitat(),c.learning(),observations,c.commitment());
   }
   static UtilityEngine.ActionProposal action(String name, boolean allowed, boolean interrupt) {
     return new UtilityEngine.ActionProposal(name, TargetKey.parse("cell:12"), "NEGOTIABLE",

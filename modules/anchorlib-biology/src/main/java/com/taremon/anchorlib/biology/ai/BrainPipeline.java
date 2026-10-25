@@ -6,7 +6,10 @@ import java.util.*;
 /** Three logical systems share one sample and produce one resolution; no world work or threads. */
 public final class BrainPipeline {
   @FunctionalInterface
-  public interface InstinctController { InstinctSignals assess(DecisionContext context); }
+  public interface InstinctController {
+    InstinctSignals assess(DecisionContext context);
+    InstinctController PHYSIOLOGICAL = context -> context.observations().physiology();
+  }
 
   @FunctionalInterface
   public interface DeliberativeBrain {
@@ -22,16 +25,23 @@ public final class BrainPipeline {
   private final InstinctController instinct;
   private final DeliberativeBrain deliberative;
   private final BehaviorModulator subconscious;
-  private final ActionArbiter arbiter = new ActionArbiter();
+  private final ActionArbiter arbiter;
 
   public BrainPipeline(InstinctController instinct, DeliberativeBrain deliberative, BehaviorModulator subconscious) {
+    this(instinct, deliberative, subconscious, BrainProfile.InfluenceCurve.REFERENCE);
+  }
+
+  public BrainPipeline(InstinctController instinct, DeliberativeBrain deliberative,
+      BehaviorModulator subconscious, BrainProfile.InfluenceCurve curve) {
     this.instinct = Objects.requireNonNull(instinct);
     this.deliberative = Objects.requireNonNull(deliberative);
     this.subconscious = Objects.requireNonNull(subconscious);
+    this.arbiter = new ActionArbiter(curve);
   }
 
   public ActionArbiter.Resolution decide(DecisionContext context, UtilityEngine.Policy policy) {
-    var signals = Objects.requireNonNull(instinct.assess(context));
+    var signals = Objects.requireNonNull(instinct.assess(context))
+        .retainCriticalFrom(context.observations().physiology());
     var proposals = deliberative.propose(context, signals);
     var modulated = new ArrayList<ActionArbiter.Proposal>(proposals.size());
     for (var proposal : proposals)
