@@ -13,6 +13,12 @@ public final class AnchorLib {
             .resolve("anchorlib-grid-work.properties"));
     bus.addListener(com.taremon.anchorlib.overlay.OverlayNetwork::register);
     net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(
+        (net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent event) ->
+            com.taremon.anchorlib.overlay.OverlayNetwork.logout(event.getEntity().getUUID()));
+    net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(
+        (net.neoforged.neoforge.event.server.ServerStoppedEvent event) ->
+            com.taremon.anchorlib.overlay.OverlayNetwork.clearServerTransfers());
+    net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(
         com.taremon.anchorlib.overlay.OverlayNetwork::tick);
   }
 }

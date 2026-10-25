@@ -75,15 +75,14 @@ public final class ShellEntity extends com.taremon.shores.entity.InterpolatedEnt
           try (var in =
               ShellEntity.class.getResourceAsStream(
                   "/assets/taremon_shores/shell_growth/" + k + ".json")) {
+            String path = "/assets/taremon_shores/shell_growth/" + k + ".json";
+            if (in == null) throw new IOException("Missing legacy shell resource: " + path);
             var d =
-                JsonParser.parseReader(new InputStreamReader(Objects.requireNonNull(in)))
+                JsonParser.parseReader(new InputStreamReader(in, java.nio.charset.StandardCharsets.UTF_8))
                     .getAsJsonObject();
-            return d.has("removed_interior_voxels")
-                ? (double) d.get("count").getAsInt()
-                    / (d.get("count").getAsInt() + d.get("removed_interior_voxels").getAsInt())
-                : 1;
+            return com.taremon.shores.ecology.LegacyShellScale.read(d, path);
           } catch (Exception e) {
-            throw new IllegalStateException(e);
+            throw new IllegalStateException("Cannot read legacy shell scale: /assets/taremon_shores/shell_growth/" + k + ".json", e);
           }
         });
   }

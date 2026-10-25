@@ -218,6 +218,15 @@ public final class OverlayNetwork {
   private static final OverlayFragments.Receiver receiving = new OverlayFragments.Receiver();
   public static long bytesSent, packetsSent;
 
+  /** Server-thread lifecycle; preserve mod-wide selection handlers across sessions. */
+  public static void logout(UUID player) {
+    sending.remove(player);
+  }
+
+  public static void clearServerTransfers() {
+    sending.clear();
+  }
+
   public static boolean ready(ServerPlayer player) {
     return !sending.containsKey(player.getUUID());
   }

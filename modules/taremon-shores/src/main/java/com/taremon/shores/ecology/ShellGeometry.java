@@ -33,15 +33,10 @@ public final class ShellGeometry {
 
   /** Validate the document shape before accessing coordinates; report malformed resources explicitly. */
   static List<Voxel> parse(Reader reader) {
-    var document = JsonParser.parseReader(reader);
-    if (!document.isJsonObject()) throw new IllegalArgumentException("Expected shell geometry object");
-    var root = document.getAsJsonObject();
-    var voxels = root.get("voxels");
-    if (voxels == null || !voxels.isJsonArray())
-      throw new IllegalArgumentException("Expected shell voxels array");
+    var voxels = ShellResourceDocument.read(reader, "shell geometry");
     var out = new ArrayList<Voxel>();
     int index = 0;
-    for (var value : voxels.getAsJsonArray()) {
+    for (var value : voxels) {
       var v = value.getAsJsonObject();
       var a = vector(v, "from");
       var b = vector(v, "to");
@@ -73,13 +68,7 @@ public final class ShellGeometry {
 
   /** Reject malformed/non-finite resources before they enter burial, collision or render transforms. */
   private static JsonArray vector(JsonObject voxel, String name) {
-    var values = voxel.getAsJsonArray(name);
-    if (values == null || values.size() != 3)
-      throw new IllegalArgumentException("Expected three shell coordinates: " + name);
-    for (var value : values)
-      if (!Double.isFinite(value.getAsDouble()))
-        throw new IllegalArgumentException("Non-finite shell coordinate: " + name);
-    return values;
+    return ShellResourceDocument.vector(voxel, name, "shell geometry");
   }
 
   /** A narrow radial bore from the selected real surface voxel into the cavity. */
@@ -87,6 +76,7 @@ public final class ShellGeometry {
     var geometry = voxels(kind);
     if (selected < 0 || selected >= geometry.size()) return List.of();
     var point = geometry.get(selected);
+    if (point.pearl()) return List.of();
     double dx = -point.x,
         dy = .35 - point.y,
         dz = -point.z,

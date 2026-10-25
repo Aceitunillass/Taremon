@@ -1,0 +1,4 @@
+Texto pegado(7).txt
+SHA256 f3ea7b51b88a7dd1117c5fd94b8d582236b204ccabf63062377bc8e55557d9e1
+Base GitHub: 541efbe92c900fb1f6fc7b6e6a34265ef8d091a2
+Identificadores TXT100 independientes de TAR-AUD del PDF de 227.

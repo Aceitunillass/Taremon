@@ -105,19 +105,12 @@ public final class CarcassEntity extends com.taremon.shores.entity.InterpolatedE
   public java.util.List<ColonialHost.Socket> colonySockets() {
     if (level().isClientSide && !skinCache.equals(entityData.get(SKIN))) {
       skinCache = entityData.get(SKIN);
-      var out = new java.util.ArrayList<ColonialHost.Socket>();
-      for (var raw : com.google.gson.JsonParser.parseString(skinCache).getAsJsonArray()) {
-        var s = raw.getAsJsonArray();
-        out.add(
-            new ColonialHost.Socket(
-                s.get(0).getAsString(),
-                new net.minecraft.world.phys.Vec3(
-                    s.get(1).getAsDouble(), s.get(2).getAsDouble(), s.get(3).getAsDouble()),
-                new net.minecraft.world.phys.Vec3(
-                    s.get(4).getAsDouble(), s.get(5).getAsDouble(), s.get(6).getAsDouble()),
-                s.get(7).getAsDouble()));
+      try {
+        skinSockets = CarcassSkinSockets.parse(skinCache);
+      } catch (com.google.gson.JsonParseException | IllegalArgumentException ex) {
+        com.mojang.logging.LogUtils.getLogger().warn(
+            "Invalid carcass skin sockets for {}; previous valid sockets retained", getUUID(), ex);
       }
-      skinSockets = java.util.List.copyOf(out);
     }
     return skeleton() ? java.util.List.of() : skinSockets;
   }

@@ -30,10 +30,12 @@ public final class ShellSupports {
     try (var in =
         ShellSupports.class.getResourceAsStream(
             "/assets/taremon_shores/shell_growth/" + kind + ".json")) {
-      var raw =
-          JsonParser.parseReader(new InputStreamReader(Objects.requireNonNull(in)))
-              .getAsJsonObject()
-              .getAsJsonArray("voxels");
+      String path = "/assets/taremon_shores/shell_growth/" + kind + ".json";
+      if (in == null) throw new IOException("Missing shell support resource: " + path);
+      var raw = ShellResourceDocument.read(
+          new InputStreamReader(in, java.nio.charset.StandardCharsets.UTF_8), path);
+      if (raw.size() != geometry.size())
+        throw new IllegalArgumentException("Shell support/geometry voxel count mismatch: " + path);
       int[] source = new int[raw.size()];
       boolean[] detail = new boolean[raw.size()];
       for (int i = 0; i < raw.size(); i++) {
@@ -101,7 +103,7 @@ public final class ShellSupports {
         }
       return parents;
     } catch (IOException e) {
-      throw new IllegalStateException(kind, e);
+      throw new IllegalStateException("Cannot load shell support resource: /assets/taremon_shores/shell_growth/" + kind + ".json", e);
     }
   }
 
