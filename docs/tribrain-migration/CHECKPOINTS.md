@@ -10,3 +10,15 @@ Siguiente acción: resolver la preparación de Gradle; completar CP00 y auditar 
 
 Los siguientes checkpoints deben registrar resultados reales, SHA previo y archivos afectados.
 No declarar CP01 completo solo por generar un catálogo estático: faltan pruebas dinámicas y trazado de ejecución.
+
+## CP01a — inventario estático y hallazgos iniciales
+
+Estado PARTIAL / NOT_VALIDATED. Predecesor a0a8a285024c49eb9dfaf2c0897ce1a63a3e2926.
+44 Morph, 5 representaciones auxiliares, 33 coincidencias de entradas. Ocho hallazgos
+estructurales documentados con pruebas propuestas; no ocho bugs jugables reproducidos.
+Sin cambios de producción. Build sin validar, cero tests nuevos ejecutados.
+El entorno temporal se reinició: toolchain y logs locales anteriores perdidos.
+El ZIP CP00 se volvió a descargar y pasó SHA256, CRC y hash de los 11033 blobs.
+La última salida observada del build indicaba fallo durante preparación; la causa detallada
+no se recuperó. Debe repetirse, sin atribuir el fallo al código ni afirmar que es solo red.
+Próxima acción: nueva preparación reproducible y completar auditoría dinámica antes de CP02.

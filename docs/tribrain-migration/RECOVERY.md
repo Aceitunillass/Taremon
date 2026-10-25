@@ -12,3 +12,11 @@ Entorno de esta sesión: /workspace/scratch/60f89b4d11d7/Taremon (source reconst
 Toolchain y logs están en ../tooling y ../logs. No son requisitos portables ni deben subirse como código.
 Si se pierde scratch, GitHub conserva todos los blobs de partida y los checkpoints documentales.
 El recibo de respaldo adicional se añadirá solo tras confirmación de guardado.
+
+## Respaldo CP00 comprobado tras reinicio
+
+Taremon_Tribrain_CP00_Source.zip: libfile_4e2af782943081918aa6cf1c2de7c9bc.
+144782225 bytes; SHA256 53151dcaf05b40fa33e805cebac91486fba2ab4f1c6937a4f51d7b1bd62e6efb.
+Re-descargado: CRC correcto y 11033 blobs del baseline idénticos. Incluye docs CP00,
+no los nuevos documentos CP01: obtener estos de la rama de trabajo.
+Toolchain y logs previos ya no están disponibles; no interpretar sus rutas como archivos existentes.

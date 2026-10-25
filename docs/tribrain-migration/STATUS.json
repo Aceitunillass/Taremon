@@ -3,12 +3,19 @@
   "branch": "work/tribrain-global-ai",
   "baseline_commit": "6b8b5e1edc0b83c379a19cf1098916472872f1cd",
   "baseline_tree": "4515dc3983c6c3a291490868873a42d0a874dd09",
-  "checkpoint": "CP00a",
+  "checkpoint": "CP01-inventory-draft",
   "validation": "NOT_VALIDATED",
   "verified_source_blobs": 11033,
   "production_changes": false,
   "migration_complete": false,
-  "baseline_build": "dependency resolution under investigation",
+  "baseline_build": "NOT_VALIDATED: preparation failed; local logs lost on environment reset",
   "tests_executed_this_session": 0,
-  "next_action": "Complete baseline build and CP01 audit before production changes"
+  "next_action": "Recreate toolchain, capture a fresh baseline build log, complete dynamic audit before CP02",
+  "audit_complete": false,
+  "source_restored_after_reset": true,
+  "source_archive_library_id": "libfile_4e2af782943081918aa6cf1c2de7c9bc",
+  "source_archive_sha256": "53151dcaf05b40fa33e805cebac91486fba2ab4f1c6937a4f51d7b1bd62e6efb",
+  "previous_checkpoint_commit": "a0a8a285024c49eb9dfaf2c0897ce1a63a3e2926",
+  "catalogue_morphs": 44,
+  "catalogue_auxiliary_representations": 5
 }
