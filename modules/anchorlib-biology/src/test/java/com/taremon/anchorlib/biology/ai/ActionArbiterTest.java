@@ -1,0 +1,70 @@
+package com.taremon.anchorlib.biology.ai;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static com.taremon.anchorlib.biology.ai.BrainContractFixtures.*;
+import static com.taremon.anchorlib.biology.ai.InstinctSignals.Hazard.*;
+import static com.taremon.anchorlib.biology.ai.InstinctSignals.Urgency.*;
+import com.taremon.anchorlib.ai.*;
+import java.util.*;
+import org.junit.jupiter.api.Test;
+
+class ActionArbiterTest {
+  final ActionArbiter arbiter = new ActionArbiter();
+  @Test void criticalRespirationOverridesMemoryPreferenceEvenAtMaximumConsciousness() {
+    var signals = new InstinctSignals(List.of(signal(RESPIRATION,CRITICAL,.95,40,"SURFACE")));
+    for (double c : new double[]{0,.5,1}) {
+      var decision = arbiter.resolve(context(c), signals,
+          List.of(proposal("EXPLORE",1,1), proposal("SURFACE",.01,-1)), POLICY);
+      assertEquals("SURFACE",decision.selection().chosen().proposal().action());
+      assertTrue(decision.selection().chosen().proposal().hardInterrupt());
+    }
+  }
+  @Test void anImpossibleEmergencyRouteNeverFallsBackToUnrelatedExploration() {
+    var signals = new InstinctSignals(List.of(signal(RESPIRATION,CRITICAL,1,0,"SURFACE")));
+    var impossible = new ActionArbiter.Proposal(action("SURFACE",false,true),1,1,1);
+    var r = arbiter.resolve(context(1),signals,List.of(impossible,proposal("EXPLORE",1,1)),POLICY);
+    assertEquals(ActionArbiter.Status.NO_FEASIBLE_ACTION,r.status());
+    assertNull(r.selection().chosen());assertTrue(r.emergency().isPresent());
+  }
+  @Test void noncriticalDangerRemainsNegotiableAndMemoryCanFavourCautionOrRisk() {
+    var signals = new InstinctSignals(List.of(signal(DAMAGE,ELEVATED,.2,1000,"HIDE")));
+    for (double sign : new double[]{-1,1}) {
+      var r = arbiter.resolve(context(1),signals,
+          List.of(proposal("HIDE",.6,-sign),proposal("EXPLORE",.6,sign)),POLICY);
+      assertEquals(sign > 0 ? "EXPLORE" : "HIDE",r.selection().chosen().proposal().action());
+      assertTrue(r.emergency().isEmpty());
+    }
+  }
+  @Test void providerFlagsCannotInventCriticalAuthorityAndMemoryCannotRemovePhysicalGates() {
+    var fake = new ActionArbiter.Proposal(action("COURT",true,true),.01,.01,0);
+    var blocked = new ActionArbiter.Proposal(action("WALK_THROUGH_WALL",false,true),1,1,1);
+    var r = arbiter.resolve(context(.5),InstinctSignals.NONE,
+        List.of(fake,blocked,proposal("REST",.8,0)),POLICY);
+    assertEquals("REST",r.selection().chosen().proposal().action());
+    assertTrue(fake.action().hardInterrupt(),"Input is immutable; the arbiter does not modify it");
+  }
+  @Test void physicalDeadlinesPrecedeObjectiveRiskAndCannotBeChangedByPreferences() {
+    var water = signal(HYDRATION,CRITICAL,.7,3,"DRINK");
+    var signals = new InstinctSignals(List.of(signal(RESPIRATION,CRITICAL,.99,20,"SURFACE"),water));
+    assertSame(water,signals.emergency().orElseThrow());
+    var r = arbiter.resolve(context(1),signals,
+        List.of(proposal("SURFACE",1,1),proposal("DRINK",0,-1)),POLICY);
+    assertEquals("DRINK",r.selection().chosen().proposal().action());
+  }
+  @Test void negotiatedActionsRetainCoreHysteresisButRealEmergenciesInterruptIt() {
+    var old = new UtilityEngine.Commitment("REST",TargetKey.parse("cell:12"),99,7);
+    var proposals = List.of(proposal("REST",.4,0),proposal("SURFACE",1,0));
+    assertEquals("REST",arbiter.resolve(context(.5,old),InstinctSignals.NONE,proposals,POLICY)
+        .selection().chosen().proposal().action());
+    var emergency = new InstinctSignals(List.of(signal(RESPIRATION,CRITICAL,1,5,"SURFACE")));
+    assertEquals("SURFACE",arbiter.resolve(context(.5,old),emergency,proposals,POLICY)
+        .selection().chosen().proposal().action());
+  }
+  @Test void unnormalizedValuesAndDuplicatePhysicalReportsAreRejected() {
+    assertThrows(IllegalArgumentException.class, () -> proposal("REST",Double.NaN,0));
+    assertThrows(IllegalArgumentException.class, () -> proposal("REST",1,1.01));
+    assertThrows(IllegalArgumentException.class, () -> signal(DAMAGE,URGENT,.5,-1,"HIDE"));
+    assertThrows(IllegalArgumentException.class, () -> new InstinctSignals(List.of(
+        signal(DAMAGE,URGENT,.5,20,"HIDE"),signal(DAMAGE,CRITICAL,.8,10,"HIDE"))));
+  }
+}

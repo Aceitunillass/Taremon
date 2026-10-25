@@ -58,3 +58,12 @@ ronda completa 617 casos a 100 TPS: 580 aprobados, 37 fallidos, Gradle salida 1.
 Registros completos y comparación histórica en BASELINE_GAME_TEST_*.
 Perfiles unitariamente validados; integración global NO VALIDADA. CP02 completo y
 migración conductual pendientes. No hay reducción de fallos atribuida a los perfiles.
+
+## CP02b candidato — contratos ejecutables
+
+Predecesor aada57c948a7200957b86e469062ff1f19c8dcfa. NOT_VALIDATED_CANDIDATE.
+Añadidos contexto inmutable con versiones/ámbito, señales físicas y urgencias tipadas,
+árbitro que reutiliza UtilityEngine, pipeline de tres funciones y ciclo explícito de
+ejecución que reutiliza GoalExecution. Tests de contrato y escenarios en Biology.
+No se conectan todavía a cuerpos: la autoridad conductual actual permanece única.
+No cambia NBT, recursos, fisiología, escenas o aspecto. Falta validar compilación/tests.

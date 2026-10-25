@@ -3,19 +3,19 @@
   "branch": "work/tribrain-global-ai",
   "baseline_commit": "6b8b5e1edc0b83c379a19cf1098916472872f1cd",
   "baseline_tree": "4515dc3983c6c3a291490868873a42d0a874dd09",
-  "checkpoint": "CP02a-profile-contract-unit-validated",
-  "validation": "BUILD_UNIT_PASSED_INTEGRATION_HAS_FAILURES",
+  "checkpoint": "CP02b-contracts-candidate",
+  "validation": "NOT_VALIDATED_CANDIDATE",
   "verified_source_blobs": 11033,
   "production_changes": true,
   "migration_complete": false,
   "baseline_build": "PASSED: five modules, 1693 normal +36 EGL",
   "tests_executed_this_session": 1729,
-  "next_action": "Complete CP02 shared context, instinct/risk and action lifecycle contracts; use the 37-case integration baseline and finish per-stage coverage before horizontal migration",
+  "next_action": "Compile/test shared context, physical emergency arbitration and action lifecycle before connecting organism adapters",
   "audit_complete": false,
   "source_restored_after_reset": true,
   "source_archive_library_id": "libfile_4e2af782943081918aa6cf1c2de7c9bc",
   "source_archive_sha256": "53151dcaf05b40fa33e805cebac91486fba2ab4f1c6937a4f51d7b1bd62e6efb",
-  "previous_checkpoint_commit": "a0a8a285024c49eb9dfaf2c0897ce1a63a3e2926",
+  "previous_checkpoint_commit": "aada57c948a7200957b86e469062ff1f19c8dcfa",
   "catalogue_morphs": 44,
   "catalogue_auxiliary_representations": 5,
   "behavior_migration_started": false,
@@ -49,5 +49,12 @@
     "snapshot_commit": "8c821f18804de32861935228cf60dcbccd0bc278",
     "source_complete": true,
     "jar_count": 5
-  }
+  },
+  "new_contracts": [
+    "DecisionContext",
+    "InstinctSignals",
+    "ActionArbiter",
+    "BrainPipeline",
+    "ActionExecution"
+  ]
 }
