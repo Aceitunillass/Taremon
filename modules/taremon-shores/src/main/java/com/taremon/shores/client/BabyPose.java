@@ -94,7 +94,8 @@ public final class BabyPose {
     if (rest
         && (morph.bivalve()
             || morph == ShoreMorph.HERMIT_CRAB
-            || morph.guild == com.taremon.shores.ecology.ShoreGuilds.GASTROPOD)
+            || (morph.guild == com.taremon.shores.ecology.ShoreGuilds.GASTROPOD
+                && morph != ShoreMorph.TURBAN_SNAIL))
         && com.taremon.shores.ecology.ShelteredRest.hidden(state)) {
       for (String bone :
           List.of(
@@ -119,7 +120,7 @@ public final class BabyPose {
       p.put("head", new Part(.12f, referenceShrimp(morph) ? .006f : 0, 0, 0, false));
       // The snail already closes its eyes via Blink's closed texture. Hiding this
       // parent also hides its opaque pupils, leaving empty holes instead of eyelids.
-      // Full sheltered retraction still hides the anatomy in the branch above.
+      // The transparent snail shell must occlude anatomy by depth, never by hiding its parent bone.
       p.put("eyes", new Part(0, 0, 0, 0,
           morph != ShoreMorph.MANTIS_SHRIMP && morph != ShoreMorph.TURBAN_SNAIL));
       return p;

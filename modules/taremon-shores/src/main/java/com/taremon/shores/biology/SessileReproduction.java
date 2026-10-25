@@ -138,6 +138,14 @@ public final class SessileReproduction {
         : 0;
   }
 
+  private double attachmentScore(SessilePropagule p, long key) {
+    if (p.kind != SessileOrganism.Kind.MACROALGAE) return score(p.kind, p.algalMorph, key);
+    var cell = spatial.cached(key);
+    if (cell == null || !cell.loaded || cell.dirty || !cell.aquatic) return 0;
+    // Daylight/food/salinity rank preferences, not whether a paid spore can attach.
+    return Math.max(.001, score(p.kind, p.algalMorph, key));
+  }
+
   /** Keep the original site when valid; otherwise try four nearby sites along the same face. */
   static net.minecraft.world.phys.Vec3 releaseSite(
       double x, double y, double z, Direction face, double preferred,
@@ -215,13 +223,6 @@ public final class SessileReproduction {
                     && o.kind != SessileOrganism.Kind.MACROALGAE);
   }
 
-  private boolean algalSupport(SessilePropagule p, SpatialEcosystem.Support s) {
-    return p.kind != SessileOrganism.Kind.MACROALGAE
-        || p.algalMorph.support(
-            com.taremon.anchorlib.environmentmodule.field.SubstrateLookup.mask(
-                level.getBlockState(net.minecraft.core.BlockPos.of(s.block()))));
-  }
-
   private net.minecraft.world.phys.Vec3 arrival(SessilePropagule p, SpatialEcosystem.Support s) {
     var d=Direction.from3DDataValue(s.face());
     if(p.kind!=SessileOrganism.Kind.MACROALGAE)
@@ -258,12 +259,14 @@ public final class SessileReproduction {
       if (grid.cellIndex(k) < 0) continue;
       var in = spatial.request(k);
       if (in == null || !in.loaded || in.dirty) continue;
-      double weight = score(p.kind, p.algalMorph, k);
+      double weight = attachmentScore(p, k);
       if (weight <= 0) continue;
-      int seen = 0;
-      for (var s : in.supports) {
-        if (seen++ >= 8) break;
-        if (!empty(k, s, p.id, p.kind,p.algalMorph) || !algalSupport(p, s)) continue;
+      int total = in.supports.size();
+      int start = p.kind == SessileOrganism.Kind.MACROALGAE && total > 0
+          ? Math.floorMod(p.seed + ((long) (p.age / 100)) * 8, total) : 0;
+      for (int seen = 0; seen < Math.min(8, total); seen++) {
+        var s = in.supports.get((start + seen) % total);
+        if (!empty(k, s, p.id, p.kind,p.algalMorph)) continue;
         if(p.kind==SessileOrganism.Kind.MACROALGAE && !AlgalSurfaceLayout.available(store.at(k),s.block(),s.face()))continue;
         var landing=arrival(p,s);
         if(landing==null)continue;
@@ -345,7 +348,8 @@ public final class SessileReproduction {
       var in = spatial.request(p.cell);
       if (in == null || !in.loaded || in.dirty) continue;
       p.age += dt;
-      if (p.age >= BiologyRates.get("propagule_lifespan")) {
+      if (p.kind != SessileOrganism.Kind.MACROALGAE
+          && p.age >= BiologyRates.get("propagule_lifespan")) {
         expire(p);
         continue;
       }
@@ -364,8 +368,7 @@ public final class SessileReproduction {
       if (dest == null || !dest.loaded || dest.dirty) continue;
       if (!dest.supports.contains(support)
           || !empty(p.goalCell, support, p.id, p.kind,p.algalMorph)
-          || !algalSupport(p, support)
-          || score(p.kind, p.algalMorph, p.goalCell) <= 0) {
+          || attachmentScore(p, p.goalCell) <= 0) {
         p.goal = false;
         continue;
       }

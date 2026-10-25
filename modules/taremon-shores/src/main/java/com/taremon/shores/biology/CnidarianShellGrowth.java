@@ -33,7 +33,7 @@ public final class CnidarianShellGrowth {
         || occupied(l, s, e)
         || BiologySpawnItem.anchor(l, s.blockPosition()) == null) return null;
     var surfaces = new java.util.ArrayList<>(ShellCnidarianSurface.exposed(s));
-    boolean contact = e.cycle.mode == ModularFeeding.LifeMode.PLANULA;
+    boolean contact = e.mobile();
     if (contact)
       surfaces.sort(
           java.util.Comparator.comparingDouble(

@@ -623,8 +623,9 @@ public final class ReefEchinodermEntity extends MetabolicBody
         handling += dt;
         visual(prey == null ? "feeding_extension" : "zooplankton_capture");
         if (handling >= 40) {
+          double feedingTicks = handling;
           handling = 0;
-          filterZooplankton(a, Math.min(.12, dt * .002 * growth.units.size()));
+          filterZooplankton(a, Math.min(.12, feedingTicks * .002 * growth.units.size()));
           if (prey != null && touchesPrey(prey)) prey.hurt(damageSources().mobAttack(this), .15f);
         }
         yield true;

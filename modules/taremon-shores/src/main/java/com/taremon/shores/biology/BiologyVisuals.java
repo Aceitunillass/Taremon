@@ -687,8 +687,8 @@ public final class BiologyVisuals {
                 o.y() + y * PIXEL,
                 o.z() + z * PIXEL,
                 PIXEL,
-                63,
-                0,
+                algae ? propaguleFaces(x, y, z) : 63,
+                algae ? (z + 1) * 3 + x + 1 + y * 16 : 0,
                 out);
           }
       return;
@@ -755,6 +755,21 @@ public final class BiologyVisuals {
     {{0, 0, 1}, {1, 0, 1}, {1, 1, 1}, {0, 1, 1}}
   };
 
+  private static final int[][] PROPAGULE_NEIGHBORS = {{-1,0,0},{1,0,0},{0,-1,0},{0,1,0},{0,0,-1},{0,0,1}};
+
+  private static boolean propaguleVoxel(int x, int y, int z) {
+    return Math.abs(x) <= 1 && Math.abs(z) <= 1 && y >= 0 && y <= 1
+        && !(Math.abs(x) == 1 && Math.abs(z) == 1 && y == 1);
+  }
+
+  static int propaguleFaces(int x, int y, int z) {
+    int mask = 0;
+    for (int face = 0; face < 6; face++)
+      if (!propaguleVoxel(x + PROPAGULE_NEIGHBORS[face][0], y + PROPAGULE_NEIGHBORS[face][1], z + PROPAGULE_NEIGHBORS[face][2]))
+        mask |= 1 << face;
+    return mask;
+  }
+
   public static void box(
       int group,
       int color,
@@ -775,7 +790,10 @@ public final class BiologyVisuals {
         xyz[i * 3] = x + FACES[f][i][0] * side;
         xyz[i * 3 + 1] = y + FACES[f][i][1] * side;
         xyz[i * 3 + 2] = z + FACES[f][i][2] * side;
-        if (side == CORAL_UNIT) {
+        if (side == PIXEL && texture.equals("taremon_shores:block/macroalgae_propagule")) {
+          uv[i * 2] = (tile % 16 + uv[i * 2]) / 16f;
+          uv[i * 2 + 1] = ((tile / 16 + f * 2) % 16 + uv[i * 2 + 1]) / 16f;
+        } else if (side == CORAL_UNIT) {
           uv[i * 2] = (tile % 4 + uv[i * 2]) * .25f;
           uv[i * 2 + 1] = ((tile / 4 + f) % 4 + uv[i * 2 + 1]) * .25f;
         }

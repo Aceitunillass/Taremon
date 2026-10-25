@@ -881,10 +881,10 @@ public final class ModularFeeding {
                   .filter(v -> v.normal().y > .7)
                   .min(
                       java.util.Comparator.comparingDouble(
-                          v -> shell.position().add(v.point()).distanceToSqr(e.position())))
+                          v -> ShellCnidarianSurface.worldPoint(shell, v).distanceToSqr(e.position())))
                   .orElse(null);
           if (surface != null) {
-            var at = shell.position().add(surface.point());
+            var at = ShellCnidarianSurface.worldPoint(shell, surface);
             if (l.getFluidState(BlockPos.containing(at)).is(net.minecraft.tags.FluidTags.WATER)
                 && l.noCollision(e, e.getBoundingBox().move(at.subtract(e.position())))) {
               movementTarget = at;

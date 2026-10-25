@@ -57,8 +57,8 @@ class BabySnailPoseIsolationTest {
     for (String state : List.of("REST", "SLEEP", "BABY_REST", "LARVAL_REST", "ACTION_RECOVERY"))
       assertFalse(BabyPose.at(ShoreMorph.TURBAN_SNAIL,state,3,false,false).get("eyes").hidden(),
           "Closed-eye texture retains the pupil geometry during ordinary rest: " + state);
-    assertTrue(BabyPose.at(ShoreMorph.TURBAN_SNAIL,"RETRACTED",3,false,false).get("eyes").hidden(),
-        "Actual shelter retraction remains unchanged");
+    assertFalse(BabyPose.at(ShoreMorph.TURBAN_SNAIL,"RETRACTED",3,false,false).get("eyes").hidden(),
+        "Transparent larval shell uses depth occlusion; head and pupils remain rendered");
   }
   @Test void closedSnailTextureNeverMakesTheBodyOrPupilsTransparent() throws Exception {
     var base = Path.of("src/main/resources/assets/taremon_shores/textures/entity/baby");
