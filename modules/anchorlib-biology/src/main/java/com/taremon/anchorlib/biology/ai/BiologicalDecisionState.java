@@ -24,7 +24,8 @@ public final class BiologicalDecisionState {
     }
     var c = e.candidate();
     var key = TargetKey.parse(c.target());
-    if (completedCommitId == commitment.id()
+    if (brain.failed(commitment)
+        || completedCommitId == commitment.id()
         || !commitment.action().equals(c.action())
         || !commitment.target().equals(key))
       commitment = new UtilityEngine.Commitment(c.action(), key, now, commitment.id() + 1);

@@ -1,0 +1,13 @@
+run,name,passed,reason,runMillis
+integration2,actualsafegroomispaidboundedandthreatinterruptible,False,Actual safe maintenance is selected and pays activation plus maintenance,175
+integration2,actualutilitystartsanascentbeforetwelvepercentandcompletesrefill,True,,28
+integration2,manualspawnoutsideanchorcanreacttorealdamage,False,"manual aquatic spawn outside simulation reacts without invented cell resources: {""Interaction"":{""kind"":""NONE"",""clock"":0.0,""approachTicks"":0.0,""blockedTicks"":0.0,""goal"":""(0.0, 0.0, 0.0)"",""committed"":false},""Defensive bioluminescence"":false,""Food consumed"":0.0,""Reserve gain"":0.0,""Mineral return"":0.0,""Organic reserve"":0.25,""Respiratory oxygen"":0.0,""Oxygen stress"":0.0,""Death cause"":"""",""Local detritus"":0.0,""Local zooplankton"":0.0,""Sediment"":0.12,""Structure"":0.2,""Handling"":0.0,""Prey target"":"""",""Bivalves nearby"":0,""Tail attached"":false,""Sex"":""FEMALE"",""Pregnancy owner"":""none"",""Gestation"":0.0,""Offspring remaining"":0,""Failure"":""Immediate physical escape from a recent attack"",""Sensor passes"":0,""Hunger"":0.5,""Happiness"":0.6,""Destination"":""(87999.5, 116.0, 88000.5)"",""Route travel"":0.0,""Visited waypoints"":0,""Family colony"":{""Family colony"":""Not established"",""Meeting site"":""none"",""Known family members"":0,""Nearby family"":0,""Next reunion (ticks)"":0,""Site change"":""No known family"",""Relocation concern"":"""",""Proposal"":""none"",""Local votes"":0},""Atmospheric air"":1.0,""Milk dependent"":false,""Pending deposition"":0.0,""Metamorphosis"":1.0,""Underground travel"":true,""Burrow phase"":0,""Partial burial"":0.0,""Reproduction mode"":""Large filament-anchored eggs in granular sediment""}",263
+broader,reservelossreleasesreciprocalunpaidcourtsacrossmorphs,True,,95
+broader,cnidarianrestandblockedroutescleartargetsandswimmingpose,True,,81
+broader,exhaustedhermitrestsandrecoversinsteadofidling,True,,140
+broader,airusestheconfigureddayforbothagesandretainssavecompatibility,True,,26
+broader,actualutilitystartsanascentbeforetwelvepercentandcompletesrefill,True,,42
+broader,whaleremainsafloatduringbreathingandsurfacerestwithoutspoutrecoil,True,,144
+broader,successfulairwaypointsremainreusablebutfailedroutesareavoided,True,,5
+broader,initiatedburrowingfinishesandshelllessclamremainsburied,True,,11
+control-whale,actualutilitystartsanascentbeforetwelvepercentandcompletesrefill,True,,95

@@ -27,6 +27,10 @@ public final class AnimalBrain {
     return execution.phase();
   }
 
+  boolean failed(UtilityEngine.Commitment selected) {
+    return commitment == selected && execution.phase() == GoalExecution.Phase.FAILED;
+  }
+
   public String failure() {
     return execution.failure();
   }
@@ -54,6 +58,9 @@ public final class AnimalBrain {
       execution.complete();
       return GoalExecution.Status.SUCCESS;
     }
+    // Failure is terminal for this commitment, like completion. Re-deliberation may
+    // select a fresh commitment; repeated pulses must not retrain or extend its cooldown.
+    if (execution.phase() == GoalExecution.Phase.FAILED) return GoalExecution.Status.FAILURE;
     pulses++;
     var status =
         execution.tick(

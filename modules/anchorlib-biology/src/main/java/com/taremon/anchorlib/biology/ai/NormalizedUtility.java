@@ -490,7 +490,7 @@ public final class NormalizedUtility {
             : 0;
     double score = c.allowed() ? unit(base + psych + jitter) : 0,
         threshold = same ? g.abortThreshold() : g.startThreshold();
-    boolean eligible = c.allowed() && score >= threshold;
+    boolean eligible = c.allowed() && (c.hardInterrupt() || score >= threshold);
     var j = new JsonObject();
     j.addProperty("circadianPhase", c.circadianPhase());
     j.addProperty("circadianAffinity", c.circadianAffinity());
@@ -540,6 +540,8 @@ public final class NormalizedUtility {
     j.addProperty("minimumCommitTicks", g.minimumCommitTicks());
     j.addProperty("switchMargin", g.switchMargin());
     j.addProperty("targetSwitchMargin", g.targetSwitchMargin());
+    j.addProperty("hardInterrupt", c.hardInterrupt());
+    j.addProperty("thresholdBypassed", eligible && c.hardInterrupt() && score < threshold);
     j.addProperty("eligible", eligible);
     j.addProperty("preflight", "PENDING");
     return new Evaluation(
@@ -636,7 +638,7 @@ public final class NormalizedUtility {
         e.trace().addProperty("adaptiveContext", AdaptiveExperience.context(snapshot));
         e.trace().addProperty("score", adaptedScore);
         e.trace().addProperty("finalScore", adaptedScore);
-        boolean eligible = adaptedScore >= e.threshold();
+        boolean eligible = c.hardInterrupt() || adaptedScore >= e.threshold();
         e.trace().addProperty("eligible", eligible);
         e =
             new Evaluation(
