@@ -36,3 +36,17 @@ El wrapper lee el proxy de la invocación y usa /etc/ssl/certs/java/cacerts; no 
 Actualizar releaseRevision al código que se valida antes de compilar. El agente solo actúa
 sobre las dos clases de NeoForm señaladas en KNOWN_LIMITATIONS y no debe instalarse con los mods.
 Usar QA nueva con eula=true para GameTests; respetar downloadAssets en un cache nuevo.
+
+## Paquete CP02a completo verificado
+
+Taremon_Tribrain_CP02a_Source_Jars_Evidence.zip
+Biblioteca: libfile_08e0305109e88191a863c1b3fdd510d6.
+177793499 bytes; SHA256 fe460ff0bc14756d4894e23e9a3363285e608e5d1bdd5ffd5d2ce749c5686be6.
+Guardado confirmado y metadatos locales aplicados. ZIP local con CRC correcto, 11055
+archivos de source/documentación, exactamente cinco JAR, XML, logs y soporte local.
+Checkpoint empaquetado: 8c821f18804de32861935228cf60dcbccd0bc278.
+Código compilado: b37b75ebb5935a2d90ae58038947fcbcc1eed480.
+Extraer Taremon/ para recuperar el source sin historial; GitHub conserva el historial.
+Leer STATUS.json: perfiles implementados; selección y ejecución tricerebro aún pendientes.
+No confundir este checkpoint técnico con una entrega final de migración ni mezclar sus JAR
+con otros de las mismas versiones nominales.

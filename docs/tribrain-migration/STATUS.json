@@ -40,5 +40,14 @@
     "passed": 7,
     "failed": 0,
     "qa_tick_rate": 20
+  },
+  "checkpoint_package": {
+    "library_file_id": "libfile_08e0305109e88191a863c1b3fdd510d6",
+    "filename": "Taremon_Tribrain_CP02a_Source_Jars_Evidence.zip",
+    "bytes": 177793499,
+    "sha256": "fe460ff0bc14756d4894e23e9a3363285e608e5d1bdd5ffd5d2ce749c5686be6",
+    "snapshot_commit": "8c821f18804de32861935228cf60dcbccd0bc278",
+    "source_complete": true,
+    "jar_count": 5
   }
 }
