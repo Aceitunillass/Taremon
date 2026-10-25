@@ -1,0 +1,170 @@
+{
+  "base": "769101dad37fbb5937dd16bcb0b658a98da6d590",
+  "production_revision": "43b221e901bdc414869c76f43d0f6189907ca338",
+  "build": "SUCCESS",
+  "normal": {
+    "tests": 1723,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 36
+  },
+  "normal_executed": 1687,
+  "new_junit": 5,
+  "modules": [
+    {
+      "module": "anchorlib",
+      "jar": "AnchorLib-2.0.11.jar",
+      "sha256": "fadc061b7c0f1b420af4968b05a0103f873c9b31566e1bbfe330c4fa14b19786",
+      "tests": {
+        "tests": 210,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "module": "anchorlib-environment",
+      "jar": "AnchorLibEnvironment-2.0.11.jar",
+      "sha256": "8c8ddf71233a22bd6b360cd12dbd5ead009b06c6655c867908ec9e4fce59346a",
+      "tests": {
+        "tests": 185,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 22
+      }
+    },
+    {
+      "module": "anchorlib-biology",
+      "jar": "AnchorLibBiology-2.3.11.jar",
+      "sha256": "2348969ef47537a73c22ac09b388b96efd708ff4a33e334d4a0c1706ce1107d3",
+      "tests": {
+        "tests": 162,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "module": "anchorlib-psychology",
+      "jar": "AnchorLibPsychology-2.0.2.jar",
+      "sha256": "06834f07844848a2ca3a0cb1471ac7f2de9b9fb08973d9a901e536ff53ac516a",
+      "tests": {
+        "tests": 56,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "module": "taremon-shores",
+      "jar": "TaremonShores-0.8.0-pre.1.jar",
+      "sha256": "50c9389bb8f1065d537164fc5cd3d104525a8c1352a864532b356cc909212db0",
+      "tests": {
+        "tests": 1110,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 14
+      }
+    }
+  ],
+  "packaged_assets_match_source": 6258,
+  "integration": {
+    "unique_cases": 10,
+    "passed": 8,
+    "failed": 2,
+    "runs": {
+      "integration2": [
+        {
+          "name": "actualsafegroomispaidboundedandthreatinterruptible",
+          "passed": false,
+          "required": true,
+          "runMillis": 175,
+          "reason": "Actual safe maintenance is selected and pays activation plus maintenance"
+        },
+        {
+          "name": "actualutilitystartsanascentbeforetwelvepercentandcompletesrefill",
+          "passed": true,
+          "required": true,
+          "runMillis": 28
+        },
+        {
+          "name": "manualspawnoutsideanchorcanreacttorealdamage",
+          "passed": false,
+          "required": true,
+          "runMillis": 263,
+          "reason": "manual aquatic spawn outside simulation reacts without invented cell resources: {\"Interaction\":{\"kind\":\"NONE\",\"clock\":0.0,\"approachTicks\":0.0,\"blockedTicks\":0.0,\"goal\":\"(0.0, 0.0, 0.0)\",\"committed\":false},\"Defensive bioluminescence\":false,\"Food consumed\":0.0,\"Reserve gain\":0.0,\"Mineral return\":0.0,\"Organic reserve\":0.25,\"Respiratory oxygen\":0.0,\"Oxygen stress\":0.0,\"Death cause\":\"\",\"Local detritus\":0.0,\"Local zooplankton\":0.0,\"Sediment\":0.12,\"Structure\":0.2,\"Handling\":0.0,\"Prey target\":\"\",\"Bivalves nearby\":0,\"Tail attached\":false,\"Sex\":\"FEMALE\",\"Pregnancy owner\":\"none\",\"Gestation\":0.0,\"Offspring remaining\":0,\"Failure\":\"Immediate physical escape from a recent attack\",\"Sensor passes\":0,\"Hunger\":0.5,\"Happiness\":0.6,\"Destination\":\"(87999.5, 116.0, 88000.5)\",\"Route travel\":0.0,\"Visited waypoints\":0,\"Family colony\":{\"Family colony\":\"Not established\",\"Meeting site\":\"none\",\"Known family members\":0,\"Nearby family\":0,\"Next reunion (ticks)\":0,\"Site change\":\"No known family\",\"Relocation concern\":\"\",\"Proposal\":\"none\",\"Local votes\":0},\"Atmospheric air\":1.0,\"Milk dependent\":false,\"Pending deposition\":0.0,\"Metamorphosis\":1.0,\"Underground travel\":true,\"Burrow phase\":0,\"Partial burial\":0.0,\"Reproduction mode\":\"Large filament-anchored eggs in granular sediment\"}"
+        }
+      ],
+      "broader": [
+        {
+          "name": "reservelossreleasesreciprocalunpaidcourtsacrossmorphs",
+          "passed": true,
+          "required": true,
+          "runMillis": 95
+        },
+        {
+          "name": "cnidarianrestandblockedroutescleartargetsandswimmingpose",
+          "passed": true,
+          "required": true,
+          "runMillis": 81
+        },
+        {
+          "name": "exhaustedhermitrestsandrecoversinsteadofidling",
+          "passed": true,
+          "required": true,
+          "runMillis": 140
+        },
+        {
+          "name": "airusestheconfigureddayforbothagesandretainssavecompatibility",
+          "passed": true,
+          "required": true,
+          "runMillis": 26
+        },
+        {
+          "name": "actualutilitystartsanascentbeforetwelvepercentandcompletesrefill",
+          "passed": true,
+          "required": true,
+          "runMillis": 42
+        },
+        {
+          "name": "whaleremainsafloatduringbreathingandsurfacerestwithoutspoutrecoil",
+          "passed": true,
+          "required": true,
+          "runMillis": 144
+        },
+        {
+          "name": "successfulairwaypointsremainreusablebutfailedroutesareavoided",
+          "passed": true,
+          "required": true,
+          "runMillis": 5
+        },
+        {
+          "name": "initiatedburrowingfinishesandshelllessclamremainsburied",
+          "passed": true,
+          "required": true,
+          "runMillis": 11
+        }
+      ],
+      "control-whale": [
+        {
+          "name": "actualutilitystartsanascentbeforetwelvepercentandcompletesrefill",
+          "passed": true,
+          "required": true,
+          "runMillis": 95
+        }
+      ]
+    },
+    "nominal_tick_rate": 20,
+    "benchmarks": false
+  },
+  "negative_controls": {
+    "deterministic_urgent_regression": "FAILS before fix",
+    "repeated_failure_regression": "FAILS before fix",
+    "whale_gametest": "PASSES also without urgency fix; not causal evidence"
+  },
+  "rejected_hypothesis": "Infinity is an intentional unknown-distance sentinel; original GoalExecution and tests retained",
+  "client": "NOT_RUN",
+  "native_graphics": "NOT_RUN; 36 pending",
+  "full_ecological_suite": "NOT_RERUN",
+  "el_kariba": "NOT_OPENED_OR_MODIFIED"
+}
