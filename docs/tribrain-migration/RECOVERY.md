@@ -26,3 +26,13 @@ Evidencia: libfile_9afb9883facc819195cf1f382c7dac41, Taremon_Tribrain_CP00b_Base
 33222509 bytes, SHA256 330846ea69c2cead8d2694df635fc4f57e9adc0e63fee60274dbf644d2518f4b.
 Incluye cinco JAR de baseline, XML, logs, manifiestos y soporte de build local;
 los JAR no contienen ese soporte. El source sigue en GitHub y el ZIP CP00.
+
+## Soporte local de build
+
+El paquete CP00b contiene local-build-support/run-build.py y tooling/hostagent/HostAgent.java
+con tooling/host.jar. Copiar ese soporte al mismo directorio padre que Taremon; preparar
+OpenJDK21.0.2 en tooling/jdk-21.0.2 y Gradle8.12 en tooling/gradle-8.12.
+El wrapper lee el proxy de la invocación y usa /etc/ssl/certs/java/cacerts; no contiene credenciales.
+Actualizar releaseRevision al código que se valida antes de compilar. El agente solo actúa
+sobre las dos clases de NeoForm señaladas en KNOWN_LIMITATIONS y no debe instalarse con los mods.
+Usar QA nueva con eula=true para GameTests; respetar downloadAssets en un cache nuevo.

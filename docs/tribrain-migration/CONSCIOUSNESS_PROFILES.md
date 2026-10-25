@@ -1,6 +1,6 @@
 # Perfiles de Consciousness propuestos
 
-Estado: diseño previo a CP02, no implementado. No existe valor canónico explícito
+Estado actual: contrato de perfiles implementado y probado en CP02a; conexión al árbitro pendiente. No existe valor canónico explícito
 recuperado para estos tipos: se propone .50 PROVISIONAL según el encargo. Ningún
 valor representa inteligencia, superioridad adaptativa ni conciencia subjetiva real.
 Los productores se conservan en el catálogo por compartir controladores; se decidirá
@@ -66,3 +66,7 @@ esta ponderación. No hay calibración zoológica inventada.
 La calibración futura debe partir de capacidades y conducta canónicas, contrastar
 escenarios y registrar los cambios por tipo. La prueba de registro deberá rechazar
 tipos nuevos sin perfil explícito. Esta tabla no es cobertura runtime.
+
+Implementado y probado en b37b75e: BrainProfile/BrainProfiles y sus presets explícitos.
+Pruebas de dominio, curva, registro real y tipo desconocido correctas. Continúa pendiente
+conectar perfiles al contexto/árbitro; no se afirma que cambien ya la conducta.

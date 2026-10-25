@@ -1,0 +1,35 @@
+{
+  "code_revision": "b37b75ebb5935a2d90ae58038947fcbcc1eed480",
+  "total": 617,
+  "passed": 580,
+  "required_failures": 37,
+  "gradle_exit": 1,
+  "qa_tick_rate": 100,
+  "isolated": true,
+  "source": "QA/tribrain-full-baseline/logs/latest.log",
+  "case_json_stdout_available": false,
+  "historical_rows": 43,
+  "historical_unique_names": 41,
+  "current_unique_failed_names": 35,
+  "current_failed_names_not_in_old_csv": [
+    "capturesmovingsurfacepreywithoutenteringwater",
+    "emergedanimalsfallontodrygroundthroughordinaryticks",
+    "movingshellcapture",
+    "shellattachmentpreserveshostandreload",
+    "zooidexploresatsurfaceduringordinaryserverticks"
+  ],
+  "historical_names_not_failing_in_this_run": [
+    "actualsafegroomispaidboundedandthreatinterruptible",
+    "actualutilitystartsanascentbeforetwelvepercentandcompletesrefill",
+    "buriedstatepersistsbeyondburrowclip",
+    "cnidarianrestandblockedroutescleartargetsandswimmingpose",
+    "exhaustedhermitrestsandrecoversinsteadofidling",
+    "gastropodcontactfertilizationpaysandpersistsclutch",
+    "gullcourtdeadlineandpoorhabitatpregnancyreachpersistentnest",
+    "initiatedburrowingfinishesandshelllessclamremainsburied",
+    "livingshellreproductionpaysrealreserveandsurvivesreload",
+    "unattachedcnidarianoutsideanchorstillfallsinair",
+    "unpaidcourtendsatdeadlineandpaidcourtendsforbothparents"
+  ],
+  "note": "Names may repeat across fixtures; absence of a failure in one run does not close a historical issue."
+}

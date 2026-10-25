@@ -23,3 +23,38 @@ Se conservan logs, XML, hashes y manifiestos en el paquete de evidencia.
 
 GameTests: pendientes en esta ronda; los siete y los 43 registros del handoff son evidencia histórica.
 Las pruebas de perfiles nuevos se registrarán aparte; no forman parte de estas cifras.
+
+## CP02a — contratos de perfiles y registro
+
+Revisión de código: b37b75ebb5935a2d90ae58038947fcbcc1eed480.
+Build de cinco módulos: salida 0, 1m7s, 14 tareas ejecutadas y 20 up-to-date.
+Resultado acumulado normal: 1698 aprobados, cero fallos. En esta invocación se ejecutaron
+1488 normales de Biology/Environment/Psychology/Shores; los 210 de Core se reutilizaron
+del baseline, sin cambios de código. Las 36 gráficas corresponden al baseline anterior;
+no se reejecutaron por añadir perfiles sin efectos de render. Se conservan timestamps XML.
+
+Cinco pruebas nuevas pasaron: BrainProfileTest (2), BrainProfilesTest (2),
+TribrainRegistryInventoryTest (1). El test de registro recorre los Guild/Morph reales
+y coincide con las 44 identidades del CSV. No demuestra todavía cobertura del pipeline
+tricerebro, etapas, emergencias o motores.
+
+GameTests focalizados iniciados en QA/tribrain-baseline, con descarga inicial de assets
+y sin saltar preparación. El resultado se registrará al terminar; aún no se da por aprobado.
+
+## Ronda completa de integración terminada
+
+En b37b75e: **617 GameTests completos, 580 aprobados y 37 requeridos fallidos**.
+Servidor QA aislado a 100 TPS para comprobaciones semánticas; no es un benchmark.
+El servidor completó 617 casos y guardó/cerró el mundo; Gradle salió con código 1.
+Los siete focalizados previos pasaron a 20 TPS (salida 0). No se aumenta ningún timeout
+ni se cambia ninguna aserción. BASELINE_GAME_TEST_FAILURES.csv conserva los 37 fallos.
+BASELINE_GAME_TEST_SUMMARY.json contrasta nombres con los 43 registros históricos.
+Hay nombres repetidos entre fixtures: no interpretar la diferencia 43→37 como seis bugs corregidos.
+El stdout de la ronda completa no contiene los AUDIT_CASE_RESULT esperados; se usa
+el log real del servidor, su total final y las 37 líneas LogTestReporter. No se inventan
+nombres/tiempos individuales para los 580 aprobados. Logs completos en el paquete de evidencia.
+
+Verificación binaria: respecto al baseline, solo cambian manifiestos y se añaden
+BrainProfile.class, BrainProfile$InfluenceWeights.class y BrainProfiles.class. Ninguna
+clase existente cambia. 6383 entradas assets/data idénticas. Ningún JAR contiene clases
+QA ni HostAgent. Los cinco manifiestos apuntan a b37b75e.

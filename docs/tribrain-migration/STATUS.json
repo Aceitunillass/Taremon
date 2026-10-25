@@ -3,14 +3,14 @@
   "branch": "work/tribrain-global-ai",
   "baseline_commit": "6b8b5e1edc0b83c379a19cf1098916472872f1cd",
   "baseline_tree": "4515dc3983c6c3a291490868873a42d0a874dd09",
-  "checkpoint": "CP02a-profile-contract-candidate",
-  "validation": "NOT_VALIDATED_CANDIDATE",
+  "checkpoint": "CP02a-profile-contract-unit-validated",
+  "validation": "BUILD_UNIT_PASSED_INTEGRATION_HAS_FAILURES",
   "verified_source_blobs": 11033,
   "production_changes": true,
   "migration_complete": false,
   "baseline_build": "PASSED: five modules, 1693 normal +36 EGL",
   "tests_executed_this_session": 1729,
-  "next_action": "Run build and tests for immutable profiles and runtime registry guard; remaining CP02 contracts and integration are pending",
+  "next_action": "Complete CP02 shared context, instinct/risk and action lifecycle contracts; use the 37-case integration baseline and finish per-stage coverage before horizontal migration",
   "audit_complete": false,
   "source_restored_after_reset": true,
   "source_archive_library_id": "libfile_4e2af782943081918aa6cf1c2de7c9bc",
@@ -20,5 +20,25 @@
   "catalogue_auxiliary_representations": 5,
   "behavior_migration_started": false,
   "baseline_checkpoint_commit": "ae0083036bca0fee1a6256286aad5fe2cc21882d",
-  "baseline_evidence_library_id": "libfile_9afb9883facc819195cf1f382c7dac41"
+  "baseline_evidence_library_id": "libfile_9afb9883facc819195cf1f382c7dac41",
+  "validated_code_commit": "b37b75ebb5935a2d90ae58038947fcbcc1eed480",
+  "profile_contracts": 44,
+  "runtime_registry_inventory": "PASSED:44",
+  "normal_tests_accumulated": 1698,
+  "normal_tests_executed_last_build": 1488,
+  "normal_tests_reused_last_build": 210,
+  "graphics_tests_baseline": 36,
+  "gametests_current": {
+    "total": 617,
+    "passed": 580,
+    "failed": 37,
+    "gradle_exit": 1,
+    "qa_tick_rate": 100
+  },
+  "focused_gametests": {
+    "total": 7,
+    "passed": 7,
+    "failed": 0,
+    "qa_tick_rate": 20
+  }
 }

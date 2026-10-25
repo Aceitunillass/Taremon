@@ -4,8 +4,9 @@ La arquitectura tricerebro aún no está conectada a los organismos. Los perfile
 son una primera definición de tipos; no implican que la decisión, memoria o ejecución estén migradas.
 AI_COVERAGE continúa marcando NOT_MIGRATED y STATIC_ONLY hasta validar cada ruta.
 
-Los GameTests de integración, fixtures de guardado, estrés poblacional y simulación anual aún
-requieren una ejecución nueva. Los 43 registros históricos no se cierran por pasar tests unitarios.
+La ronda nueva de integración ejecutó 617 GameTests: 580 aprobados y 37 fallidos.
+Fixtures de guardado específicos de la futura migración, estrés y simulación anual siguen pendientes.
+Los 43 registros históricos no se cierran por pasar tests unitarios ni por una ronda variable.
 El inventario de 44 Morph incluye productores y tipos compartidos; no son 44 especies animales.
 
 El entorno necesita resolver dependencias por su proxy y usar certificados Java del sistema.

@@ -43,3 +43,18 @@ CP01 continúa pendiente en sus comprobaciones dinámicas de etapas/efectos e in
 se permite este contrato aditivo aislado porque no modifica decisiones ni efectos del juego.
 CP02 completo requiere aún contexto, señales de emergencia, árbitro y estados de ejecución.
 El baseline está resguardado en libfile_9afb9883facc819195cf1f382c7dac41.
+
+## CP02a — contratos validados por unitarios
+
+Código b37b75ebb5935a2d90ae58038947fcbcc1eed480. Build completo correcto.
+Cinco nuevas pruebas pasan; 1698 normales acumulados (1488 reejecutados +210 Core reutilizados).
+Registro runtime: 44 Morph inventariados y con perfil explícito. La selección conductual no cambia.
+GameTests focalizados en preparación/ejecución; migración global y CP02 completo pendientes.
+
+## CP02a / integración de referencia preservada
+
+Código b37b75ebb5935a2d90ae58038947fcbcc1eed480. 7/7 focalizados a 20 TPS;
+ronda completa 617 casos a 100 TPS: 580 aprobados, 37 fallidos, Gradle salida 1.
+Registros completos y comparación histórica en BASELINE_GAME_TEST_*.
+Perfiles unitariamente validados; integración global NO VALIDADA. CP02 completo y
+migración conductual pendientes. No hay reducción de fallos atribuida a los perfiles.

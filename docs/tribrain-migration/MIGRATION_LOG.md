@@ -8,7 +8,7 @@
 - Auditoría ampliada a escenas, daño directo y ruta específica de barnacles.
 - Contratos objetivo documentados en AI_ARCHITECTURE y SALIENT_MEMORY_SPEC.
 
-## Primer contrato de perfiles (CP02a en preparación)
+## Primer contrato de perfiles (CP02a implementado y validado por unitarios)
 
 BrainProfile debe ser inmutable, validar dominio [0,1] y derivar pesos según la curva canónica.
 BrainProfiles define explícitamente los tipos actuales en Shores, sin fallback silencioso para nuevos tipos.
@@ -22,3 +22,7 @@ migración parcial de algunas especies ni una segunda autoridad de selección.
 Completar descubrimiento de rutas/etapas dinámicas y GameTests de partida; contratos de urgencia,
 ejecución y contexto, con pruebas. Integrar por familias técnicas y retirar autoridad antigua solo
 tras demostrar cobertura global, conservación de consecuencias y compatibilidad de guardados.
+
+Implementado y probado en b37b75e: BrainProfile/BrainProfiles y sus presets explícitos.
+Pruebas de dominio, curva, registro real y tipo desconocido correctas. Continúa pendiente
+conectar perfiles al contexto/árbitro; no se afirma que cambien ya la conducta.

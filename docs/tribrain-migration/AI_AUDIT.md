@@ -147,3 +147,12 @@ de contacto, dueño/pareja ausente, recarga y reintento sin duplicar comida, con
 SettlementFilterFeeding.tick:166–174 llama al registro de ModularFeeding y luego a AnimalBehavior.
 Sus opciones y efectos son distintos al controlador cnidario general: añadir este adaptador a la
 verificación horizontal y no darlo por cubierto solo porque la entidad sea ModularBody.
+
+## Evidencia dinámica posterior al inventario
+
+El registro real coincide con las 44 identidades del catálogo (TribrainRegistryInventoryTest),
+y todas tienen preset explícito (BrainProfilesTest). Es cobertura de identidad/perfil, no de
+ejecución de tres sistemas. La ronda completa actual ejecuta 617 GameTests: 580 pasan,
+37 fallan; ver los dos archivos BASELINE_GAME_TEST_*. La curva y dominio de BrainProfile
+están probados. Quedan contratos/contexto y cobertura de etapas/efectores antes de afirmar
+auditoría/migración global completas. No se altera la política histórica para cerrar los fallos.
