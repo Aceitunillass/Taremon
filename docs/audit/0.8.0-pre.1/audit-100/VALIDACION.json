@@ -1,0 +1,86 @@
+{
+  "base": "541efbe92c900fb1f6fc7b6e6a34265ef8d091a2",
+  "production_revision": "865c24fcf89241b669782b3ce270644f2aa5b285",
+  "toolchain": {
+    "java": "21.0.2",
+    "gradle": "8.12",
+    "minecraft": "1.21.1",
+    "neoforge": "21.1.249"
+  },
+  "build": "SUCCESS",
+  "normal": {
+    "tests": 1718,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 36
+  },
+  "executed": 1682,
+  "new_tests": 10,
+  "negative_controls": {
+    "tests": 2,
+    "expected_failures": 2,
+    "production_restored": true
+  },
+  "packaged_assets_equal_source": 6258,
+  "native_graphics": "NOT_RUN: no OpenGL context",
+  "client": "NOT_RUN",
+  "ecological_game_tests": "NOT_RUN; previous failures remain open",
+  "user_world": "NOT_OPENED_OR_MODIFIED",
+  "modules": [
+    {
+      "module": "anchorlib",
+      "jar": "AnchorLib-2.0.11.jar",
+      "sha256": "c86123597861412d601c92aabf40c53c87000b37b0b04a9968533819a775b016",
+      "counts": {
+        "tests": 210,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "module": "anchorlib-environment",
+      "jar": "AnchorLibEnvironment-2.0.11.jar",
+      "sha256": "f9fbebb7195e8331453e069133ebc10ff0811d6e0d11e9c0f706561caea43937",
+      "counts": {
+        "tests": 185,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 22
+      }
+    },
+    {
+      "module": "anchorlib-biology",
+      "jar": "AnchorLibBiology-2.3.11.jar",
+      "sha256": "37dbcf1716647115e48be500d5d9d291e6004f718a7bfc93488c00b25c856432",
+      "counts": {
+        "tests": 157,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "module": "anchorlib-psychology",
+      "jar": "AnchorLibPsychology-2.0.2.jar",
+      "sha256": "8f63e8898bf92ded8add42e99cd5497f5d4e3c059eddf83df96c230f642907ef",
+      "counts": {
+        "tests": 56,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "module": "taremon-shores",
+      "jar": "TaremonShores-0.8.0-pre.1.jar",
+      "sha256": "8cf9885bff4d9c132c6ca3cb30785d1dfe05941ad7119a4bc5737ea332e3cf63",
+      "counts": {
+        "tests": 1110,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 14
+      }
+    }
+  ]
+}
