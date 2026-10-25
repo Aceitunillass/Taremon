@@ -1,0 +1,105 @@
+# Arquitectura objetivo — contrato previo a CP02
+
+Estado: diseño; todavía no implementado. Base examinada: 6b8b5e1.
+
+## Ubicación y autoridad
+
+Core conserva UtilityEngine, TargetKey, presupuesto y telemetría genéricos. Biology posee
+el contexto animal, perfil fijo, señales de emergencia, propuestas, modulación y árbitro.
+Psychology implementa memoria ampliada mediante BiologyExtensions, sin dependencia inversa.
+Shores adapta sensores y efectores de las familias de cuerpos y agregados. Environment entrega
+campos versionados; no se convierte en un selector de objetivos.
+
+Tres sistemas lógicos trabajan en el hilo servidor. No se crean tres hilos ni tres selectores.
+InstinctController informa necesidades y límites; DeliberativeBrain produce alternativas
+permitidas mediante los proveedores existentes; BehaviorModulator aplica memoria y contexto.
+ActionArbiter es infraestructura y tiene la única autoridad sobre el compromiso ejecutable.
+
+```mermaid
+flowchart TD
+  C["DecisionContext: snapshot tipado"] --> I["Instinto: riesgo físico"]
+  C --> D["Deliberativo: propuestas"]
+  C --> S["Subconsciente: memoria y sesgos"]
+  I --> A["Árbitro único"]
+  D --> A
+  S --> A
+  A --> E["Ejecutor: motor y resultado"]
+  E --> M["Consecuencias medidas y aprendizaje"]
+```
+
+## Contexto de un ciclo
+
+Construir una vez por ciclo: identidad/Morph, tiempo de simulación y versión, perfil genético,
+stats normalizados, capacidades, locomoción, relaciones pertinentes, señales fisiológicas,
+sucesos críticos, percepción local válida, recursos observados, compromiso y reservas ya pagadas.
+Referenciar snapshots inmutables y caches con versión; no copiar todo el mundo por decisión.
+Un contexto no sobrevive a una invalidación de fuente ni se usa para ejecutar contra estado viejo.
+El ejecutor comprueba existencia, contacto y pago en el mundo real antes del efecto.
+
+BiologicalSnapshot puede formar parte del contexto. LearningFrame y suitability se derivan del
+mismo conjunto de muestras, evitando las peticiones repetidas de AI-001. TargetKey se parsea una
+vez al preparar cada candidato. Los diagnósticos JSON se forman después, bajo demanda.
+
+## Riesgo y prioridades
+
+NORMAL/ELEVATED/URGENT/CRITICAL describen riesgo derivado, no un umbral de hambre común a especies.
+Una restricción física excluye acciones imposibles. Una emergencia crítica selecciona únicamente
+respuestas físicamente viables a la emergencia; C y recuerdos no pueden anularla.
+Una amenaza percibida o una necesidad negociable admite modulación contextual y variación individual.
+Si ninguna respuesta es viable, emitir resultado explícito y fallback físico seguro; nunca inventar
+un camino o convertir aceptación en éxito.
+
+Ballena: conservar capacidad de aire, consumo y estimación de distancia/tiempo a superficie existentes.
+Separar demanda urgente anticipatoria de emergencia real; invalidar ruta si cambia agua/superficie.
+Gaviota: riesgo leve no invalida por sí mismo cuidado parental. Preservar transferencia finita y contacto.
+Organismos sésiles: puede haber alternativas mínimas o no-op legítimos; no inventar locomoción.
+
+## Curva canónica de Consciousness
+
+Valor fijo del perfil de Morph, [0,1], derivado de identidad; no XP, edad, felicidad ni NBT mutable.
+Si falta una decisión canónica, usar explícitamente .50 PROVISIONAL. No fallback silencioso para tipos
+nuevos: el registro y test de cobertura deben exigir su perfil.
+
+- instinto: .65 - .45*C
+- deliberativo: .20 + .30*C
+- subconsciente: .15 + .15*C
+
+Suma uno. Subconsciente: .15 en C=0 y .30 en C=1. Solo influencias negociables.
+No sumar ciegamente peligro físico, utilidad y memoria como si tuvieran las mismas unidades.
+El arbitraje debe documentar cómo transforma cada dominio numérico, tras aplicar restricciones.
+La curva es un contrato de diseño de Taremon; no una medida científica de experiencia subjetiva.
+
+## Ejecución
+
+Estados lógicos: PROPOSED → READY → RUNNING → COMPLETED/FAILED/ABORTED.
+RUNNING puede pasar a SUSPENDED; solo se reanuda mediante nueva validación y sin repetir efectos pagados.
+Un episodio suspendido conserva objetivo tipado, versión del compromiso, expiración, progreso y
+marcadores de consecuencias. La pila de suspensiones debe ser acotada, no un historial infinito.
+Un nuevo objetivo usa un identificador diferente. El resultado terminal es terminal para ese identificador.
+
+Conservar GoalExecution y su watchdog (+Infinity sigue significando distancia desconocida).
+No confundir READY con completar; no duplicar recompensas de verificación y consecuencias medidas.
+El ejecutor avanza exactamente un motor compatible por ciclo. Las escenas coordinadas deben obtener
+autoridad a través del mismo árbitro y conservar sus eventos de contacto committed/detached.
+Los efectos continuos se contabilizan por intervalo de simulación; los discretos, por evento confirmado.
+
+## Cadencias y eventos
+
+Fisiología mantiene su delta físico existente. El scheduler de decisiones puede espaciar sensores y
+propuestas, con fases por individuo y caches versionadas. Daño, pérdida de soporte y urgencia respiratoria
+invalidan la decisión pendiente y activan una evaluación barata sin esperar el barrido completo.
+Pausa y velocidad del Anchor se conservan; no avanzar aprendizaje o efectos dos veces por un evento.
+Fuera de Anchor se conserva la capacidad física local sin inventar pools celulares disponibles.
+
+## Migración horizontal
+
+1. Inventariar registries, etapas, controladores laterales y escenas; completar baseline.
+2. Probar contratos genéricos y autoridad de emergencia sin conectar parcialmente especies.
+3. Adaptar todas las familias técnicas y reemplazar autoridad en todas las entradas, incluidos
+   daño, escenas, reproducción, forrajeo local y agregados. No declarar producto migrado en modo mixto.
+4. Validar cobertura dinámica por tipo/estado y snapshots diferenciales de fisiología, materia,
+   genética y guardado. Solo entonces retirar selecciones redundantes y medir rendimiento.
+
+Criterio para CP02: contratos numéricos y tipos revisables con tests. Para CP04: todas las rutas de
+AI_COVERAGE verificadas en runtime y ausencia de autoridad antigua independiente. Este diseño por sí
+solo no cumple ninguno de esos checkpoints.

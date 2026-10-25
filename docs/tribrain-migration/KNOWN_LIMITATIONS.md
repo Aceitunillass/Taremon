@@ -1,0 +1,18 @@
+# Limitaciones de la migración en curso
+
+La arquitectura tricerebro aún no está conectada a los organismos. Los perfiles de Consciousness
+son una primera definición de tipos; no implican que la decisión, memoria o ejecución estén migradas.
+AI_COVERAGE continúa marcando NOT_MIGRATED y STATIC_ONLY hasta validar cada ruta.
+
+Los GameTests de integración, fixtures de guardado, estrés poblacional y simulación anual aún
+requieren una ejecución nueva. Los 43 registros históricos no se cierran por pasar tests unitarios.
+El inventario de 44 Morph incluye productores y tipos compartidos; no son 44 especies animales.
+
+El entorno necesita resolver dependencias por su proxy y usar certificados Java del sistema.
+NeoForm 2.0.31 falla al consultar ProcessHandle.current().info().command() porque aquí devuelve vacío.
+La adaptación de arranque local sustituye solo esa consulta en NeoFormEngine y ExternalJavaToolAction
+por java.home/bin/java cuando no existe comando. No cambia los mods ni las aserciones.
+Toolchain, agentes y caches deben permanecer fuera de los JAR y del source de producción.
+
+La validación gráfica es EGL offscreen; no sustituye una sesión interactiva en la partida del usuario.
+El Kariba no se abre ni modifica. Los cambios de IA permanecen en la rama de trabajo para revisión.

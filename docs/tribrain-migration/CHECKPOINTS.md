@@ -22,3 +22,13 @@ El ZIP CP00 se volvió a descargar y pasó SHA256, CRC y hash de los 11033 blobs
 La última salida observada del build indicaba fallo durante preparación; la causa detallada
 no se recuperó. Debe repetirse, sin atribuir el fallo al código ni afirmar que es solo red.
 Próxima acción: nueva preparación reproducible y completar auditoría dinámica antes de CP02.
+
+## CP00b / CP01b — baseline recompilado y auditoría ampliada
+
+Predecesor edc709048aa3346376087b2ff71a1ec80df6afc6. Build de cinco módulos correcto:
+1693 normales +36 EGL, cero fallos, todas las 36 tareas ejecutadas, salida 0.
+Los dos fallos previos de NeoForm se explican por ProcessHandle.command vacío;
+adaptación exclusiva del arranque local, sin cambios de código de los mods.
+Auditoría: diez hallazgos estructurales, escena/daño/barnacles trazados; contratos objetivo
+y memoria saliente documentados. CP01 sigue en curso por cobertura dinámica e integración.
+Siguiente acción: pruebas del registro real y perfiles inmutables; GameTests/guardados pendientes.

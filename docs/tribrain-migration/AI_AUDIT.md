@@ -116,3 +116,34 @@ autoridad sobre motores; NBT completo y fixtures reales; memoria por dimensión/
 acciones reproductivas y consumo exactamente una vez; estados juveniles/larvarios y registros dinámicos.
 Completar perfiles de CPU/asignaciones, build y GameTests. Los 43 registros históricos siguen abiertos
 hasta su reproducción o contraste de contrato. No hay benchmark nuevo ni mejoras declaradas.
+
+## Ampliación de auditoría: eventos y escenas
+
+### AI-009 — Entradas de emergencia heterogéneas (prioridad alta)
+
+MetabolicBody.hurt:1920–1953 puede llamar choose y execute(a,0) inmediatamente; su tick
+vuelve a evaluar reactToAttack bajo condiciones adicionales (:472). ArticulatedBody.hurt:6312
+adelanta nextDecision y puede cambiar pose/movimiento defensivo directamente. FlightBody.hurt:3185
+invalida rutas y pone nextDecision=0; la decisión normal sigue pasando por su gate.
+ModularBody.hurt:1093 asigna threat=1 y borra destinos; la actualización de ciclo usa mantenimiento.
+Hecho: hay autoridad conductual fuera del ciclo común. No se ha probado que todos estos caminos
+sean defectuosos; son adaptadores que el arbitraje debe absorber con semántica de evento.
+Pruebas: ataque en cada fase de mantenimiento, durante pausa/escena y fuera de Anchor, sin doble
+pago ni doble ejecución; latencia física medida separada de latencia de deliberación.
+
+### AI-010 — Escenas coordinadas como dueñas temporales del motor (prioridad alta)
+
+CoordinatedScene.begin:105 y tick:247 controlan sceneStop/move/act; ArticulatedBody:2554,
+FlightBody:1026 y MetabolicBody:455,472 excluyen parte del motor/decisión mientras una escena corre.
+La escena ya comprueba urgent al comenzar y en cada tick (:335); ForagingBody.sceneUrgent
+incluye aire. No afirmar que las escenas ignoren emergencias.
+Su guardado (:585) cancela coreografía en recarga pero conserva evidencia committed/detached;
+act (:446 y siguientes) contiene transferencias discretas protegidas. El árbitro debe conservar
+esta semántica y liberar actores/props de forma simétrica. Pruebas: interrupción antes/después
+de contacto, dueño/pareja ausente, recarga y reintento sin duplicar comida, conchas ni reservas.
+
+### Ruta específica de barnacles
+
+SettlementFilterFeeding.tick:166–174 llama al registro de ModularFeeding y luego a AnimalBehavior.
+Sus opciones y efectos son distintos al controlador cnidario general: añadir este adaptador a la
+verificación horizontal y no darlo por cubierto solo porque la entidad sea ModularBody.

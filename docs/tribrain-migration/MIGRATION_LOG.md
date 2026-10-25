@@ -1,0 +1,24 @@
+# Registro de migración
+
+## Base y auditoría
+
+- Recuperado el source de 6b8b5e1, 11.033 blobs idénticos; respaldo verificado después de reinicio.
+- CP00 documental a0a8a28 y CP01a edc7090 preservados en GitHub.
+- Inventario: 44 Morph y 5 representaciones auxiliares; descubrimiento dinámico aún en validación.
+- Auditoría ampliada a escenas, daño directo y ruta específica de barnacles.
+- Contratos objetivo documentados en AI_ARCHITECTURE y SALIENT_MEMORY_SPEC.
+
+## Primer contrato de perfiles (CP02a en preparación)
+
+BrainProfile debe ser inmutable, validar dominio [0,1] y derivar pesos según la curva canónica.
+BrainProfiles define explícitamente los tipos actuales en Shores, sin fallback silencioso para nuevos tipos.
+Todos los valores .50 son provisionales porque no se ha recuperado una calibración canónica distinta.
+La implementación inicial no escribe Consciousness en NBT ni altera UtilityEngine, tasas o efectores.
+Los perfiles se conectarán al contexto compartido en la fase de integración; no representan una
+migración parcial de algunas especies ni una segunda autoridad de selección.
+
+## Próximo trabajo
+
+Completar descubrimiento de rutas/etapas dinámicas y GameTests de partida; contratos de urgencia,
+ejecución y contexto, con pruebas. Integrar por familias técnicas y retirar autoridad antigua solo
+tras demostrar cobertura global, conservación de consecuencias y compatibilidad de guardados.
