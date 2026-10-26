@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-26",
+  "repository": "Aceitunillass/Taremon",
+  "branch": "work/tribrain-global-ai",
+  "source_snapshot": "2620fed3876e66920af0b7b74ec39a604c1a498f",
+  "production_revision": "f3354595f75e812773abe154645141a13cbece5c",
+  "fixture_revision": "b027e7ab0d3aaf9eaf2e031e866349dd16056463",
+  "source_blobs_verified": 11111,
+  "complete_source_base": {
+    "library_file_id": "libfile_f2c8a6beb488819180247a4a0027c869",
+    "filename": "Taremon_Tribrain_CP03c_Reconstructed_Source.zip",
+    "bytes": 144982896,
+    "sha256": "c7ad3836e67534070ecd12037f5fd1214d4aa3b4c20e47fe03952f6bcc5017b8",
+    "revision": "17ebd004d9e96285608549d9390c5f63b061fbbb"
+  },
+  "source_overlay": {
+    "library_file_id": "libfile_60e66abc2f90819190b4adfbd14ccbb6",
+    "filename": "Taremon_Tribrain_CP03c_2620fed_Source_Delta.zip",
+    "bytes": 465248,
+    "sha256": "f6271c07633406df2edcf2859832f5304b1333360edf84720d129773941bca49",
+    "replaced_or_added": 29,
+    "deleted": 0
+  },
+  "five_jars_and_build_evidence": {
+    "library_file_id": "libfile_cedfb249c88881918aa31952b4a0dc08",
+    "filename": "Taremon_Tribrain_CP03c_f335459_Build_Evidence.zip",
+    "bytes": 33115049,
+    "sha256": "d01fd70503d7caab9b68d411304d80a4a9f9aee9fcda07a8f7059d0033ca60f5",
+    "normal_passed": 1780,
+    "executed": 1570,
+    "reused": 210,
+    "graphics_rerun": false
+  },
+  "physical_evidence": {
+    "library_file_id": "libfile_91a17e766fe481919d48f152508e0b5f",
+    "filename": "Taremon_Tribrain_CP03c_Burrowing_Physical_Evidence.zip",
+    "bytes": 39079,
+    "sha256": "63f9a1a6fa5fd3b665f1b671da3b244e902f92790c0ed9fceb6709391de04338",
+    "new_controls_random_genome_passed": 2,
+    "new_controls_baseline_genome_passed": 2,
+    "historical_case_unchanged_and_still_failing": true
+  },
+  "focused_6_evidence": {
+    "library_file_id": "libfile_dd5bfd228c048191b5ac80916c8313c0",
+    "passed": 5,
+    "failed": 1,
+    "code": "f3354595f75e812773abe154645141a13cbece5c"
+  },
+  "last_full_suite": {
+    "library_file_id": "libfile_b5aab76ca284819192df77e5db6834c9",
+    "passed": 587,
+    "failed": 37,
+    "total": 624,
+    "code": "17ebd004d9e96285608549d9390c5f63b061fbbb",
+    "note": "Different failed names than CP03b; full suite not repeated on f335459."
+  },
+  "combined_178MB_archive": {
+    "library_save_status": "FAILED_LIBRARY_STORAGE_LIMIT_EXCEEDED",
+    "local_filename": "Taremon_Tribrain_CP03c_f335459_Source_Build.zip",
+    "sha256": "2c94c34eb10699abe8bb2b1bdc260f72ec2c82743bd328a40cafd62b4a92dc96",
+    "note": "A complete recoverable source is retained as base plus overlay instead; jars/evidence are separately retained. No deletion required."
+  },
+  "restore": "Restore complete base source. Apply source/ overlay paths onto the same repository root. There are no deletions. Verify every Git blob hash in overlay SOURCE_TREE.json. The final11111 source blobs are snapshot2620fed; this receipt is a later docs-only commit. Retrieve jars and evidence from separate IDs above.",
+  "migration_complete": false,
+  "next": "Implement salient memory using existing learning; migrate remaining direct/stage/aggregate controllers; lazy diagnostics and measured performance; complete regression and handoff."
+}
