@@ -125,11 +125,9 @@ public final class EcologyRecoveryGameTests {
       var state = animal.decisionState();
       state.commitment = new UtilityEngine.Commitment("HUNT", new TargetKey.EntityTarget(prey.getUUID()), 0, 1);
       AnimalBehavior.pulse(body, animal, null, .25, () -> {}, why -> {});
-      String clockName = body == gull ? "clock" : body == shrimp ? "simulationTime" : "simulation";
-      var clock = (SimulationTime) Prerelease01GameTests.get(body, clockName);
-      clock.restore(400);
+      ExecutionFixture.advance(body, 200);
       AnimalBehavior.pulse(body, animal, null, .25, () -> {}, why -> {});
-      clock.restore(800);
+      ExecutionFixture.advance(body, 200);
       var result = AnimalBehavior.pulse(body, animal, null, .25, () -> {}, why -> {});
       h.assertTrue(result == GoalExecution.Status.FAILURE,
           "Distant entity with no motor waypoint must not count as contact: " + body.getType() + " time=" + animal.ecologicalTime() + " phase=" + state.brain.phase() + " outcome=" + state.lastOutcome + " body=" + body.getBoundingBox() + " prey=" + prey.getBoundingBox());

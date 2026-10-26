@@ -151,4 +151,27 @@ class AnimalExecutionIntegrationTest {
     assertTrue(s.brain.execution().isEmpty());
     assertNull(s.lastOutcome);
   }
+
+  @Test void anOldOutcomeCannotCompleteANewIdentityWithTheSameActionAndTarget() {
+    for (boolean synchronous : new boolean[] {true, false}) {
+      var s = state();
+      var old = s.commitment;
+      var next = new UtilityEngine.Commitment(old.action(), old.target(), 20, 2);
+      var outcome = new ActionOutcome(old.action(), old.target(), ActionOutcome.Kind.SUCCESS,
+          1, .01, .2, 0, "old task paid contact");
+      if (synchronous) s.brain.pulse(id, 20, 0, () -> "READY", () -> {
+        s.commitment = next;
+        s.outcome(outcome, 20, id);
+      }, () -> fail("Do not verify replacement as old work"), why -> fail(why));
+      else {
+        s.commitment = next;
+        s.outcome(old, outcome, 20, id, true);
+      }
+      assertNotEquals(next.id(), s.completedCommitId);
+      assertEquals(1, s.adaptation.updates(), "The real old payment still has learning evidence");
+      var calls = new AtomicInteger();
+      s.brain.pulse(id, 21, 0, () -> "READY", calls::incrementAndGet, () -> false, why -> fail(why));
+      assertEquals(1, calls.get(), "The replacement has not been falsely completed");
+    }
+  }
 }

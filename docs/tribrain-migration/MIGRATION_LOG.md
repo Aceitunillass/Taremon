@@ -46,3 +46,18 @@ CP03a validado y revalidado tras mantenimiento: 1737 normales correctos, 16 foca
 con un fallo conocido y 617 completos con 37 fallos abiertos. Dos nombres nuevos pasan
 los controles aislados con código actual y previo; no se atribuye una corrección ni ausencia
 de regresiones. Ver CURRENT_* y TEST_RESULTS; los tres sistemas todavía no gobiernan cuerpos.
+
+## CP03b — ejecución conectada
+
+AnimalBrain posee ActionExecution y conserva un único GoalExecution. Las ramas de alimentación,
+crecimiento/acciones de cnidarios y barnacles, alimentación de esponja y caza de gaviota pasan
+al callback protegido. Escenas suspenden tareas y las retiran al acabar. Se conservan todos los
+cálculos biológicos y pagos committed existentes. Identidad monotónica, terminalidad y último
+ciclo ejecutado persisten como metadatos opcionales compatibles con DecisionPipeline Version=1.
+No se reanudan rutas suspendidas sin nueva selección tras recarga.
+
+22 unitarios nuevos cubren deduplicación, suspensión, revalidación, errores, identidad/NBT y
+atribución: un resultado antiguo no completa un compromiso nuevo con igual acción/objetivo.
+La vista inmutable Result se reutiliza cuando su estado no cambia, evitando crearla en cada
+lectura de control. No se atribuye mejora de CPU/FPS no medida. Cuatro GameTests nuevos pasan,
+incluida una matriz de 33 tipos de cuerpo. BrainPipeline/ActionArbiter siguen pendientes.

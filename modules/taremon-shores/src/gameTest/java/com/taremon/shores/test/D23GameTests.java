@@ -306,6 +306,7 @@ public final class D23GameTests {
             // Isolate conversion from the paid reproduction measurement below.
             sponge.cycle.matureTicks = 0;
             sponge.cycleStats(500, 900, 800);
+            ExecutionFixture.advance(sponge, 20);
             sponge.cycle.tick(sponge, h.getLevel(), a, 20);
           }
           h.assertTrue(
@@ -316,6 +317,7 @@ public final class D23GameTests {
           sponge.cycle.matureTicks = 2400;
           sponge.cycleStats(500, 900, 800);
           double before = sponge.cycle.mass() + cell.phyto + cell.detritus + cell.abiotic;
+          ExecutionFixture.advance(sponge, 20);
           sponge.cycle.tick(sponge, h.getLevel(), a, 20);
           double offspring = 0;
           int children = 0;

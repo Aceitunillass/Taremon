@@ -3,13 +3,13 @@
   "branch": "work/tribrain-global-ai",
   "baseline_commit": "6b8b5e1edc0b83c379a19cf1098916472872f1cd",
   "baseline_tree": "4515dc3983c6c3a291490868873a42d0a874dd09",
-  "checkpoint": "CP03b-execution-candidate",
-  "validation": "BUILD_UNIT_PASSED_FOCUSED_NEW_4_PASSED_FIXTURE_CLOCK_CORRECTION_FULL_PENDING",
+  "checkpoint": "CP03b-execution-refinement-candidate",
+  "validation": "BIOLOGY_225_PASSED_FINAL_BUILD_AND_WORLD_VALIDATION_PENDING",
   "verified_source_blobs": 11033,
   "production_changes": true,
   "migration_complete": false,
   "baseline_build": "PASSED: five modules, 1693 normal +36 EGL",
-  "next_action": "Validate connected ActionExecution across individual bodies and scenes, then bind actual scope/physiological deadlines and memory views to the one BrainPipeline arbiter. Aggregates and sessile routes remain pending.",
+  "next_action": "Validate final execution/origin persistence changes, preserve complete evidence, then connect actual scoped physiological and memory observations to the sole BrainPipeline arbiter.",
   "audit_complete": false,
   "source_restored_after_reset": true,
   "source_archive_library_id": "libfile_4e2af782943081918aa6cf1c2de7c9bc",
@@ -17,7 +17,7 @@
   "previous_checkpoint_commit": "1047eaf272370bcfc24c9156e579a5d8672288db",
   "catalogue_morphs": 44,
   "catalogue_auxiliary_representations": 5,
-  "behavior_migration_started": false,
+  "behavior_migration_started": true,
   "baseline_checkpoint_commit": "ae0083036bca0fee1a6256286aad5fe2cc21882d",
   "baseline_evidence_library_id": "libfile_9afb9883facc819195cf1f382c7dac41",
   "validated_code_commit": "9c40bbe045bf2515bf0ae8eb0f6e39a8664c630c",
@@ -111,7 +111,7 @@
     "qa_tick_rate": 100
   },
   "execution_lifecycle_connected": true,
-  "cp03b_new_unit_tests": 21,
+  "cp03b_new_unit_tests": 22,
   "cp03b_new_gametests": 4,
   "cp03b_build_evidence": {
     "library_file_id": "libfile_df6daa5fa2308191a6b944b4e59dd714",
@@ -119,5 +119,18 @@
     "bytes": 33172740,
     "sha256": "03c9c8afea004ff546f25baffd23751b54e8465a77eb073c84c78af70b50fb6d",
     "compiled_code_commit": "127b3febf19ef1cda52e45847670c2a4ac1ec492"
+  },
+  "arbiter_connected": false,
+  "cp03b_first_full": {
+    "code_revision": "150666ea9141727e8710466195446dc490c29b37",
+    "total": 621,
+    "passed": 580,
+    "failed": 41,
+    "qa_tick_rate": 100
+  },
+  "fixture_clock_control": {
+    "baseline_code": "9c40bbe045bf2515bf0ae8eb0f6e39a8664c630c",
+    "two_clock_cases_passed": 2,
+    "six_changed_cases_passed": 6
   }
 }

@@ -143,3 +143,16 @@ las dos llamadas de alimentación/esqueleto de Reef327GameTests y al bucle de re
 de anémona de ReportedMotionRegressionGameTests. No cambia ninguna aserción, timeout,
 tolerancia, recurso ni fórmula de producción. Repetición actual: ambos casos pasan (2/2).
 Control con código CP03a y esos mismos fixtures corregidos está en ejecución.
+
+Refinamiento CP03b: la primera ronda completa con código 150666e ejecutó 621 casos:
+580 aprobados/41 fallidos. Se conserva íntegra antes del refinamiento. Otras dos preparaciones
+manuales imponían reloj incorrecto: missingMotorWaypoint restauraba 200/400 como tiempo
+absoluto, pudiendo retroceder desde el reloj real inicial; livingShellReproduction entregaba
+muchos dt=20 con reloj congelado. Ahora avanzan relativamente el SimulationTime real, sin
+alterar sus comprobaciones de fallo de ruta, conversión, recursos u offspring.
+
+Control CP03a con fixtures corregidos: 2/2 dieta/recuperación y 6/6 casos de nombres que
+variaron (crayfish, fish investigation, deep hagfish, legacy sinking, living shell reproduction,
+missing motor waypoint) pasan. No se atribuyen causas de los otros casos por un pase aislado.
+La protección nueva de resultado antiguo/identidad nueva pasa en Biology: 225 casos, 22 nuevos.
+Se repite el build/escenarios sobre la revisión final, sin ocultar la primera ronda de 41 fallos.

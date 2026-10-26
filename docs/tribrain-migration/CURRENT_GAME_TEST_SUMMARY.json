@@ -1,33 +1,29 @@
 {
-  "code_revision": "9c40bbe045bf2515bf0ae8eb0f6e39a8664c630c",
-  "total": 617,
+  "code_revision": "150666ea9141727e8710466195446dc490c29b37",
+  "total": 621,
   "passed": 580,
-  "required_failures": 37,
+  "required_failures": 41,
   "gradle_exit": 1,
   "qa_tick_rate": 100,
   "isolated": true,
-  "server_test_duration": "3.531 min",
-  "source": "QA/cp03a-full/logs/latest.log",
-  "case_json_stdout_count": 617,
-  "previous_revision": "b37b75ebb5935a2d90ae58038947fcbcc1eed480",
-  "previous_failed_rows": 37,
-  "previous_unique_failed_names": 35,
-  "current_unique_failed_names": 35,
-  "current_failed_names_not_in_previous": [
-    "actualsafegroomispaidboundedandthreatinterruptible",
-    "clamremainsfullyburiedthroughfilteringrestandpause",
-    "paidspongepropagulereplaceshostvoxelspreservingidentity"
-  ],
-  "current_failed_names_in_neither_previous_nor_historical": [
-    "clamremainsfullyburiedthroughfilteringrestandpause",
-    "paidspongepropagulereplaceshostvoxelspreservingidentity"
-  ],
-  "previous_names_not_failing_in_this_run": [
+  "server_test_duration": "4.084 min",
+  "case_json_stdout_count": 621,
+  "cp03a_revision": "9c40bbe045bf2515bf0ae8eb0f6e39a8664c630c",
+  "cp03a_failed_rows": 37,
+  "current_unique_failed_names": 39,
+  "failed_names_not_in_cp03a": [
     "capturesmovingsurfacepreywithoutenteringwater",
-    "movingshellcapture",
-    "movingsurfacecapture"
+    "crayfishexploreswithordinarynavigation",
+    "fishinvestigationhabituatesthecontactedindividualandsurvivesreload",
+    "largerdeephagfishapproachesandeatsrealcorpsethroughordinaryticks",
+    "livingshellreproductionpaysrealreserveandsurvivesreload",
+    "missingmotorwaypointstilldetectsanunreachableentity",
+    "retractedlegacybodiesstillsinkwithoutfloor"
   ],
-  "note": "Names may repeat across fixtures. Single-run absence does not close an issue; historical-name matches alone do not establish the cause of this run. No test/assertion changed. Not a performance benchmark.",
-  "isolated_controls": "CURRENT_CASE_CONTROLS.json",
-  "new_failure_assessment": "Two names absent from earlier failure lists pass isolated in both current and baseline code. Keep open; attribution remains inconclusive."
+  "note": "No assertion, timeout, tolerance or production rate weakened. Old manual fixtures now advance their real organism clock between elapsed periods. Counts across 617 and 621 are not a bug-fix count. No FPS benchmark.",
+  "cp03a_names_not_failing_this_run": [
+    "capturesmovingshelledpreywithouthovering",
+    "clamremainsfullyburiedthroughfilteringrestandpause",
+    "paidspongepropagulereplaceshostvoxelspreservingidentity"
+  ]
 }

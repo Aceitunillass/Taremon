@@ -11,6 +11,7 @@ public final class AnimalBrain {
   private final BiologicalDecisionState state;
   private ActionExecution execution;
   private UtilityEngine.Commitment commitment;
+  private UtilityEngine.Commitment executing;
   private long lastPulse = Long.MIN_VALUE, lastIdlePulse = Long.MIN_VALUE;
   private boolean pulsing;
   public long pulses;
@@ -64,6 +65,11 @@ public final class AnimalBrain {
     return state.commitment == selected && commitment == selected && execution == active;
   }
 
+  UtilityEngine.Commitment outcomeSource(ActionOutcome outcome) {
+    return executing != null && executing.action().equals(outcome.action())
+        && executing.target().equals(outcome.target()) ? executing : state.commitment;
+  }
+
   CompoundTag save() {
     var tag = new CompoundTag();
     if (execution == null || state.commitment != commitment) return tag;
@@ -99,10 +105,12 @@ public final class AnimalBrain {
       Runnable motor, BooleanSupplier finished, Consumer<String> recover) {
     if (pulsing) throw new IllegalStateException("Reentrant brain pulse");
     pulsing = true;
+    executing = state.commitment;
     try {
       return pulseOnce(id, now, distance, guard, motor, finished, recover);
     } finally {
       pulsing = false;
+      executing = null;
     }
   }
 

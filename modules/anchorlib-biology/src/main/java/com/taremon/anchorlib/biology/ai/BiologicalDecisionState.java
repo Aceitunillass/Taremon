@@ -40,6 +40,12 @@ public final class BiologicalDecisionState {
 
   /** Verification is not itself a biological reward; measured body outcomes retain learning. */
   public void outcome(ActionOutcome outcome, long now, java.util.UUID id, boolean measured) {
+    outcome(brain.outcomeSource(outcome), outcome, now, id, measured);
+  }
+
+  /** Async body/scene adapters can retain their source; an old task never completes a replacement. */
+  public void outcome(UtilityEngine.Commitment source, ActionOutcome outcome,
+      long now, java.util.UUID id, boolean measured) {
     lastOutcome = outcome;
     if ((outcome.kind() == ActionOutcome.Kind.SUCCESS
             || outcome.kind() == ActionOutcome.Kind.PARTIAL_SUCCESS)
@@ -48,6 +54,7 @@ public final class BiologicalDecisionState {
       habituation.contact(target.id(), now);
     adaptation.outcome(outcome, now);
     if (outcome.kind() == ActionOutcome.Kind.SUCCESS
+        && source == commitment
         && outcome.action().equals(commitment.action())
         && outcome.target().equals(commitment.target())) completedCommitId = commitment.id();
     switch (outcome.kind()) {

@@ -1,6 +1,6 @@
 # Limitaciones de la migración en curso
 
-BrainPipeline, ActionArbiter y ActionExecution aún no gobiernan los organismos. Los perfiles de Consciousness
+BrainPipeline y ActionArbiter aún no gobiernan la selección de los organismos. Los perfiles de Consciousness
 son una primera definición de tipos; no implican que la decisión, memoria o ejecución estén migradas.
 AI_COVERAGE continúa marcando NOT_MIGRATED y STATIC_ONLY hasta validar cada ruta.
 
@@ -39,3 +39,11 @@ overrides de producción en este repositorio. Los métodos independientes se con
 La ronda CP03a completa vuelve a dar 37 fallos, pero cambian tres nombres. Los dos nombres
 nuevos se conservan abiertos: pasan aislados en código actual y previo, sin causa atribuida.
 Ver CURRENT_CASE_CONTROLS.json; no presentar el total estable como prueba de ausencia de regresiones.
+
+CP03b conecta ActionExecution a la infraestructura de ejecución y a los motores enumerados
+en EXECUTION_INTEGRATION.md. No implica retirar todavía cada controlador directo de daño,
+locomoción o ciclo biológico. Los 33 tipos de la matriz son una comprobación de cableado/NBT,
+no todas las etapas/acciones posibles. Cohortes, productores y simbiontes siguen pendientes.
+La API de outcome permite origen explícito; productores asíncronos antiguos fuera de un
+pulso deben migrar a ese origen para impedir atribución ambigua entre compromisos similares.
+Se mantiene la protección de origen dentro del pulso. No hay atomicidad mundo+NBT.

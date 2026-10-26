@@ -24,6 +24,7 @@ public final class ActionExecution {
   private long lastTime, lastMotorTime = -1, suspendedAt, suspendedTicks;
   private boolean advancing;
   private boolean validating;
+  private Result snapshot;
 
   public ActionExecution(Identity identity) {
     this.identity = Objects.requireNonNull(identity);
@@ -31,7 +32,12 @@ public final class ActionExecution {
   }
 
   public Identity identity() { return identity; }
-  public Result result() { return new Result(state, motor.phase(), reason); }
+  public Result result() {
+    var phase = motor.phase();
+    if (snapshot == null || snapshot.state() != state || snapshot.phase() != phase
+        || !snapshot.reason().equals(reason)) snapshot = new Result(state, phase, reason);
+    return snapshot;
+  }
 
   public boolean ready(long now) {
     if (!check(now) || state != State.PROPOSED) return false;

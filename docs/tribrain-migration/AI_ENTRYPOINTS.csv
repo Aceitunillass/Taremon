@@ -10,12 +10,12 @@ modules/anchorlib-biology/src/main/java/com/taremon/anchorlib/biology/extension/
 modules/taremon-shores/src/main/java/com/taremon/shores/biology/LocalFeeding.java,382,"return NormalizedUtility.choose(candidates, genes, ""feed"", incumbent);"
 modules/taremon-shores/src/main/java/com/taremon/shores/biology/ModularFeeding.java,40,final IntentRegistry<List<NormalizedUtility.Candidate>> intentRegistry =
 modules/taremon-shores/src/main/java/com/taremon/shores/biology/ModularFeeding.java,41,new IntentRegistry<List<NormalizedUtility.Candidate>>()
-modules/taremon-shores/src/main/java/com/taremon/shores/biology/ModularFeeding.java,625,if (AnimalBehavior.pulse(
+modules/taremon-shores/src/main/java/com/taremon/shores/biology/ModularFeeding.java,626,AnimalBehavior.pulse(
 modules/taremon-shores/src/main/java/com/taremon/shores/biology/PlanktonBehavior.java,115,"private void select(boolean zoo, boolean wet, double light, boolean feeding) {"
-modules/taremon-shores/src/main/java/com/taremon/shores/biology/SettlementFilterFeeding.java,174,if (AnimalBehavior.pulse(
+modules/taremon-shores/src/main/java/com/taremon/shores/biology/SettlementFilterFeeding.java,174,AnimalBehavior.pulse(
 modules/taremon-shores/src/main/java/com/taremon/shores/biology/SpatialEcosystem.java,634,"var decision = genes.choose(candidates, ""MIGRATE"", Long.toString(behavior.migrationTarget));"
-modules/taremon-shores/src/main/java/com/taremon/shores/ecology/PorousFilterFeeding.java,146,com.taremon.anchorlib.biology.ai.IntentRegistry.select(
-modules/taremon-shores/src/main/java/com/taremon/shores/ecology/PorousFilterFeeding.java,148,com.taremon.anchorlib.biology.ai.IntentRegistry.execute(
+modules/taremon-shores/src/main/java/com/taremon/shores/ecology/PorousFilterFeeding.java,186,com.taremon.anchorlib.biology.ai.IntentRegistry.select(
+modules/taremon-shores/src/main/java/com/taremon/shores/ecology/PorousFilterFeeding.java,188,com.taremon.anchorlib.biology.ai.IntentRegistry.execute(
 modules/taremon-shores/src/main/java/com/taremon/shores/entity/ArticulatedBody.java,588,com.taremon.anchorlib.biology.ai.IntentRegistry.TELEMETRY.path();
 modules/taremon-shores/src/main/java/com/taremon/shores/entity/ArticulatedBody.java,1048,private final com.taremon.anchorlib.biology.ai.IntentRegistry<
 modules/taremon-shores/src/main/java/com/taremon/shores/entity/ArticulatedBody.java,1051,new com.taremon.anchorlib.biology.ai.IntentRegistry<
@@ -26,9 +26,9 @@ modules/taremon-shores/src/main/java/com/taremon/shores/entity/ArticulatedBody.j
 modules/taremon-shores/src/main/java/com/taremon/shores/entity/FlightBody.java,243,private final com.taremon.anchorlib.biology.ai.IntentRegistry<List<NormalizedUtility.Candidate>>
 modules/taremon-shores/src/main/java/com/taremon/shores/entity/FlightBody.java,245,new com.taremon.anchorlib.biology.ai.IntentRegistry<List<NormalizedUtility.Candidate>>()
 modules/taremon-shores/src/main/java/com/taremon/shores/entity/FlightBody.java,687,com.taremon.anchorlib.biology.ai.IntentRegistry.TELEMETRY.path();
-modules/taremon-shores/src/main/java/com/taremon/shores/entity/FlightBody.java,1036,com.taremon.shores.biology.AnimalBehavior.pulse(
-modules/taremon-shores/src/main/java/com/taremon/shores/entity/FlightBody.java,1618,com.taremon.anchorlib.biology.ai.IntentRegistry.TELEMETRY.sensor(
-modules/taremon-shores/src/main/java/com/taremon/shores/entity/FlightBody.java,2365,com.taremon.anchorlib.biology.ai.IntentRegistry.TELEMETRY.fullDecision(
+modules/taremon-shores/src/main/java/com/taremon/shores/entity/FlightBody.java,1037,com.taremon.shores.biology.AnimalBehavior.pulse(
+modules/taremon-shores/src/main/java/com/taremon/shores/entity/FlightBody.java,1624,com.taremon.anchorlib.biology.ai.IntentRegistry.TELEMETRY.sensor(
+modules/taremon-shores/src/main/java/com/taremon/shores/entity/FlightBody.java,2371,com.taremon.anchorlib.biology.ai.IntentRegistry.TELEMETRY.fullDecision(
 modules/taremon-shores/src/main/java/com/taremon/shores/fauna/MetabolicBody.java,238,private final IntentRegistry<EcosystemData.Anchor> intents = new IntentRegistry<>();
 modules/taremon-shores/src/main/java/com/taremon/shores/fauna/MetabolicBody.java,1045,AnimalBehavior.pulse(
 modules/taremon-shores/src/main/java/com/taremon/shores/fauna/MetabolicBody.java,1146,com.taremon.anchorlib.biology.ai.IntentRegistry.TELEMETRY.sensor(

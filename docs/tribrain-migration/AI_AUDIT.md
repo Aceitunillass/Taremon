@@ -178,3 +178,21 @@ Validación CP03a regenerada: cinco módulos y 1737 normales correctos. 16 focal
 nuevos que pasan aislados en revisiones actual y previa; no se cierran ni se atribuyen.
 Ver CURRENT_CASE_CONTROLS y TEST_RESULTS. AI-001 sigue parcialmente resuelto y el resto
 requiere integración/medidas; los tres sistemas aún no controlan los cuerpos.
+
+## CP03b: ejecución, escenas y origen de resultados
+
+AI-007 avanza de contrato aislado a ActionExecution dentro de AnimalBrain. Los antiguos
+pulsos vacíos de ModularFeeding, SettlementFilterFeeding, PorousFilterFeeding y caza de
+FlightBody pasan a contener sus motores; ArticulatedBody corta el segundo paso si el primero
+cede motor a escena/completa. La identidad no se recicla al liberar compromiso y NBT conserva
+terminalidad y último ciclo ejecutado. No se declara cerrada cobertura global ni AI-009.
+
+Se reproduce un riesgo de atribución: al sustituir un compromiso durante su motor, un éxito
+antiguo con igual acción/objetivo podía completar la identidad nueva. El origen del pulso se
+retiene y la API admite origen explícito para productores asíncronos. La evidencia real de
+pago sigue aprendiendo, sin completar el reemplazo. Falta auditar cada productor legado.
+
+Cuatro fixtures manuales necesitaban tiempo real de organismo: dos periodos de dieta/esqueleto,
+recuperación de anémona, avance relativo del watchdog y conversión/reproducción de concha viva.
+No cambia ninguna aserción. Los dos primeros pasan con código nuevo y CP03a; seis casos
+que variaron en la primera suite también pasan aislados con CP03a. Falta la ronda final nueva.
