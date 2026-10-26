@@ -94,3 +94,12 @@ se conservan. Mapa de rutas/etapas añadido; 32 identidades llegan al registro c
 las otras 12 y los auxiliares requieren adaptadores específicos. Siete pruebas nuevas.
 Validación del commit candidato pendiente; un preflight local de Biology pasó 203 pruebas.
 CP03 y migración global continúan incompletos; BrainPipeline no gobierna cuerpos aún.
+
+## CP03a — recuperación y repetición de evidencia
+
+Código 9c40bbe. Build anterior observado: cinco módulos, 1737 normales sin fallos,
+1m46s; focalizados: 16 ejecuciones por 15 nombres, 15 aprobadas y un fallo de hábitat
+DEEP_HAGFISH idéntico al baseline. Mantenimiento eliminó evidencia cruda antes de su
+respaldo; los totales finales de la ronda completa se desconocen. Se recuperó el source
+exacto y se repiten build/integración. No se usan registros desaparecidos como evidencia
+adjunta, ni se afirma una ronda completa nueva aprobada.

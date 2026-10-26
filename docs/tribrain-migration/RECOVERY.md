@@ -62,3 +62,16 @@ Checkpoint empaquetado e6728bf794691de37268d33248eace3fd9ad03e8; código compila
 02642f32ff6bf40bd0d91e9143c51bd6c2750c81. Los baselines gráficos/GameTest anteriores
 conservan sus revisiones y recibos; no atribuirlos a la integración aún pendiente de CP02b.
 Extraer Taremon/ o clonar la rama; leer STATUS.json y CHECKPOINTS.md antes de continuar.
+
+## Recuperación del candidato CP03a tras mantenimiento
+
+Código candidato 9c40bbe045bf2515bf0ae8eb0f6e39a8664c630c; tree cee03f0c83b9927094b0ba362b66019b8405f9f7.
+El source CP02b se recuperó del paquete libfile_87cd3731f4648191a56ee66adcba0195,
+verificando SHA256 y CRC, y se actualizaron los 14 archivos del candidato más KNOWN_LIMITATIONS
+ y RECOVERY desde la revisión 9c40bbe. No se ha perdido código de producción.
+Antes del mantenimiento se observó build de cinco módulos y 1737 normales aprobados,
+y 16 GameTests focalizados (15 aprobados, un fallo de hábitat DEEP_HAGFISH ya registrado).
+Los XML, JAR y logs de esa ejecución no llegaron a archivarse. La ronda completa mostró
+cierre del servidor pero sus totales no se recogieron: no se declara ningún resultado final.
+Se repite la validación para conservar evidencia completa. El último paquete compilado
+recuperable sigue siendo CP02b hasta confirmar el nuevo recibo CP03a.

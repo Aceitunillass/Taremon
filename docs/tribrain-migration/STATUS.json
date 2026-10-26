@@ -3,13 +3,13 @@
   "branch": "work/tribrain-global-ai",
   "baseline_commit": "6b8b5e1edc0b83c379a19cf1098916472872f1cd",
   "baseline_tree": "4515dc3983c6c3a291490868873a42d0a874dd09",
-  "checkpoint": "CP03a-biological-capture-candidate",
-  "validation": "CANDIDATE_FULL_BUILD_AND_GAMETEST_PENDING",
+  "checkpoint": "CP03a-recovery-revalidation",
+  "validation": "PRIOR_BUILD_OBSERVED_PASSED_RAW_EVIDENCE_PRUNED_REVALIDATION_RUNNING",
   "verified_source_blobs": 11033,
   "production_changes": true,
   "migration_complete": false,
   "baseline_build": "PASSED: five modules, 1693 normal +36 EGL",
-  "next_action": "Validate CP03a build and focused GameTests. Then bind real host scope/revisions/deadlines and existing memories to BrainPipeline; universal execution, persistence and alternative aggregate routes remain pending.",
+  "next_action": "Repeat five-module build and GameTests for archived CP03a evidence; then bind real host scope/revisions/deadlines and existing memories to BrainPipeline.",
   "audit_complete": false,
   "source_restored_after_reset": true,
   "source_archive_library_id": "libfile_4e2af782943081918aa6cf1c2de7c9bc",
@@ -72,5 +72,16 @@
   ],
   "biological_capture_connected": true,
   "common_capture_route_identities": 32,
-  "cp03a_new_tests": 7
+  "cp03a_new_tests": 7,
+  "candidate_code_commit": "9c40bbe045bf2515bf0ae8eb0f6e39a8664c630c",
+  "previous_observed_normal_passes": 1737,
+  "previous_observed_focused": {
+    "requested_names": 15,
+    "total": 16,
+    "passed": 15,
+    "failed": 1,
+    "failure": "realhabitatandwireforfaunacnidariansandgull: Real new fauna habitat DEEP_HAGFISH",
+    "note": "Matches baseline by name/reason; raw evidence pruned before backup."
+  },
+  "unarchived_full_gametest_result": "UNKNOWN: shutdown was observed but final totals were not collected before pruning."
 }
