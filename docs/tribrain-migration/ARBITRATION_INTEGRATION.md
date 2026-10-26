@@ -61,7 +61,7 @@ cambiar dimensión. Consciousness sigue fuera del NBT mutable.
 
 ## Cobertura comprobable y límites
 
-17 pruebas normales nuevas cubren la ruta real del registro, pesos, lectura única,
+19 pruebas normales nuevas cubren la ruta real del registro, pesos, lectura única,
 prioridad física bajo presupuesto, imposibilidad/fallo de rutas, aprendizaje básico,
 riesgo sin doble aplicación, histéresis/motor y persistencia espacial entre dimensiones.
 Dos GameTests nuevos comprueban los registros reales de32 cuerpos más el ciclo de
@@ -78,3 +78,11 @@ Persisten entradas directas de defensa/movimiento, despacho inicial de comandos,
 de escenas, agregados de plancton, simbiontes, algas/corales y etapas/auxiliares. Los perfiles
 de44 Morph no equivalen a cobertura global. No se declara terminada CP03 ni la migración,
 ni se retiran los37 fallos de CP03b por ausencia en una ronda nueva. No hay benchmark FPS.
+
+## Revisión de la entrega al ejecutor
+
+La resolución conserva su señal crítica de forma tipada. Si todos sus preflights fallan,
+se retira el compromiso antiguo; impedir alternativas incompatibles no basta si la tarea
+previa podía seguir moviendo. El despacho también respeta un reemplazo síncrono con igual
+acción/objetivo y distinta identidad. Dos pruebas adicionales cubren esa identidad y
+la recarga de memoria local cuando no existe Anchor. No se cambian asserts históricos.

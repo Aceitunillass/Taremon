@@ -53,3 +53,13 @@ fixtures de reloj conserva38. Dos nombres de la ronda actual ausentes de ese con
 (mantis/hagfish) pasan aislados en ambos códigos y quedan abiertos. La igualdad o reducción
 del total no certifica la migración. Siguen los comandos iniciales de gaviota y las entradas
 directas de daño, además del árbitro/BrainPipeline y adaptadores de cohortes/sésiles.
+
+## CP03c — alcance real de la conexión
+
+Las33 rutas individuales usan el árbitro, pero aún existen controladores directos de
+defensa/movimiento/despacho inicial/escenas; agregados y sésiles siguen pendientes.
+El contexto es de consumo síncrono, no prueba frescura de todos los sensores antiguos.
+La señal de respuesta de emergencia identifica acciones; el adaptador físico debe validar
+el objetivo concreto y su recurso, sin asumir que dos destinos de una acción son iguales.
+Las revisiones de percepción/memoria identifican adquisiciones, no caches globales.
+No se declara mejora de FPS ni cierre de los37 fallos del baselineCP03b.

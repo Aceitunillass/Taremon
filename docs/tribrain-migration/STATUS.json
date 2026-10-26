@@ -4,7 +4,7 @@
   "baseline_commit": "6b8b5e1edc0b83c379a19cf1098916472872f1cd",
   "baseline_tree": "4515dc3983c6c3a291490868873a42d0a874dd09",
   "checkpoint": "CP03c-arbitration-connected-candidate",
-  "validation": "BIOLOGY_AND_SHORES_UNIT_PASSED_17_NEW; FIRST_SIX_WORLD_TESTS_PASS; FINAL_BUILD_AND_INTEGRATION_PENDING",
+  "validation": "INITIAL_BUILD_1776_NORMAL_36_EGL_PASSED; REFINED_PREFLIGHT_IN_PROGRESS; FULL_INTEGRATION_PENDING",
   "verified_source_blobs": 11033,
   "production_changes": true,
   "migration_complete": false,
@@ -165,6 +165,12 @@
     "current_version_number": 0
   },
   "arbiter_scope": "33 individual morph routes only; not all stages/direct controllers",
-  "cp03c_new_unit_tests": 17,
-  "cp03c_new_gametests": 2
+  "cp03c_new_unit_tests": 19,
+  "cp03c_new_gametests": 2,
+  "cp03c_initial_build": {
+    "code_revision": "0b3d96c05a084a93e8de3d22d331e5c6b6a6d7d5",
+    "normal_passed": 1776,
+    "graphics_passed": 36,
+    "gradle_exit": 0
+  }
 }

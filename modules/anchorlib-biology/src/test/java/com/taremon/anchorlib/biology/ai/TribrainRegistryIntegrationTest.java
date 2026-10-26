@@ -88,12 +88,14 @@ class TribrainRegistryIntegrationTest {
 
   @Test void failedPhysicalEmergencyPreflightCannotExecuteUnrelatedRankedFallback() {
     var o = organism(); var r = registry(1, emergency());
+    o.state.commitment = new UtilityEngine.Commitment("COURT", TargetKey.parse(""), o.now, 7);
     var d = r.decide(o, List.of(candidate("SURFACE", "block:3", .01), candidate("COURT", "", 1)));
     var attempts = new ArrayList<String>(); var motors = new AtomicInteger();
     assertNull(r.execute(o, d, c -> { attempts.add(c.action()); return "NO_ROUTE"; },
         c -> { motors.incrementAndGet(); return true; }));
     assertEquals(List.of("SURFACE"), attempts); assertEquals(0, motors.get());
     assertTrue(o.state.failures.blocked(TargetKey.parse("block:3"), o.now));
+    assertTrue(o.state.commitment.action().isEmpty(), "The unsafe old courtship motor must also be retired");
   }
 
   @Test void unavailableEmergencyResponseReleasesTheOldCommitmentWithoutFakingSuccess() {
@@ -191,5 +193,22 @@ class TribrainRegistryIntegrationTest {
     copy.scope(o.id, "fixture:other");
     assertTrue(copy.modifier("FEED", a, snapshot, 1) < local);
     copy.scope(o.id, "fixture:sea"); assertEquals(local, copy.modifier("FEED", a, snapshot, 1), 1e-12);
+  }
+
+  @Test void outsideAnchorLocalPlaceScopeAlsoSurvivesReload() {
+    var o = organism(); var m = o.state.adaptation; var snapshot = o.decisionInputs().biology();
+    var at = TargetKey.parse("block:9");
+    m.scope(null, "fixture:sea"); m.observe(snapshot, o.state.commitment);
+    m.outcome(new ActionOutcome("FEED", at, ActionOutcome.Kind.PARTIAL_SUCCESS, 1, 0, 1, 0, "food"), o.now);
+    var copy = new AdaptiveExperience(); copy.load(m.save()); copy.scope(null, "fixture:sea");
+    assertEquals(m.modifier("FEED", at, snapshot, 1), copy.modifier("FEED", at, snapshot, 1), 1e-12);
+  }
+
+  @Test void executorCannotRollBackAReplacementWithTheSameActionAndTargetButANewIdentity() {
+    var o = organism(); var r = registry(.5, InstinctSignals.NONE);
+    var d = r.decide(o, List.of(candidate("FEED", "cell:1", .7)));
+    var replacement = new UtilityEngine.Commitment("FEED", TargetKey.parse("cell:1"), o.now, 99);
+    assertNull(r.execute(o, d, c -> "READY", c -> { o.state.commitment = replacement; return false; }));
+    assertSame(replacement, o.state.commitment);
   }
 }

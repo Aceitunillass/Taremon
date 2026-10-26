@@ -206,6 +206,7 @@ public final class IntentRegistry<C> {
       NormalizedUtility.Decision decision,
       java.util.function.Function<NormalizedUtility.Candidate, String> preflight,
       java.util.function.Predicate<NormalizedUtility.Candidate> executor) {
+    var selectionSource = state.commitment;
     if (decision.chosen() == null) {
       state.accept(null, now);
       return null;
@@ -232,14 +233,16 @@ public final class IntentRegistry<C> {
       if (attempts++ >= DecisionBudget.MAX_ATTEMPTS) break;
       String result = preflight.apply(e.candidate());
       e.trace().addProperty("preflight", result);
+      if (state.commitment != selectionSource) return null;
       if (result.equals("READY")) {
         var previous = state.commitment;
         state.accept(e, now);
+        var accepted = state.commitment;
         if (executor.test(e.candidate())) {
+          if (state.commitment != accepted) return null;
           if (!state.commitment.action().isEmpty()) return e;
-        } else if (state.commitment.action().equals(e.candidate().action())
-            && state.commitment.target().equals(TargetKey.parse(e.candidate().target())))
-          state.commitment = previous;
+        } else if (state.commitment == accepted) state.commitment = previous;
+        else return null;
       }
       if (!result.equals("READY"))
         state.outcome(
@@ -257,6 +260,8 @@ public final class IntentRegistry<C> {
             now,
             id);
     }
+    // The previous task cannot keep running after its critical remedy proved unavailable.
+    if (decision.emergency() != null && state.commitment == selectionSource) state.accept(null, now);
     return null;
   }
 }

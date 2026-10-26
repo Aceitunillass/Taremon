@@ -1,6 +1,6 @@
 # Arquitectura objetivo — contrato previo a CP02
 
-Estado: contratos CP02b probados; CP03a conecta captura biológica al registro, pero arbitraje/ejecución de organismos aún pendientes. Base original: 6b8b5e1.
+Estado actual: CP03c conecta contexto, perfiles y arbitraje a las33 rutas individuales; la ejecución viene de CP03b. Migración global incompleta: faltan entradas directas y agregados/sésiles/etapas. Base original6b8b5e1. Los apartados históricos conservan su alcance original. Ver ARBITRATION_INTEGRATION.md.
 
 ## Ubicación y autoridad
 

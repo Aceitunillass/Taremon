@@ -130,7 +130,7 @@ final class TribrainDecision {
         trace.addProperty("selectionReason", resolution.reason());
       }
     }
-    return new NormalizedUtility.Decision(chosen, List.copyOf(result));
+    return new NormalizedUtility.Decision(chosen, List.copyOf(result), resolution.emergency().orElse(null));
   }
 
   private static double signed(double value) {

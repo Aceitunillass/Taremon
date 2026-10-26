@@ -276,6 +276,8 @@ public final class AdaptiveExperience {
       }
     } catch (IllegalArgumentException ignored) {
     }
+    spatialScope = (spatialDimension.isEmpty() ? "" : spatialDimension + ":")
+        + (spatialScopeId == null ? "" : spatialScopeId.toString());
     var list = tag.getList("Experiences", Tag.TAG_COMPOUND);
     for (int i = 0; i < Math.min(CAPACITY, list.size()); i++) {
       var row = list.getCompound(i);
