@@ -21,3 +21,7 @@ su cooldown vigente; su inclusión no impide el enterramiento en los casos proba
 La suite completa anterior17ebd00 terminó587/624,37 fallos, incluidos cinco nombres
 que no fallaron en CP03b. El mismo total no implica los mismos fallos. No se ha
 repetido aún la completa en f335459. CP03 y la migración universal siguen incompletos.
+
+Se añaden dos controles físicos nuevos, aún NOT_VALIDATED, para separar consumo
+local realmente pagado de emergencia/salida y probar salida sin alimento local.
+El caso histórico y el código de producción f335459 permanecen intactos.

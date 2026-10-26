@@ -1,0 +1,71 @@
+package com.taremon.shores.test;
+
+import com.taremon.shores.biology.*;
+import com.taremon.shores.ecology.*;
+import com.taremon.shores.fauna.*;
+import net.minecraft.gametest.framework.*;
+import net.minecraft.world.level.block.Blocks;
+import net.neoforged.neoforge.gametest.*;
+
+/** Physical controls for the old deterministic EMERGE assertion; that assertion stays intact. */
+@GameTestHolder("taremon_tribrain_qa")
+@PrefixGameTestTemplate(false)
+public final class TribrainBurrowingChoiceGameTests {
+  private record Fixture(EcosystemData.Anchor anchor, ForagingBody animal, CellResources cell) {}
+
+  private static Fixture fixture(GameTestHelper h) {
+    var a = Reef327GameTests.arena(h);
+    var center = Coordinated019GameTests.center(a).add(0, .1, 0);
+    var hag = Coordinated019GameTests.expansion(h, a, FaunaMorph.HAGFISH, center);
+    var food = Coordinated019GameTests.expansion(h, a, FaunaMorph.ZOOID_KRILL, center.add(0, 1, 0));
+    Feeding019GameTests.warm(h, a, hag);
+    for (int z = -2; z <= 2; z++)
+      h.getLevel().setBlock(a.pos.offset(0, 0, z), Blocks.SAND.defaultBlockState(), 2);
+    Reef327GameTests.field(hag, "burrow", 2);
+    Reef327GameTests.field(hag, "foodTarget", food);
+    return new Fixture(a, hag, (CellResources) Prerelease01GameTests.get(hag, "cell"));
+  }
+
+  @GameTest(template = "empty", templateNamespace = "taremon_save6_qa", timeoutTicks = 40)
+  public static void buriedLocalForagingActuallyPaysFiniteFoodWithoutAnEmergenceCommand(GameTestHelper h) {
+    var f = fixture(h);
+    Feeding019GameTests.choose(h, f.anchor(), f.animal());
+    h.assertTrue(f.animal().biologicalAction().equals("FORAGE"),
+        "The current negotiated decision selects the real local meal");
+    var emerge = f.animal().biologicalDecision().evaluations().stream()
+        .filter(e -> e.candidate().action().equals("EMERGE")).findFirst().orElseThrow();
+    h.assertTrue(emerge.eligible() && !emerge.candidate().hardInterrupt(),
+        "Emergence remains available as a negotiable alternative; no fake emergency");
+    double before = f.cell().detritus, hunger = f.animal().hungerScore();
+    double reserve = f.animal().metabolism.reserve;
+    Reef327GameTests.call(f.animal(), "execute",
+        new Class[] {EcosystemData.Anchor.class, double.class}, f.anchor(), 40.);
+    h.assertTrue(f.cell().detritus < before && f.cell().detritus >= 0,
+        "The real motor debits a finite authorized food pool");
+    h.assertTrue(f.animal().hungerScore() < hunger && f.animal().metabolism.reserve > reserve,
+        "The paid food reaches the existing hunger and reserve accounting");
+    h.assertTrue(((Number) Prerelease01GameTests.get(f.animal(), "burrow")).intValue() == 2,
+        "The existing local food motor works while buried, without a second movement motor");
+    Reef327GameTests.done(h, f.anchor());
+  }
+
+  @GameTest(template = "empty", templateNamespace = "taremon_save6_qa", timeoutTicks = 40)
+  public static void buriedHungryAnimalEmergesForObservedPreyWhenLocalFoodIsUnavailable(GameTestHelper h) {
+    var f = fixture(h);
+    f.cell().detritus = 0;
+    f.cell().zoo = 0;
+    f.cell().phyto = 0;
+    Feeding019GameTests.choose(h, f.anchor(), f.animal());
+    h.assertTrue(f.animal().biologicalAction().equals("EMERGE"),
+        "The perceived live meal motivates an available exit when local intake cannot pay: "
+            + f.animal().biologicalDecision().debug());
+    Reef327GameTests.call(f.animal(), "execute",
+        new Class[] {EcosystemData.Anchor.class, double.class}, f.anchor(), 1.);
+    for (int i = 0; i < 100; i++)
+      Reef327GameTests.call(f.animal(), "steer", new Class[] {double.class}, 1.);
+    h.assertTrue(((Number) Prerelease01GameTests.get(f.animal(), "burrow")).intValue() == 0,
+        "The selected exit actually completes through the existing physical motor");
+    h.assertTrue(f.cell().detritus == 0, "An unavailable local meal cannot be fabricated");
+    Reef327GameTests.done(h, f.anchor());
+  }
+}

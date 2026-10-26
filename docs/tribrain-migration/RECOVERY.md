@@ -142,3 +142,9 @@ El source/build f335459 tiene11094 blobs verificados,cinco JAR,178410696 bytes,
 SHA2562c94c34eb10699abe8bb2b1bdc260f72ec2c82743bd328a40cafd62b4a92dc96.
 El guardado de ese ZIP falló antes de crear un archivo: límite de almacenamiento.
 Código y evidencia textual se mantienen enGitHub; no hay Library ID para ese ZIP.
+
+Los cinco JAR f335459 y evidencia sí se guardaron en un paquete separado:
+libfile_cedfb249c88881918aa31952b4a0dc08,33115049 bytes,
+SHA256d01fd70503d7caab9b68d411304d80a4a9f9aee9fcda07a8f7059d0033ca60f5.
+Focalizados completos guardados: libfile_dd5bfd228c048191b5ac80916c8313c0.
+La cuota impidió únicamente el ZIP completo de178MB, no estos respaldos menores.
