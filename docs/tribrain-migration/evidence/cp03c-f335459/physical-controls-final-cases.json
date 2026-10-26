@@ -1,0 +1,14 @@
+[
+  {
+    "name": "buriedhungryanimalemergesforobservedpreywhenlocalfoodisunavailable",
+    "passed": true,
+    "required": true,
+    "runMillis": 1642
+  },
+  {
+    "name": "buriedlocalforagingactuallypaysfinitefoodwithoutanemergencecommand",
+    "passed": true,
+    "required": true,
+    "runMillis": 29
+  }
+]

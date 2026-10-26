@@ -61,18 +61,22 @@ cambiar dimensión. Consciousness sigue fuera del NBT mutable.
 
 ## Cobertura comprobable y límites
 
-19 pruebas normales nuevas cubren la ruta real del registro, pesos, lectura única,
+21 pruebas normales nuevas cubren la ruta real del registro, pesos, lectura única,
 prioridad física bajo presupuesto, imposibilidad/fallo de rutas, aprendizaje básico,
 riesgo sin doble aplicación, histéresis/motor y persistencia espacial entre dimensiones.
-Dos GameTests nuevos comprueban los registros reales de32 cuerpos más el ciclo de
-alimentación pagada de esponja, y los plazos de aire reales de ballena. La matriz pasa
+Tres GameTests nuevos comprueban los registros reales de32 cuerpos más el ciclo de
+alimentación pagada de esponja, los plazos de aire reales de ballena y la procedencia de golpes físicos. La matriz pasa
 propuestas controladas en tres familias y usa los proveedores reales de MetabolicBody;
 no certifica todas las alternativas, etapas vitales, contactos o entornos.
 
-Los primeros seis escenarios focalizados pasaron. Un primer arranque filtrado por namespace
-no encontró funciones; Gradle terminó con0 pero no hubo tests, por lo que no se cuenta.
-La repetición por nombres ejecutó los seis. La revisión final añade comprobación de reserva
-insuficiente para el ascenso y requiere repetir build/integración antes de cerrar CP03c.
+Código f335459:1780 normales correctos; cinco módulos compilados. Tres GameTests
+CP03c aprobados y dos enterramientos defensivos históricos restaurados:5/6 focalizados.
+El caso histórico de EMERGE con comida local disponible sigue fallando. Dos controles
+físicos nuevos (fixture58fab902) prueban que FORAGE consume detrito y paga hambre/reserva
+bajo tierra y que, al faltar el alimento local, EMERGE se elige y completa. La repetición
+con genoma baseline en fixtureb027e7a se registra por separado. No se cambia el assert
+histórico ni se impone artificialmente una prioridad de especie. La última completa es
+17ebd00:587/624;37 fallos cuyos nombres difieren de CP03b. No atribuir esa ronda a f335459.
 
 Persisten entradas directas de defensa/movimiento, despacho inicial de comandos, posesión
 de escenas, agregados de plancton, simbiontes, algas/corales y etapas/auxiliares. Los perfiles

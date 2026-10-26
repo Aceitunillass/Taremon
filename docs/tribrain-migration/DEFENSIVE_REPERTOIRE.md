@@ -33,3 +33,9 @@ Su genética aleatoria se mantiene intacta. Los dos controles nuevos se fijan ah
 al genoma baseline para aislar disponibilidad de comida de umbrales heredados;
 se repiten sin modificar asserts ni tasas. Hasta esa repetición, registrar ambas
 versiones de fixture por separado.
+
+Repetición determinista b027e7a finalizada:2/2, Gradle0. Ambos controles físicos
+se mantienen con el genoma de referencia. Esto documenta el efecto permitido del
+arbitraje, no convierte en aprobado el caso histórico que exige EMERGE pese a
+existir comida local. CURRENT_GAME_TEST_* apunta a la última completa17ebd00;
+CP03B_GAME_TEST_* conserva el baseline. Memoria saliente y rutas alternativas pendientes.

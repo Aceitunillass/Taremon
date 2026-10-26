@@ -72,3 +72,10 @@ No cambia ningún assert histórico. Última completa17ebd00:587/624,37 fallos,
 con nombres distintos de CP03b. No atribuir el total completo a f335459.
 El paquete nuevo no se pudo guardar por library_storage_limit_exceeded; source
 y resultados se conservan en la rama. No se cierra CP03 ni migración global.
+
+Controles físicos de la elección enterrada:2/2 con genética aleatoria(58fab902),
+2/2 repetidos con genoma baseline(b027e7a). Consumo finito y pago de hambre/reserva
+comprobados; salida física completa al faltar alimento local. Caso histórico sin
+modificar sigue fallando en la ronda3 de58fab902. No se declara aprobado ni se
+retoca la fisiología para cambiar ese resultado. Los33 registros reales usan árbitro;
+CP03d(memoria), CP04(rutas restantes) y CP05(diag/rendimiento) siguen pendientes.

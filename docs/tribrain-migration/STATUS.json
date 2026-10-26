@@ -3,13 +3,13 @@
   "branch": "work/tribrain-global-ai",
   "baseline_commit": "6b8b5e1edc0b83c379a19cf1098916472872f1cd",
   "baseline_tree": "4515dc3983c6c3a291490868873a42d0a874dd09",
-  "checkpoint": "CP03c-burrowing-physical-controls-candidate",
-  "validation": "FIVE_MODULES_1780_NORMALS_PASS;FOCUSED5_OF6;GLOBAL_MIGRATION_INCOMPLETE",
+  "checkpoint": "CP03c-defensive-repertoire-and-physical-food-controls",
+  "validation": "FIVE_MODULES_1780_NORMALS_PASS;FOCUSED5_OF6;PHYSICAL_CONTROLS2_OF2;GLOBAL_MIGRATION_INCOMPLETE",
   "verified_source_blobs": 11094,
   "production_changes": true,
   "migration_complete": false,
   "baseline_build": "PASSED: five modules, 1693 normal +36 EGL",
-  "next_action": "Compile and run two new physical controls plus unchanged historical emergence case. Production code remains f335459; new test fixtures are not validated yet.",
+  "next_action": "CP03d: implement bounded salient memory within existing learning and preserve outcome identity; CP04 remaining direct/aggregate/stage routes; CP05 diagnostics/performance; full regression remains open.",
   "audit_complete": false,
   "source_restored_after_reset": true,
   "source_archive_library_id": "libfile_4e2af782943081918aa6cf1c2de7c9bc",
@@ -241,7 +241,8 @@
     "source_files": 11094,
     "code_revision": "f3354595f75e812773abe154645141a13cbece5c",
     "library_status": "FAILED_STORAGE_LIMIT_EXCEEDED",
-    "library_file_id": null
+    "library_file_id": null,
+    "focused_evidence_library_id": "libfile_dd5bfd228c048191b5ac80916c8313c0"
   },
   "full_17ebd00_game_test_evidence": {
     "file": "/workspace/scratch/60f89b4d11d7/Taremon_Tribrain_CP03c_17ebd00_Full_GameTests.zip",
@@ -263,5 +264,20 @@
     "library_file_id": "libfile_cedfb249c88881918aa31952b4a0dc08",
     "file_id": "file_00000000286881f4aba362242adde0de",
     "code_revision": "f3354595f75e812773abe154645141a13cbece5c"
+  },
+  "burrowing_physical_controls": {
+    "production_revision": "f3354595f75e812773abe154645141a13cbece5c",
+    "fixture_revision": "b027e7ab0d3aaf9eaf2e031e866349dd16056463",
+    "total": 2,
+    "passed": 2,
+    "failed": 0,
+    "gradle_exit": 0,
+    "qa_tick_rate": 100,
+    "isolated": true,
+    "fixture_genome": "Genome17.baseline on hagfish; no changes to historical fixtures or production genetics",
+    "paid_buried_forage_verified": true,
+    "emergence_without_local_food_verified": true,
+    "historical_emergence_with_local_food": "Still fails in preceding same-production run; not modified or declared resolved",
+    "migration_complete": false
   }
 }
