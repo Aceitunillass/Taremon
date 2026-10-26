@@ -3,8 +3,15 @@ package com.taremon.anchorlib.biology.ai;
 import com.taremon.anchorlib.identity.EcologyRegistry;
 
 /** Immutable type definition. Negotiable influence never overrides a physical constraint. */
-public record BrainProfile(String morphId, double consciousness, boolean provisional) {
+public record BrainProfile(String morphId, double consciousness, boolean provisional, MemoryMode memoryMode) {
+  public enum MemoryMode { ASSOCIATIVE, CONTEXTUAL }
+
+  public BrainProfile(String morphId, double consciousness, boolean provisional) {
+    this(morphId, consciousness, provisional, MemoryMode.CONTEXTUAL);
+  }
+
   public BrainProfile {
+    java.util.Objects.requireNonNull(memoryMode);
     EcologyRegistry.validateId(morphId);
     if (!Double.isFinite(consciousness) || consciousness < 0 || consciousness > 1)
       throw new IllegalArgumentException("Consciousness must be finite and within [0,1]");

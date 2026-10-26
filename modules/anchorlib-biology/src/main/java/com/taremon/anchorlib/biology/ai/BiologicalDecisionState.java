@@ -46,13 +46,13 @@ public final class BiologicalDecisionState {
   /** Async body/scene adapters can retain their source; an old task never completes a replacement. */
   public void outcome(UtilityEngine.Commitment source, ActionOutcome outcome,
       long now, java.util.UUID id, boolean measured) {
+    if (!adaptation.outcome(outcome, now, id)) return;
     lastOutcome = outcome;
     if ((outcome.kind() == ActionOutcome.Kind.SUCCESS
             || outcome.kind() == ActionOutcome.Kind.PARTIAL_SUCCESS)
         && outcome.action().equals("INVESTIGATE")
         && outcome.target() instanceof TargetKey.EntityTarget target)
       habituation.contact(target.id(), now);
-    adaptation.outcome(outcome, now);
     if (outcome.kind() == ActionOutcome.Kind.SUCCESS
         && source == commitment
         && outcome.action().equals(commitment.action())

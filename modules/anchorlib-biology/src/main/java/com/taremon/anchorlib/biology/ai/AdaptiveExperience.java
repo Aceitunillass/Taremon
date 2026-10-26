@@ -16,6 +16,8 @@ public final class AdaptiveExperience {
 
   private final LinkedHashMap<String, Experience> values = new LinkedHashMap<>();
   private final ArrayDeque<Episode> episodes = new ArrayDeque<>();
+  private final SalientMemory salient = new SalientMemory();
+  private UUID owner;
   private BiologicalSnapshot previous;
   private UtilityEngine.Commitment previousAction;
   private String currentContext = "BALANCED";
@@ -56,9 +58,14 @@ public final class AdaptiveExperience {
     return "BALANCED";
   }
 
+  public void memoryMode(BrainProfile.MemoryMode mode) {
+    salient.capacity(mode == BrainProfile.MemoryMode.ASSOCIATIVE ? 0 : SalientMemory.CAPACITY);
+  }
+
   public void observe(BiologicalSnapshot s, UtilityEngine.Commitment action) {
     // A repeated/rolled-back simulation clock must not replace the physiological baseline.
     if (previous != null && s.simulationTime() <= previous.simulationTime()) return;
+    owner = s.organismId();
     plasticity = s.genome().plasticity();
     if (previous != null && previousAction != null) {
       long dt = s.simulationTime() - previous.simulationTime();
@@ -76,7 +83,7 @@ public final class AdaptiveExperience {
         if (!outcomeSinceObservation) reward -= .01 * Math.min(1, dt / 200.0);
         if (Math.abs(reward) >= .002)
           learn(
-              action.action(), action.target(), context(previous), reward, s.simulationTime(), .12);
+              action.action(), action.target(), context(previous), reward, s.simulationTime(), .12, null, dt);
       }
     }
     previous = s;
@@ -86,6 +93,13 @@ public final class AdaptiveExperience {
   }
 
   public void outcome(ActionOutcome o, long now) {
+    outcome(o, now, owner);
+  }
+
+  /** Returns false for a replay so the caller also suppresses duplicate extension/goal delivery. */
+  public boolean outcome(ActionOutcome o, long now, UUID organism) {
+    if (!salient.accept(o.evidenceId())) return false;
+    if (organism != null) owner = organism;
     double reward =
         switch (o.kind()) {
           case SUCCESS, PARTIAL_SUCCESS -> 2 * Math.max(0, o.benefitReceived());
@@ -95,7 +109,7 @@ public final class AdaptiveExperience {
         };
     reward -= 3 * Math.max(0, o.damageReceived());
     // Resource accounting is observed; an animation or a zero-benefit completion is not reward.
-    if (!Double.isFinite(reward) || reward == 0) return;
+    if (!Double.isFinite(reward) || reward == 0) return true;
     String cue =
         previousAction != null
                 && previousAction.action().equals(o.action())
@@ -103,10 +117,11 @@ public final class AdaptiveExperience {
                 && previous != null
             ? context(previous)
             : currentContext;
-    learn(o.action(), o.target(), cue, reward, now, .2);
+    learn(o.action(), o.target(), cue, reward, now, .2, o.kind(), o.duration());
     if (previousAction != null
         && previousAction.action().equals(o.action())
         && previousAction.target().equals(o.target())) outcomeSinceObservation = true;
+    return true;
   }
 
   private static double retained(Experience e, long now) {
@@ -133,11 +148,15 @@ public final class AdaptiveExperience {
   }
 
   private void learn(
-      String action, TargetKey target, String context, double reward, long now, double rate) {
+      String action, TargetKey target, String context, double reward, long now, double rate,
+      ActionOutcome.Kind result, long duration) {
     if (action.isEmpty() || !Double.isFinite(reward)) return;
     reward = Math.max(-1, Math.min(1, reward));
-    lastDelta = update(context + "/" + action, reward, now, rate);
     String place = place(target);
+    var prediction = values.get(context + "/" + action + (place.isEmpty() ? "" : "/" + place));
+    if (prediction == null) prediction = values.get(context + "/" + action);
+    double expected = prediction == null ? 0 : retained(prediction, now);
+    lastDelta = update(context + "/" + action, reward, now, rate);
     if (!place.isEmpty())
       lastDelta = update(context + "/" + action + "/" + place, reward, now, rate);
     lastReward = reward;
@@ -146,6 +165,8 @@ public final class AdaptiveExperience {
     else failures++;
     episodes.addLast(new Episode(action, context, reward, lastDelta, now));
     while (episodes.size() > EPISODES) episodes.removeFirst();
+    salient.remember(owner == null ? null : new SalientMemory.Scope(owner, spatialScopeId, spatialDimension),
+        previous, context, action, target, result, reward, expected, duration, now, plasticity);
   }
 
   public double modifier(String action, BiologicalSnapshot s, double urgency) {
@@ -160,6 +181,9 @@ public final class AdaptiveExperience {
     var specific = localPlace.isEmpty() ? null : values.get(key + "/" + localPlace);
     var e = specific == null ? general : specific;
     double confidence = e.samples() / (e.samples() + 4.0);
+    confidence = Math.max(confidence, salient.confidence(
+        new SalientMemory.Scope(s.organismId(), spatialScopeId, spatialDimension),
+        action, target, context(s), s.simulationTime()));
     double value = retained(e, s.simulationTime()) * confidence * .14;
     // Small uncertainty bonus only among legal, noncritical, already-perceived alternatives.
     // It cannot create a need or overpower survival/hard interrupts (guarded by the selector).
@@ -175,6 +199,8 @@ public final class AdaptiveExperience {
   public long updates() {
     return updates;
   }
+
+  public java.util.List<SalientMemory.Episode> salientEpisodes() { return salient.entries(); }
 
   /** Constructed on inspector request only; deliberately omits target IDs and UUIDs. */
   public JsonObject diagnostics(long now) {
@@ -215,6 +241,17 @@ public final class AdaptiveExperience {
       recent.add(row);
     }
     o.add("Recent experiences", recent);
+    var consolidated = new JsonArray();
+    for (var e : salient.entries()) {
+      var row = new JsonObject();
+      row.addProperty("Action", e.action()); row.addProperty("Context", e.stimulus().context());
+      row.addProperty("Valence", e.valence()); row.addProperty("Intensity", e.intensity());
+      row.addProperty("Surprise", e.surprise()); row.addProperty("Repetitions", e.repetitions());
+      row.addProperty("Consolidation", e.consolidation());
+      row.addProperty("Age (simulation ticks)", Math.max(0, now - e.lastTime()));
+      consolidated.add(row);
+    }
+    o.add("Salient experiences", consolidated);
     return o;
   }
 
@@ -250,12 +287,15 @@ public final class AdaptiveExperience {
       recent.add(row);
     }
     tag.put("Recent", recent);
+    tag.put("SalientMemory", salient.save());
     return tag;
   }
 
   public void load(CompoundTag tag) {
     values.clear();
     episodes.clear();
+    salient.load(new CompoundTag());
+    owner = null;
     spatialScope = "";
     spatialScopeId = null;
     spatialDimension = "";
@@ -267,6 +307,7 @@ public final class AdaptiveExperience {
     updates = successes = failures = 0;
     lastReward = lastDelta = 0;
     if (tag.getInt("Version") != 1 && tag.getInt("Version") != 2) return;
+    salient.load(tag.getCompound("SalientMemory"));
     String savedScope = tag.getString("SpatialScope");
     spatialDimension = tag.getString("SpatialDimension");
     try {

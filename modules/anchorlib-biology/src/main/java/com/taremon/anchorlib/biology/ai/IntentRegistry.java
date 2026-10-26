@@ -130,6 +130,7 @@ public final class IntentRegistry<C> {
                 c.circadianMultiplier()));
       }
     }
+    if (scope != null) state.adaptation.memoryMode(scope.profile().memoryMode());
     state.adaptation.observe(snapshot, state.commitment);
     var preview = new java.util.IdentityHashMap<NormalizedUtility.Candidate, Double>();
     for (var c : supplied) {

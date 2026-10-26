@@ -40,24 +40,29 @@ public final class BrainProfiles {
     define(profiles, "taremon_shores:anemone", .50);
     define(profiles, "taremon_shores:jellyfish", .50);
     define(profiles, "taremon_shores:barnacle_colony", .50);
-    define(profiles, "taremon_shores:phytoplankton", .50);
-    define(profiles, "taremon_shores:zooplankton", .50);
-    define(profiles, "taremon_shores:reef_symbiont", .50);
-    define(profiles, "taremon_shores:ulva", .50);
-    define(profiles, "taremon_shores:fucus", .50);
-    define(profiles, "taremon_shores:palmaria", .50);
-    define(profiles, "taremon_shores:codium", .50);
-    define(profiles, "taremon_shores:dictyota", .50);
-    define(profiles, "taremon_shores:corallina", .50);
-    define(profiles, "taremon_shores:cladophora", .50);
-    define(profiles, "taremon_shores:branching_coral_prototype", .50);
+    define(profiles, "taremon_shores:phytoplankton", .50, BrainProfile.MemoryMode.ASSOCIATIVE);
+    define(profiles, "taremon_shores:zooplankton", .50, BrainProfile.MemoryMode.ASSOCIATIVE);
+    define(profiles, "taremon_shores:reef_symbiont", .50, BrainProfile.MemoryMode.ASSOCIATIVE);
+    define(profiles, "taremon_shores:ulva", .50, BrainProfile.MemoryMode.ASSOCIATIVE);
+    define(profiles, "taremon_shores:fucus", .50, BrainProfile.MemoryMode.ASSOCIATIVE);
+    define(profiles, "taremon_shores:palmaria", .50, BrainProfile.MemoryMode.ASSOCIATIVE);
+    define(profiles, "taremon_shores:codium", .50, BrainProfile.MemoryMode.ASSOCIATIVE);
+    define(profiles, "taremon_shores:dictyota", .50, BrainProfile.MemoryMode.ASSOCIATIVE);
+    define(profiles, "taremon_shores:corallina", .50, BrainProfile.MemoryMode.ASSOCIATIVE);
+    define(profiles, "taremon_shores:cladophora", .50, BrainProfile.MemoryMode.ASSOCIATIVE);
+    define(profiles, "taremon_shores:branching_coral_prototype", .50, BrainProfile.MemoryMode.ASSOCIATIVE);
     define(profiles, "taremon_shores:gull", .50);
-    define(profiles, "taremon_shores:boring_sponge", .50);
+    define(profiles, "taremon_shores:boring_sponge", .50, BrainProfile.MemoryMode.ASSOCIATIVE);
     PROFILES = Collections.unmodifiableMap(profiles);
   }
 
   private static void define(Map<String, BrainProfile> profiles, String id, double consciousness) {
-    if (profiles.putIfAbsent(id, new BrainProfile(id, consciousness, true)) != null)
+    define(profiles, id, consciousness, BrainProfile.MemoryMode.CONTEXTUAL);
+  }
+
+  private static void define(Map<String, BrainProfile> profiles, String id, double consciousness,
+      BrainProfile.MemoryMode memoryMode) {
+    if (profiles.putIfAbsent(id, new BrainProfile(id, consciousness, true, memoryMode)) != null)
       throw new IllegalArgumentException("Duplicate brain profile: " + id);
   }
 
