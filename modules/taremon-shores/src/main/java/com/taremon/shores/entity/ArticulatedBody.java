@@ -1050,6 +1050,7 @@ public final class ArticulatedBody extends PathfinderMob
       intentRegistry =
           new com.taremon.anchorlib.biology.ai.IntentRegistry<
                   java.util.List<com.taremon.anchorlib.biology.ai.NormalizedUtility.Candidate>>()
+              .withBrainContext(com.taremon.shores.biology.ShoreBrainContext::scope)
               .register("shores:coastal", (organism, context) -> context);
   private String utilityIntent = "";
   private com.taremon.anchorlib.biology.ai.NormalizedUtility.Decision intentDecision;
@@ -1072,7 +1073,7 @@ public final class ArticulatedBody extends PathfinderMob
       new com.taremon.shores.biology.SeaSlugPhysiology();
   public final com.taremon.shores.biology.AnimalMetabolism metabolism =
       new com.taremon.shores.biology.AnimalMetabolism();
-  private double hypoxiaStress, hungerPhysiologyCredit;
+  private double hypoxiaStress, hungerPhysiologyCredit, lastRespiratoryDeficit;
   private boolean detritusCredited;
 
   private double hypoxiaGrace() {
@@ -2183,6 +2184,7 @@ public final class ArticulatedBody extends PathfinderMob
                 deficit));
     hypoxiaStress =
         com.taremon.shores.biology.AnimalPhysiology.exposure(hypoxiaStress, ticks, deficit);
+    lastRespiratoryDeficit = deficit;
     if (deficit > 0) {
       energy = EcologyMath.clamp(energy - (int) Math.ceil(ticks * deficit * .15));
       happiness = EcologyMath.clamp(happiness - (int) Math.ceil(ticks * deficit * .06));
@@ -3164,6 +3166,15 @@ public final class ArticulatedBody extends PathfinderMob
 
   public String physiologicalActionInterrupt() {
     return hypoxiaStress >= hypoxiaGrace() ? "HYPOXIA" : emersionStress >= 600 ? "DESICCATION" : "";
+  }
+
+  @Override
+  public com.taremon.anchorlib.biology.ai.InstinctSignals decisionPhysiology(
+      com.taremon.anchorlib.biology.ai.DecisionContext.BiologicalInputs inputs) {
+    return com.taremon.shores.biology.ShoreBrainContext.physiology(inputs,
+        com.taremon.shores.biology.ShoreBrainContext.exposureDeadline(
+            hypoxiaGrace() - hypoxiaStress, lastRespiratoryDeficit),
+        emersionStress >= 600 ? 0 : Double.POSITIVE_INFINITY);
   }
 
   private void decide(EcosystemData.Anchor a, long now) {

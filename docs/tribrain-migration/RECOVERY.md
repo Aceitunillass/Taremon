@@ -115,3 +115,11 @@ SHA256 8a16ab8515d19d2c5d1f404a3e66b477f45bcb5412d3571438d06ec05adde657.
 Código final67727b60d8cf910710dd477af9f34fa3005bba73,1759 normales aprobados,22 nuevos.
 No usar el hash de versión0 para verificar la versión1. La evidencia completa nueva registra
 584/621 aprobados y37 fallidos, además del control CP03a de617 y los aislados.
+
+## CP03b completo conservado antes de conectar el árbitro
+
+Commit documental 870e5f626664acd6cf76cdf915d1f194b825709d; código 67727b6.
+Taremon_Tribrain_CP03b_Source_Jars_Evidence.zip, libfile_4a4478666e8c8191adfa3c828f4683e9.
+179156751 bytes; SHA256 d3f80c9f3e92d8cab414a4ec69fcad32fb6777f12f9e724d32da3d135bd3c151.
+11082 archivos de source verificados contra el tree5137024; cinco JAR y toda la evidencia
+CP03b, incluido control completo de CP03a. Guardado confirmado, CRC y metadatos locales correctos.

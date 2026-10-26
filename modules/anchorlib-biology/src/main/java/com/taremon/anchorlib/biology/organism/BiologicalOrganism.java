@@ -36,6 +36,12 @@ public interface BiologicalOrganism extends DecisionAgent {
     return com.taremon.anchorlib.biology.ai.DecisionContext.BiologicalInputs.capture(this);
   }
 
+  /** Host physiology reports hazards without advancing metabolism or deriving them from proposals. */
+  default com.taremon.anchorlib.biology.ai.InstinctSignals decisionPhysiology(
+      com.taremon.anchorlib.biology.ai.DecisionContext.BiologicalInputs inputs) {
+    return com.taremon.anchorlib.biology.ai.InstinctSignals.NONE;
+  }
+
   default com.taremon.anchorlib.biology.extension.BiologyExtensions.LearningFrame learningFrame() {
     var h = biologicalSuitability();
     double habitat =

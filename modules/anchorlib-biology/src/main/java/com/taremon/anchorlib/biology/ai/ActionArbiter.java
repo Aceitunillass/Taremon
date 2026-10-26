@@ -36,7 +36,10 @@ public final class ActionArbiter {
       Status status,
       UtilityEngine.Selection selection,
       Optional<InstinctSignals.Signal> emergency,
-      String reason) {}
+      String reason,
+      List<UtilityEngine.Scored> evaluations) {
+    public Resolution { evaluations = List.copyOf(evaluations); }
+  }
 
   public Resolution resolve(
       DecisionContext context, InstinctSignals instincts, List<Proposal> proposals,
@@ -73,7 +76,7 @@ public final class ActionArbiter {
         selection, emergency,
         selection.chosen() != null ? selection.reason()
             : emergency.isPresent() ? "No physically feasible response to the critical hazard"
-            : "No eligible action");
+            : "No eligible action", List.copyOf(scored));
   }
 
   private static void value(double value, double min, double max) {

@@ -23,12 +23,21 @@ public final class AdaptiveExperience {
   private boolean outcomeSinceObservation;
   private String spatialScope = "";
   private UUID spatialScopeId;
+  private String spatialDimension = "";
 
   /** Cell IDs are local to an Anchor; never transfer a place preference to a different grid. */
   public void scope(UUID anchor) {
-    if (!Objects.equals(anchor, spatialScopeId)) {
+    scope(anchor, "");
+  }
+
+  /** A block/cell address is local to both its dimension and its Anchor. */
+  public void scope(UUID anchor, String dimension) {
+    Objects.requireNonNull(dimension);
+    if (!Objects.equals(anchor, spatialScopeId) || !spatialDimension.equals(dimension)) {
       spatialScopeId = anchor;
-      spatialScope = anchor == null ? "" : anchor.toString();
+      spatialDimension = dimension;
+      spatialScope = (dimension.isEmpty() ? "" : dimension + ":")
+          + (anchor == null ? "" : anchor.toString());
       previous = null;
       previousAction = null;
       outcomeSinceObservation = false;
@@ -212,7 +221,8 @@ public final class AdaptiveExperience {
   public CompoundTag save() {
     var tag = new CompoundTag();
     tag.putInt("Version", 2);
-    tag.putString("SpatialScope", spatialScope);
+    tag.putString("SpatialScope", spatialScopeId == null ? "" : spatialScopeId.toString());
+    if (!spatialDimension.isEmpty()) tag.putString("SpatialDimension", spatialDimension);
     tag.putLong("Updates", updates);
     tag.putLong("Successes", successes);
     tag.putLong("Failures", failures);
@@ -248,6 +258,7 @@ public final class AdaptiveExperience {
     episodes.clear();
     spatialScope = "";
     spatialScopeId = null;
+    spatialDimension = "";
     previous = null;
     previousAction = null;
     currentContext = "BALANCED";
@@ -257,10 +268,11 @@ public final class AdaptiveExperience {
     lastReward = lastDelta = 0;
     if (tag.getInt("Version") != 1 && tag.getInt("Version") != 2) return;
     String savedScope = tag.getString("SpatialScope");
+    spatialDimension = tag.getString("SpatialDimension");
     try {
       if (!savedScope.isEmpty()) {
         spatialScopeId = UUID.fromString(savedScope);
-        spatialScope = spatialScopeId.toString();
+        spatialScope = (spatialDimension.isEmpty() ? "" : spatialDimension + ":") + spatialScopeId;
       }
     } catch (IllegalArgumentException ignored) {
     }

@@ -134,7 +134,6 @@ public final class PorousFilterFeeding {
     double food = 0;
     foodAction = "REST";
     boolean canFilter = cell.aquatic && cell.oxygenKnown && cell.oxygen > .025 && hunger > 200;
-    decisions.adaptation.scope(sponge.anchorId());
     var snapshot =
         new com.taremon.anchorlib.biology.ai.BiologicalSnapshot(
             sponge.getUUID(),
@@ -182,9 +181,17 @@ public final class PorousFilterFeeding {
                 0,
                 true,
                 ""));
+    var inputs = new com.taremon.anchorlib.biology.ai.DecisionContext.BiologicalInputs(
+        snapshot, sponge.capabilities(),
+        new com.taremon.anchorlib.biology.ai.DecisionContext.Habitat(snapshot.habitat(), true, "", Map.of()),
+        new com.taremon.anchorlib.biology.extension.BiologyExtensions.LearningFrame(
+            snapshot.currentIntent(), snapshot.hunger(), snapshot.energy(), snapshot.health(),
+            snapshot.happiness(), snapshot.threat(), snapshot.habitat(), false, "",
+            snapshot.simulationTime(), false), "", false, OptionalDouble.empty());
     decision =
-        com.taremon.anchorlib.biology.ai.IntentRegistry.select(
-            snapshot, decisions, true, proposals);
+        com.taremon.anchorlib.biology.ai.IntentRegistry.select(inputs,
+            ShoreBrainContext.scope(sponge, sponge, ShoreBrainContext.physiology(inputs,
+                Double.POSITIVE_INFINITY, Double.POSITIVE_INFINITY)), decisions, proposals);
     com.taremon.anchorlib.biology.ai.IntentRegistry.execute(
         decisions,
         sponge.getUUID(),

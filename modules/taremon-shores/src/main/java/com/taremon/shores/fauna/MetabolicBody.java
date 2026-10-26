@@ -235,7 +235,8 @@ public abstract class MetabolicBody extends PathfinderMob
   protected BroodRecord internalBrood;
   public long sensorPasses, movementPasses;
   private final AnimatableInstanceCache animationCache = GeckoLibUtil.createInstanceCache(this);
-  private final IntentRegistry<EcosystemData.Anchor> intents = new IntentRegistry<>();
+  private final IntentRegistry<EcosystemData.Anchor> intents =
+      new IntentRegistry<EcosystemData.Anchor>().withBrainContext(ShoreBrainContext::scope);
 
   protected MetabolicBody(EntityType<? extends MetabolicBody> t, Level l, FaunaMorph m) {
     super(t, l);
@@ -2203,6 +2204,14 @@ public abstract class MetabolicBody extends PathfinderMob
                 * genetics.profile().resilience()
         ? "HYPOXIA"
         : dryStress > 600 ? "DESICCATION" : "";
+  }
+
+  @Override
+  public InstinctSignals decisionPhysiology(DecisionContext.BiologicalInputs inputs) {
+    return ShoreBrainContext.physiology(inputs,
+        ShoreBrainContext.exposureDeadline(AnimalPhysiology.day(anchor()) * physiology().anoxiaGraceDays()
+            * genetics.profile().resilience() - hypoxia, cell == null ? 0 : oxygenDose()),
+        600 - dryStress);
   }
 
   @Override

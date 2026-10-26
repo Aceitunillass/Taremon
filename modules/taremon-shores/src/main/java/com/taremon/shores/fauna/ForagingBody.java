@@ -273,7 +273,7 @@ public final class ForagingBody extends MetabolicBody implements ColonialHost {
   }
 
   /** Begin before the remaining safe reserve is smaller than a conservative ascent/route budget. */
-  private double surfaceLeadTicks() {
+  private double surfaceTravelTicks() {
     var a = anchor();
     double distance =
         surface != null
@@ -281,14 +281,33 @@ public final class ForagingBody extends MetabolicBody implements ColonialHost {
             : a == null
                 ? 0
                 : Math.max(0, a.pos.getY() + a.geometry.maxBlockExclusive() - blowhole().y);
-    return Math.min(
-        airCapacityTicks() * .85,
-        Math.max(airCapacityTicks() * .25, 120 + 2 * distance / morph.speed));
+    return 120 + 2 * distance / morph.speed;
+  }
+
+  private double surfaceLeadTicks() {
+    return Math.min(airCapacityTicks() * .85,
+        Math.max(airCapacityTicks() * .25, surfaceTravelTicks()));
   }
 
   private boolean surfaceUrgent() {
     return (air - .03) * airCapacityTicks() <= surfaceLeadTicks()
         || Set.of("SURFACE", "BREATHE").contains(action) && air < .99;
+  }
+
+  @Override
+  public InstinctSignals decisionPhysiology(DecisionContext.BiologicalInputs inputs) {
+    var signals = new ArrayList<>(super.decisionPhysiology(inputs).signals());
+    if (!whale()) return new InstinctSignals(signals);
+    signals.removeIf(s -> s.hazard() == InstinctSignals.Hazard.RESPIRATION);
+    // Keep the established capacity, .03 safe reserve and route-lead model unchanged.
+    // Early pressure is negotiable; insufficient reserve for the existing ascent budget is not.
+    signals.add(new InstinctSignals.Signal(InstinctSignals.Hazard.RESPIRATION,
+        (air - .03) * airCapacityTicks() <= surfaceTravelTicks()
+                || inputs.interruption().equals("HYPOXIA") ? InstinctSignals.Urgency.CRITICAL
+            : surfaceUrgent() ? InstinctSignals.Urgency.URGENT : InstinctSignals.Urgency.ELEVATED,
+        Math.max(0, Math.min(1, 1 - air)), Math.max(0, (air - .03) * airCapacityTicks()),
+        Set.of("SURFACE", "BREATHE"), "Measured atmospheric air reserve; existing ascent lead"));
+    return new InstinctSignals(signals);
   }
 
   @Override

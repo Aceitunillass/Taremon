@@ -3,18 +3,18 @@
   "branch": "work/tribrain-global-ai",
   "baseline_commit": "6b8b5e1edc0b83c379a19cf1098916472872f1cd",
   "baseline_tree": "4515dc3983c6c3a291490868873a42d0a874dd09",
-  "checkpoint": "CP03b-execution-connected-unit-validated-integration-open",
-  "validation": "BUILD_UNIT_PASSED_NEW_WORLD_TESTS_PASSED_INTEGRATION_37_OPEN_FAILURES",
+  "checkpoint": "CP03c-arbitration-connected-candidate",
+  "validation": "BIOLOGY_AND_SHORES_UNIT_PASSED_17_NEW; FIRST_SIX_WORLD_TESTS_PASS; FINAL_BUILD_AND_INTEGRATION_PENDING",
   "verified_source_blobs": 11033,
   "production_changes": true,
   "migration_complete": false,
   "baseline_build": "PASSED: five modules, 1693 normal +36 EGL",
-  "next_action": "CP03c: capture actual dimension/Anchor scope, physiological deadlines and existing memory views for BrainPipeline/ActionArbiter. Unify initial command dispatch and direct damage paths without empty probes consuming paid motor cycles; then migrate aggregate/sessile adapters and all stages.",
+  "next_action": "Validate final CP03c revision and compare full suite against CP03b; then unify initial/damage/scene authority and migrate aggregate, symbiont, sessile and support-stage routes.",
   "audit_complete": false,
   "source_restored_after_reset": true,
   "source_archive_library_id": "libfile_4e2af782943081918aa6cf1c2de7c9bc",
   "source_archive_sha256": "53151dcaf05b40fa33e805cebac91486fba2ab4f1c6937a4f51d7b1bd62e6efb",
-  "previous_checkpoint_commit": "1047eaf272370bcfc24c9156e579a5d8672288db",
+  "previous_checkpoint_commit": "870e5f626664acd6cf76cdf915d1f194b825709d",
   "catalogue_morphs": 44,
   "catalogue_auxiliary_representations": 5,
   "behavior_migration_started": true,
@@ -44,14 +44,14 @@
     "qa_tick_rate": 20
   },
   "checkpoint_package": {
-    "library_file_id": "libfile_665bd5129cf48191886f5d5775078a7b",
-    "filename": "Taremon_Tribrain_CP03a_Source_Jars_Evidence.zip",
-    "bytes": 178400733,
-    "sha256": "e80bf50c3f99e50c9a07798156a5236961890472cc419bb328948f7c64f8eabb",
-    "snapshot_commit": "ae2a4cbf2084cbe69ff70c2c03ca1c1d2c611062",
-    "compiled_code_commit": "9c40bbe045bf2515bf0ae8eb0f6e39a8664c630c",
+    "library_file_id": "libfile_4a4478666e8c8191adfa3c828f4683e9",
+    "filename": "Taremon_Tribrain_CP03b_Source_Jars_Evidence.zip",
+    "bytes": 179156751,
+    "sha256": "d3f80c9f3e92d8cab414a4ec69fcad32fb6777f12f9e724d32da3d135bd3c151",
+    "snapshot_commit": "870e5f626664acd6cf76cdf915d1f194b825709d",
+    "compiled_code_commit": "67727b60d8cf910710dd477af9f34fa3005bba73",
     "source_complete": true,
-    "source_files": 11070,
+    "source_files": 11082,
     "jar_count": 5
   },
   "new_contracts": [
@@ -80,6 +80,17 @@
       "sha256": "f1734b37b31d3bd161e30e37b4d5805545c2b4f2f4cede402f8fc04bd7f181db",
       "snapshot_commit": "e6728bf794691de37268d33248eace3fd9ad03e8",
       "source_complete": true,
+      "jar_count": 5
+    },
+    {
+      "library_file_id": "libfile_665bd5129cf48191886f5d5775078a7b",
+      "filename": "Taremon_Tribrain_CP03a_Source_Jars_Evidence.zip",
+      "bytes": 178400733,
+      "sha256": "e80bf50c3f99e50c9a07798156a5236961890472cc419bb328948f7c64f8eabb",
+      "snapshot_commit": "ae2a4cbf2084cbe69ff70c2c03ca1c1d2c611062",
+      "compiled_code_commit": "9c40bbe045bf2515bf0ae8eb0f6e39a8664c630c",
+      "source_complete": true,
+      "source_files": 11070,
       "jar_count": 5
     }
   ],
@@ -121,7 +132,7 @@
     "sha256": "8a16ab8515d19d2c5d1f404a3e66b477f45bcb5412d3571438d06ec05adde657",
     "compiled_code_commit": "67727b60d8cf910710dd477af9f34fa3005bba73"
   },
-  "arbiter_connected": false,
+  "arbiter_connected": true,
   "cp03b_first_full": {
     "code_revision": "150666ea9141727e8710466195446dc490c29b37",
     "total": 621,
@@ -152,5 +163,8 @@
     "sha256": "03c9c8afea004ff546f25baffd23751b54e8465a77eb073c84c78af70b50fb6d",
     "compiled_code_commit": "127b3febf19ef1cda52e45847670c2a4ac1ec492",
     "current_version_number": 0
-  }
+  },
+  "arbiter_scope": "33 individual morph routes only; not all stages/direct controllers",
+  "cp03c_new_unit_tests": 17,
+  "cp03c_new_gametests": 2
 }

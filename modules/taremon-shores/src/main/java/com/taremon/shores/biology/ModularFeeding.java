@@ -39,6 +39,7 @@ public final class ModularFeeding {
   public final BiologicalDecisionState decisions = new BiologicalDecisionState();
   final IntentRegistry<List<NormalizedUtility.Candidate>> intentRegistry =
       new IntentRegistry<List<NormalizedUtility.Candidate>>()
+          .withBrainContext(ShoreBrainContext::scope)
           .register("capabilities", (organism, candidates) -> candidates);
   public final CnidarianColonyShape colony = new CnidarianColonyShape();
   public final SuitabilityEngine.Cache habitat = new SuitabilityEngine.Cache();

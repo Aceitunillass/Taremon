@@ -243,7 +243,15 @@ public final class FlightBody extends PathfinderMob
   private final com.taremon.anchorlib.biology.ai.IntentRegistry<List<NormalizedUtility.Candidate>>
       intentRegistry =
           new com.taremon.anchorlib.biology.ai.IntentRegistry<List<NormalizedUtility.Candidate>>()
+              .withBrainContext(com.taremon.shores.biology.ShoreBrainContext::scope)
               .register("shores:gull", (organism, context) -> context);
+
+  @Override
+  public com.taremon.anchorlib.biology.ai.InstinctSignals decisionPhysiology(
+      com.taremon.anchorlib.biology.ai.DecisionContext.BiologicalInputs inputs) {
+    return com.taremon.shores.biology.ShoreBrainContext.physiology(inputs,
+        Double.POSITIVE_INFINITY, Double.POSITIVE_INFINITY);
+  }
   private final ArrayDeque<Vec3> flightRoute = new ArrayDeque<>();
   private String routeIntent = "", routePattern = "";
   private int routeVisited;

@@ -1,0 +1,139 @@
+package com.taremon.anchorlib.biology.ai;
+
+import com.google.gson.JsonObject;
+import com.taremon.anchorlib.ai.*;
+import com.taremon.anchorlib.biology.extension.BiologyExtensions;
+import java.util.*;
+
+/** Adapts existing proposals and learned predictions to the one live three-system arbiter.
+ * No second selection, learning store, world sensor or motor runs here. */
+final class TribrainDecision {
+  private TribrainDecision() {}
+
+  static NormalizedUtility.Decision decide(DecisionContext.BiologicalInputs inputs,
+      DecisionScope scope, BiologicalDecisionState state, List<NormalizedUtility.Candidate> candidates) {
+    var snapshot = inputs.biology();
+    var g = snapshot.genome();
+    var current = state.commitment;
+    long now = snapshot.simulationTime();
+    boolean crisis = candidates.stream().filter(NormalizedUtility.Candidate::allowed)
+        .filter(c -> c.urgency() >= .8 && !c.ambient()).map(NormalizedUtility.Candidate::need)
+        .distinct().count() >= 2;
+    var oldValues = new ArrayList<NormalizedUtility.Evaluation>();
+    var proposals = new ArrayList<ActionArbiter.Proposal>();
+    var memories = new ArrayList<DecisionContext.MemoryCue>();
+    for (var original : candidates) {
+      var key = TargetKey.parse(original.target());
+      var c = state.failures.blocked(key, now) ? original.gate(false, "target failure cooldown") : original;
+      boolean same = current.action().equals(c.action()) && current.target().equals(key);
+      if (!current.action().isEmpty() && !same) c = c.switching(Math.max(c.switching(), 1));
+      // The genetic/cost model is reused as a value calculation, never as a selector.
+      // id=null deliberately excludes learned risk, utility and jitter from these two values.
+      var deliberative = NormalizedUtility.evaluate(c, g, same, crisis, null, now,
+          same ? Math.max(0, now - current.started()) : 0);
+      double i = NormalizedUtility.preview(c, g);
+      for (var signal : scope.physiology().signals())
+        if (signal.urgency() == InstinctSignals.Urgency.URGENT
+            && signal.responseActions().contains(c.action())) i = Math.max(i, 1);
+      var action = new UtilityEngine.ActionProposal(c.action(), key, c.category(),
+          deliberative.expectedBenefit(), deliberative.perceivedCost(), deliberative.perceivedRisk(),
+          c.distance(), c.handling(), c.switching(), c.profile(), c.allowed(), c.gate(), false);
+      proposals.add(new ActionArbiter.Proposal(action, i, deliberative.score(), 0));
+      oldValues.add(deliberative);
+
+      double psych = 0, learnedRisk = 0, adaptive = 0, novelty = 0, jitter = 0;
+      if (c.allowed()) {
+        // One bounded read of each existing learning source, before the pure pipeline runs.
+        learnedRisk = BiologyExtensions.risk(snapshot.organismId(), c.action(), c.target(), now);
+        psych = BiologyExtensions.utility(snapshot.organismId(), c.action(), c.target(), now);
+        double cap = c.ambient() ? .30 : .25;
+        psych = Math.max(-cap, Math.min(cap, psych));
+        if (psych > 0) psych = Math.min(psych, cap * c.urgency());
+        if (!c.ambient() && c.urgency() < .05) psych = Math.min(0, psych);
+        adaptive = state.adaptation.modifier(c.action(), key, snapshot, c.urgency());
+        if (c.action().equals("INVESTIGATE") && key instanceof TargetKey.EntityTarget entity) {
+          double retained = state.habituation.novelty(entity.id(), now);
+          novelty = NormalizedUtility.evaluate(c.urgency(c.urgency() * retained), g, same,
+              crisis, null, now, 0).score() - deliberative.score();
+        }
+        if (c.ambient()) jitter = UtilityEngine.ambientJitter(snapshot.organismId(), now, c.action(), key);
+      }
+      double predictedRisk = UtilityEngine.unit((c.risk() + learnedRisk) * (1.25 - .50 * g.riskTolerance()));
+      var riskAdjusted = new UtilityEngine.ActionProposal(action.action(), key, action.category(),
+          action.expectedBenefit(), action.perceivedCost(), predictedRisk, action.distance(),
+          action.handling(), action.switching(), action.profile(), action.allowed(), action.gate(), false);
+      double riskDelta = UtilityEngine.score(riskAdjusted) - deliberative.score();
+      double modulation = signed(psych + adaptive + novelty + jitter + riskDelta);
+      // This is a captured prediction for an already-proposed action, not a new persistent memory.
+      memories.add(new DecisionContext.MemoryCue(c.action(), key, modulation, 1, now));
+      var trace = deliberative.trace();
+      trace.addProperty("psychDelta", psych);
+      trace.addProperty("learnedRisk", learnedRisk);
+      trace.addProperty("learnedRiskDelta", riskDelta);
+      trace.addProperty("adaptiveDelta", adaptive);
+      trace.addProperty("habituationDelta", novelty);
+      trace.addProperty("ambientJitter", jitter);
+    }
+    // Perception/memory revisions identify this acquisition, not a fictitious global cache version.
+    // The context is consumed synchronously here and is never reused in a later decision.
+    var context = new DecisionContext(scope.anchorId(), scope.dimensionId(),
+        new DecisionContext.Versions(scope.environmentRevision(), state.decisions, state.decisions),
+        scope.profile(), snapshot, inputs.capabilities(), inputs.habitat(), inputs.learning(),
+        new DecisionContext.Observations(scope.physiology(), List.of(), Map.of(), memories), current);
+    var byProposal = new IdentityHashMap<ActionArbiter.Proposal, Integer>();
+    for (int n = 0; n < proposals.size(); n++)
+      byProposal.put(proposals.get(n), n);
+    var pipeline = new BrainPipeline(BrainPipeline.InstinctController.PHYSIOLOGICAL,
+        (sample, signals) -> List.copyOf(proposals),
+        (sample, signals, p) -> sample.observations().memories().get(byProposal.get(p)).predictedValue());
+    var policy = new UtilityEngine.Policy(g.startThreshold(), g.abortThreshold(),
+        g.minimumCommitTicks(), g.switchMargin(), g.targetSwitchMargin());
+    var resolution = pipeline.decide(context, policy);
+    var result = new ArrayList<NormalizedUtility.Evaluation>();
+    NormalizedUtility.Evaluation chosen = null;
+    var weights = scope.profile().weights();
+    for (int n = 0; n < oldValues.size(); n++) {
+      var previous = oldValues.get(n);
+      var scored = resolution.evaluations().get(n);
+      var candidate = previous.candidate().gate(scored.proposal().allowed(), scored.proposal().gate())
+          .interrupt(scored.proposal().hardInterrupt());
+      JsonObject trace = previous.trace();
+      trace.addProperty("selectionAuthority", "BrainPipeline/ActionArbiter");
+      trace.addProperty("dimension", scope.dimensionId());
+      trace.addProperty("environmentRevision", scope.environmentRevision());
+      trace.addProperty("captureRevision", state.decisions);
+      trace.addProperty("simulationTime", now);
+      trace.addProperty("consciousness", scope.profile().consciousness());
+      trace.addProperty("instinctiveWeight", weights.instinctive());
+      trace.addProperty("deliberativeWeight", weights.deliberative());
+      trace.addProperty("subconsciousWeight", weights.subconscious());
+      trace.addProperty("instinctiveValue", proposals.get(n).instinctiveValue());
+      trace.addProperty("deliberativeValue", proposals.get(n).deliberativeValue());
+      trace.addProperty("subconsciousValue", memories.get(n).predictedValue());
+      trace.addProperty("baseBiologicalScore", scored.baseScore());
+      trace.addProperty("finalScore", scored.score());
+      trace.addProperty("score", scored.score());
+      trace.addProperty("allowed", candidate.allowed());
+      trace.addProperty("gate", candidate.gate());
+      trace.addProperty("hardInterrupt", candidate.hardInterrupt());
+      trace.addProperty("eligible", scored.eligible());
+      trace.addProperty("emergency", resolution.emergency().map(s -> s.hazard().name()).orElse(""));
+      double threshold = current.matches(scored.proposal()) ? g.abortThreshold() : g.startThreshold();
+      trace.addProperty("threshold", threshold);
+      trace.addProperty("thresholdBypassed", candidate.hardInterrupt() && scored.eligible() && scored.score() < threshold);
+      var evaluation = new NormalizedUtility.Evaluation(candidate, scored.score(), threshold,
+          scored.eligible(), scored.rejection(), previous.expectedBenefit(), previous.perceivedCost(),
+          previous.perceivedRisk(), g.startThreshold(), g.abortThreshold(), trace);
+      result.add(evaluation);
+      if (scored == resolution.selection().chosen()) {
+        chosen = evaluation;
+        trace.addProperty("selectionReason", resolution.reason());
+      }
+    }
+    return new NormalizedUtility.Decision(chosen, List.copyOf(result));
+  }
+
+  private static double signed(double value) {
+    return Double.isFinite(value) ? Math.max(-1, Math.min(1, value)) : 0;
+  }
+}

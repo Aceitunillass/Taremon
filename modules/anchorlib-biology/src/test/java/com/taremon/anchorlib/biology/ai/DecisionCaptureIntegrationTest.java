@@ -32,7 +32,7 @@ class DecisionCaptureIntegrationTest {
   private static final Samples SAMPLES = new Samples();
   static { BiologyExtensions.register(SAMPLES); }
 
-  private static final class Organism implements BiologicalOrganism {
+  static final class Organism implements BiologicalOrganism {
     final UUID id = UUID.randomUUID();
     final BiologicalDecisionState state = new BiologicalDecisionState();
     final GeneticState genes = new GeneticState(1);

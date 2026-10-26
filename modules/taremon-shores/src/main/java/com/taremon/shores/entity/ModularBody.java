@@ -369,6 +369,13 @@ public final class ModularBody extends InterpolatedEntity
         : stranding() > 0 ? "DESICCATION" : "";
   }
 
+  @Override
+  public com.taremon.anchorlib.biology.ai.InstinctSignals decisionPhysiology(
+      com.taremon.anchorlib.biology.ai.DecisionContext.BiologicalInputs inputs) {
+    return com.taremon.shores.biology.ShoreBrainContext.physiology(inputs,
+        Double.POSITIVE_INFINITY, Double.POSITIVE_INFINITY);
+  }
+
   public boolean passiveFlowAvailable() {
     return com.taremon.shores.biology.PsychologyAwareness.flowAvailable(this, this);
   }

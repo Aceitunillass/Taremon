@@ -438,7 +438,7 @@ public final class NormalizedUtility {
     return evaluate(c, g, committed, false, null, 0, 0);
   }
 
-  private static Evaluation evaluate(
+  static Evaluation evaluate(
       Candidate c,
       GeneticProfile g,
       boolean same,
