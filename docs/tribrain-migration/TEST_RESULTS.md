@@ -79,3 +79,44 @@ riesgos leves y aprendizaje básico C=0, curva configurable/normalizada, histér
 READY distinto de RUNNING, suspensión/revalidación/caducidad, terminalidad, deduplicación
 de motor, reloj hacia atrás, errores explícitos y reentrancia.
 No cubierto aún: mundo real usando el árbitro, NBT nuevo y transacciones de escenas migradas.
+
+## CP03a — captura conectada y evidencia regenerada
+
+Código 9c40bbe045bf2515bf0ae8eb0f6e39a8664c630c. Tras el mantenimiento se recuperó
+source exacto y se repitió la validación completa. Build: salida 0, BUILD SUCCESSFUL,
+5m50s incluyendo preparación de un cache nuevo; todas las 34 tareas ejecutadas.
+Normales: Core210, Biology203, Environment163, Psychology56, Shores1105: **1737 aprobados,
+0 fallos**. Las 22+14 gráficas se omiten en test normal por sus tareas EGL separadas;
+no se reejecutaron en este cambio sin render. Sus 36 aprobados previos mantienen su revisión histórica.
+
+DecisionCaptureIntegrationTest añade 7 regresiones de la entrada real IntentRegistry:
+33 propuestas con una lectura explícita por escalar/hábitat/tiempo/capacidades;
+misma instancia de LearningFrame para sample y tres consultas SOCIAL; reloj único;
+muestra inmutable y nueva por ciclo; umbral exacto .2 de agua e interrupción intacta;
+hábitat desconocido no hostil; pausa sin sample; NBT del AdaptiveExperience existente.
+No añade otra memoria ni cambia Version=1 de DecisionPipeline.
+
+Los cinco manifiestos llevan 9c40bbe. Core/Environment/Psychology/Shores cambian solo
+el manifiesto frente a CP02b; Biology cambia la captura y los metadatos anidados.
+Los 6383 archivos assets/data permanecen idénticos. Ningún JAR contiene QA o HostAgent.
+
+Focalizados a 20 TPS: 15 nombres seleccionados, 16 ejecuciones por nombre compartido entre
+fixtures, **15 aprobados y 1 fallido**. El fallo realhabitatandwireforfaunacnidariansandgull
+repite el motivo de baseline: Real new fauna habitat DEEP_HAGFISH. Gradle salida 1.
+
+Ronda completa nueva: **617 ejecutados, 580 aprobados, 37 fallos requeridos**, salida 1;
+100 TPS, aislamiento y mundo QA desechable. Duración del servidor de tests 3.531 min;
+no es benchmark. Esta vez sí hay 617 AUDIT_CASE_RESULT individuales conservados.
+CURRENT_GAME_TEST_FAILURES.csv y CURRENT_GAME_TEST_SUMMARY.json mantienen la ronda nueva
+sin sobreescribir el baseline. El mismo total no implica que todos los fallos sean los mismos.
+
+Tres nombres fallan aquí y no en el baseline b37b75e: actualsafegroomispaidboundedandthreatinterruptible
+(ya histórico), clamremainsfullyburiedthroughfilteringrestandpause y
+paidspongepropagulereplaceshostvoxelspreservingidentity (dos nombres nuevos en las listas).
+Otros tres nombres del baseline no fallan en esta ronda; no se cierran sus incidencias.
+
+Control aislado a los mismos 100 TPS, mismos tres tests y ninguna aserción modificada:
+9c40bbe pasa 3/3; código previo 02642f3 pasa 2/3 y falla grooming con su motivo conocido.
+Los dos nombres nuevos pasan aislados con ambas revisiones. Quedan ABIERTOS como fallos
+variables de suite completa; no se da por demostrada ausencia de regresión ni causa nueva.
+CURRENT_CASE_CONTROLS.json conserva los dos controles y sus revisiones.

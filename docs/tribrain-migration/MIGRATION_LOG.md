@@ -41,3 +41,8 @@ Conectado BiologicalInputs al registro existente y al aprendizaje opcional, sin 
 selector ni memoria. Mapa de rutas/etapas en DECISION_CAPTURE_MAP.md; CSV distingue captura
 común de migración de los tres sistemas. Siete regresiones nuevas; validación completa pendiente.
 Los motores, consumos, reproducción, assets, genética y esquema NBT no se modifican.
+
+CP03a validado y revalidado tras mantenimiento: 1737 normales correctos, 16 focalizados
+con un fallo conocido y 617 completos con 37 fallos abiertos. Dos nombres nuevos pasan
+los controles aislados con código actual y previo; no se atribuye una corrección ni ausencia
+de regresiones. Ver CURRENT_* y TEST_RESULTS; los tres sistemas todavía no gobiernan cuerpos.

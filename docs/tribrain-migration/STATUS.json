@@ -3,13 +3,13 @@
   "branch": "work/tribrain-global-ai",
   "baseline_commit": "6b8b5e1edc0b83c379a19cf1098916472872f1cd",
   "baseline_tree": "4515dc3983c6c3a291490868873a42d0a874dd09",
-  "checkpoint": "CP03a-recovery-revalidation",
-  "validation": "FIVE_MODULE_BUILD_UNIT_REVALIDATED_GAMETEST_RUNNING",
+  "checkpoint": "CP03a-biological-capture-unit-validated-integration-open",
+  "validation": "BUILD_UNIT_PASSED_INTEGRATION_37_OPEN_FAILURES",
   "verified_source_blobs": 11033,
   "production_changes": true,
   "migration_complete": false,
   "baseline_build": "PASSED: five modules, 1693 normal +36 EGL",
-  "next_action": "Repeat five-module build and GameTests for archived CP03a evidence; then bind real host scope/revisions/deadlines and existing memories to BrainPipeline.",
+  "next_action": "CP03b: bind actual host scope/revisions/deadlines and existing memory views to BrainPipeline; then integrate universal execution and preserve scene payment guards. Alternative porous/aggregate/sessile routes and all-state coverage remain pending.",
   "audit_complete": false,
   "source_restored_after_reset": true,
   "source_archive_library_id": "libfile_4e2af782943081918aa6cf1c2de7c9bc",
@@ -28,17 +28,20 @@
   "normal_tests_reused_last_build": 0,
   "graphics_tests_baseline": 36,
   "gametests_current": {
+    "code_revision": "9c40bbe045bf2515bf0ae8eb0f6e39a8664c630c",
     "total": 617,
     "passed": 580,
     "failed": 37,
     "gradle_exit": 1,
     "qa_tick_rate": 100,
-    "note": "Historical baseline from b37b75e; not rerun for disconnected CP02b contracts."
+    "note": "Same count as baseline; three failed names differ, two absent from earlier lists. Both new names pass isolated with current and baseline code; remain open."
   },
   "focused_gametests": {
-    "total": 7,
-    "passed": 7,
-    "failed": 0,
+    "code_revision": "9c40bbe045bf2515bf0ae8eb0f6e39a8664c630c",
+    "requested_names": 15,
+    "total": 16,
+    "passed": 15,
+    "failed": 1,
     "qa_tick_rate": 20
   },
   "checkpoint_package": {
@@ -83,11 +86,17 @@
     "failure": "realhabitatandwireforfaunacnidariansandgull: Real new fauna habitat DEEP_HAGFISH",
     "note": "Matches baseline by name/reason; raw evidence pruned before backup."
   },
-  "unarchived_full_gametest_result": "UNKNOWN: shutdown was observed but final totals were not collected before pruning.",
   "cp03a_build_evidence": {
     "library_file_id": "libfile_b5f570ae72a0819193444b70379bbe9e",
     "filename": "Taremon_Tribrain_CP03a_Build_Evidence.zip",
     "bytes": 33170421,
     "sha256": "5bd68f4da44c311e2df6dc6fbca3b151250ddd6086d02f75829347eb33288acc"
+  },
+  "isolated_controls": {
+    "current_passed": 3,
+    "current_failed": 0,
+    "baseline_passed": 2,
+    "baseline_failed": 1,
+    "qa_tick_rate": 100
   }
 }

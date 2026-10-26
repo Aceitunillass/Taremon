@@ -103,3 +103,14 @@ DEEP_HAGFISH idéntico al baseline. Mantenimiento eliminó evidencia cruda antes
 respaldo; los totales finales de la ronda completa se desconocen. Se recuperó el source
 exacto y se repiten build/integración. No se usan registros desaparecidos como evidencia
 adjunta, ni se afirma una ronda completa nueva aprobada.
+
+## CP03a — captura validada por unitarios; integración abierta
+
+Código 9c40bbe; source recuperado sin pérdida y evidencia regenerada. Cinco módulos,
+1737 normales correctos, siete nuevos. 16 focalizados: 15 aprobados/1 fallo previo.
+617 completos: 580 aprobados/37 fallidos. Dos nombres nuevos fallan en la suite pero pasan
+los controles aislados de código actual y anterior: atribución inconclusa, no se cierran.
+Evidencia de build ya guardada en libfile_b5f570ae72a0819193444b70379bbe9e.
+CP03a conecta captura común y aprendizaje existente, no BrainPipeline ni ActionExecution
+a los cuerpos. Migración completa y aprobación global de integración siguen pendientes.
+Siguiente acción CP03b: scope/plazos físicos reales, vistas de memoria y único arbitraje.

@@ -1,6 +1,6 @@
 # Arquitectura objetivo — contrato previo a CP02
 
-Estado: contratos ejecutables CP02b implementados y probados; adaptadores de organismos aún pendientes. Base original: 6b8b5e1.
+Estado: contratos CP02b probados; CP03a conecta captura biológica al registro, pero arbitraje/ejecución de organismos aún pendientes. Base original: 6b8b5e1.
 
 ## Ubicación y autoridad
 
@@ -108,8 +108,9 @@ solo no cumple ninguno de esos checkpoints.
 
 - DecisionContext: valores inmutables, ámbito/tiempo/revisiones, genética/stats/capacidades,
   percepción local (16), recursos observados (32) y vistas de asociaciones (48), además
-  de señales fisiológicas tipadas. No contiene mundo, entidades ni NBT mutables. No se
-  ha conectado todavía su captura a los cuerpos; no se afirma reducción del coste actual.
+  de señales fisiológicas tipadas. No contiene mundo, entidades ni NBT mutables. CP03a conecta
+  BiologicalInputs al registro existente; faltan ámbito/revisiones/señales físicas completos.
+  No hay benchmark nuevo ni reducción de CPU/FPS declarada.
 - InstinctSignals: una evaluación por peligro; NORMAL/ELEVATED/URGENT/CRITICAL, riesgo
   objetivo, tiempo hasta daño en ticks de simulación y acciones de respuesta del adaptador.
   Las observaciones críticas no se pueden degradar desde el controlador o el modulador.

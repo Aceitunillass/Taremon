@@ -172,3 +172,9 @@ DecisionCaptureIntegrationTest comprueba el límite de lecturas con 33 propuesta
 inmutabilidad, nueva captura por ciclo, umbral exacto de agua, hábitat desconocido, pausa y
 persistencia en la memoria existente. AI-001 queda PARCIALMENTE RESUELTO; AI-002 a AI-010
 siguen abiertos para sus adaptadores, efectos o medidas correspondientes.
+
+Validación CP03a regenerada: cinco módulos y 1737 normales correctos. 16 focalizados:
+15 aprobados y un fallo previo. 617 completos: 580 aprobados y 37 fallidos, con dos nombres
+nuevos que pasan aislados en revisiones actual y previa; no se cierran ni se atribuyen.
+Ver CURRENT_CASE_CONTROLS y TEST_RESULTS. AI-001 sigue parcialmente resuelto y el resto
+requiere integración/medidas; los tres sistemas aún no controlan los cuerpos.

@@ -1,6 +1,6 @@
 # Limitaciones de la migración en curso
 
-La arquitectura tricerebro aún no está conectada a los organismos. Los perfiles de Consciousness
+BrainPipeline, ActionArbiter y ActionExecution aún no gobiernan los organismos. Los perfiles de Consciousness
 son una primera definición de tipos; no implican que la decisión, memoria o ejecución estén migradas.
 AI_COVERAGE continúa marcando NOT_MIGRATED y STATIC_ONLY hasta validar cada ruta.
 
@@ -27,3 +27,15 @@ Al conectar ActionExecution en CP03, el dueño debe retener una instancia por co
 y asignar identidad única por organismo. La deduplicación de este contrato es por instancia;
 no sustituye los marcadores persistentes de pagos/escenas ni da atomicidad de cambios
 de mundo y NBT entre instancias o tras un cierre del proceso.
+
+CP03a conecta la captura biológica al registro existente (32 identidades por sus rutas),
+no el arbitraje tricerebro ni sus estados de ejecución. Las lecturas propias de providers,
+las entradas estáticas de porosos y los agregados/sésiles siguen pendientes. BiologicalInputs
+es una muestra nueva por decisión, no un contexto cacheable: no inventa dimensiones,
+revisiones de sensores/memorias o plazos físicos. Adaptadores que antes personalizaban
+biologicalSnapshot/learningFrame deben integrar su captura en decisionInputs; no hay tales
+overrides de producción en este repositorio. Los métodos independientes se conservan.
+
+La ronda CP03a completa vuelve a dar 37 fallos, pero cambian tres nombres. Los dos nombres
+nuevos se conservan abiertos: pasan aislados en código actual y previo, sin causa atribuida.
+Ver CURRENT_CASE_CONTROLS.json; no presentar el total estable como prueba de ausencia de regresiones.
