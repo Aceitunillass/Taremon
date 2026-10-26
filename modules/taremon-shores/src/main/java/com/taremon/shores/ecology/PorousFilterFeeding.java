@@ -42,8 +42,48 @@ public final class PorousFilterFeeding {
   private int cursor, lastConstructed = -1;
   private String cachedKind = "";
 
+  private record FeedingPulse(int hunger, int energy, double food) {}
+  private FeedingPulse feedingPulse;
+
   public double mass() {
     return biomass + metabolism.reserve;
+  }
+
+  /** Paid feeding is an action motor; continuous physiology remains in tick. */
+  private FeedingPulse feed(PorousBody sponge, ServerLevel level, EcosystemData.Anchor a,
+      CellResources cell, int dt, int hunger, int energy) {
+    double food;
+    var meal =
+        com.taremon.shores.reef.SpongeReefDiet.consume(
+            cell, metabolism, dt * .001, a.oceanEnabled(), energy / 1000.);
+    detritusConsumed += meal.detritus();
+    abioticConsumed += meal.abiotic();
+    foodAssimilated += meal.assimilated();
+    saltEmitted += meal.salt();
+    food = meal.mass();
+    foodAction =
+        meal.detritus() > 0 ? "DETRITUS_FILTER" : meal.abiotic() > 0 ? "MINERAL_FILTER" : "REST";
+    hunger = EcologyMath.clamp(hunger - (int) Math.floor(meal.hungerRelief() * 1000));
+    if (food > 0) energy = Math.max(0, energy - (meal.abiotic() > 0 ? 4 : 2));
+    // Specialized skeletal recycling remains block-local and bounded, after ordinary food.
+    double boneFood = 0;
+    int checked = 0;
+    for (var remains :
+        level.getEntitiesOfClass(
+            CarcassEntity.class,
+            new net.minecraft.world.phys.AABB(sponge.blockPosition()),
+            CarcassEntity::skeleton)) {
+      if (checked++ >= 16 || boneFood >= SpongeRules.boneBudget(dt)) break;
+      boneFood += remains.consumeSkeleton(SpongeRules.boneBudget(dt) - boneFood, sponge);
+    }
+    if (boneFood > 0) {
+      metabolism.ingest(cell, boneFood);
+      bonesConsumed += boneFood;
+      food += boneFood;
+      hunger = EcologyMath.clamp(hunger - (int) Math.floor(boneFood * 700));
+      if (foodAction.equals("REST")) foodAction = "SKELETAL_RECYCLING";
+    }
+    return new FeedingPulse(hunger, energy, food);
   }
 
   public void newborn(double paid) {
@@ -152,45 +192,23 @@ public final class PorousFilterFeeding {
         decision,
         candidate -> candidate.allowed() ? "READY" : "DISALLOWED",
         candidate -> true);
+    int capturedHunger = hunger, capturedEnergy = energy;
+    feedingPulse = null;
     decisions.brain.pulse(
         sponge.getUUID(),
         (long) sponge.ecologicalTime(),
         0,
         () -> "READY",
-        () -> {},
+        () -> {
+          if (canFilter && decisions.commitment.action().equals("FEED"))
+            feedingPulse = feed(sponge, level, a, cell, dt, capturedHunger, capturedEnergy);
+        },
         () -> false,
         why -> decisions.accept(null, (long) sponge.ecologicalTime()));
-    if (canFilter && decisions.commitment.action().equals("FEED")) {
-      var meal =
-          com.taremon.shores.reef.SpongeReefDiet.consume(
-              cell, metabolism, dt * .001, a.oceanEnabled(), energy / 1000.);
-      detritusConsumed += meal.detritus();
-      abioticConsumed += meal.abiotic();
-      foodAssimilated += meal.assimilated();
-      saltEmitted += meal.salt();
-      food = meal.mass();
-      foodAction =
-          meal.detritus() > 0 ? "DETRITUS_FILTER" : meal.abiotic() > 0 ? "MINERAL_FILTER" : "REST";
-      hunger = EcologyMath.clamp(hunger - (int) Math.floor(meal.hungerRelief() * 1000));
-      if (food > 0) energy = Math.max(0, energy - (meal.abiotic() > 0 ? 4 : 2));
-      // Specialized skeletal recycling remains block-local and bounded, after ordinary food.
-      double boneFood = 0;
-      int checked = 0;
-      for (var remains :
-          level.getEntitiesOfClass(
-              CarcassEntity.class,
-              new net.minecraft.world.phys.AABB(sponge.blockPosition()),
-              CarcassEntity::skeleton)) {
-        if (checked++ >= 16 || boneFood >= SpongeRules.boneBudget(dt)) break;
-        boneFood += remains.consumeSkeleton(SpongeRules.boneBudget(dt) - boneFood, sponge);
-      }
-      if (boneFood > 0) {
-        metabolism.ingest(cell, boneFood);
-        bonesConsumed += boneFood;
-        food += boneFood;
-        hunger = EcologyMath.clamp(hunger - (int) Math.floor(boneFood * 700));
-        if (foodAction.equals("REST")) foodAction = "SKELETAL_RECYCLING";
-      }
+    if (feedingPulse != null) {
+      hunger = feedingPulse.hunger();
+      energy = feedingPulse.energy();
+      food = feedingPulse.food();
     }
     if (food > 0)
       decisions.outcome(

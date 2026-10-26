@@ -114,3 +114,17 @@ Evidencia de build ya guardada en libfile_b5f570ae72a0819193444b70379bbe9e.
 CP03a conecta captura común y aprendizaje existente, no BrainPipeline ni ActionExecution
 a los cuerpos. Migración completa y aprobación global de integración siguen pendientes.
 Siguiente acción CP03b: scope/plazos físicos reales, vistas de memoria y único arbitraje.
+
+## CP03b candidato — ejecución compartida y escenas
+
+Predecesor 1047eaf272370bcfc24c9156e579a5d8672288db. AnimalBrain pasa a poseer
+ActionExecution (un solo GoalExecution interno). Los motores de cnidarios/barnacles,
+filtrado de esponjas y caza de gaviota se sitúan dentro del pulso protegido. Las escenas
+suspenden las tareas mientras poseen el motor y las retiran al terminar, conservando
+sus pagos físicos y committed/detached. Secuencia monotónica y evidencia de ciclo/terminalidad
+se guardan como metadatos opcionales en DecisionPipeline Version=1; las rutas antiguas
+siguen cargando. Suspensión guardada requiere nueva selección al cargar, no reproducción
+ciega de una ruta/choreografía. No hay transacción atómica nueva de mundo+NBT.
+21 pruebas unitarias nuevas y 4 GameTests nuevos, incluida matriz de 33 cuerpos reales.
+Preflight anterior: Biology224 sin fallos y compilación de GameTests correcta; falta validar
+este candidato final y sus escenarios. El árbitro/BrainPipeline continúan pendientes.

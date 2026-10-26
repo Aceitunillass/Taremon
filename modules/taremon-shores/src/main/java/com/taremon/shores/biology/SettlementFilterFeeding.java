@@ -171,60 +171,57 @@ public final class SettlementFilterFeeding {
         c.decision,
         candidate -> candidate.allowed() ? "READY" : "DISALLOWED",
         candidate -> true);
-    if (AnimalBehavior.pulse(
-            e,
-            e,
-            c.movementTarget,
-            .25,
-            () -> {},
-            why -> {
-              c.movementTarget = null;
-              c.decisions.accept(null, e.ecologicalAge());
-              c.decisionStatus = "ROUTE_BLOCKED";
-            })
-        == GoalExecution.Status.FAILURE) return;
-    c.decisionStatus = "ACTION_SELECTED";
-    var action = c.decisions.commitment.action();
-    if (!action.equals("REST")) c.energy = CellResources.clamp(c.energy - dt * .00002);
-    switch (action) {
-      case "RETRACT" -> c.retracted = true;
-      case "EMERGE" -> c.retracted = false;
-      case "REST" -> {
-        c.retracted = true;
-        c.energy = CellResources.clamp(c.energy + dt * .00035 * (1 - hypoxia));
-      }
-      case "FEED" -> e.life.ingest(filter(c, food, dt, a.oceanEnabled()));
-      case "SETTLEMENT" -> {
-        if (site != null) site.run();
-      }
-      case "DRIFT" -> {
-        if (c.movementTarget == null || c.movementTarget.distanceToSqr(e.position()) < .04) {
-          double angle = e.getUUID().hashCode() + e.ecologicalAge() * .001;
-          c.movementTarget = e.position().add(Math.cos(angle), .15, Math.sin(angle));
-        }
-      }
-      case "BUD" -> {
-        if (bud != null) {
-          bud.run();
-          c.metabolism.reserve -= .03;
-          c.body += .03;
-          e.refreshVisualState();
-        }
-      }
-      case "BROADCAST_SPAWN" -> {
-        if (mate != null) {
-          c.metabolism.reserve -= .08;
-          c.reproduction.reservedMass = .08;
-          c.reproduction.fertilize(mate.genetics.genome(), mate.getUUID(), false);
-          e.reproductiveEmission();
-          e.record("CROSS_FERTILIZATION existing internal incubation");
-          PsychologyAwareness.reproduction(e, "BROADCAST_SPAWN");
-        }
-      }
-      case "RELEASE_LARVAE" -> release(e, l, a);
-      default -> {}
-    }
-    if (!larva) c.movementTarget = null;
+    AnimalBehavior.pulse(
+        e, e, c.movementTarget, .25,
+        () -> {
+          c.decisionStatus = "ACTION_SELECTED";
+          var action = c.decisions.commitment.action();
+          if (!action.equals("REST")) c.energy = CellResources.clamp(c.energy - dt * .00002);
+          switch (action) {
+            case "RETRACT" -> c.retracted = true;
+            case "EMERGE" -> c.retracted = false;
+            case "REST" -> {
+              c.retracted = true;
+              c.energy = CellResources.clamp(c.energy + dt * .00035 * (1 - hypoxia));
+            }
+            case "FEED" -> e.life.ingest(filter(c, food, dt, a.oceanEnabled()));
+            case "SETTLEMENT" -> {
+              if (site != null) site.run();
+            }
+            case "DRIFT" -> {
+              if (c.movementTarget == null || c.movementTarget.distanceToSqr(e.position()) < .04) {
+                double angle = e.getUUID().hashCode() + e.ecologicalAge() * .001;
+                c.movementTarget = e.position().add(Math.cos(angle), .15, Math.sin(angle));
+              }
+            }
+            case "BUD" -> {
+              if (bud != null) {
+                bud.run();
+                c.metabolism.reserve -= .03;
+                c.body += .03;
+                e.refreshVisualState();
+              }
+            }
+            case "BROADCAST_SPAWN" -> {
+              if (mate != null) {
+                c.metabolism.reserve -= .08;
+                c.reproduction.reservedMass = .08;
+                c.reproduction.fertilize(mate.genetics.genome(), mate.getUUID(), false);
+                e.reproductiveEmission();
+                e.record("CROSS_FERTILIZATION existing internal incubation");
+                PsychologyAwareness.reproduction(e, "BROADCAST_SPAWN");
+              }
+            }
+            case "RELEASE_LARVAE" -> release(e, l, a);
+            default -> {}
+          }
+          if (!larva) c.movementTarget = null;
+        },
+        why -> {
+          c.movementTarget = null;
+          c.decisions.accept(null, e.ecologicalAge());
+          c.decisionStatus = "ROUTE_BLOCKED";
+        });
   }
 
   /** Native module maturation is funded by organic reserve; starvation never creates visible tissue. */

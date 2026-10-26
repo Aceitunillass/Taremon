@@ -15,8 +15,10 @@ public final class BiologicalDecisionState {
   public double continuationHealth = Double.NaN;
   public String continuationPhase = "";
   public long completedCommitId = -1;
+  private long commitmentSequence;
 
   public void accept(NormalizedUtility.Evaluation e, long now) {
+    commitmentSequence = Math.max(commitmentSequence, commitment.id());
     if (e == null) {
       commitment = UtilityEngine.Commitment.empty();
       completedCommitId = -1;
@@ -28,7 +30,8 @@ public final class BiologicalDecisionState {
         || completedCommitId == commitment.id()
         || !commitment.action().equals(c.action())
         || !commitment.target().equals(key))
-      commitment = new UtilityEngine.Commitment(c.action(), key, now, commitment.id() + 1);
+      commitment = new UtilityEngine.Commitment(c.action(), key, now,
+          commitmentSequence = Math.incrementExact(commitmentSequence));
   }
 
   public void outcome(ActionOutcome outcome, long now, java.util.UUID id) {
@@ -84,6 +87,9 @@ public final class BiologicalDecisionState {
     t.putString("Target", commitment.target().encoded());
     t.putLong("Started", commitment.started());
     t.putLong("Id", commitment.id());
+    t.putLong("CommitmentSequence", Math.max(commitmentSequence, commitment.id()));
+    var execution = brain.save();
+    if (!execution.isEmpty()) t.put("ExecutionLifecycle", execution);
     t.put("Failures", failures.save());
     t.put("AdaptiveExperience", adaptation.save());
     t.put("TargetHabituation", habituation.save());
@@ -109,5 +115,8 @@ public final class BiologicalDecisionState {
               Math.min(now, Math.max(0, t.getLong("Started"))),
               Math.max(0, t.getLong("Id")));
     } else commitment = new UtilityEngine.Commitment(action, TargetKey.parse(target), now, 0);
+    // Additive metadata, with legacy v1 tags deriving the sequence from their active Id.
+    commitmentSequence = Math.max(commitment.id(), Math.max(0, t.getLong("CommitmentSequence")));
+    brain.restore(t.getCompound("ExecutionLifecycle"), now);
   }
 }

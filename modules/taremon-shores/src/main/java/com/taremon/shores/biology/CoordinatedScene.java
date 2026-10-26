@@ -146,8 +146,20 @@ public final class CoordinatedScene {
     if (p != null) p.copy(state);
     a.sceneStop();
     if (other instanceof SceneActor b) b.sceneStop();
+    suspendTask(actor);
+    suspendTask(other);
     state.publish(actor, other);
     return true;
+  }
+
+  private static void suspendTask(Entity actor) {
+    if (actor instanceof com.taremon.anchorlib.biology.organism.DecisionAgent animal)
+      animal.decisionState().brain.suspend((long) animal.ecologicalTime(), "Coordinated scene owns the motor");
+  }
+
+  private static void endTask(Entity actor) {
+    if (actor instanceof com.taremon.anchorlib.biology.organism.DecisionAgent animal)
+      animal.decisionState().brain.abort((long) animal.ecologicalTime(), "Coordinated scene ended; reassess objective");
   }
 
   private static boolean roles(Kind kind, Mob actor, Entity peer, ShellEntity shell) {
@@ -567,6 +579,7 @@ public final class CoordinatedScene {
     // A dropped old shell remains a real empty shell; a completed transfer is never reversed.
     cooldown = 120;
     kind = null;
+    endTask(actor);
     if (actor instanceof SceneActor a) {
       a.sceneVisual(new CompoundTag());
       a.sceneFinished();
@@ -576,6 +589,7 @@ public final class CoordinatedScene {
         && (Objects.equals(peer, b.scene().peer))) {
       b.scene().kind = null;
       b.scene().cooldown = 120;
+      endTask(other);
       b.sceneVisual(new CompoundTag());
       b.sceneFinished();
     }

@@ -1033,8 +1033,16 @@ public final class FlightBody extends PathfinderMob
         state("LANDING", "Carry aborted safely after resource or prey loss");
       }
     }
+    var executionAnchor = a;
     com.taremon.shores.biology.AnimalBehavior.pulse(
-        this, this, goal, .5, () -> {}, this::releaseBehavior);
+        this, this, goal, .5,
+        () -> {
+          if (!baby() && !action().equals("FLOAT_REST")
+              && (isInWater() || com.taremon.shores.biology.EcosystemWater.wet(this))
+              && (headSubmerged() || waterDepth() > .8 || action().equals("ESCAPE_WATER"))) return;
+          if (intent.equals("HUNT") && pipelineState.commitment.action().equals("HUNT"))
+            hunt(level, executionAnchor, nest() != null && nest().needsFeeding(level));
+        }, this::releaseBehavior);
     if (!flightRoute.isEmpty() && age >= routeUntil) {
       flightRoute.clear();
       goal = null;
@@ -1045,8 +1053,6 @@ public final class FlightBody extends PathfinderMob
         && !action().equals("FLOAT_REST")
         && (isInWater() || com.taremon.shores.biology.EcosystemWater.wet(this))
         && (headSubmerged() || waterDepth() > .8 || action().equals("ESCAPE_WATER"))) return;
-    if (intent.equals("HUNT") && pipelineState.commitment.action().equals("HUNT"))
-      hunt(level, a, nest() != null && nest().needsFeeding(level));
     if (familyColony.comfortable(position(), a.clock.now())
         && !flying()
         && com.taremon.shores.ecology.ShelteredRest.recovers(intent, action()))

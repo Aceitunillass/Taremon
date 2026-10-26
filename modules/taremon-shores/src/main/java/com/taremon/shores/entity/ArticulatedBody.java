@@ -2593,7 +2593,7 @@ public final class ArticulatedBody extends PathfinderMob
           .5,
           () -> {
             tickHandling(now);
-            tickActions(now);
+            if (pipelineState.brain.motorActive()) tickActions(now);
           },
           this::releaseBehavior);
     }

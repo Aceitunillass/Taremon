@@ -3,18 +3,18 @@
   "branch": "work/tribrain-global-ai",
   "baseline_commit": "6b8b5e1edc0b83c379a19cf1098916472872f1cd",
   "baseline_tree": "4515dc3983c6c3a291490868873a42d0a874dd09",
-  "checkpoint": "CP03a-biological-capture-unit-validated-integration-open",
-  "validation": "BUILD_UNIT_PASSED_INTEGRATION_37_OPEN_FAILURES",
+  "checkpoint": "CP03b-execution-candidate",
+  "validation": "CANDIDATE_BUILD_AND_GAMETEST_PENDING",
   "verified_source_blobs": 11033,
   "production_changes": true,
   "migration_complete": false,
   "baseline_build": "PASSED: five modules, 1693 normal +36 EGL",
-  "next_action": "CP03b: bind actual host scope/revisions/deadlines and existing memory views to BrainPipeline; then integrate universal execution and preserve scene payment guards. Alternative porous/aggregate/sessile routes and all-state coverage remain pending.",
+  "next_action": "Validate connected ActionExecution across individual bodies and scenes, then bind actual scope/physiological deadlines and memory views to the one BrainPipeline arbiter. Aggregates and sessile routes remain pending.",
   "audit_complete": false,
   "source_restored_after_reset": true,
   "source_archive_library_id": "libfile_4e2af782943081918aa6cf1c2de7c9bc",
   "source_archive_sha256": "53151dcaf05b40fa33e805cebac91486fba2ab4f1c6937a4f51d7b1bd62e6efb",
-  "previous_checkpoint_commit": "ab1fb485663ffa02e7736278957408c095c656ef",
+  "previous_checkpoint_commit": "1047eaf272370bcfc24c9156e579a5d8672288db",
   "catalogue_morphs": 44,
   "catalogue_auxiliary_representations": 5,
   "behavior_migration_started": false,
@@ -109,5 +109,8 @@
     "baseline_passed": 2,
     "baseline_failed": 1,
     "qa_tick_rate": 100
-  }
+  },
+  "execution_lifecycle_connected": true,
+  "cp03b_new_unit_tests": 21,
+  "cp03b_new_gametests": 4
 }

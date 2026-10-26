@@ -622,113 +622,111 @@ public final class ModularFeeding {
     intentRegistry.execute(
         e, decision, candidate -> candidate.allowed() ? "READY" : "DISALLOWED", candidate -> true);
     String action = decisions.commitment.action();
-    if (AnimalBehavior.pulse(
-            e,
-            e,
-            travels(action) ? movementTarget : null,
-            .25,
-            () -> {},
-            why -> {
-              if (movementTarget != null) routeMemory.reject(movementTarget, e.ecologicalAge());
-              movementTarget = null;
-              decisions.accept(null, e.ecologicalAge());
-              decisionStatus = "ROUTE_BLOCKED";
-            })
-        == GoalExecution.Status.FAILURE) return;
-    if (!travels(action)) movementTarget = null;
-    if (!action.equals("REST") && !action.equals("RECOVER")) {
-      energy =
-          unit(
-              energy
-                  - dt
-                      * .000015
-                      * genes.costSensitivity()
-                      * com.taremon.anchorlib.biology.environment.FlowLocomotion.effect(
-                              e, e, a.environment(l), e.getDeltaMovement())
-                          .energy());
-    }
-    switch (action) {
-      case "FLEE" -> e.ensureEscapeTarget(l, a);
-      case "SEEK_SUPPORT" -> {
-        if (OrganismPhysics.supported(e)) {
-          var floor = BlockPos.containing(e.position().add(0, -.03, 0));
-          if (CnidarianHabitat.support(
-                      e.morph(),
-                      com.taremon.anchorlib.environmentmodule.field.SubstrateLookup.mask(
-                          l.getBlockState(floor)))
-                  > 0
-              && CnidarianSpace.freeEntity(l, e)) {
-            e.attachment().substrate(floor.asLong());
-            e.supportFace(Direction.UP.ordinal());
-            supportValid = true;
-            movementTarget = null;
-            buildRoots(e, l);
-            e.record("REATTACHED paid relocation");
+    boolean selectedSettlement = canSettle;
+    AnimalBehavior.pulse(
+        e, e, travels(action) ? movementTarget : null, .25,
+        () -> {
+          if (!travels(action)) movementTarget = null;
+          if (!action.equals("REST") && !action.equals("RECOVER")) {
+            energy =
+                unit(
+                    energy
+                        - dt
+                            * .000015
+                            * genes.costSensitivity()
+                            * com.taremon.anchorlib.biology.environment.FlowLocomotion.effect(
+                                    e, e, a.environment(l), e.getDeltaMovement())
+                                .energy());
           }
-        }
-      }
-      case "GROW" -> {
-        double paid =
-            Math.min(Math.max(0, metabolism.reserve - .15), dt * .001 * colony.nodes.size());
-        metabolism.reserve -= paid;
-        body += paid;
-      }
-      case "SOCIAL" -> {
-        if (socialPeer != null) {
-          PsychologyAwareness.social(e, socialPeer);
-          happiness = unit(happiness + dt * .00004);
-        }
-      }
-      case "RETRACT" -> retracted = true;
-      case "EMERGE" -> retracted = false;
-      case "FEED" -> {
-        double paid = capture(e.morph(), c, dt);
-        e.life.ingest(paid * .75);
-        if (contactFood) e.captureContactPrey(c, dt);
-      }
-      case "REST" -> {
-        energy = unit(energy + dt * .00025 * genes.recovery() * (1 - oxygenDeficit));
-        if (!mobile) retracted = true;
-      }
-      case "RECOVER" -> {
-        double paid = Math.min(metabolism.reserve, dt * .00001 * (1 - oxygenDeficit));
-        metabolism.reserve -= paid;
-        c.add(CellResources.Resource.ABIOTIC, paid);
-        condition = unit(condition + paid * 2 * genes.recovery());
-      }
-      case "BUD" -> {
-        if (shellGrowth != null) {
-          if (CnidarianShellGrowth.grow(e, l, shellGrowth))
-            budUntil = e.ecologicalAge() + (long) (5600 / genes.fertility());
-        } else if (freeNode != null
-            && CnidarianSpace.free(l, e, e.position(), e.supportFace(), freeNode, true)
-            && colony.add(freeNode, v -> worldFree(e, l, a, v))) {
-          double paid = BiologyRates.get("cnidarian_bud_mass");
-          metabolism.reserve -= paid;
-          body += paid;
-          budUntil = e.ecologicalAge() + (long) (5600 / genes.fertility());
-          buildRoots(e, l);
-          e.record("BUD paid=" + paid + " nodes=" + colony.nodes.size());
-        }
-      }
-      case "BROADCAST_SPAWN" -> spawn(e, l, a);
-      case "STROBILATE" -> {
-        mode = LifeMode.STROBILATING;
-        strobilation = 0;
-      }
-      case "SETTLEMENT" -> {
-        if (canSettle) settlement(e, l, a, in, key, true);
-      }
-      default -> {}
-    }
-    if (mobile
-        && mode == LifeMode.PLANULA
-        && (action.equals("DRIFT") || action.equals("SEEK_HABITAT"))
-        && movementTarget == null) {
-      double angle = e.ecologicalAge() * .0008 + (e.getUUID().hashCode() & 65535);
-      movementTarget = e.position().add(Math.cos(angle), .1, Math.sin(angle));
-    }
-    if (mode == LifeMode.MEDUSA && action.equals("REST")) movementTarget = null;
+          switch (action) {
+            case "FLEE" -> e.ensureEscapeTarget(l, a);
+            case "SEEK_SUPPORT" -> {
+              if (OrganismPhysics.supported(e)) {
+                var floor = BlockPos.containing(e.position().add(0, -.03, 0));
+                if (CnidarianHabitat.support(
+                            e.morph(),
+                            com.taremon.anchorlib.environmentmodule.field.SubstrateLookup.mask(
+                                l.getBlockState(floor)))
+                        > 0
+                    && CnidarianSpace.freeEntity(l, e)) {
+                  e.attachment().substrate(floor.asLong());
+                  e.supportFace(Direction.UP.ordinal());
+                  supportValid = true;
+                  movementTarget = null;
+                  buildRoots(e, l);
+                  e.record("REATTACHED paid relocation");
+                }
+              }
+            }
+            case "GROW" -> {
+              double paid =
+                  Math.min(Math.max(0, metabolism.reserve - .15), dt * .001 * colony.nodes.size());
+              metabolism.reserve -= paid;
+              body += paid;
+            }
+            case "SOCIAL" -> {
+              if (socialPeer != null) {
+                PsychologyAwareness.social(e, socialPeer);
+                happiness = unit(happiness + dt * .00004);
+              }
+            }
+            case "RETRACT" -> retracted = true;
+            case "EMERGE" -> retracted = false;
+            case "FEED" -> {
+              double paid = capture(e.morph(), c, dt);
+              e.life.ingest(paid * .75);
+              if (contactFood) e.captureContactPrey(c, dt);
+            }
+            case "REST" -> {
+              energy = unit(energy + dt * .00025 * genes.recovery() * (1 - oxygenDeficit));
+              if (!mobile) retracted = true;
+            }
+            case "RECOVER" -> {
+              double paid = Math.min(metabolism.reserve, dt * .00001 * (1 - oxygenDeficit));
+              metabolism.reserve -= paid;
+              c.add(CellResources.Resource.ABIOTIC, paid);
+              condition = unit(condition + paid * 2 * genes.recovery());
+            }
+            case "BUD" -> {
+              if (shellGrowth != null) {
+                if (CnidarianShellGrowth.grow(e, l, shellGrowth))
+                  budUntil = e.ecologicalAge() + (long) (5600 / genes.fertility());
+              } else if (freeNode != null
+                  && CnidarianSpace.free(l, e, e.position(), e.supportFace(), freeNode, true)
+                  && colony.add(freeNode, v -> worldFree(e, l, a, v))) {
+                double paid = BiologyRates.get("cnidarian_bud_mass");
+                metabolism.reserve -= paid;
+                body += paid;
+                budUntil = e.ecologicalAge() + (long) (5600 / genes.fertility());
+                buildRoots(e, l);
+                e.record("BUD paid=" + paid + " nodes=" + colony.nodes.size());
+              }
+            }
+            case "BROADCAST_SPAWN" -> spawn(e, l, a);
+            case "STROBILATE" -> {
+              mode = LifeMode.STROBILATING;
+              strobilation = 0;
+            }
+            case "SETTLEMENT" -> {
+              if (selectedSettlement) settlement(e, l, a, in, key, true);
+            }
+            default -> {}
+          }
+          if (mobile
+              && mode == LifeMode.PLANULA
+              && (action.equals("DRIFT") || action.equals("SEEK_HABITAT"))
+              && movementTarget == null) {
+            double angle = e.ecologicalAge() * .0008 + (e.getUUID().hashCode() & 65535);
+            movementTarget = e.position().add(Math.cos(angle), .1, Math.sin(angle));
+          }
+          if (mode == LifeMode.MEDUSA && action.equals("REST")) movementTarget = null;
+        },
+        why -> {
+          if (movementTarget != null) routeMemory.reject(movementTarget, e.ecologicalAge());
+          movementTarget = null;
+          decisions.accept(null, e.ecologicalAge());
+          decisionStatus = "ROUTE_BLOCKED";
+        });
   }
 
   private boolean growthClear(ModularBody e, ServerLevel l) {

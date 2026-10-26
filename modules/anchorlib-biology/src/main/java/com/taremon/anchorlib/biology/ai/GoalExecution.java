@@ -97,6 +97,10 @@ public final class GoalExecution {
     phase = Phase.COMPLETE;
   }
 
+  void restoreFailure(String reason) {
+    fail(reason);
+  }
+
   public Phase phase() {
     return phase;
   }

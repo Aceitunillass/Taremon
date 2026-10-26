@@ -45,6 +45,27 @@ public final class ActionExecution {
     return true;
   }
 
+  /** An already observed completion can arrive from a coordinated body/contact event. */
+  boolean complete(long now) {
+    if (!check(now) || state == State.PROPOSED) return false;
+    motor.complete();
+    state = State.COMPLETED;
+    reason = "";
+    return true;
+  }
+
+  /** Restore only outcome evidence, never a world callback or an unchecked paused route. */
+  void restore(State saved, String savedReason, long now) {
+    if (saved == State.COMPLETED) complete(now);
+    else if (saved == State.FAILED && check(now)) {
+      reason = savedReason.isBlank() ? "Persisted execution failure" : savedReason;
+      motor.restoreFailure(reason);
+      state = State.FAILED;
+    } else if (saved == State.SUSPENDED || saved == State.ABORTED)
+      abort(now, saved == State.SUSPENDED
+          ? "Suspended objective requires fresh selection after reload" : savedReason);
+  }
+
   public boolean suspend(long now, String why) {
     Objects.requireNonNull(why);
     if (!check(now) || state != State.RUNNING) return false;

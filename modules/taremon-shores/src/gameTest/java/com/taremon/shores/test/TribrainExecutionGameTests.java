@@ -1,0 +1,145 @@
+package com.taremon.shores.test;
+
+import com.taremon.anchorlib.ai.*;
+import com.taremon.anchorlib.biology.ai.*;
+import com.taremon.anchorlib.biology.organism.*;
+import com.taremon.anchorlib.time.SimulationTime;
+import com.taremon.shores.ShoreContent;
+import com.taremon.shores.biology.*;
+import com.taremon.shores.ecology.*;
+import com.taremon.shores.entity.*;
+import com.taremon.shores.fauna.*;
+import java.util.*;
+import java.util.concurrent.atomic.AtomicInteger;
+import net.minecraft.gametest.framework.*;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.entity.Entity;
+import net.neoforged.neoforge.gametest.*;
+
+@GameTestHolder("taremon_tribrain_qa")
+@PrefixGameTestTemplate(false)
+public final class TribrainExecutionGameTests {
+  private static ActionExecution.State lifecycle(DecisionAgent animal) {
+    return animal.decisionState().brain.execution().orElseThrow().state();
+  }
+
+  @GameTest(template="empty", templateNamespace="taremon_coordinated019_qa", timeoutTicks=40)
+  public static void allIndividualBodyTypesShareOneLifecycleAndKeepItsPaidCycleOnReload(GameTestHelper h) {
+    var a = Reef327GameTests.arena(h);
+    var bodies = new ArrayList<Entity>();
+    var at = Coordinated019GameTests.center(a);
+    for (var m : ShoreMorph.values())
+      bodies.add(Coordinated019GameTests.creature(h, a, m, at));
+    for (var m : FaunaMorph.values()) {
+      var body = ShoreContent.FAUNA.get(m).get().create(h.getLevel());
+      body.ecosystemId = a.id; body.setPos(at); body.setNoAi(true);
+      h.getLevel().addFreshEntity(body); a.participants.register(body); bodies.add(body);
+    }
+    for (var m : CnidarianMorph.values()) {
+      var body = ShoreContent.CNIDARIAN.get().create(h.getLevel());
+      body.setPos(at); body.initialize(a, m, true);
+      h.getLevel().addFreshEntity(body); a.participants.register(body); bodies.add(body);
+    }
+    var gull = ShoreContent.GULL.get().create(h.getLevel());
+    gull.ecosystemId = a.id; gull.setPos(at); gull.setNoAi(true);
+    h.getLevel().addFreshEntity(gull); a.participants.register(gull); bodies.add(gull);
+    var sponge = ShoreContent.BORING_SPONGE.get().create(h.getLevel());
+    sponge.setPos(at); sponge.initializeManual(a);
+    h.getLevel().addFreshEntity(sponge); a.participants.register(sponge); bodies.add(sponge);
+    h.assertTrue(bodies.size() == 33, "All 33 registered individual body types are present");
+    for (var body : bodies) {
+      var animal = (DecisionAgent) body;
+      var state = animal.decisionState();
+      long now = (long) animal.ecologicalTime();
+      state.commitment = new UtilityEngine.Commitment("FEED", TargetKey.parse(""), now, 7);
+      var calls = new AtomicInteger();
+      for (int i = 0; i < 2; i++) {
+        if (animal instanceof BiologicalOrganism biological)
+          AnimalBehavior.pulse(body, biological, null, .25, calls::incrementAndGet,
+              why -> h.fail("Physical adapter rejected " + animal.morph().id() + ": " + why));
+        else state.brain.pulse(body.getUUID(), now, 0, () -> "READY", calls::incrementAndGet,
+            () -> false, why -> h.fail(why));
+      }
+      h.assertTrue(calls.get() == 1 && lifecycle(animal) == ActionExecution.State.RUNNING,
+          "One common lifecycle/motor for " + animal.morph().id());
+      var copy = body.getType().create(h.getLevel());
+      copy.load(body.saveWithoutId(new CompoundTag()));
+      var restored = (DecisionAgent) copy;
+      h.assertTrue(restored.decisionState().commitment.id() == 7,
+          "Identity survives the actual body NBT " + animal.morph().id());
+      restored.decisionState().brain.pulse(copy.getUUID(), now, 0, () -> "READY", calls::incrementAndGet,
+          () -> false, why -> h.fail(why));
+      h.assertTrue(calls.get() == 1, "Reload cannot replay the same paid cycle " + animal.morph().id());
+      body.discard();
+    }
+    Reef327GameTests.done(h, a);
+  }
+
+  @GameTest(template="empty", templateNamespace="taremon_coordinated019_qa", timeoutTicks=40)
+  public static void shellSceneSuspendsTheTaskAndKeepsOneRealTransferAfterReload(GameTestHelper h) {
+    var a = Reef327GameTests.arena(h);
+    var body = Coordinated019GameTests.creature(h, a, ShoreMorph.HERMIT_CRAB, Coordinated019GameTests.center(a));
+    var old = Coordinated019GameTests.shell(h, a, body.position()); old.attach(body);
+    var next = Coordinated019GameTests.shell(h, a, body.position().add(0, 0, 1));
+    var state = body.decisionState();
+    state.commitment = new UtilityEngine.Commitment("SHELL_SEARCH", new TargetKey.EntityTarget(next.getUUID()), 0, 1);
+    var calls = new AtomicInteger();
+    AnimalBehavior.pulse(body, body, null, .25, calls::incrementAndGet, why -> h.fail(why));
+    h.assertTrue(CoordinatedScene.begin(CoordinatedScene.Kind.HERMIT_EXCHANGE, body, next, next), "Real scene starts");
+    h.assertTrue(lifecycle(body) == ActionExecution.State.SUSPENDED, "Scene takes ownership of the body motor");
+    AnimalBehavior.pulse(body, body, null, .25, calls::incrementAndGet, why -> h.fail(why));
+    h.assertTrue(calls.get() == 1, "Suspended task does not compete with the scene");
+    Coordinated019GameTests.run(body, 600);
+    h.assertTrue(!body.scene().active() && next.getUUID().equals(body.shellId)
+        && body.getUUID().equals(next.owner) && old.owner == null, "Exactly one real shell transfer");
+    h.assertTrue(lifecycle(body) == ActionExecution.State.ABORTED, "Ended scene requires fresh selection");
+    var copy = ShoreContent.CREATURES.get(ShoreMorph.HERMIT_CRAB).get().create(h.getLevel());
+    copy.load(body.saveWithoutId(new CompoundTag()));
+    h.assertTrue(!copy.scene().active() && next.getUUID().equals(copy.shellId), "Paid transfer survives, choreography does not replay");
+    body.discard(); old.discard(); next.discard(); Reef327GameTests.done(h, a);
+  }
+
+  @GameTest(template="empty", templateNamespace="taremon_coordinated019_qa", timeoutTicks=40)
+  public static void respiratoryUrgencyReleasesBothSceneActorsWithoutTrainingAFalseRouteFailure(GameTestHelper h) {
+    var a = Reef327GameTests.arena(h);
+    var first = Coordinated019GameTests.whale(h, a, Coordinated019GameTests.center(a));
+    var second = Coordinated019GameTests.whale(h, a, first.position().add(1, 0, 0));
+    for (var body : List.of(first, second)) {
+      var s = body.decisionState();
+      s.commitment = new UtilityEngine.Commitment("SOCIAL", TargetKey.parse(""), 0, 1);
+      AnimalBehavior.pulse(body, body, null, .25, () -> {}, why -> h.fail(why));
+    }
+    h.assertTrue(CoordinatedScene.begin(CoordinatedScene.Kind.WHALE_TOUCH, first, second, null), "Real whale contact starts");
+    h.assertTrue(lifecycle(first) == ActionExecution.State.SUSPENDED && lifecycle(second) == ActionExecution.State.SUSPENDED,
+        "Both individual tasks release motor ownership");
+    Reef327GameTests.field(first, "air", 0.0);
+    first.scene().tick(first, 1);
+    h.assertTrue(!first.scene().active() && !second.scene().active(), "Real respiratory urgency interrupts both scene roles");
+    for (var body : List.of(first, second))
+      h.assertTrue(body.decisionState().failures.entries().isEmpty(), "Urgency is not a fabricated route failure");
+    Reef327GameTests.done(h, a);
+  }
+
+  @GameTest(template="empty", templateNamespace="taremon_coordinated019_qa", timeoutTicks=40)
+  public static void suspendedSpongeCannotPayForAnotherMealAndAValidatedNewCycleCan(GameTestHelper h) {
+    var a = Reef327GameTests.arena(h);
+    var body = ShoreContent.BORING_SPONGE.get().create(h.getLevel());
+    body.setPos(Coordinated019GameTests.center(a)); body.initializeManual(a);
+    h.getLevel().addFreshEntity(body); a.participants.register(body);
+    var cell = Reef327GameTests.cell(h, a, body); cell.detritus = 10;
+    body.cycleStats(900, 900, 700); body.cycle.metabolism.reserve = 0;
+    body.cycle.tick(body, h.getLevel(), a, 20);
+    double paid = body.cycle.detritusConsumed;
+    h.assertTrue(paid > 0 && body.cycle.decisions.commitment.action().equals("FEED"), "Real permitted diet pays a first meal");
+    h.assertTrue(body.decisionState().brain.suspend((long) body.ecologicalTime(), "temporary task pause"), "Feeding is suspended");
+    body.cycle.tick(body, h.getLevel(), a, 20);
+    h.assertTrue(body.cycle.detritusConsumed == paid, "No second finite meal outside the paused motor");
+    var clock = (SimulationTime) Prerelease01GameTests.get(body, "simulationTime");
+    for (int i = 0; i < 20; i++) clock.advance(2);
+    h.assertTrue(body.decisionState().brain.resume((long) body.ecologicalTime(), () -> cell.aquatic && cell.detritus > 0),
+        "A fresh physical resource check permits the next elapsed cycle");
+    body.cycle.tick(body, h.getLevel(), a, 20);
+    h.assertTrue(body.cycle.detritusConsumed > paid, "A later valid cycle still pays the ordinary real diet");
+    body.discard(); Reef327GameTests.done(h, a);
+  }
+}
