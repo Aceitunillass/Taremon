@@ -4,7 +4,7 @@
   "baseline_commit": "6b8b5e1edc0b83c379a19cf1098916472872f1cd",
   "baseline_tree": "4515dc3983c6c3a291490868873a42d0a874dd09",
   "checkpoint": "CP03a-recovery-revalidation",
-  "validation": "PRIOR_BUILD_OBSERVED_PASSED_RAW_EVIDENCE_PRUNED_REVALIDATION_RUNNING",
+  "validation": "FIVE_MODULE_BUILD_UNIT_REVALIDATED_GAMETEST_RUNNING",
   "verified_source_blobs": 11033,
   "production_changes": true,
   "migration_complete": false,
@@ -20,12 +20,12 @@
   "behavior_migration_started": false,
   "baseline_checkpoint_commit": "ae0083036bca0fee1a6256286aad5fe2cc21882d",
   "baseline_evidence_library_id": "libfile_9afb9883facc819195cf1f382c7dac41",
-  "validated_code_commit": "02642f32ff6bf40bd0d91e9143c51bd6c2750c81",
+  "validated_code_commit": "9c40bbe045bf2515bf0ae8eb0f6e39a8664c630c",
   "profile_contracts": 44,
   "runtime_registry_inventory": "PASSED:44",
-  "normal_tests_accumulated": 1730,
-  "normal_tests_executed_last_build": 1520,
-  "normal_tests_reused_last_build": 210,
+  "normal_tests_accumulated": 1737,
+  "normal_tests_executed_last_build": 1737,
+  "normal_tests_reused_last_build": 0,
   "graphics_tests_baseline": 36,
   "gametests_current": {
     "total": 617,
@@ -83,5 +83,11 @@
     "failure": "realhabitatandwireforfaunacnidariansandgull: Real new fauna habitat DEEP_HAGFISH",
     "note": "Matches baseline by name/reason; raw evidence pruned before backup."
   },
-  "unarchived_full_gametest_result": "UNKNOWN: shutdown was observed but final totals were not collected before pruning."
+  "unarchived_full_gametest_result": "UNKNOWN: shutdown was observed but final totals were not collected before pruning.",
+  "cp03a_build_evidence": {
+    "library_file_id": "libfile_b5f570ae72a0819193444b70379bbe9e",
+    "filename": "Taremon_Tribrain_CP03a_Build_Evidence.zip",
+    "bytes": 33170421,
+    "sha256": "5bd68f4da44c311e2df6dc6fbca3b151250ddd6086d02f75829347eb33288acc"
+  }
 }

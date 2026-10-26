@@ -75,3 +75,12 @@ Los XML, JAR y logs de esa ejecución no llegaron a archivarse. La ronda complet
 cierre del servidor pero sus totales no se recogieron: no se declara ningún resultado final.
 Se repite la validación para conservar evidencia completa. El último paquete compilado
 recuperable sigue siendo CP02b hasta confirmar el nuevo recibo CP03a.
+
+CP03a revalidado: cinco módulos y 1737 normales aprobados, salida 0, todas las 34 tareas
+se ejecutaron en un entorno nuevo (5m50s incluyendo preparación; no es benchmark).
+Evidencia ya conservada: Taremon_Tribrain_CP03a_Build_Evidence.zip,
+libfile_b5f570ae72a0819193444b70379bbe9e; 33170421 bytes;
+SHA256 5bd68f4da44c311e2df6dc6fbca3b151250ddd6086d02f75829347eb33288acc.
+Incluye cinco JAR 9c40bbe, XML, logs y soporte local. El source completo actual está en GitHub;
+para recuperar sin CLI, usar source CP02b y actualizar los 14 archivos de 9c40bbe más los
+recibos documentales de la rama. El paquete CP03a completo con GameTests se añadirá al terminar.
