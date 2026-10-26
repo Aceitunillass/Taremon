@@ -1,0 +1,171 @@
+{
+  "runs": [
+    {
+      "label": "cp03a-clock-control",
+      "code_revision": "9c40bbe045bf2515bf0ae8eb0f6e39a8664c630c",
+      "fixture_revision": "150666ea9141727e8710466195446dc490c29b37",
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "gradle_exit": 0,
+      "source": "gradle_stdout",
+      "qa_tick_rate": 20,
+      "cases": [
+        {
+          "name": "actualspongedietrecyclesdetritusandpreservesspecializedskeletonfeed",
+          "passed": true,
+          "required": true,
+          "runMillis": 325
+        },
+        {
+          "name": "overlappinganemonerecoversbyphysicalstepsandthenattaches",
+          "passed": true,
+          "required": true,
+          "runMillis": 285
+        }
+      ]
+    },
+    {
+      "label": "cp03a-changed-cases",
+      "code_revision": "9c40bbe045bf2515bf0ae8eb0f6e39a8664c630c",
+      "fixture_revision": "67727b60d8cf910710dd477af9f34fa3005bba73",
+      "total": 6,
+      "passed": 6,
+      "failed": 0,
+      "gradle_exit": 0,
+      "source": "gradle_stdout",
+      "qa_tick_rate": 100,
+      "cases": [
+        {
+          "name": "missingmotorwaypointstilldetectsanunreachableentity",
+          "passed": true,
+          "required": true,
+          "runMillis": 168
+        },
+        {
+          "name": "largerdeephagfishapproachesandeatsrealcorpsethroughordinaryticks",
+          "passed": true,
+          "required": true,
+          "runMillis": 1521
+        },
+        {
+          "name": "retractedlegacybodiesstillsinkwithoutfloor",
+          "passed": true,
+          "required": true,
+          "runMillis": 451
+        },
+        {
+          "name": "crayfishexploreswithordinarynavigation",
+          "passed": true,
+          "required": true,
+          "runMillis": 827
+        },
+        {
+          "name": "fishinvestigationhabituatesthecontactedindividualandsurvivesreload",
+          "passed": true,
+          "required": true,
+          "runMillis": 268
+        },
+        {
+          "name": "livingshellreproductionpaysrealreserveandsurvivesreload",
+          "passed": true,
+          "required": true,
+          "runMillis": 165
+        }
+      ]
+    },
+    {
+      "label": "cp03b-clock-repeat",
+      "code_revision": "127b3febf19ef1cda52e45847670c2a4ac1ec492",
+      "fixture_revision": "150666ea9141727e8710466195446dc490c29b37",
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "gradle_exit": 0,
+      "source": "gradle_stdout",
+      "qa_tick_rate": 20,
+      "cases": [
+        {
+          "name": "actualspongedietrecyclesdetritusandpreservesspecializedskeletonfeed",
+          "passed": true,
+          "required": true,
+          "runMillis": 154
+        },
+        {
+          "name": "overlappinganemonerecoversbyphysicalstepsandthenattaches",
+          "passed": true,
+          "required": true,
+          "runMillis": 178
+        }
+      ]
+    }
+  ],
+  "note": "Only fixture clock preparation differs from the old committed tests. Assertions/timeouts/tolerances and production biology remain intact. Isolated passes do not close full-suite failures.",
+  "current_six_case_repeat": {
+    "code_revision": "67727b60d8cf910710dd477af9f34fa3005bba73",
+    "total": 6,
+    "passed": 6,
+    "required_failures": 0,
+    "gradle_exit": 0,
+    "qa_tick_rate": 100,
+    "isolated": true,
+    "server_test_duration": "6.878 s",
+    "case_json_stdout_count": 6,
+    "cp03a_revision": "9c40bbe045bf2515bf0ae8eb0f6e39a8664c630c",
+    "cp03a_failed_rows": 37,
+    "current_unique_failed_names": 0,
+    "failed_names_not_in_cp03a": [],
+    "note": "No assertion, timeout, tolerance or production rate weakened. Old manual fixtures now advance their real organism clock between elapsed periods. Counts across 617 and 621 are not a bug-fix count. No FPS benchmark."
+  },
+  "final_two_case_controls": {
+    "runs": [
+      {
+        "label": "current",
+        "code_revision": "67727b60d8cf910710dd477af9f34fa3005bba73",
+        "total": 2,
+        "passed": 2,
+        "failed": 0,
+        "gradle_exit": 0,
+        "qa_tick_rate": 100,
+        "cases": [
+          {
+            "name": "largerdeephagfishapproachesandeatsrealcorpsethroughordinaryticks",
+            "passed": true,
+            "required": true,
+            "runMillis": 1881
+          },
+          {
+            "name": "builtmantisrefugestilloffersdefensewithoutaclutch",
+            "passed": true,
+            "required": true,
+            "runMillis": 474
+          }
+        ]
+      },
+      {
+        "label": "cp03a",
+        "code_revision": "9c40bbe045bf2515bf0ae8eb0f6e39a8664c630c",
+        "total": 2,
+        "passed": 2,
+        "failed": 0,
+        "gradle_exit": 0,
+        "qa_tick_rate": 100,
+        "cases": [
+          {
+            "name": "largerdeephagfishapproachesandeatsrealcorpsethroughordinaryticks",
+            "passed": true,
+            "required": true,
+            "runMillis": 1999
+          },
+          {
+            "name": "builtmantisrefugestilloffersdefensewithoutaclutch",
+            "passed": true,
+            "required": true,
+            "runMillis": 480
+          }
+        ]
+      }
+    ],
+    "assessment": "Mantis visibility and deep hagfish full-suite failures pass isolated in both revisions; remain open and unattributed."
+  }
+}

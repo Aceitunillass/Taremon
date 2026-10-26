@@ -47,3 +47,9 @@ no todas las etapas/acciones posibles. Cohortes, productores y simbiontes siguen
 La API de outcome permite origen explícito; productores asíncronos antiguos fuera de un
 pulso deben migrar a ese origen para impedir atribución ambigua entre compromisos similares.
 Se mantiene la protección de origen dentro del pulso. No hay atomicidad mundo+NBT.
+
+CP03b final conserva37 fallos de integración; el control completo CP03a con los mismos
+fixtures de reloj conserva38. Dos nombres de la ronda actual ausentes de ese control
+(mantis/hagfish) pasan aislados en ambos códigos y quedan abiertos. La igualdad o reducción
+del total no certifica la migración. Siguen los comandos iniciales de gaviota y las entradas
+directas de daño, además del árbitro/BrainPipeline y adaptadores de cohortes/sésiles.

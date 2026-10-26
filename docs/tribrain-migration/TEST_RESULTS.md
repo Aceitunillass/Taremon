@@ -156,3 +156,43 @@ variaron (crayfish, fish investigation, deep hagfish, legacy sinking, living she
 missing motor waypoint) pasan. No se atribuyen causas de los otros casos por un pase aislado.
 La protección nueva de resultado antiguo/identidad nueva pasa en Biology: 225 casos, 22 nuevos.
 Se repite el build/escenarios sobre la revisión final, sin ocultar la primera ronda de 41 fallos.
+
+## CP03b final — evidencia de ejecución conectada
+
+Código 67727b60d8cf910710dd477af9f34fa3005bba73. Build de cinco módulos: salida 0,
+BUILD SUCCESSFUL en 1m28s; 12 tareas ejecutadas/22 up-to-date. **1759 normales aprobados,
+0 fallos**: Biology225, Environment163, Psychology56 y Shores1105 ejecutados (1549),
+Core210 reutilizado sin cambios de producción. Son **22 unitarios nuevos** respecto a CP03a.
+Los 36 gráficos conservan su evidencia histórica y no se reejecutan por este cambio sin render.
+
+Última ronda focalizada: **21/22 aprobados** a 20 TPS; solo falla el hábitat DEEP_HAGFISH
+previamente registrado. Las cuatro pruebas nuevas pasan; la matriz recorre 33 tipos de cuerpo
+reales y el ciclo ejecutado no se repite al recargar su NBT. Son pruebas de un contexto por
+tipo, no cobertura exhaustiva de cada edad/acción. Los otros tres prueban contacto/transferencia
+de concha, urgencia respiratoria de ambos roles y alimentación física de esponja suspendida.
+
+Ronda completa final: **621 ejecutados, 584 aprobados/37 fallos requeridos**, salida 1;
+100 TPS, mundo QA desechable y aislamiento; 3.889 min del servidor de tests (no benchmark).
+Se conservan los 621 resultados individuales, logs, CSV y resúmenes. Los cuatro nuevos pasan.
+La primera ronda de 150666e (580/621, 41 fallos) también se conserva, sin sobrescribirla.
+
+Control completo nuevo con código CP03a 9c40bbe y las mismas correcciones de reloj de fixtures:
+**579/617 aprobados, 38 fallos**, salida 1, 100 TPS y aislamiento; 4.762 min. La diferencia
+617/621 incluye cuatro casos nuevos y no equivale a un conteo de bugs corregidos.
+32 nombres fallidos son comunes. Tres nombres fallan solo en la ronda actual frente a ese
+control: capturesmovingshelledpreywithouthovering (ya registrado antes),
+builtmantisrefugestilloffersdefensewithoutaclutch y
+largerdeephagfishapproachesandeatsrealcorpsethroughordinaryticks. Cuatro nombres del control
+no fallan aquí; no se cierran sus incidencias. Ver EXECUTION_FULL_COMPARISON.json.
+
+Los seis casos que cambiaron en la primera ronda pasan aislados con ambas revisiones (6/6 y6/6).
+Los dos casos de mantis/hagfish también pasan en controles adicionales con código actual y
+CP03a (2/2 y2/2). Los fallos de suite completa quedan abiertos y sin atribución confirmada;
+no se declara ausencia de regresión por esos pases aislados.
+
+Se verificó que **148 aserciones y todas las anotaciones GameTest/timeouts son idénticas** en
+los cuatro archivos de fixtures corregidos. Solo avanza el reloj real en periodos manuales o
+se sustituye una restauración absoluta que podía retroceder por avance relativo equivalente.
+No se baja ninguna expectativa de recursos, movimiento, identidad, estrés, crías o guardado.
+Los cinco JAR llevan 67727b6, no contienen QA/HostAgent y conservan idénticos los 6383 archivos
+assets/data. No hay nuevas medidas de CPU/FPS ni cambios de tasas, genomas o física.

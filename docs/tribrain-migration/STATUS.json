@@ -3,13 +3,13 @@
   "branch": "work/tribrain-global-ai",
   "baseline_commit": "6b8b5e1edc0b83c379a19cf1098916472872f1cd",
   "baseline_tree": "4515dc3983c6c3a291490868873a42d0a874dd09",
-  "checkpoint": "CP03b-execution-refinement-candidate",
-  "validation": "BIOLOGY_225_PASSED_FINAL_BUILD_AND_WORLD_VALIDATION_PENDING",
+  "checkpoint": "CP03b-execution-connected-unit-validated-integration-open",
+  "validation": "BUILD_UNIT_PASSED_NEW_WORLD_TESTS_PASSED_INTEGRATION_37_OPEN_FAILURES",
   "verified_source_blobs": 11033,
   "production_changes": true,
   "migration_complete": false,
   "baseline_build": "PASSED: five modules, 1693 normal +36 EGL",
-  "next_action": "Validate final execution/origin persistence changes, preserve complete evidence, then connect actual scoped physiological and memory observations to the sole BrainPipeline arbiter.",
+  "next_action": "CP03c: capture actual dimension/Anchor scope, physiological deadlines and existing memory views for BrainPipeline/ActionArbiter. Unify initial command dispatch and direct damage paths without empty probes consuming paid motor cycles; then migrate aggregate/sessile adapters and all stages.",
   "audit_complete": false,
   "source_restored_after_reset": true,
   "source_archive_library_id": "libfile_4e2af782943081918aa6cf1c2de7c9bc",
@@ -20,27 +20,26 @@
   "behavior_migration_started": true,
   "baseline_checkpoint_commit": "ae0083036bca0fee1a6256286aad5fe2cc21882d",
   "baseline_evidence_library_id": "libfile_9afb9883facc819195cf1f382c7dac41",
-  "validated_code_commit": "9c40bbe045bf2515bf0ae8eb0f6e39a8664c630c",
+  "validated_code_commit": "67727b60d8cf910710dd477af9f34fa3005bba73",
   "profile_contracts": 44,
   "runtime_registry_inventory": "PASSED:44",
-  "normal_tests_accumulated": 1737,
-  "normal_tests_executed_last_build": 1737,
-  "normal_tests_reused_last_build": 0,
+  "normal_tests_accumulated": 1759,
+  "normal_tests_executed_last_build": 1549,
+  "normal_tests_reused_last_build": 210,
   "graphics_tests_baseline": 36,
   "gametests_current": {
-    "code_revision": "9c40bbe045bf2515bf0ae8eb0f6e39a8664c630c",
-    "total": 617,
-    "passed": 580,
+    "code_revision": "67727b60d8cf910710dd477af9f34fa3005bba73",
+    "total": 621,
+    "passed": 584,
     "failed": 37,
     "gradle_exit": 1,
     "qa_tick_rate": 100,
-    "note": "Same count as baseline; three failed names differ, two absent from earlier lists. Both new names pass isolated with current and baseline code; remain open."
+    "note": "Four new tests pass. Full CP03a control with the same clock corrections passes579/fails38 of617. Different names vary; no closure or regression absence claimed."
   },
   "focused_gametests": {
-    "code_revision": "9c40bbe045bf2515bf0ae8eb0f6e39a8664c630c",
-    "requested_names": 15,
-    "total": 16,
-    "passed": 15,
+    "code_revision": "67727b60d8cf910710dd477af9f34fa3005bba73",
+    "total": 22,
+    "passed": 21,
     "failed": 1,
     "qa_tick_rate": 20
   },
@@ -87,7 +86,7 @@
   "biological_capture_connected": true,
   "common_capture_route_identities": 32,
   "cp03a_new_tests": 7,
-  "candidate_code_commit": "9c40bbe045bf2515bf0ae8eb0f6e39a8664c630c",
+  "candidate_code_commit": "67727b60d8cf910710dd477af9f34fa3005bba73",
   "previous_observed_normal_passes": 1737,
   "previous_observed_focused": {
     "requested_names": 15,
@@ -104,10 +103,10 @@
     "sha256": "5bd68f4da44c311e2df6dc6fbca3b151250ddd6086d02f75829347eb33288acc"
   },
   "isolated_controls": {
-    "current_passed": 3,
-    "current_failed": 0,
-    "baseline_passed": 2,
-    "baseline_failed": 1,
+    "current_six_passed": 6,
+    "cp03a_six_passed": 6,
+    "current_additional_two_passed": 2,
+    "cp03a_additional_two_passed": 2,
     "qa_tick_rate": 100
   },
   "execution_lifecycle_connected": true,
@@ -115,10 +114,12 @@
   "cp03b_new_gametests": 4,
   "cp03b_build_evidence": {
     "library_file_id": "libfile_df6daa5fa2308191a6b944b4e59dd714",
+    "file_id": "file_0000000052ec81f4b72d8b951bc2d8ac",
     "filename": "Taremon_Tribrain_CP03b_Build_Evidence.zip",
-    "bytes": 33172740,
-    "sha256": "03c9c8afea004ff546f25baffd23751b54e8465a77eb073c84c78af70b50fb6d",
-    "compiled_code_commit": "127b3febf19ef1cda52e45847670c2a4ac1ec492"
+    "current_version_number": 1,
+    "bytes": 33175687,
+    "sha256": "8a16ab8515d19d2c5d1f404a3e66b477f45bcb5412d3571438d06ec05adde657",
+    "compiled_code_commit": "67727b60d8cf910710dd477af9f34fa3005bba73"
   },
   "arbiter_connected": false,
   "cp03b_first_full": {
@@ -132,5 +133,24 @@
     "baseline_code": "9c40bbe045bf2515bf0ae8eb0f6e39a8664c630c",
     "two_clock_cases_passed": 2,
     "six_changed_cases_passed": 6
+  },
+  "execution_body_matrix_types": 33,
+  "cp03b_new_gametests_passed": 4,
+  "full_baseline_control": {
+    "code_revision": "9c40bbe045bf2515bf0ae8eb0f6e39a8664c630c",
+    "fixture_revision": "67727b60d8cf910710dd477af9f34fa3005bba73",
+    "total": 617,
+    "passed": 579,
+    "failed": 38,
+    "gradle_exit": 1,
+    "qa_tick_rate": 100
+  },
+  "cp03b_build_evidence_version_0": {
+    "library_file_id": "libfile_df6daa5fa2308191a6b944b4e59dd714",
+    "filename": "Taremon_Tribrain_CP03b_Build_Evidence.zip",
+    "bytes": 33172740,
+    "sha256": "03c9c8afea004ff546f25baffd23751b54e8465a77eb073c84c78af70b50fb6d",
+    "compiled_code_commit": "127b3febf19ef1cda52e45847670c2a4ac1ec492",
+    "current_version_number": 0
   }
 }

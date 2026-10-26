@@ -16,3 +16,12 @@ capacidades e interrupción en la infraestructura común. El coste de estas lect
 escala por candidato en LifeGoalRisk. Los providers y getters compuestos pueden mantener
 sus propias consultas; no se afirma una sola lectura global del mundo ni mejora medida
 porcentual de CPU/asignaciones, TPS o FPS. Las rutas alternativas siguen pendientes.
+
+## CP03b
+
+ActionExecution reutiliza su vista Result inmutable cuando estado/fase/motivo no cambian,
+evita crear esa vista en cada lectura del control y conserva un único GoalExecution por
+compromiso. No se mide aquí su efecto de asignaciones, CPU o FPS. El filtrado de esponja
+mantiene una transferencia de resultado por periodo de alimentación; no se altera el
+presupuesto de sensores, población, biomasa, tasas ni física para mejorar un benchmark.
+Los 3.889/4.762 minutos son tiempos de suites semánticas a100 TPS, no rendimiento del juego.

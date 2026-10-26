@@ -107,3 +107,11 @@ SHA256 03c9c8afea004ff546f25baffd23751b54e8465a77eb073c84c78af70b50fb6d.
 Código 127b3febf19ef1cda52e45847670c2a4ac1ec492, cinco JAR, XML de 1758 normales acumulados
 (210 Core reutilizados), siete clases/contratos de ejecución y soporte local. Source en GitHub;
 los nuevos GameTests y correcciones de reloj de fixtures continúan validándose.
+
+CP03b build final: la misma referencia libfile_df6daa5fa2308191a6b944b4e59dd714 ahora
+resuelve la versión1 (la versión0 anterior sigue en su historial). Archivo actual
+file_0000000052ec81f4b72d8b951bc2d8ac; 33175687 bytes;
+SHA256 8a16ab8515d19d2c5d1f404a3e66b477f45bcb5412d3571438d06ec05adde657.
+Código final67727b60d8cf910710dd477af9f34fa3005bba73,1759 normales aprobados,22 nuevos.
+No usar el hash de versión0 para verificar la versión1. La evidencia completa nueva registra
+584/621 aprobados y37 fallidos, además del control CP03a de617 y los aislados.

@@ -128,3 +128,14 @@ ciega de una ruta/choreografía. No hay transacción atómica nueva de mundo+NBT
 21 pruebas unitarias nuevas y 4 GameTests nuevos, incluida matriz de 33 cuerpos reales.
 Preflight anterior: Biology224 sin fallos y compilación de GameTests correcta; falta validar
 este candidato final y sus escenarios. El árbitro/BrainPipeline continúan pendientes.
+
+## CP03b — ejecutor conectado, integración global abierta
+
+Código 67727b60d8cf910710dd477af9f34fa3005bba73. ActionExecution conectado a AnimalBrain,
+motores auditados y escenas; NBT aditivo compatible, ciclo/terminalidad y origen de resultados.
+1759 normales aprobados (22 nuevos;1549 ejecutados+210 reutilizados). Cuatro nuevos GameTests
+pasan, matriz de 33 cuerpos. Focalizados21/22; completos584/621 con37 fallos requeridos.
+Control completo CP03a579/617 con38 fallos; aislados de casos variables pasan en ambas revisiones.
+No se declara cerrada la migración ni ausencia de regresiones. Presets/árbitro/contextos físicos
+completos y rutas alternativas siguen pendientes. El build final se conserva en la versión1
+de libfile_df6daa5fa2308191a6b944b4e59dd714; el paquete completo recibe su recibo al guardarse.

@@ -1,0 +1,23 @@
+{
+  "current_revision": "67727b60d8cf910710dd477af9f34fa3005bba73",
+  "baseline_revision": "9c40bbe045bf2515bf0ae8eb0f6e39a8664c630c",
+  "current_total": 621,
+  "current_passed": 584,
+  "current_failed": 37,
+  "baseline_total": 617,
+  "baseline_passed": 579,
+  "baseline_failed": 38,
+  "current_failed_names_not_in_control": [
+    "builtmantisrefugestilloffersdefensewithoutaclutch",
+    "capturesmovingshelledpreywithouthovering",
+    "largerdeephagfishapproachesandeatsrealcorpsethroughordinaryticks"
+  ],
+  "control_failed_names_not_in_current": [
+    "capturesmovingsurfacepreywithoutenteringwater",
+    "emergedanimalsfallontodrygroundthroughordinaryticks",
+    "fishinvestigationhabituatesthecontactedindividualandsurvivesreload",
+    "manualspawnoutsideanchorcanreacttorealdamage"
+  ],
+  "common_failed_names": 32,
+  "note": "Names can repeat across fixtures. Both fresh full suites remain failing. Isolated controls and raw evidence must be read before attributing differences; no issue closed from absence in one run."
+}

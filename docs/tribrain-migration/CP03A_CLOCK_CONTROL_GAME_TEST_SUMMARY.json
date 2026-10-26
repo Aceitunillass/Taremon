@@ -1,0 +1,13 @@
+{
+  "code_revision": "9c40bbe045bf2515bf0ae8eb0f6e39a8664c630c",
+  "fixture_revision": "67727b60d8cf910710dd477af9f34fa3005bba73",
+  "total": 617,
+  "passed": 579,
+  "required_failures": 38,
+  "gradle_exit": 1,
+  "qa_tick_rate": 100,
+  "isolated": true,
+  "server_test_duration": "4.762 min",
+  "case_json_stdout_count": 617,
+  "note": "Full CP03a control with the same four clock-only fixture corrections. New CP03b tests are absent. This is not a benchmark or a bug-fix count."
+}

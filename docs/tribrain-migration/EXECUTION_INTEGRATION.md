@@ -9,7 +9,7 @@ catálogo siguen NOT_MIGRATED; execution_lifecycle indica exclusivamente esta co
 |---|---|---|
 | ArticulatedBody | Handling y acciones dentro de AnimalBehavior; el segundo paso exige motorActive | Controladores directos de defensa y todas las etapas |
 | MetabolicBody y subtipos | execute dentro de AnimalBehavior/runBehavior | La entrada inmediata de hurt y otros adaptadores directos requieren unificar autoridad |
-| FlightBody | La caza deja de ejecutarse tras un pulso vacío y entra en él | Locomoción física, cuidado y entradas abreviadas deben contrastarse con el árbitro |
+| FlightBody | La caza deja de ejecutarse tras un pulso vacío y entra en él | executeGull/executeChick aún aplican comandos iniciales; unificar ese despacho con el pulso continuo sin consumir ciclos con sondeos vacíos. Locomoción/cuidado también requieren arbitraje |
 | ModularFeeding | Acciones, consumo y crecimiento voluntario dentro del callback | Fisiología continua y fases larvarias conservan sus adaptadores; verificar todas las etapas |
 | SettlementFilterFeeding | Acciones de barnacles dentro del callback | Verificación exhaustiva de asentamiento/host/ciclo |
 | PorousFilterFeeding | Filtrado y reciclaje finitos dentro del motor | Movimiento de propágulos y adaptación del ciclo simple al árbitro |
@@ -50,3 +50,8 @@ Los fixtures que simulaban periodos manuales sin avanzar el reloj ahora usan
 ExecutionFixture.advance (SimulationTime real), manteniendo asserts/timeouts/tolerancias.
 Las primeras rondas y los controles de CP03a se conservan. Ver TEST_RESULTS y los paquetes
 de evidencia para distinguir candidatos, refinamiento, casos variables y revisión validada.
+
+Validación final: código67727b6,1759 normales, cuatro nuevos escenarios correctos;
+584/621 en suite actual con37 fallos y579/617 en control CP03a con38. Los dos nombres
+nuevos de mantis/hagfish pasan aislados en ambas revisiones y siguen abiertos sin causa
+confirmada. Ver TEST_RESULTS y EXECUTION_*; el árbitro completo sigue pendiente.
