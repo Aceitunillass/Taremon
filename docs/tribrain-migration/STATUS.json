@@ -3,13 +3,13 @@
   "branch": "work/tribrain-global-ai",
   "baseline_commit": "6b8b5e1edc0b83c379a19cf1098916472872f1cd",
   "baseline_tree": "4515dc3983c6c3a291490868873a42d0a874dd09",
-  "checkpoint": "CP03c-nutrition-access-candidate",
-  "validation": "NUTRITION_ACCESS_NOT_YET_VALIDATED;PRIOR_CODE_f335459_HAS_1780_NORMAL_PASSES",
-  "verified_source_blobs": 11094,
+  "checkpoint": "CP04-salient-memory-candidate",
+  "validation": "BUILD_INTERRUPTED_BY_WORKSPACE_RESET;REVALIDATION_PENDING",
+  "verified_source_blobs": 11118,
   "production_changes": true,
   "migration_complete": false,
   "baseline_build": "PASSED: five modules, 1693 normal +36 EGL",
-  "next_action": "Validate nutrition-access semantics and unchanged historical emergence test; continue salient memory and remaining routes; checkpoints before long test runs and after every verified block.",
+  "next_action": "Rebuild b8fadea and run full disposable GameTest suite; checkpoint results promptly; migrate remaining aggregate/direct routes.",
   "audit_complete": false,
   "source_restored_after_reset": true,
   "source_archive_library_id": "libfile_4e2af782943081918aa6cf1c2de7c9bc",
@@ -128,7 +128,7 @@
   "biological_capture_connected": true,
   "common_capture_route_identities": 32,
   "cp03a_new_tests": 7,
-  "candidate_code_commit": "THIS_COMMIT",
+  "candidate_code_commit": "b8fadea4873ed0aed12fcbda61739739235489e0",
   "previous_observed_normal_passes": 1737,
   "previous_observed_focused": {
     "requested_names": 15,
@@ -280,5 +280,11 @@
     "historical_emergence_with_local_food": "Still fails in preceding same-production run; not modified or declared resolved",
     "migration_complete": false
   },
-  "expected_normal_tests": 1782
+  "expected_normal_tests": 1782,
+  "recovery_2026_10_26": {
+    "base": "2620fed3876e66920af0b7b74ec39a604c1a498f",
+    "changed_blobs_verified": 20,
+    "unchanged_blobs_verified": 11098,
+    "interrupted_build": "705 tests were observed passing in four modules; final Shores result and raw local evidence lost to workspace maintenance. Not counted as a complete build."
+  }
 }
