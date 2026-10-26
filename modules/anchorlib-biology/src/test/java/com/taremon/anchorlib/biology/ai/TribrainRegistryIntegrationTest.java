@@ -233,6 +233,33 @@ class TribrainRegistryIntegrationTest {
     }
   }
 
+  @Test void knownFoodAccessCompetesAsNutritionWithoutClaimingImmediateIntake() {
+    var o = organism(); o.hunger = .9;
+    var signal = new InstinctSignals.Signal(InstinctSignals.Hazard.NUTRITION, InstinctSignals.Urgency.URGENT,
+        .9, Double.POSITIVE_INFINITY, Set.of("FORAGE"), "observed hunger");
+    var access = candidate("PREPARE_ACCESS", "block:7", 1).nutritionAccess(true);
+    assertFalse(LifeGoalRisk.foodAvailable(List.of(access)), "A route is not an immediately available meal");
+    var d = registry(.5, new InstinctSignals(List.of(signal))).decide(o,
+        List.of(candidate("FORAGE", "cell:1", .55), access));
+    assertEquals("PREPARE_ACCESS", d.chosen().candidate().action());
+    assertEquals(1, d.chosen().trace().get("instinctiveValue").getAsDouble());
+    assertFalse(d.chosen().candidate().hardInterrupt());
+    assertEquals(0, o.state.adaptation.updates(), "Proposing access must not fabricate a learning reward");
+    var unknown = registry(.5, new InstinctSignals(List.of(signal))).decide(organism(),
+        List.of(candidate("FORAGE", "cell:1", .55), candidate("PREPARE_ACCESS", "block:7", 1).nutritionAccess(false)));
+    assertEquals("FORAGE", unknown.chosen().candidate().action());
+  }
+
+  @Test void preparatoryNutritionCannotOverrideBlockedGeometryOrARealRespiratoryEmergency() {
+    var blocked = candidate("PREPARE_ACCESS", "block:7", 1).nutritionAccess(true).gate(false, "no physical exit");
+    assertFalse(LifeGoalRisk.nutritionResponse(blocked));
+    var d = registry(1, emergency()).decide(organism(), List.of(
+        candidate("PREPARE_ACCESS", "block:8", 1).nutritionAccess(true), candidate("SURFACE", "", .2), blocked));
+    assertEquals("SURFACE", d.chosen().candidate().action());
+    assertTrue(d.evaluations().stream().filter(e -> e.candidate().action().equals("PREPARE_ACCESS"))
+        .noneMatch(NormalizedUtility.Evaluation::eligible));
+  }
+
   @Test void concurrentUrgentNeedsDoNotDependOnTheOrderTheirSensorsReportedThem() {
     var food = new InstinctSignals.Signal(InstinctSignals.Hazard.NUTRITION, InstinctSignals.Urgency.URGENT,
         .9, Double.POSITIVE_INFINITY, Set.of("FORAGE"), "measured hunger");

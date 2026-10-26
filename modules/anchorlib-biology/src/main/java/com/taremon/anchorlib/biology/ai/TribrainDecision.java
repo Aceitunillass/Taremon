@@ -149,8 +149,9 @@ final class TribrainDecision {
   }
 
   private static boolean responds(InstinctSignals.Signal signal, NormalizedUtility.Candidate candidate) {
-    return signal.responseActions().contains(candidate.action())
-        && (signal.hazard() != InstinctSignals.Hazard.NUTRITION || LifeGoalRisk.nutritionCandidate(candidate));
+    return signal.hazard() == InstinctSignals.Hazard.NUTRITION
+        ? LifeGoalRisk.nutritionResponse(candidate)
+        : signal.responseActions().contains(candidate.action());
   }
 }
 

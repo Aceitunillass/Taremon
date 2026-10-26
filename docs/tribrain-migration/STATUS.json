@@ -3,13 +3,13 @@
   "branch": "work/tribrain-global-ai",
   "baseline_commit": "6b8b5e1edc0b83c379a19cf1098916472872f1cd",
   "baseline_tree": "4515dc3983c6c3a291490868873a42d0a874dd09",
-  "checkpoint": "CP03c-defensive-repertoire-and-physical-food-controls",
-  "validation": "FIVE_MODULES_1780_NORMALS_PASS;FOCUSED5_OF6;PHYSICAL_CONTROLS2_OF2;GLOBAL_MIGRATION_INCOMPLETE",
+  "checkpoint": "CP03c-nutrition-access-candidate",
+  "validation": "NUTRITION_ACCESS_NOT_YET_VALIDATED;PRIOR_CODE_f335459_HAS_1780_NORMAL_PASSES",
   "verified_source_blobs": 11094,
   "production_changes": true,
   "migration_complete": false,
   "baseline_build": "PASSED: five modules, 1693 normal +36 EGL",
-  "next_action": "CP03d: implement bounded salient memory within existing learning and preserve outcome identity; CP04 remaining direct/aggregate/stage routes; CP05 diagnostics/performance; full regression remains open.",
+  "next_action": "Validate nutrition-access semantics and unchanged historical emergence test; continue salient memory and remaining routes; checkpoints before long test runs and after every verified block.",
   "audit_complete": false,
   "source_restored_after_reset": true,
   "source_archive_library_id": "libfile_4e2af782943081918aa6cf1c2de7c9bc",
@@ -128,7 +128,7 @@
   "biological_capture_connected": true,
   "common_capture_route_identities": 32,
   "cp03a_new_tests": 7,
-  "candidate_code_commit": null,
+  "candidate_code_commit": "THIS_COMMIT",
   "previous_observed_normal_passes": 1737,
   "previous_observed_focused": {
     "requested_names": 15,
@@ -279,5 +279,6 @@
     "emergence_without_local_food_verified": true,
     "historical_emergence_with_local_food": "Still fails in preceding same-production run; not modified or declared resolved",
     "migration_complete": false
-  }
+  },
+  "expected_normal_tests": 1782
 }

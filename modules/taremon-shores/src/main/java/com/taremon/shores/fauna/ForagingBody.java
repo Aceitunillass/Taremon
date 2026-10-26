@@ -976,6 +976,7 @@ public final class ForagingBody extends MetabolicBody implements ColonialHost {
                   0,
                   fullyBuried() && exitPoint() != null,
                   "adjacent physically clear exit")
+              .nutritionAccess(observedMeal && hypoxia <= 500)
               .interrupt(
                   hypoxia > 500
                       || observedMeal && hunger > .6 && threatScore() < .3));

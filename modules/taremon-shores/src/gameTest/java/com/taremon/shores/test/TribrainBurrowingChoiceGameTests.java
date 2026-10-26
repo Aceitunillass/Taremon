@@ -32,13 +32,11 @@ public final class TribrainBurrowingChoiceGameTests {
   @GameTest(template = "empty", templateNamespace = "taremon_save6_qa", timeoutTicks = 40)
   public static void buriedLocalForagingActuallyPaysFiniteFoodWithoutAnEmergenceCommand(GameTestHelper h) {
     var f = fixture(h);
+    // Isolate paid local intake. Competition with a perceived external meal is tested below.
+    Reef327GameTests.field(f.animal(), "foodTarget", null);
     Feeding019GameTests.choose(h, f.anchor(), f.animal());
     h.assertTrue(f.animal().biologicalAction().equals("FORAGE"),
         "The current negotiated decision selects the real local meal");
-    var emerge = f.animal().biologicalDecision().evaluations().stream()
-        .filter(e -> e.candidate().action().equals("EMERGE")).findFirst().orElseThrow();
-    h.assertTrue(emerge.eligible() && !emerge.candidate().hardInterrupt(),
-        "Emergence remains available as a negotiable alternative; no fake emergency");
     double before = f.cell().detritus, hunger = f.animal().hungerScore();
     double reserve = f.animal().metabolism.reserve;
     Reef327GameTests.call(f.animal(), "execute",
@@ -49,6 +47,22 @@ public final class TribrainBurrowingChoiceGameTests {
         "The paid food reaches the existing hunger and reserve accounting");
     h.assertTrue(((Number) Prerelease01GameTests.get(f.animal(), "burrow")).intValue() == 2,
         "The existing local food motor works while buried, without a second movement motor");
+    Reef327GameTests.done(h, f.anchor());
+  }
+
+  @GameTest(template = "empty", templateNamespace = "taremon_save6_qa", timeoutTicks = 40)
+  public static void observedExternalMealMakesEmergenceARealNegotiableNutritionStep(GameTestHelper h) {
+    var f = fixture(h);
+    double foodBefore = f.cell().detritus, reserveBefore = f.animal().metabolism.reserve;
+    Feeding019GameTests.choose(h, f.anchor(), f.animal());
+    var emerge = f.animal().biologicalDecision().evaluations().stream()
+        .filter(e -> e.candidate().action().equals("EMERGE")).findFirst().orElseThrow();
+    h.assertTrue(emerge.eligible() && !emerge.candidate().hardInterrupt(),
+        "Emergence remains available as a negotiable alternative; no fake emergency");
+    h.assertTrue(f.animal().biologicalAction().equals("EMERGE"),
+        "The first physical step toward a known meal competes as nutrition rather than unrelated safety");
+    h.assertTrue(f.cell().detritus == foodBefore && f.animal().metabolism.reserve == reserveBefore,
+        "Planning the exit neither fabricates intake nor spends physiology a second time");
     Reef327GameTests.done(h, f.anchor());
   }
 

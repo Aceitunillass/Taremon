@@ -127,6 +127,16 @@ public final class NormalizedUtility {
           circadianPhase, circadianAffinity, circadianMultiplier);
     }
 
+    /** A provider-validated first step toward already-perceived food, not paid intake.
+     * Physical availability still belongs to allowed/preflight; this conveys the goal. */
+    public Candidate nutritionAccess(boolean knownMeal) {
+      if (!knownMeal) return this;
+      return new Candidate(action, target, Genome17.Primary.RESOURCE, benefit, urgency,
+          energyCost, risk, distance, handling, switching, allowed, gate, profile,
+          "NUTRITION_ACCESS", ambient, hardInterrupt,
+          circadianPhase, circadianAffinity, circadianMultiplier);
+    }
+
     public Candidate risk(double value) {
       return new Candidate(
           action,

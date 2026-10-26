@@ -34,6 +34,14 @@ public final class LifeGoalRisk {
         && c.benefit() > .2;
   }
 
+  /** Preparatory movement may address hunger without claiming food was reached or consumed. */
+  public static boolean nutritionResponse(NormalizedUtility.Candidate c) {
+    return nutritionCandidate(c)
+        || c.allowed() && c.benefit() > .2
+            && c.need() == com.taremon.anchorlib.biology.genetics.Genome17.Primary.RESOURCE
+            && c.category().equals("NUTRITION_ACCESS");
+  }
+
   private static NormalizedUtility.Candidate immediate(NormalizedUtility.Candidate c, String category) {
     return new NormalizedUtility.Candidate(
         c.action(),
