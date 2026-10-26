@@ -35,7 +35,7 @@ public final class ReportedMotionRegressionGameTests {
     h.assertTrue(e.cycle.mass()==mass,"Selecting recovery cannot change paid biomass");
     double maxStep=0;int steps=0;
     for(;steps<250 && e.mobile();steps++) {
-      if(steps%20==0)e.cycle.tick(e,l,a,20);
+      if(steps%20==0){ExecutionFixture.advance(e,20);e.cycle.tick(e,l,a,20);}
       var before=e.position();
       Reef327GameTests.call(e,"steer",new Class<?>[]{net.minecraft.server.level.ServerLevel.class,EcosystemData.Anchor.class},l,a);
       maxStep=Math.max(maxStep,e.position().distanceTo(before));

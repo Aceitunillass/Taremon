@@ -100,3 +100,10 @@ SOURCE_FILES_SHA256.json permite comprobar bytes. Leer STATUS y CURRENT_* antes 
 1737 normales pasan; integración completa sigue con 37 fallos y dos nombres nuevos variables
 sin atribución confirmada. Captura biológica conectada; BrainPipeline/ActionArbiter/ActionExecution
 no controlan cuerpos todavía. No confundir este checkpoint con una migración completa.
+
+CP03b build inicial guardado: libfile_df6daa5fa2308191a6b944b4e59dd714,
+Taremon_Tribrain_CP03b_Build_Evidence.zip; 33172740 bytes;
+SHA256 03c9c8afea004ff546f25baffd23751b54e8465a77eb073c84c78af70b50fb6d.
+Código 127b3febf19ef1cda52e45847670c2a4ac1ec492, cinco JAR, XML de 1758 normales acumulados
+(210 Core reutilizados), siete clases/contratos de ejecución y soporte local. Source en GitHub;
+los nuevos GameTests y correcciones de reloj de fixtures continúan validándose.

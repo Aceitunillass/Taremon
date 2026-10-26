@@ -120,3 +120,26 @@ Control aislado a los mismos 100 TPS, mismos tres tests y ninguna aserción modi
 Los dos nombres nuevos pasan aislados con ambas revisiones. Quedan ABIERTOS como fallos
 variables de suite completa; no se da por demostrada ausencia de regresión ni causa nueva.
 CURRENT_CASE_CONTROLS.json conserva los dos controles y sus revisiones.
+
+## CP03b candidato: primeras comprobaciones
+
+Código de producción 127b3febf19ef1cda52e45847670c2a4ac1ec492. Cinco módulos compilan;
+1758 normales acumulados, 21 nuevos en Biology. Core210 reutilizado; las otras 1548 normales
+se ejecutaron. No se reejecuta EGL. Evidencia de build inicial:
+Taremon_Tribrain_CP03b_Build_Evidence.zip, libfile_df6daa5fa2308191a6b944b4e59dd714,
+33172740 bytes, SHA256 03c9c8afea004ff546f25baffd23751b54e8465a77eb073c84c78af70b50fb6d.
+
+Primera ronda focalizada a 20 TPS: 22 ejecuciones, 19 aprobadas y 3 fallidas. Las cuatro
+regresiones nuevas pasan: matriz de 33 cuerpos reales con NBT/ciclo único; escena de conchas
+que suspende la tarea y conserva una transferencia; urgencia respiratoria que libera ambos
+actores; alimentación real de esponja bloqueada durante suspensión y reanudada tras validar.
+DEEP_HAGFISH conserva el fallo previo. Otras dos fallan porque sus fixtures invocaban varios
+periodos de producción con dt=20 sin avanzar el reloj del organismo: el segundo periodo
+se rechazaba correctamente como repetición del mismo ciclo.
+
+Se conservó esa ronda antes de corregir preparación. ExecutionFixture.advance usa el
+SimulationTime real del cuerpo y avanza la duración de cada periodo manual. Se aplica a
+las dos llamadas de alimentación/esqueleto de Reef327GameTests y al bucle de recuperación
+de anémona de ReportedMotionRegressionGameTests. No cambia ninguna aserción, timeout,
+tolerancia, recurso ni fórmula de producción. Repetición actual: ambos casos pasan (2/2).
+Control con código CP03a y esos mismos fixtures corregidos está en ejecución.

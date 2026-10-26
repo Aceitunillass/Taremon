@@ -153,6 +153,7 @@ public final class Reef327GameTests {
     s.cycle.metabolism.reserve = 0;
     s.cycleStats(900, 900, 700);
     double before = c.mass() + s.cycle.mass();
+    ExecutionFixture.advance(s, 20);
     s.cycle.tick(s, h.getLevel(), a, 20);
     h.assertTrue(
         s.cycle.detritusConsumed > 0 && s.cycle.abioticConsumed == 0 && c.phyto == 3,
@@ -169,6 +170,7 @@ public final class Reef327GameTests {
     h.getLevel().addFreshEntity(bones);
     s.cycleStats(900, 900, 700);
     double mass = bones.mass();
+    ExecutionFixture.advance(s, 20);
     s.cycle.tick(s, h.getLevel(), a, 20);
     h.assertTrue(
         bones.mass() < mass && s.cycle.bonesConsumed > 0,

@@ -135,3 +135,28 @@ ActionExecution evita doble pulso/terminalidad dentro de su instancia; no promet
 transacción distribuida de mundo/guardado. Pagos discretos, compensación, NBT y evidencia
 committed de escenas deben enlazarse a los contratos existentes en CP03. Las fuerzas físicas
 continuas (gravedad/corrientes incluso descansando) no son una segunda decisión conductual.
+
+## CP03b — ejecución conectada, candidato en validación
+
+AnimalBrain es ahora el dueño de ActionExecution y de su único GoalExecution interno.
+Cada compromiso mantiene identidad propia, terminalidad y marca del ciclo ejecutado;
+volver a pulsar el mismo instante no ejecuta de nuevo el motor. La validación física
+sigue precediendo al motor y la verificación sigue requiriendo hechos del cuerpo.
+Una sustitución síncrona de objetivo, suspensión o escena impide atribuir resultados al
+reemplazo. Los motores compuestos consultan motorActive entre pasos que puedan ceder control.
+
+Los efectores de ModularFeeding, SettlementFilterFeeding, PorousFilterFeeding y la caza
+de FlightBody pasan al callback protegido. ArticulatedBody y MetabolicBody ya usaban ese
+callback. Las escenas mantienen su propio motor temporal: suspenden tareas al empezar y
+las retiran al terminar para exigir nueva selección. committed/detached y pagos de contacto
+se conservan, sin nuevo controlador que compita por el mismo cuerpo.
+
+CommitmentSequence y ExecutionLifecycle son metadatos opcionales aditivos bajo el mismo
+DecisionPipeline Version=1. Un tag antiguo sigue cargando. Terminalidad y LastPulse no se
+reproducen tras recarga; una tarea suspendida se retira y exige nueva selección porque
+la coreografía y referencias de mundo no se persisten. Una tarea en curso vuelve a validar
+su objetivo antes de mover. No se añade atomicidad entre mundo y NBT ni ledger distribuido.
+
+No se asigna una caducidad arbitraria a objetivos continuos: conservan watchdog de aproximación.
+Los plazos de objetivos temporales deben proceder del adaptador físico al conectar el árbitro.
+BrainPipeline/ActionArbiter siguen pendientes; no hay migración global ni adaptación de cohortes.
