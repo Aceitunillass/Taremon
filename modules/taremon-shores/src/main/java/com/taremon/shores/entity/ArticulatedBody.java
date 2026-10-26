@@ -3793,8 +3793,8 @@ public final class ArticulatedBody extends PathfinderMob
         0,
         0,
         0,
-        threatLevel > .08,
-        "real perceived threat",
+        threatLevel > .08 && (morph.bivalve() || canBurrow() || shell() != null || rememberedThreatPosition() != null),
+        "real perceived threat with physical cover or a known escape direction",
         false,
         getLastHurtByMob() != null && tickCount - getLastHurtByMobTimestamp() < 40,
         null,
@@ -6975,3 +6975,4 @@ public final class ArticulatedBody extends PathfinderMob
     com.taremon.anchorlib.biology.extension.BiologyExtensions.remove(getUUID());
   }
 }
+

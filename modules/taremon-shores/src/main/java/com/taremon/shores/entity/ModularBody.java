@@ -95,6 +95,7 @@ public final class ModularBody extends InterpolatedEntity
   private Vec3 lastThreatPosition, escapeGoal;
   private double emissionTicks = -1;
   private int hurtFlash;
+  private double contactDamageUntil = -1;
 
   public boolean hurtFlashing() {
     return hurtFlash > 0;
@@ -372,8 +373,14 @@ public final class ModularBody extends InterpolatedEntity
   @Override
   public com.taremon.anchorlib.biology.ai.InstinctSignals decisionPhysiology(
       com.taremon.anchorlib.biology.ai.DecisionContext.BiologicalInputs inputs) {
-    return com.taremon.shores.biology.ShoreBrainContext.physiology(inputs,
-        Double.POSITIVE_INFINITY, Double.POSITIVE_INFINITY);
+    var signals = new java.util.ArrayList<>(com.taremon.shores.biology.ShoreBrainContext.physiology(inputs,
+        Double.POSITIVE_INFINITY, Double.POSITIVE_INFINITY).signals());
+    if (inputs.biology().simulationTime() <= contactDamageUntil && inputs.biology().threat() >= .70)
+      signals.add(new com.taremon.anchorlib.biology.ai.InstinctSignals.Signal(
+          com.taremon.anchorlib.biology.ai.InstinctSignals.Hazard.DAMAGE,
+          com.taremon.anchorlib.biology.ai.InstinctSignals.Urgency.CRITICAL, 1, 0,
+          java.util.Set.of("FLEE", "RETRACT"), "Recorded contact; existing .70 threat and .001 decay budget"));
+    return new com.taremon.anchorlib.biology.ai.InstinctSignals(signals);
   }
 
   public boolean passiveFlowAvailable() {
@@ -1103,6 +1110,8 @@ public final class ModularBody extends InterpolatedEntity
     level().broadcastEntityEvent(this, (byte) 2);
     com.taremon.shores.biology.PsychologyAwareness.attacked(this, source.getEntity());
     cycle.threat = 1;
+    // Existing interrupt budget (1-.70)/.001, recorded independently of animation timing.
+    contactDamageUntil = ecologicalTime() + 300;
     lastThreatPosition = source.getSourcePosition();
     escapeGoal = null;
     cycle.movementTarget = null;
@@ -1319,6 +1328,7 @@ public final class ModularBody extends InterpolatedEntity
   protected void addAdditionalSaveData(CompoundTag t) {
     com.taremon.anchorlib.biology.extension.BiologyExtensions.save(getUUID(), t);
     t.putDouble("DryExposure", dryExposure);
+    if (contactDamageUntil >= ecologicalTime()) t.putDouble("ContactDamageUntil", contactDamageUntil);
     t.putInt("CnidarianVersion", 1);
     t.putBoolean("RootsExposed", rootsExposed);
     t.putInt("SupportFace", supportFace());
@@ -1346,6 +1356,9 @@ public final class ModularBody extends InterpolatedEntity
     setMorph(CnidarianMorph.valueOf(t.getString("Morph")));
     ecosystem = t.hasUUID("Ecosystem") ? t.getUUID("Ecosystem") : null;
     clock.restore(t.getLong("SimulationUnits"));
+    double savedContact = t.contains("ContactDamageUntil") ? t.getDouble("ContactDamageUntil") : -1;
+    contactDamageUntil = Double.isFinite(savedContact)
+        ? Math.max(-1, Math.min(ecologicalTime() + 300, savedContact)) : -1;
     lastPass = t.getLong("LastPass");
     readableNumber = t.getLong("ReadableNumber");
     deathCredited = t.getBoolean("DeathCredited");
@@ -1542,3 +1555,4 @@ public final class ModularBody extends InterpolatedEntity
             }));
   }
 }
+

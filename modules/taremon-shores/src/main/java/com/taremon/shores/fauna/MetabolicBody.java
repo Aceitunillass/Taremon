@@ -2208,10 +2208,16 @@ public abstract class MetabolicBody extends PathfinderMob
 
   @Override
   public InstinctSignals decisionPhysiology(DecisionContext.BiologicalInputs inputs) {
-    return ShoreBrainContext.physiology(inputs,
+    var signals = new ArrayList<>(ShoreBrainContext.physiology(inputs,
         ShoreBrainContext.exposureDeadline(AnimalPhysiology.day(anchor()) * physiology().anoxiaGraceDays()
             * genetics.profile().resilience() - hypoxia, cell == null ? 0 : oxygenDose()),
-        600 - dryStress);
+        600 - dryStress).signals());
+    // Existing real-hit window, including player attacks; never infer it from learned fear.
+    if (age < lastHitUntil)
+      signals.add(new InstinctSignals.Signal(InstinctSignals.Hazard.DAMAGE,
+          InstinctSignals.Urgency.CRITICAL, 1, 0, Set.of("FLEE"),
+          "Existing finite real-attack response window"));
+    return new InstinctSignals(signals);
   }
 
   @Override
@@ -2388,3 +2394,4 @@ public abstract class MetabolicBody extends PathfinderMob
     entityData.set(PREGNANT, reproduction.fertilized || internalBrood != null || carryingBrood());
   }
 }
+

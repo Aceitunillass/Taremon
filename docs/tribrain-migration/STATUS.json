@@ -3,38 +3,46 @@
   "branch": "work/tribrain-global-ai",
   "baseline_commit": "6b8b5e1edc0b83c379a19cf1098916472872f1cd",
   "baseline_tree": "4515dc3983c6c3a291490868873a42d0a874dd09",
-  "checkpoint": "CP03c-arbitration-connected-candidate",
-  "validation": "INITIAL_BUILD_1776_NORMAL_36_EGL_PASSED; REFINED_PREFLIGHT_IN_PROGRESS; FULL_INTEGRATION_PENDING",
+  "checkpoint": "CP03c-reconstructed-refinement-revalidation-pending",
+  "validation": "PENDING_REVALIDATION_AFTER_AUTOMATED_WORKSPACE_PRUNING",
   "verified_source_blobs": 11033,
   "production_changes": true,
   "migration_complete": false,
   "baseline_build": "PASSED: five modules, 1693 normal +36 EGL",
-  "next_action": "Validate final CP03c revision and compare full suite against CP03b; then unify initial/damage/scene authority and migrate aggregate, symbiont, sessile and support-stage routes.",
+  "next_action": "Rebuild reconstructed candidate with Java21/Gradle8.12 and withPsychology; validate 1780 normal tests and 624 GameTests, preserve logs immediately; then continue aggregate/sessile and direct-controller migration.",
   "audit_complete": false,
   "source_restored_after_reset": true,
   "source_archive_library_id": "libfile_4e2af782943081918aa6cf1c2de7c9bc",
   "source_archive_sha256": "53151dcaf05b40fa33e805cebac91486fba2ab4f1c6937a4f51d7b1bd62e6efb",
-  "previous_checkpoint_commit": "870e5f626664acd6cf76cdf915d1f194b825709d",
+  "previous_checkpoint_commit": "518ca281db8ef83f601669308bb18fa6641ae42a",
   "catalogue_morphs": 44,
   "catalogue_auxiliary_representations": 5,
   "behavior_migration_started": true,
   "baseline_checkpoint_commit": "ae0083036bca0fee1a6256286aad5fe2cc21882d",
   "baseline_evidence_library_id": "libfile_9afb9883facc819195cf1f382c7dac41",
-  "validated_code_commit": "67727b60d8cf910710dd477af9f34fa3005bba73",
+  "validated_code_commit": "518ca281db8ef83f601669308bb18fa6641ae42a",
   "profile_contracts": 44,
   "runtime_registry_inventory": "PASSED:44",
-  "normal_tests_accumulated": 1759,
+  "normal_tests_accumulated": 1778,
   "normal_tests_executed_last_build": 1549,
   "normal_tests_reused_last_build": 210,
   "graphics_tests_baseline": 36,
   "gametests_current": {
-    "code_revision": "67727b60d8cf910710dd477af9f34fa3005bba73",
-    "total": 621,
-    "passed": 584,
-    "failed": 37,
-    "gradle_exit": 1,
-    "qa_tick_rate": 100,
-    "note": "Four new tests pass. Full CP03a control with the same clock corrections passes579/fails38 of617. Different names vary; no closure or regression absence claimed."
+    "status": "REVALIDATION_PENDING",
+    "expected_total": 624,
+    "observed_previous_full": {
+      "code_revision": "518ca281db8ef83f601669308bb18fa6641ae42a",
+      "total": 623,
+      "passed": 582,
+      "failed": 41,
+      "raw_evidence_available": false
+    },
+    "archived_focused": {
+      "total": 24,
+      "passed": 23,
+      "failed": 1,
+      "code_revision": "518ca281db8ef83f601669308bb18fa6641ae42a"
+    }
   },
   "focused_gametests": {
     "code_revision": "67727b60d8cf910710dd477af9f34fa3005bba73",
@@ -165,12 +173,25 @@
     "current_version_number": 0
   },
   "arbiter_scope": "33 individual morph routes only; not all stages/direct controllers",
-  "cp03c_new_unit_tests": 19,
-  "cp03c_new_gametests": 2,
+  "cp03c_new_unit_tests": 21,
+  "cp03c_new_gametests": 3,
   "cp03c_initial_build": {
     "code_revision": "0b3d96c05a084a93e8de3d22d331e5c6b6a6d7d5",
     "normal_passed": 1776,
     "graphics_passed": 36,
     "gradle_exit": 0
+  },
+  "expected_normal_tests_after_reconstruction": 1780,
+  "individual_arbitration_routes": 33,
+  "final_refinements_reconstructed": true,
+  "raw_unarchived_evidence_pruned": true,
+  "cp03c_build_evidence": {
+    "library_file_id": "libfile_d37715833d308191be1aa59f107a5a1e",
+    "filename": "Taremon_Tribrain_CP03c_Build_Evidence.zip",
+    "bytes": 33255497,
+    "sha256": "a2032685b62f0e5578df8dcd22892a723008665b1028f8bf6bb7ffec65a83e35",
+    "compiled_code_commit": "518ca281db8ef83f601669308bb18fa6641ae42a",
+    "current_version_number": 0
   }
 }
+

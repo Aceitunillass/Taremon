@@ -79,6 +79,10 @@ public final class TribrainArbitrationGameTests {
   @GameTest(template="empty", templateNamespace="taremon_coordinated019_qa", timeoutTicks=40)
   public static void whaleContextDistinguishesAscentPressureFromRealAirExhaustionWithoutSpendingAir(GameTestHelper h) {
     var a = Reef327GameTests.arena(h); var body = Coordinated019GameTests.whale(h, a, Coordinated019GameTests.center(a));
+    var surface = (net.minecraft.world.phys.Vec3) Prerelease01GameTests.call(body, "findSurface",
+        new Class<?>[]{EcosystemData.Anchor.class}, a);
+    h.assertTrue(surface != null, "The fixture has a real loaded nearby atmospheric-air destination");
+    Reef327GameTests.field(body, "surface", surface);
     Reef327GameTests.field(body, "air", .5);
     var normal = ShoreBrainContext.scope(body, body.decisionInputs());
     h.assertTrue(normal.physiology().emergency().isEmpty(), "An anticipatory ascent signal is not actual exhaustion");
@@ -98,4 +102,48 @@ public final class TribrainArbitrationGameTests {
         "Capturing a context never advances respiration");
     Reef327GameTests.done(h, a);
   }
+
+  @GameTest(template="empty", templateNamespace="taremon_coordinated019_qa", timeoutTicks=40)
+  public static void realPlayerHitIsCapturedFromTheBodiesFiniteAttackWindowBeforeDeliberation(GameTestHelper h) {
+    var a = Reef327GameTests.arena(h);
+    var body = Coordinated019GameTests.expansion(h, a, FaunaMorph.FORAGER_FISH, Coordinated019GameTests.center(a));
+    SurvivalMovementGameTests.attack(h, body);
+    var context = ShoreBrainContext.scope(body, body.decisionInputs());
+    var emergency = context.physiology().emergency().orElseThrow();
+    h.assertTrue(emergency.hazard() == InstinctSignals.Hazard.DAMAGE
+        && emergency.responseActions().equals(Set.of("FLEE")),
+        "Actual player damage uses the existing finite body event rather than mob-only fear");
+    body.discard();
+    var hermit = Coordinated019GameTests.creature(h, a, ShoreMorph.HERMIT_CRAB, body.position().add(2, 0, 0));
+    Reef327GameTests.field(hermit, "threatLevel", .9);
+    Reef327GameTests.call(hermit, "utilityAct", new Class<?>[]{EcosystemData.Anchor.class, long.class},
+        a, (long) hermit.ecologicalTime());
+    var escape = hermit.biologicalDecision().evaluations().stream()
+        .filter(e -> e.candidate().action().equals("SAFE")).findFirst().orElseThrow();
+    h.assertTrue(!escape.candidate().allowed() && !escape.eligible(),
+        "Abstract fear cannot advertise an executable escape without a real direction");
+    var cover = Coordinated019GameTests.shell(h, a, hermit.position()); cover.attach(hermit);
+    Reef327GameTests.call(hermit, "utilityAct", new Class<?>[]{EcosystemData.Anchor.class, long.class},
+        a, (long) hermit.ecologicalTime());
+    h.assertTrue(hermit.biologicalDecision().evaluations().stream()
+        .anyMatch(e -> e.candidate().action().equals("SAFE") && e.candidate().allowed()),
+        "Real cover permits a stationary safety response without an escape vector");
+    hermit.discard(); cover.discard();
+    var cn = ShoreContent.CNIDARIAN.get().create(h.getLevel());
+    cn.setPos(Coordinated019GameTests.center(a)); cn.initialize(a, CnidarianMorph.JELLYFISH, true);
+    h.getLevel().addFreshEntity(cn); a.participants.register(cn);
+    var attacker = h.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
+    h.assertTrue(cn.hurt(h.getLevel().damageSources().playerAttack(attacker), .1f), "Real cnidarian contact");
+    var saved = cn.saveWithoutId(new net.minecraft.nbt.CompoundTag());
+    var copy = ShoreContent.CNIDARIAN.get().create(h.getLevel()); copy.load(saved);
+    h.assertTrue(ShoreBrainContext.scope(copy, copy.decisionInputs()).physiology().signals().stream()
+        .anyMatch(s -> s.hazard() == InstinctSignals.Hazard.DAMAGE),
+        "Contact evidence survives reload independently of animation or mob fields");
+    saved.remove("ContactDamageUntil"); copy.load(saved);
+    h.assertTrue(ShoreBrainContext.scope(copy, copy.decisionInputs()).physiology().signals().stream()
+        .noneMatch(s -> s.hazard() == InstinctSignals.Hazard.DAMAGE),
+        "An old save containing fear alone cannot fabricate physical contact");
+    cn.discard(); Reef327GameTests.done(h, a);
+  }
 }
+

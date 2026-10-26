@@ -211,4 +211,42 @@ class TribrainRegistryIntegrationTest {
     assertNull(r.execute(o, d, c -> "READY", c -> { o.state.commitment = replacement; return false; }));
     assertSame(replacement, o.state.commitment);
   }
+
+  @Test void urgentNutritionValuesRealLocalForageWithoutInventingARemoteMeal() {
+    var o = organism(); o.hunger = .9;
+    var signal = new InstinctSignals.Signal(InstinctSignals.Hazard.NUTRITION, InstinctSignals.Urgency.URGENT,
+        .9, Double.POSITIVE_INFINITY, Set.of("FORAGE"), "measured severe hunger");
+    var d = registry(.5, new InstinctSignals(List.of(signal))).decide(o,
+        List.of(candidate("FORAGE", "cell:1", .5), candidate("FORAGE", "cell:2", .5).target("cell:2", .5, 0)));
+    var local = d.evaluations().stream().filter(e -> e.candidate().target().equals("cell:1")).findFirst().orElseThrow();
+    var remote = d.evaluations().stream().filter(e -> e.candidate().target().equals("cell:2")).findFirst().orElseThrow();
+    assertEquals(1, local.trace().get("instinctiveValue").getAsDouble());
+    assertTrue(remote.trace().get("instinctiveValue").getAsDouble() < 1);
+    assertEquals("cell:1", d.chosen().candidate().target());
+    for (double consciousness : new double[]{0, 1}) {
+      var next = organism(); next.hunger = .9;
+      var choice = registry(consciousness, new InstinctSignals(List.of(signal))).decide(next,
+          List.of(candidate("FORAGE", "cell:1", .21), candidate("SURVEY", "cell:2", 1)));
+      assertEquals(consciousness == 0 ? "FORAGE" : "SURVEY", choice.chosen().candidate().action(),
+          "Urgency remains negotiable: high-C deliberation can prefer a larger benefit");
+      assertFalse(choice.chosen().candidate().hardInterrupt());
+    }
+  }
+
+  @Test void concurrentUrgentNeedsDoNotDependOnTheOrderTheirSensorsReportedThem() {
+    var food = new InstinctSignals.Signal(InstinctSignals.Hazard.NUTRITION, InstinctSignals.Urgency.URGENT,
+        .9, Double.POSITIVE_INFINITY, Set.of("FORAGE"), "measured hunger");
+    var water = new InstinctSignals.Signal(InstinctSignals.Hazard.HYDRATION, InstinctSignals.Urgency.URGENT,
+        .8, Double.POSITIVE_INFINITY, Set.of("DRINK"), "measured thirst");
+    var candidates = List.of(candidate("FORAGE", "cell:1", .7), candidate("DRINK", "cell:2", .7),
+        candidate("SURVEY", "cell:3", 1));
+    var first = registry(.5, new InstinctSignals(List.of(food, water))).decide(organism(), candidates);
+    var second = registry(.5, new InstinctSignals(List.of(water, food))).decide(organism(), candidates);
+    for (var e : first.evaluations()) {
+      var other = second.evaluations().stream().filter(x -> x.candidate().action().equals(e.candidate().action())).findFirst().orElseThrow();
+      assertEquals(e.score(), other.score(), 1e-12);
+    }
+    assertEquals(first.chosen().candidate().action(), second.chosen().candidate().action());
+  }
 }
+

@@ -25,13 +25,14 @@ public final class ShoreBrainContext {
     var measured = organism.decisionPhysiology(inputs);
     // A fresh measured hit is distinct from a visually inferred threat or remembered fear.
     var signals = new ArrayList<>(measured.signals());
-    if (entity instanceof LivingEntity body && body.getLastHurtByMob() != null
+    if (signals.stream().noneMatch(s -> s.hazard() == InstinctSignals.Hazard.DAMAGE)
+        && entity instanceof LivingEntity body && body.getLastHurtByMob() != null
         && body.tickCount >= body.getLastHurtByMobTimestamp()
         && body.tickCount - body.getLastHurtByMobTimestamp() < 40) {
       signals.add(new InstinctSignals.Signal(InstinctSignals.Hazard.DAMAGE,
-          inputs.biology().health() < .3 ? InstinctSignals.Urgency.CRITICAL : InstinctSignals.Urgency.URGENT,
+          InstinctSignals.Urgency.CRITICAL,
           inputs.biology().threat(), 0,
-          Set.of("FLEE", "ESCAPE", "SAFE", "HIDE", "DEFEND", "DEFEND_BROOD", "DEFEND_OYSTER"),
+          Set.of("FLEE", "ESCAPE", "SAFE", "HIDE", "CAMOUFLAGE", "DEFEND", "DEFEND_BROOD", "DEFEND_OYSTER"),
           "Recent real body damage; perceived threat alone is negotiable"));
     }
     return scope(entity, organism, new InstinctSignals(signals));
@@ -72,10 +73,11 @@ public final class ShoreBrainContext {
     if (inputs.biology().hunger() >= .8)
       signals.add(new InstinctSignals.Signal(InstinctSignals.Hazard.NUTRITION,
           InstinctSignals.Urgency.URGENT, inputs.biology().hunger(), Double.POSITIVE_INFINITY,
-          Set.of("FEED", "FILTER", "SEDIMENT_FILTER", "GRAZE", "DEPOSIT_FEED", "FILTER_PLANKTON",
+          Set.of("FEED", "FORAGE", "FILTER", "SEDIMENT_FILTER", "GRAZE", "DEPOSIT_FEED", "FILTER_PLANKTON",
               "SUCTION_FEED", "MICRO_FEED", "LUNGE_FEED", "HUNT", "SCAVENGE", "VENTRAL_FEED",
               "GRAZE_ANEMONE", "GRAZE_CORAL", "GRAZE_POLYP", "GRAZE_SPONGE", "GRAZE_OPAL"),
           "Existing severe-hunger threshold; actual availability remains a provider/preflight gate"));
     return new InstinctSignals(signals);
   }
 }
+

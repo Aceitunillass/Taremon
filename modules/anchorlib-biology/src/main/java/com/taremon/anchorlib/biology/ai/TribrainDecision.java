@@ -22,6 +22,11 @@ final class TribrainDecision {
     var oldValues = new ArrayList<NormalizedUtility.Evaluation>();
     var proposals = new ArrayList<ActionArbiter.Proposal>();
     var memories = new ArrayList<DecisionContext.MemoryCue>();
+    var actionableUrgencies = scope.physiology().signals().stream()
+        .filter(s -> s.urgency() == InstinctSignals.Urgency.URGENT)
+        .filter(s -> candidates.stream().anyMatch(c -> c.allowed()
+            && !state.failures.blocked(TargetKey.parse(c.target()), now) && responds(s, c)))
+        .toList();
     for (var original : candidates) {
       var key = TargetKey.parse(original.target());
       var c = state.failures.blocked(key, now) ? original.gate(false, "target failure cooldown") : original;
@@ -32,9 +37,15 @@ final class TribrainDecision {
       var deliberative = NormalizedUtility.evaluate(c, g, same, crisis, null, now,
           same ? Math.max(0, now - current.started()) : 0);
       double i = NormalizedUtility.preview(c, g);
-      for (var signal : scope.physiology().signals())
-        if (signal.urgency() == InstinctSignals.Urgency.URGENT
-            && signal.responseActions().contains(c.action())) i = Math.max(i, 1);
+      double unattended = 1;
+      boolean urgentRelief = false;
+      for (var signal : actionableUrgencies) {
+        if (responds(signal, c)) urgentRelief = true;
+        else unattended *= 1 - signal.objectiveRisk();
+      }
+      // Value the cost of leaving an urgent, addressable need unattended only in instinct.
+      // Deliberation and memory still negotiate the choice; this is not a hard priority.
+      i = (urgentRelief ? 1 : i) * unattended;
       var action = new UtilityEngine.ActionProposal(c.action(), key, c.category(),
           deliberative.expectedBenefit(), deliberative.perceivedCost(), deliberative.perceivedRisk(),
           c.distance(), c.handling(), c.switching(), c.profile(), c.allowed(), c.gate(), false);
@@ -136,4 +147,10 @@ final class TribrainDecision {
   private static double signed(double value) {
     return Double.isFinite(value) ? Math.max(-1, Math.min(1, value)) : 0;
   }
+
+  private static boolean responds(InstinctSignals.Signal signal, NormalizedUtility.Candidate candidate) {
+    return signal.responseActions().contains(candidate.action())
+        && (signal.hazard() != InstinctSignals.Hazard.NUTRITION || LifeGoalRisk.nutritionCandidate(candidate));
+  }
 }
+
