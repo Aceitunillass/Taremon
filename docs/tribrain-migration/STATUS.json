@@ -45,12 +45,14 @@
     "qa_tick_rate": 20
   },
   "checkpoint_package": {
-    "library_file_id": "libfile_87cd3731f4648191a56ee66adcba0195",
-    "filename": "Taremon_Tribrain_CP02b_Source_Jars_Evidence.zip",
-    "bytes": 177671217,
-    "sha256": "f1734b37b31d3bd161e30e37b4d5805545c2b4f2f4cede402f8fc04bd7f181db",
-    "snapshot_commit": "e6728bf794691de37268d33248eace3fd9ad03e8",
+    "library_file_id": "libfile_665bd5129cf48191886f5d5775078a7b",
+    "filename": "Taremon_Tribrain_CP03a_Source_Jars_Evidence.zip",
+    "bytes": 178400733,
+    "sha256": "e80bf50c3f99e50c9a07798156a5236961890472cc419bb328948f7c64f8eabb",
+    "snapshot_commit": "ae2a4cbf2084cbe69ff70c2c03ca1c1d2c611062",
+    "compiled_code_commit": "9c40bbe045bf2515bf0ae8eb0f6e39a8664c630c",
     "source_complete": true,
+    "source_files": 11070,
     "jar_count": 5
   },
   "new_contracts": [
@@ -69,6 +71,15 @@
       "bytes": 177793499,
       "sha256": "fe460ff0bc14756d4894e23e9a3363285e608e5d1bdd5ffd5d2ce749c5686be6",
       "snapshot_commit": "8c821f18804de32861935228cf60dcbccd0bc278",
+      "source_complete": true,
+      "jar_count": 5
+    },
+    {
+      "library_file_id": "libfile_87cd3731f4648191a56ee66adcba0195",
+      "filename": "Taremon_Tribrain_CP02b_Source_Jars_Evidence.zip",
+      "bytes": 177671217,
+      "sha256": "f1734b37b31d3bd161e30e37b4d5805545c2b4f2f4cede402f8fc04bd7f181db",
+      "snapshot_commit": "e6728bf794691de37268d33248eace3fd9ad03e8",
       "source_complete": true,
       "jar_count": 5
     }

@@ -84,3 +84,19 @@ SHA256 5bd68f4da44c311e2df6dc6fbca3b151250ddd6086d02f75829347eb33288acc.
 Incluye cinco JAR 9c40bbe, XML, logs y soporte local. El source completo actual está en GitHub;
 para recuperar sin CLI, usar source CP02b y actualizar los 14 archivos de 9c40bbe más los
 recibos documentales de la rama. El paquete CP03a completo con GameTests se añadirá al terminar.
+
+## CP03a completo conservado
+
+Taremon_Tribrain_CP03a_Source_Jars_Evidence.zip:
+libfile_665bd5129cf48191886f5d5775078a7b, 178400733 bytes;
+SHA256 e80bf50c3f99e50c9a07798156a5236961890472cc419bb328948f7c64f8eabb.
+Guardado confirmado y metadatos locales aplicados. CRC local correcto; 11070 archivos de
+source/documentación, cinco JAR y evidencia regenerada (XML, 617 resultados individuales,
+logs completos, controles aislados y soporte de build). Snapshot ae2a4cbf2084cbe69ff70c2c03ca1c1d2c611062;
+código compilado 9c40bbe045bf2515bf0ae8eb0f6e39a8664c630c.
+
+Extraer Taremon/ para recuperar source sin historial; el historial sigue en la rama GitHub.
+SOURCE_FILES_SHA256.json permite comprobar bytes. Leer STATUS y CURRENT_* antes de continuar.
+1737 normales pasan; integración completa sigue con 37 fallos y dos nombres nuevos variables
+sin atribución confirmada. Captura biológica conectada; BrainPipeline/ActionArbiter/ActionExecution
+no controlan cuerpos todavía. No confundir este checkpoint con una migración completa.
