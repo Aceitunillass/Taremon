@@ -1,0 +1,53 @@
+[
+  {
+    "module": "anchorlib",
+    "added": [],
+    "removed": [],
+    "changed": [
+      "META-INF/MANIFEST.MF"
+    ],
+    "unchanged_assets": 3
+  },
+  {
+    "module": "anchorlib-biology",
+    "added": [],
+    "removed": [],
+    "changed": [
+      "META-INF/MANIFEST.MF",
+      "com/taremon/anchorlib/biology/ai/TribrainDecision.class"
+    ],
+    "unchanged_assets": 0
+  },
+  {
+    "module": "anchorlib-environment",
+    "added": [],
+    "removed": [],
+    "changed": [
+      "META-INF/MANIFEST.MF"
+    ],
+    "unchanged_assets": 34
+  },
+  {
+    "module": "anchorlib-psychology",
+    "added": [],
+    "removed": [],
+    "changed": [
+      "META-INF/MANIFEST.MF"
+    ],
+    "unchanged_assets": 0
+  },
+  {
+    "module": "taremon-shores",
+    "added": [],
+    "removed": [],
+    "changed": [
+      "META-INF/MANIFEST.MF",
+      "com/taremon/shores/biology/ShoreBrainContext.class",
+      "com/taremon/shores/entity/ArticulatedBody.class",
+      "com/taremon/shores/entity/ModularBody.class",
+      "com/taremon/shores/fauna/MetabolicBody$1.class",
+      "com/taremon/shores/fauna/MetabolicBody.class"
+    ],
+    "unchanged_assets": 6346
+  }
+]

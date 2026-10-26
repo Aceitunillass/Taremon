@@ -3,13 +3,13 @@
   "branch": "work/tribrain-global-ai",
   "baseline_commit": "6b8b5e1edc0b83c379a19cf1098916472872f1cd",
   "baseline_tree": "4515dc3983c6c3a291490868873a42d0a874dd09",
-  "checkpoint": "CP03c-defensive-repertoire-candidate",
-  "validation": "NOT_VALIDATED_DEFENSIVE_REPERTOIRE_FIX;1780_NORMALS_PASSED_ON17ebd00",
-  "verified_source_blobs": 11033,
+  "checkpoint": "CP03c-defensive-repertoire-verified-focused",
+  "validation": "FIVE_MODULES_1780_NORMALS_PASS;FOCUSED5_OF6;GLOBAL_MIGRATION_INCOMPLETE",
+  "verified_source_blobs": 11094,
   "production_changes": true,
   "migration_complete": false,
   "baseline_build": "PASSED: five modules, 1693 normal +36 EGL",
-  "next_action": "Finish and archive624 tests on17ebd00; apply staged repertoire fix, rebuild, verify all defensive alternatives remain eligible, rerun relevant and complete integration.",
+  "next_action": "Investigate remaining emergence/available-local-food decision with physical consequences; implement salient memory and all remaining alternate/aggregate routes; repeat complete suite after substantive changes.",
   "audit_complete": false,
   "source_restored_after_reset": true,
   "source_archive_library_id": "libfile_4e2af782943081918aa6cf1c2de7c9bc",
@@ -20,29 +20,52 @@
   "behavior_migration_started": true,
   "baseline_checkpoint_commit": "ae0083036bca0fee1a6256286aad5fe2cc21882d",
   "baseline_evidence_library_id": "libfile_9afb9883facc819195cf1f382c7dac41",
-  "validated_code_commit": "17ebd004d9e96285608549d9390c5f63b061fbbb",
+  "validated_code_commit": "f3354595f75e812773abe154645141a13cbece5c",
   "profile_contracts": 44,
   "runtime_registry_inventory": "PASSED:44",
   "normal_tests_accumulated": 1780,
-  "normal_tests_executed_last_build": 1780,
-  "normal_tests_reused_last_build": 0,
+  "normal_tests_executed_last_build": 1570,
+  "normal_tests_reused_last_build": 210,
   "graphics_tests_baseline": 36,
   "gametests_current": {
-    "status": "RUNNING",
-    "expected_total": 624,
-    "observed_previous_full": {
-      "code_revision": "518ca281db8ef83f601669308bb18fa6641ae42a",
-      "total": 623,
-      "passed": 582,
-      "failed": 41,
-      "raw_evidence_available": false
-    },
-    "archived_focused": {
-      "total": 24,
-      "passed": 23,
+    "code_revision": "f3354595f75e812773abe154645141a13cbece5c",
+    "focused": {
+      "total": 6,
+      "passed": 5,
       "failed": 1,
-      "code_revision": "518ca281db8ef83f601669308bb18fa6641ae42a"
-    }
+      "gradle_exit": 1,
+      "new_cp03c_cases_passed": 3,
+      "two_defensive_regression_cases_passed": 2,
+      "remaining_failed_name": "aburiedhagfishcanemergeforknownlivefoodaswellascarrion"
+    },
+    "last_full": {
+      "code_revision": "17ebd004d9e96285608549d9390c5f63b061fbbb",
+      "total": 624,
+      "passed": 587,
+      "failed": 37,
+      "gradle_exit": 1,
+      "qa_tick_rate": 100,
+      "isolated": true,
+      "duration": "14.13 min",
+      "baseline_code_revision": "67727b60d8cf910710dd477af9f34fa3005bba73",
+      "baseline_failed_rows": 37,
+      "new_failed_names": [
+        "aburiedhagfishcanemergeforknownlivefoodaswellascarrion",
+        "attackedhagfishchoosesrefugeandcompletesburialduringrealentityticks",
+        "emergedanimalsfallontodrygroundthroughordinaryticks",
+        "fishinvestigationhabituatesthecontactedindividualandsurvivesreload",
+        "hagfishemergencyrefugedoesnotwaitforenvironmentcache"
+      ],
+      "baseline_names_not_failing": [
+        "builtmantisrefugestilloffersdefensewithoutaclutch",
+        "capturesmovingshelledpreywithouthovering",
+        "crayfishexploreswithordinarynavigation",
+        "gastropodcontactfertilizationpaysandpersistsclutch",
+        "movingshellcapture"
+      ],
+      "note": "Counts are not fixed-bug counts. Old unarchived observations are not evidence for this revision. No historical fixture/assert/timeout/tolerance changes. No FPS claim."
+    },
+    "full_rerun_on_f335459": false
   },
   "focused_gametests": {
     "code_revision": "67727b60d8cf910710dd477af9f34fa3005bba73",
@@ -105,7 +128,7 @@
   "biological_capture_connected": true,
   "common_capture_route_identities": 32,
   "cp03a_new_tests": 7,
-  "candidate_code_commit": "THIS_COMMIT_PENDING_VALIDATION",
+  "candidate_code_commit": null,
   "previous_observed_normal_passes": 1737,
   "previous_observed_focused": {
     "requested_names": 15,
@@ -210,5 +233,27 @@
     "sha256": "231d9fc75eb0a7d680fabe3cc160b92ff580f86a1f17be58b1d252c6fa447170",
     "compiled_code_commit": "17ebd004d9e96285608549d9390c5f63b061fbbb",
     "current_version_number": 0
+  },
+  "source_build_package_local": {
+    "path": "/workspace/scratch/60f89b4d11d7/Taremon_Tribrain_CP03c_f335459_Source_Build.zip",
+    "bytes": 178410696,
+    "sha256": "2c94c34eb10699abe8bb2b1bdc260f72ec2c82743bd328a40cafd62b4a92dc96",
+    "source_files": 11094,
+    "code_revision": "f3354595f75e812773abe154645141a13cbece5c",
+    "library_status": "FAILED_STORAGE_LIMIT_EXCEEDED",
+    "library_file_id": null
+  },
+  "full_17ebd00_game_test_evidence": {
+    "file": "/workspace/scratch/60f89b4d11d7/Taremon_Tribrain_CP03c_17ebd00_Full_GameTests.zip",
+    "bytes": 361870,
+    "sha256": "2834850089a6c3db625528483b907b3da1c22557927ecb5481a2f8614436ec19",
+    "library_file_id": "libfile_b5aab76ca284819192df77e5db6834c9"
+  },
+  "checkpoint_snapshot_note": "f335459 source/build ZIP contains focused run pending in CHECKPOINT.json because created before it finished; latest5/6 result stored separately. No final/global validity claim.",
+  "cp03c_repertoire_focused_evidence": {
+    "library_file_id": "libfile_dd5bfd228c048191b5ac80916c8313c0",
+    "filename": "Taremon_Tribrain_CP03c_f335459_Focused_Evidence.zip",
+    "bytes": 29980,
+    "sha256": "e10354737c24a49a7c2ebc54558b86fcbda0032712878d2d4cbea58423034532"
   }
 }

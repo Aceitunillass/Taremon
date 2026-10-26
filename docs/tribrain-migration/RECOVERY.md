@@ -131,3 +131,14 @@ Source completo: libfile_f2c8a6beb488819180247a4a0027c869,144982896 bytes;
 SHA256 c7ad3836e67534070ecd12037f5fd1214d4aa3b4c20e47fe03952f6bcc5017b8.
 La reconstrucción pasa1780 normales y cinco módulos. GameTests624 en curso.
 No usar los registros prunados como evidencia de esta revisión; ver REVALIDATED_BUILD.json.
+
+## Estado comprobado después de f335459
+
+Ver STATUS.json y CP03C_REPERTOIRE_*: cinco módulos,1780 normales aprobados;
+focalizados5/6. Evidencia completa17ebd00 guardada en
+libfile_b5aab76ca284819192df77e5db6834c9,361870 bytes,
+SHA2562834850089a6c3db625528483b907b3da1c22557927ecb5481a2f8614436ec19.
+El source/build f335459 tiene11094 blobs verificados,cinco JAR,178410696 bytes,
+SHA2562c94c34eb10699abe8bb2b1bdc260f72ec2c82743bd328a40cafd62b4a92dc96.
+El guardado de ese ZIP falló antes de crear un archivo: límite de almacenamiento.
+Código y evidencia textual se mantienen enGitHub; no hay Library ID para ese ZIP.

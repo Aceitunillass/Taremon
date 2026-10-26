@@ -147,3 +147,14 @@ Los cinco módulos y1780 normales se ejecutaron y pasaron tras el reinicio;34 ta
 ejecutadas,19m10s incluyendo preparación fría. No es un benchmark.21 unitarios nuevos
 en CP03c. Ronda624 en curso; no anticipar resultado. Gráficos36 archivados en0b3d96c.
 La migración universal sigue incompleta. Ver REVALIDATED_BUILD.json y PRUNING_RECOVERY.
+
+## CP03c: repertorio defensivo verificado
+
+Código f3354595f75e812773abe154645141a13cbece5c.1780 normales aprobados
+(1570 ejecutados,210 reutilizados), cinco módulos y6383 recursos/data idénticos.
+Focalizados5/6 a100TPS: los dos enterramientos defensivos y los tres casos CP03c
+pasan. Sigue fallando la expectativa histórica EMERGE con comida local disponible.
+No cambia ningún assert histórico. Última completa17ebd00:587/624,37 fallos,
+con nombres distintos de CP03b. No atribuir el total completo a f335459.
+El paquete nuevo no se pudo guardar por library_storage_limit_exceeded; source
+y resultados se conservan en la rama. No se cierra CP03 ni migración global.

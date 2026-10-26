@@ -1,19 +1,23 @@
-# Respuestas físicas al daño — candidato pendiente
+# Respuestas físicas al daño: comprobación focalizada
 
-La suite624 de17ebd00 detecta BURROW_ENTER excluido expresamente por el árbitro
-porque el informe de daño de MetabolicBody sólo admite FLEE. El candidato amplía
-el vocabulario a las defensas ya existentes de esa familia: FLEE, BURROW_ENTER,
-REFUGE, REFUGE_HOLD, TAIL_DEFEND y THREAT_SLIME. Los proveedores y preflight conservan
-sus gates de sustrato, cercanía, recursos, anatomía y cooldown; no se añaden actos ni
-se obliga a escoger un nombre de especie. No se cambia masa, coste o daño.
+Código f3354595f75e812773abe154645141a13cbece5c. El informe de daño de
+MetabolicBody conserva todas las defensas existentes: FLEE, BURROW_ENTER, REFUGE,
+REFUGE_HOLD, TAIL_DEFEND y THREAT_SLIME. Proveedores y preflight siguen validando
+sustrato, cercanía, recursos, anatomía y cooldown. No cambian costes ni fisiología.
 
-El test nuevo deja de exigir exclusivamente FLEE y comprueba que admite enterramiento
-y excluye alimentación: un impacto no debe borrar una defensa física válida.
-Los tests históricos no cambian. Si el árbitro escoge otra defensa permitida, debe
-registrarse y contrastarse el resultado, sin forzar un score para obtener verde.
+Los cinco módulos compilan;1780 normales aprobados,1570 ejecutados y210 reutilizados.
+Los dos casos históricos de enterramiento defensivo vuelven a pasar: emergencia
+sin caché ambiental y ataque con ticks reales hasta completar el enterramiento.
+Las tres pruebas nuevas CP03c pasan:33 registros reales, aire de ballena y golpe real.
+Focalizados5/6, Gradle1. Los asserts históricos no se cambian.
 
-Suite17ebd00 en curso, con código anterior a este ajuste. Los1780 normales archivados
-corresponden a17ebd00. Este candidato está NOT_VALIDATED hasta compilar y probarlo.
-También se observa que un hagfish enterrado elige comida local autorizada frente
-a EMERGE cuando hay ambas opciones; la diferencia sigue abierta y requiere contrastar
-reglas canónicas y efectos físicos, sin alterar el assert histórico.
+Sigue fallando aBuriedHagfishCanEmergeForKnownLiveFoodAsWellAsCarrion.
+EMERGE está permitido; FORAGE local disponible obtiene mayor valor negociado.
+La alimentación enterrada no está prohibida en el motor original: su efecto físico
+requiere un control nuevo. El fallo no se declara resuelto ni se alteran puntuaciones
+para forzar un nombre de especie. THREAT_SLIME paga recursos y vuelve a decidir con
+su cooldown vigente; su inclusión no impide el enterramiento en los casos probados.
+
+La suite completa anterior17ebd00 terminó587/624,37 fallos, incluidos cinco nombres
+que no fallaron en CP03b. El mismo total no implica los mismos fallos. No se ha
+repetido aún la completa en f335459. CP03 y la migración universal siguen incompletos.

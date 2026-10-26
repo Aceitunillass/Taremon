@@ -1,0 +1,27 @@
+{
+  "code_revision": "17ebd004d9e96285608549d9390c5f63b061fbbb",
+  "total": 624,
+  "passed": 587,
+  "failed": 37,
+  "gradle_exit": 1,
+  "qa_tick_rate": 100,
+  "isolated": true,
+  "duration": "14.13 min",
+  "baseline_code_revision": "67727b60d8cf910710dd477af9f34fa3005bba73",
+  "baseline_failed_rows": 37,
+  "new_failed_names": [
+    "aburiedhagfishcanemergeforknownlivefoodaswellascarrion",
+    "attackedhagfishchoosesrefugeandcompletesburialduringrealentityticks",
+    "emergedanimalsfallontodrygroundthroughordinaryticks",
+    "fishinvestigationhabituatesthecontactedindividualandsurvivesreload",
+    "hagfishemergencyrefugedoesnotwaitforenvironmentcache"
+  ],
+  "baseline_names_not_failing": [
+    "builtmantisrefugestilloffersdefensewithoutaclutch",
+    "capturesmovingshelledpreywithouthovering",
+    "crayfishexploreswithordinarynavigation",
+    "gastropodcontactfertilizationpaysandpersistsclutch",
+    "movingshellcapture"
+  ],
+  "note": "Counts are not fixed-bug counts. Old unarchived observations are not evidence for this revision. No historical fixture/assert/timeout/tolerance changes. No FPS claim."
+}

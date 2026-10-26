@@ -1,0 +1,37 @@
+[
+  {
+    "module": "anchorlib",
+    "filename": "AnchorLib-2.0.11.jar",
+    "bytes": 350606,
+    "sha256": "6db2039a2b828307fed1f8b6f81b7e59a24df373bab467744d9242c8e6c8eefd",
+    "manifest": "Manifest-Version: 1.0\r\nTaremon-Build: 0.8.0-pre.1\r\nTaremon-Release: 0.8.0-pre.1\r\nTaremon-Revision: f3354595f75e812773abe154645141a13cbece5c\r\nTaremon-Hotfix: 0.7.9\r\n\r\n"
+  },
+  {
+    "module": "anchorlib-biology",
+    "filename": "AnchorLibBiology-2.3.11.jar",
+    "bytes": 279199,
+    "sha256": "f7c24d42f73df7345a28d06bcd688d28b036aadc6f71c50b98ac1fb61230c40e",
+    "manifest": "Manifest-Version: 1.0\r\nTaremon-Build: 0.8.0-pre.1\r\nTaremon-Release: 0.8.0-pre.1\r\nTaremon-Revision: f3354595f75e812773abe154645141a13cbece5c\r\n\r\n"
+  },
+  {
+    "module": "anchorlib-environment",
+    "filename": "AnchorLibEnvironment-2.0.11.jar",
+    "bytes": 472392,
+    "sha256": "fab1bb5883f8b778dd60c25fa65bf883d21a5ba6d37d437b1154d67a159d7de0",
+    "manifest": "Manifest-Version: 1.0\r\nTaremon-Build: 0.8.0-pre.1\r\nTaremon-Release: 0.8.0-pre.1\r\nTaremon-Revision: f3354595f75e812773abe154645141a13cbece5c\r\n\r\n"
+  },
+  {
+    "module": "anchorlib-psychology",
+    "filename": "AnchorLibPsychology-2.0.2.jar",
+    "bytes": 61150,
+    "sha256": "06646e7cacd9bbb6f984934241f2a92b52e5eec4100c7af8622a5dfff6d1b689",
+    "manifest": "Manifest-Version: 1.0\r\nTaremon-Build: 0.8.0-pre.1\r\nTaremon-Release: 0.8.0-pre.1\r\nTaremon-Revision: f3354595f75e812773abe154645141a13cbece5c\r\n\r\n"
+  },
+  {
+    "module": "taremon-shores",
+    "filename": "TaremonShores-0.8.0-pre.1.jar",
+    "bytes": 35569025,
+    "sha256": "3f29f350d736f1b738660df7abfbbd1dd222df9936b1210da50270b0f873eaa5",
+    "manifest": "Manifest-Version: 1.0\r\nTaremon-Build: 0.8.0-pre.1\r\nTaremon-Release: 0.8.0-pre.1\r\nTaremon-Revision: f3354595f75e812773abe154645141a13cbece5c\r\nTaremon-Assets: 20261022-CHECKPOINT\r\n\r\n"
+  }
+]

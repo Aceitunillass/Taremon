@@ -1,0 +1,18 @@
+{
+  "code_revision": "f3354595f75e812773abe154645141a13cbece5c",
+  "total": 6,
+  "passed": 5,
+  "failed": 1,
+  "qa_tick_rate": 100,
+  "isolated": true,
+  "historical_assertions_changed": false,
+  "resolved_defense_cases": [
+    "hagfishemergencyrefugedoesnotwaitforenvironmentcache",
+    "attackedhagfishchoosesrefugeandcompletesburialduringrealentityticks"
+  ],
+  "three_new_cp03c_cases_passed": true,
+  "remaining_failure": "aBuriedHagfishCanEmergeForKnownLiveFoodAsWellAsCarrion",
+  "remaining_behavior": "EMERGE eligible but lower negotiated score than legal local FORAGE; physical feeding consequence not yet verified. Not declared resolved.",
+  "migration_complete": false,
+  "gradle_exit": 1
+}
