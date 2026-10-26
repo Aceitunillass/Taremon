@@ -3,13 +3,13 @@
   "branch": "work/tribrain-global-ai",
   "baseline_commit": "6b8b5e1edc0b83c379a19cf1098916472872f1cd",
   "baseline_tree": "4515dc3983c6c3a291490868873a42d0a874dd09",
-  "checkpoint": "CP03c-reconstructed-code-build-revalidated",
-  "validation": "FIVE_MODULE_BUILD_AND_1780_NORMAL_PASSED; FULL624_RUNNING",
+  "checkpoint": "CP03c-defensive-repertoire-candidate",
+  "validation": "NOT_VALIDATED_DEFENSIVE_REPERTOIRE_FIX;1780_NORMALS_PASSED_ON17ebd00",
   "verified_source_blobs": 11033,
   "production_changes": true,
   "migration_complete": false,
   "baseline_build": "PASSED: five modules, 1693 normal +36 EGL",
-  "next_action": "Rebuild reconstructed candidate with Java21/Gradle8.12 and withPsychology; validate 1780 normal tests and 624 GameTests, preserve logs immediately; then continue aggregate/sessile and direct-controller migration.",
+  "next_action": "Finish and archive624 tests on17ebd00; apply staged repertoire fix, rebuild, verify all defensive alternatives remain eligible, rerun relevant and complete integration.",
   "audit_complete": false,
   "source_restored_after_reset": true,
   "source_archive_library_id": "libfile_4e2af782943081918aa6cf1c2de7c9bc",
@@ -105,7 +105,7 @@
   "biological_capture_connected": true,
   "common_capture_route_identities": 32,
   "cp03a_new_tests": 7,
-  "candidate_code_commit": "17ebd004d9e96285608549d9390c5f63b061fbbb",
+  "candidate_code_commit": "THIS_COMMIT_PENDING_VALIDATION",
   "previous_observed_normal_passes": 1737,
   "previous_observed_focused": {
     "requested_names": 15,
@@ -202,5 +202,13 @@
     "source_files": 11092,
     "source_complete": true,
     "jar_count": 0
+  },
+  "cp03c_revalidated_build_evidence": {
+    "library_file_id": "libfile_8ffc62f9d4d0819188dd58780387e21f",
+    "filename": "Taremon_Tribrain_CP03c_Revalidated_Build_Evidence.zip",
+    "bytes": 33200846,
+    "sha256": "231d9fc75eb0a7d680fabe3cc160b92ff580f86a1f17be58b1d252c6fa447170",
+    "compiled_code_commit": "17ebd004d9e96285608549d9390c5f63b061fbbb",
+    "current_version_number": 0
   }
 }

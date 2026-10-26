@@ -2215,7 +2215,8 @@ public abstract class MetabolicBody extends PathfinderMob
     // Existing real-hit window, including player attacks; never infer it from learned fear.
     if (age < lastHitUntil)
       signals.add(new InstinctSignals.Signal(InstinctSignals.Hazard.DAMAGE,
-          InstinctSignals.Urgency.CRITICAL, 1, 0, Set.of("FLEE"),
+          InstinctSignals.Urgency.CRITICAL, 1, 0,
+          Set.of("FLEE", "BURROW_ENTER", "REFUGE", "REFUGE_HOLD", "TAIL_DEFEND", "THREAT_SLIME"),
           "Existing finite real-attack response window"));
     return new InstinctSignals(signals);
   }

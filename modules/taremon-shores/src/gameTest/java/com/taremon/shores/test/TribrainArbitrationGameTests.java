@@ -111,7 +111,9 @@ public final class TribrainArbitrationGameTests {
     var context = ShoreBrainContext.scope(body, body.decisionInputs());
     var emergency = context.physiology().emergency().orElseThrow();
     h.assertTrue(emergency.hazard() == InstinctSignals.Hazard.DAMAGE
-        && emergency.responseActions().equals(Set.of("FLEE")),
+        && emergency.responseActions().contains("FLEE")
+        && emergency.responseActions().contains("BURROW_ENTER")
+        && !emergency.responseActions().contains("FORAGE"),
         "Actual player damage uses the existing finite body event rather than mob-only fear");
     body.discard();
     var hermit = Coordinated019GameTests.creature(h, a, ShoreMorph.HERMIT_CRAB, body.position().add(2, 0, 0));
