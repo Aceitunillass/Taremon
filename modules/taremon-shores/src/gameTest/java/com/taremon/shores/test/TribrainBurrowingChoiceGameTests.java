@@ -1,6 +1,7 @@
 package com.taremon.shores.test;
 
 import com.taremon.shores.biology.*;
+import com.taremon.anchorlib.biology.genetics.Genome17;
 import com.taremon.shores.ecology.*;
 import com.taremon.shores.fauna.*;
 import net.minecraft.gametest.framework.*;
@@ -17,6 +18,8 @@ public final class TribrainBurrowingChoiceGameTests {
     var a = Reef327GameTests.arena(h);
     var center = Coordinated019GameTests.center(a).add(0, .1, 0);
     var hag = Coordinated019GameTests.expansion(h, a, FaunaMorph.HAGFISH, center);
+    // Isolate food availability from independently randomized inherited start thresholds.
+    hag.genetics.set(Genome17.baseline());
     var food = Coordinated019GameTests.expansion(h, a, FaunaMorph.ZOOID_KRILL, center.add(0, 1, 0));
     Feeding019GameTests.warm(h, a, hag);
     for (int z = -2; z <= 2; z++)

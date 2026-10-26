@@ -25,3 +25,11 @@ repetido aún la completa en f335459. CP03 y la migración universal siguen inco
 Se añaden dos controles físicos nuevos, aún NOT_VALIDATED, para separar consumo
 local realmente pagado de emergencia/salida y probar salida sin alimento local.
 El caso histórico y el código de producción f335459 permanecen intactos.
+
+Los dos controles físicos pasan en58fab902: FORAGE paga detrito real, reduce
+hambre y aumenta reserva sin salir; al vaciar el alimento local EMERGE se ejecuta
+hasta completar la salida. El caso histórico vuelve a fallar en esa misma ronda.
+Su genética aleatoria se mantiene intacta. Los dos controles nuevos se fijan ahora
+al genoma baseline para aislar disponibilidad de comida de umbrales heredados;
+se repiten sin modificar asserts ni tasas. Hasta esa repetición, registrar ambas
+versiones de fixture por separado.

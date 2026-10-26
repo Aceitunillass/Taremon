@@ -1,0 +1,13 @@
+{
+  "production_revision": "f3354595f75e812773abe154645141a13cbece5c",
+  "fixture_revision": "58fab902da5e80c1a7a4cc9b95e3f667fd16fd6f",
+  "total": 3,
+  "passed": 2,
+  "failed": 1,
+  "qa_tick_rate": 100,
+  "gradle_exit": 1,
+  "new_physical_controls_passed": 2,
+  "historical_case_still_fails": true,
+  "fixture_genome": "random inherited genotype; deterministic baseline rerun pending",
+  "migration_complete": false
+}
