@@ -228,12 +228,12 @@ public final class IntentRegistry<C> {
     int attempts = 0;
     for (var e : ordered) {
       if (state.failures.blocked(TargetKey.parse(e.candidate().target()), now)) {
-        e.trace().addProperty("preflight", "target failure cooldown");
+        e.diagnostics().addProperty("preflight", "target failure cooldown");
         continue;
       }
       if (attempts++ >= DecisionBudget.MAX_ATTEMPTS) break;
       String result = preflight.apply(e.candidate());
-      e.trace().addProperty("preflight", result);
+      e.diagnostics().addProperty("preflight", result);
       if (state.commitment != selectionSource) return null;
       if (result.equals("READY")) {
         var previous = state.commitment;

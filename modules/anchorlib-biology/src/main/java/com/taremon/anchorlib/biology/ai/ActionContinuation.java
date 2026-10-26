@@ -22,10 +22,10 @@ public final class ActionContinuation {
     state.continuationPhase =
         proposed.chosen() == null ? "" : proposed.chosen().candidate().circadianPhase();
     if (proposed.chosen() != null) {
-      proposed.chosen().trace().addProperty("continuationLocked", false);
+      proposed.chosen().diagnostics().addProperty("continuationLocked", false);
       proposed
           .chosen()
-          .trace()
+          .diagnostics()
           .addProperty("continuationPolicy", "bounded genetic hysteresis; reassess every decision");
     }
     return proposed;

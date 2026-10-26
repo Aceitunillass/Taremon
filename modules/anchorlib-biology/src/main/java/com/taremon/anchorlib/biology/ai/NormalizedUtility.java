@@ -322,6 +322,8 @@ public final class NormalizedUtility {
     }
   }
 
+  public record ScoreDetails(double biological, double psychological, double jitter) {}
+
   public record Evaluation(
       Candidate candidate,
       double score,
@@ -333,7 +335,15 @@ public final class NormalizedUtility {
       double perceivedRisk,
       double startThreshold,
       double abortThreshold,
-      JsonObject trace) {
+      DecisionTrace diagnostics, ScoreDetails scores) {
+    public JsonObject trace() { return diagnostics.json(); }
+
+    public Evaluation(Candidate c, double s, double t, boolean e, String r,
+        double b, double cost, double risk, double start, double abort, JsonObject trace) {
+      this(c, s, t, e, r, b, cost, risk, start, abort, new DecisionTrace(trace),
+          new ScoreDetails(s, 0, 0));
+    }
+
     public Evaluation(
         Candidate c,
         double s,
@@ -345,7 +355,7 @@ public final class NormalizedUtility {
         double risk,
         double start,
         double abort) {
-      this(c, s, t, e, r, b, cost, risk, start, abort, new JsonObject());
+      this(c, s, t, e, r, b, cost, risk, start, abort, new DecisionTrace(JsonObject::new), new ScoreDetails(s, 0, 0));
     }
 
     public Evaluation(Candidate c, double s, double t, boolean e, String r) {
@@ -360,7 +370,7 @@ public final class NormalizedUtility {
           c.risk(),
           t,
           t,
-          new JsonObject());
+          new DecisionTrace(JsonObject::new), new ScoreDetails(s, 0, 0));
     }
   }
 
@@ -502,6 +512,8 @@ public final class NormalizedUtility {
     double score = c.allowed() ? unit(base + psych + jitter) : 0,
         threshold = same ? g.abortThreshold() : g.startThreshold();
     boolean eligible = c.allowed() && (c.hardInterrupt() || score >= threshold);
+    final double psychDelta = psych;
+    var diagnostic = new DecisionTrace(() -> {
     var j = new JsonObject();
     j.addProperty("circadianPhase", c.circadianPhase());
     j.addProperty("circadianAffinity", c.circadianAffinity());
@@ -539,7 +551,7 @@ public final class NormalizedUtility {
     j.addProperty("switching", c.switching());
     j.addProperty("utilityProfile", c.profile().name());
     j.addProperty("baseBiologicalScore", base);
-    j.addProperty("psychDelta", psych);
+    j.addProperty("psychDelta", psychDelta);
     j.addProperty("ambientJitter", jitter);
     j.addProperty("finalScore", score);
     j.addProperty("score", score);
@@ -555,6 +567,8 @@ public final class NormalizedUtility {
     j.addProperty("thresholdBypassed", eligible && c.hardInterrupt() && score < threshold);
     j.addProperty("eligible", eligible);
     j.addProperty("preflight", "PENDING");
+      return j;
+    });
     return new Evaluation(
         c,
         score,
@@ -566,7 +580,7 @@ public final class NormalizedUtility {
         risk,
         g.startThreshold(),
         g.abortThreshold(),
-        j);
+        diagnostic, new ScoreDetails(base, psychDelta, jitter));
   }
 
   public static Decision choose(
@@ -645,12 +659,12 @@ public final class NormalizedUtility {
                 : adaptation.modifier(
                     c.action(), TargetKey.parse(c.target()), snapshot, c.urgency());
         double adaptedScore = unit(e.score() + learned);
-        e.trace().addProperty("adaptiveDelta", learned);
-        e.trace().addProperty("adaptiveContext", AdaptiveExperience.context(snapshot));
-        e.trace().addProperty("score", adaptedScore);
-        e.trace().addProperty("finalScore", adaptedScore);
+        e.diagnostics().addProperty("adaptiveDelta", learned);
+        e.diagnostics().addProperty("adaptiveContext", AdaptiveExperience.context(snapshot));
+        e.diagnostics().addProperty("score", adaptedScore);
+        e.diagnostics().addProperty("finalScore", adaptedScore);
         boolean eligible = c.hardInterrupt() || adaptedScore >= e.threshold();
-        e.trace().addProperty("eligible", eligible);
+        e.diagnostics().addProperty("eligible", eligible);
         e =
             new Evaluation(
                 c,
@@ -663,7 +677,7 @@ public final class NormalizedUtility {
                 e.perceivedRisk(),
                 e.startThreshold(),
                 e.abortThreshold(),
-                e.trace());
+                e.diagnostics(), e.scores());
       }
       evaluated.add(e);
       var p =
@@ -684,9 +698,9 @@ public final class NormalizedUtility {
       scored.add(
           new UtilityEngine.Scored(
               p,
-              e.trace().get("baseBiologicalScore").getAsDouble(),
-              e.trace().get("psychDelta").getAsDouble(),
-              e.trace().get("ambientJitter").getAsDouble(),
+              e.scores().biological(),
+              e.scores().psychological(),
+              e.scores().jitter(),
               e.score(),
               e.eligible(),
               e.rejection()));
@@ -695,7 +709,7 @@ public final class NormalizedUtility {
     // Only a real survival interrupt has absolute priority. Reproduction must compete
     // with feeding/recovery; a lexical action tier must not erase physiological trade-offs.
     for (var e : evaluated)
-      e.trace().addProperty("lifeGoalPriority", GoalPriority.rank(e.candidate()));
+      e.diagnostics().addProperty("lifeGoalPriority", GoalPriority.rank(e.candidate()));
     if (evaluated.stream()
         .anyMatch(e -> e.eligible() && e.candidate().category().equals("SURVIVAL_TRANSIT"))) {
       selectionPool = new ArrayList<>();
@@ -737,7 +751,7 @@ public final class NormalizedUtility {
     for (int i = 0; i < scored.size(); i++)
       if (scored.get(i) == choice.chosen()) {
         chosen = evaluated.get(i);
-        chosen.trace().addProperty("selectionReason", choice.reason());
+        chosen.diagnostics().addProperty("selectionReason", choice.reason());
         break;
       }
     return new Decision(chosen, List.copyOf(evaluated));

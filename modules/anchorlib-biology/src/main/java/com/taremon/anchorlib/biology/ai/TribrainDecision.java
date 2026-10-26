@@ -1,6 +1,5 @@
 package com.taremon.anchorlib.biology.ai;
 
-import com.google.gson.JsonObject;
 import com.taremon.anchorlib.ai.*;
 import com.taremon.anchorlib.biology.extension.BiologyExtensions;
 import java.util.*;
@@ -16,6 +15,7 @@ final class TribrainDecision {
     var g = snapshot.genome();
     var current = state.commitment;
     long now = snapshot.simulationTime();
+    long captureRevision = state.decisions;
     boolean crisis = candidates.stream().filter(NormalizedUtility.Candidate::allowed)
         .filter(c -> c.urgency() >= .8 && !c.ambient()).map(NormalizedUtility.Candidate::need)
         .distinct().count() >= 2;
@@ -77,18 +77,20 @@ final class TribrainDecision {
       double modulation = signed(psych + adaptive + novelty + jitter + riskDelta);
       // This is a captured prediction for an already-proposed action, not a new persistent memory.
       memories.add(new DecisionContext.MemoryCue(c.action(), key, modulation, 1, now));
-      var trace = deliberative.trace();
-      trace.addProperty("psychDelta", psych);
-      trace.addProperty("learnedRisk", learnedRisk);
-      trace.addProperty("learnedRiskDelta", riskDelta);
-      trace.addProperty("adaptiveDelta", adaptive);
-      trace.addProperty("habituationDelta", novelty);
-      trace.addProperty("ambientJitter", jitter);
+      final double[] modulationTrace = {psych, learnedRisk, riskDelta, adaptive, novelty, jitter};
+      deliberative.diagnostics().decorate(trace -> {
+        trace.addProperty("psychDelta", modulationTrace[0]);
+        trace.addProperty("learnedRisk", modulationTrace[1]);
+        trace.addProperty("learnedRiskDelta", modulationTrace[2]);
+        trace.addProperty("adaptiveDelta", modulationTrace[3]);
+        trace.addProperty("habituationDelta", modulationTrace[4]);
+        trace.addProperty("ambientJitter", modulationTrace[5]);
+      });
     }
     // Perception/memory revisions identify this acquisition, not a fictitious global cache version.
     // The context is consumed synchronously here and is never reused in a later decision.
     var context = new DecisionContext(scope.anchorId(), scope.dimensionId(),
-        new DecisionContext.Versions(scope.environmentRevision(), state.decisions, state.decisions),
+        new DecisionContext.Versions(scope.environmentRevision(), captureRevision, captureRevision),
         scope.profile(), snapshot, inputs.capabilities(), inputs.habitat(), inputs.learning(),
         new DecisionContext.Observations(scope.physiology(), List.of(), Map.of(), memories), current);
     var byProposal = new IdentityHashMap<ActionArbiter.Proposal, Integer>();
@@ -108,33 +110,39 @@ final class TribrainDecision {
       var scored = resolution.evaluations().get(n);
       var candidate = previous.candidate().gate(scored.proposal().allowed(), scored.proposal().gate())
           .interrupt(scored.proposal().hardInterrupt());
-      JsonObject trace = previous.trace();
-      trace.addProperty("selectionAuthority", "BrainPipeline/ActionArbiter");
-      trace.addProperty("dimension", scope.dimensionId());
-      trace.addProperty("environmentRevision", scope.environmentRevision());
-      trace.addProperty("captureRevision", state.decisions);
-      trace.addProperty("simulationTime", now);
-      trace.addProperty("consciousness", scope.profile().consciousness());
-      trace.addProperty("instinctiveWeight", weights.instinctive());
-      trace.addProperty("deliberativeWeight", weights.deliberative());
-      trace.addProperty("subconsciousWeight", weights.subconscious());
-      trace.addProperty("instinctiveValue", proposals.get(n).instinctiveValue());
-      trace.addProperty("deliberativeValue", proposals.get(n).deliberativeValue());
-      trace.addProperty("subconsciousValue", memories.get(n).predictedValue());
-      trace.addProperty("baseBiologicalScore", scored.baseScore());
-      trace.addProperty("finalScore", scored.score());
-      trace.addProperty("score", scored.score());
-      trace.addProperty("allowed", candidate.allowed());
-      trace.addProperty("gate", candidate.gate());
-      trace.addProperty("hardInterrupt", candidate.hardInterrupt());
-      trace.addProperty("eligible", scored.eligible());
-      trace.addProperty("emergency", resolution.emergency().map(s -> s.hazard().name()).orElse(""));
+      var trace = previous.diagnostics();
+      var proposal = proposals.get(n);
+      var memory = memories.get(n);
       double threshold = current.matches(scored.proposal()) ? g.abortThreshold() : g.startThreshold();
-      trace.addProperty("threshold", threshold);
-      trace.addProperty("thresholdBypassed", candidate.hardInterrupt() && scored.eligible() && scored.score() < threshold);
+      trace.decorate(json -> {
+
+        json.addProperty("selectionAuthority", "BrainPipeline/ActionArbiter");
+        json.addProperty("dimension", scope.dimensionId());
+        json.addProperty("environmentRevision", scope.environmentRevision());
+        json.addProperty("captureRevision", captureRevision);
+        json.addProperty("simulationTime", now);
+        json.addProperty("consciousness", scope.profile().consciousness());
+        json.addProperty("instinctiveWeight", weights.instinctive());
+        json.addProperty("deliberativeWeight", weights.deliberative());
+        json.addProperty("subconsciousWeight", weights.subconscious());
+        json.addProperty("instinctiveValue", proposal.instinctiveValue());
+        json.addProperty("deliberativeValue", proposal.deliberativeValue());
+        json.addProperty("subconsciousValue", memory.predictedValue());
+        json.addProperty("baseBiologicalScore", scored.baseScore());
+        json.addProperty("finalScore", scored.score());
+        json.addProperty("score", scored.score());
+        json.addProperty("allowed", candidate.allowed());
+        json.addProperty("gate", candidate.gate());
+        json.addProperty("hardInterrupt", candidate.hardInterrupt());
+        json.addProperty("eligible", scored.eligible());
+        json.addProperty("emergency", resolution.emergency().map(s -> s.hazard().name()).orElse(""));
+        json.addProperty("threshold", threshold);
+        json.addProperty("thresholdBypassed", candidate.hardInterrupt() && scored.eligible() && scored.score() < threshold);
+      });
       var evaluation = new NormalizedUtility.Evaluation(candidate, scored.score(), threshold,
           scored.eligible(), scored.rejection(), previous.expectedBenefit(), previous.perceivedCost(),
-          previous.perceivedRisk(), g.startThreshold(), g.abortThreshold(), trace);
+          previous.perceivedRisk(), g.startThreshold(), g.abortThreshold(), trace,
+          new NormalizedUtility.ScoreDetails(scored.baseScore(), scored.score() - scored.baseScore(), 0));
       result.add(evaluation);
       if (scored == resolution.selection().chosen()) {
         chosen = evaluation;
