@@ -3,8 +3,8 @@
   "branch": "work/tribrain-global-ai",
   "baseline_commit": "6b8b5e1edc0b83c379a19cf1098916472872f1cd",
   "baseline_tree": "4515dc3983c6c3a291490868873a42d0a874dd09",
-  "checkpoint": "CP03c-reconstructed-refinement-revalidation-pending",
-  "validation": "PENDING_REVALIDATION_AFTER_AUTOMATED_WORKSPACE_PRUNING",
+  "checkpoint": "CP03c-reconstructed-code-build-revalidated",
+  "validation": "FIVE_MODULE_BUILD_AND_1780_NORMAL_PASSED; FULL624_RUNNING",
   "verified_source_blobs": 11033,
   "production_changes": true,
   "migration_complete": false,
@@ -20,15 +20,15 @@
   "behavior_migration_started": true,
   "baseline_checkpoint_commit": "ae0083036bca0fee1a6256286aad5fe2cc21882d",
   "baseline_evidence_library_id": "libfile_9afb9883facc819195cf1f382c7dac41",
-  "validated_code_commit": "518ca281db8ef83f601669308bb18fa6641ae42a",
+  "validated_code_commit": "17ebd004d9e96285608549d9390c5f63b061fbbb",
   "profile_contracts": 44,
   "runtime_registry_inventory": "PASSED:44",
-  "normal_tests_accumulated": 1778,
-  "normal_tests_executed_last_build": 1549,
-  "normal_tests_reused_last_build": 210,
+  "normal_tests_accumulated": 1780,
+  "normal_tests_executed_last_build": 1780,
+  "normal_tests_reused_last_build": 0,
   "graphics_tests_baseline": 36,
   "gametests_current": {
-    "status": "REVALIDATION_PENDING",
+    "status": "RUNNING",
     "expected_total": 624,
     "observed_previous_full": {
       "code_revision": "518ca281db8ef83f601669308bb18fa6641ae42a",
@@ -105,7 +105,7 @@
   "biological_capture_connected": true,
   "common_capture_route_identities": 32,
   "cp03a_new_tests": 7,
-  "candidate_code_commit": "67727b60d8cf910710dd477af9f34fa3005bba73",
+  "candidate_code_commit": "17ebd004d9e96285608549d9390c5f63b061fbbb",
   "previous_observed_normal_passes": 1737,
   "previous_observed_focused": {
     "requested_names": 15,
@@ -192,6 +192,15 @@
     "sha256": "a2032685b62f0e5578df8dcd22892a723008665b1028f8bf6bb7ffec65a83e35",
     "compiled_code_commit": "518ca281db8ef83f601669308bb18fa6641ae42a",
     "current_version_number": 0
+  },
+  "reconstructed_source_package": {
+    "library_file_id": "libfile_f2c8a6beb488819180247a4a0027c869",
+    "filename": "Taremon_Tribrain_CP03c_Reconstructed_Source.zip",
+    "bytes": 144982896,
+    "sha256": "c7ad3836e67534070ecd12037f5fd1214d4aa3b4c20e47fe03952f6bcc5017b8",
+    "snapshot_commit": "17ebd004d9e96285608549d9390c5f63b061fbbb",
+    "source_files": 11092,
+    "source_complete": true,
+    "jar_count": 0
   }
 }
-

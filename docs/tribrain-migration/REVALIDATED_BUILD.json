@@ -1,0 +1,53 @@
+{
+  "code_revision": "17ebd004d9e96285608549d9390c5f63b061fbbb",
+  "normal_passed": 1780,
+  "executed": 1780,
+  "reused": 0,
+  "modules": [
+    {
+      "tests": 210,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "module": "anchorlib",
+      "passed": 210
+    },
+    {
+      "tests": 241,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "module": "anchorlib-biology",
+      "passed": 241
+    },
+    {
+      "tests": 185,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 22,
+      "module": "anchorlib-environment",
+      "passed": 163
+    },
+    {
+      "tests": 56,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "module": "anchorlib-psychology",
+      "passed": 56
+    },
+    {
+      "tests": 1124,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 14,
+      "module": "taremon-shores",
+      "passed": 1110
+    }
+  ],
+  "gradle_exit": 0,
+  "build_time": "19m10s; cold tool/dependency preparation included, not a benchmark",
+  "graphics_rerun": false,
+  "full_gametests": "RUNNING_EXPECTED_624",
+  "migration_complete": false
+}

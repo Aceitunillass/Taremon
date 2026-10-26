@@ -123,3 +123,11 @@ Taremon_Tribrain_CP03b_Source_Jars_Evidence.zip, libfile_4a4478666e8c8191adfa3c8
 179156751 bytes; SHA256 d3f80c9f3e92d8cab414a4ec69fcad32fb6777f12f9e724d32da3d135bd3c151.
 11082 archivos de source verificados contra el tree5137024; cinco JAR y toda la evidencia
 CP03b, incluido control completo de CP03a. Guardado confirmado, CRC y metadatos locales correctos.
+
+## Source reconstruido conservado y build repetido
+
+Código17ebd004d9e96285608549d9390c5f63b061fbbb;11092 blobs verificados.
+Source completo: libfile_f2c8a6beb488819180247a4a0027c869,144982896 bytes;
+SHA256 c7ad3836e67534070ecd12037f5fd1214d4aa3b4c20e47fe03952f6bcc5017b8.
+La reconstrucción pasa1780 normales y cinco módulos. GameTests624 en curso.
+No usar los registros prunados como evidencia de esta revisión; ver REVALIDATED_BUILD.json.

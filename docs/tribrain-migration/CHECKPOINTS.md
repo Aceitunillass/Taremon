@@ -139,3 +139,11 @@ Control completo CP03a579/617 con38 fallos; aislados de casos variables pasan en
 No se declara cerrada la migración ni ausencia de regresiones. Presets/árbitro/contextos físicos
 completos y rutas alternativas siguen pendientes. El build final se conserva en la versión1
 de libfile_df6daa5fa2308191a6b944b4e59dd714; el paquete completo recibe su recibo al guardarse.
+
+## CP03c reconstruido y revalidado — código17ebd00
+
+Se recuperaron11092 blobs y todos coinciden conGitHub.
+Los cinco módulos y1780 normales se ejecutaron y pasaron tras el reinicio;34 tareas
+ejecutadas,19m10s incluyendo preparación fría. No es un benchmark.21 unitarios nuevos
+en CP03c. Ronda624 en curso; no anticipar resultado. Gráficos36 archivados en0b3d96c.
+La migración universal sigue incompleta. Ver REVALIDATED_BUILD.json y PRUNING_RECOVERY.
