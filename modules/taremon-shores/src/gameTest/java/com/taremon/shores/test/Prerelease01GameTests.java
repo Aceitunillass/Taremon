@@ -492,7 +492,11 @@ public final class Prerelease01GameTests {
     for (int n = 0; n < 60; n++) e.tick();
     h.assertTrue(
         e.fullyBuried() && e.getY() < start.y - .4,
-        "Real ticks finish descending into substrate rather than visually shrinking or rising");
+        "Real ticks finish descending into substrate rather than visually shrinking or rising: phase="
+            + get(e, "burrow") + " goal=" + get(e, "undergroundGoal") + " action="
+            + e.biologicalAction() + " fields=" + e.inspectFields()
+            + " lifecycle=" + e.decisionState().brain.execution()
+            + " decision=" + e.biologicalDecision().debug());
     h.assertTrue(
         e.isAlive() && !e.isInWall() && e.clip().equals("buried_travel"),
         "Burrowing remains alive, animated and free from false granular suffocation alive="
@@ -537,7 +541,8 @@ public final class Prerelease01GameTests {
     a.participants.register(e);
     set(e, "lastHitUntil", 200L);
     set(e, "cell", null);
-    call(e, "uncachedBody", new Class[] {EcosystemData.Anchor.class, double.class}, a, 20.);
+    // The redundant uncachedBody motor was removed; localBehavior is the real shared entry.
+    call(e, "localBehavior", new Class[] {EcosystemData.Anchor.class, double.class}, a, 20.);
     h.assertTrue(
         e.biologicalAction().equals("BURROW_ENTER") && (Integer) get(e, "burrow") == 1,
         "Physical emergency burial starts even before the first scalar cache is ready");
