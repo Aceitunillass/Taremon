@@ -125,11 +125,30 @@ solo no cumple ninguno de esos checkpoints.
   La suspensión pausa su watchdog de progreso, no la caducidad física del objetivo.
   Reanudar exige validación; objetivo perdido o caducado no se ejecuta.
 
-Los tres valores negociables comparten un dominio de valor de acción previsto: I,D en
-[0,1] y S como ajuste contextual en [-1,1]. Score = clamp(wI*I + wD*D + wS*S).
-No se combinan aquí medidas físicas brutas. La curva por defecto mantiene la referencia;
-se puede inyectar una curva lineal por extremos normalizados, con aprendizaje básico
-positivo en C=0 y duplicación del peso subconsciente en C=1.
+**Decisión canónica confirmada por el usuario (2026-10-27): subconsciente neutral sin penalización basal.**
+Los tres valores negociables comparten un dominio previsto de valor de acción: I y D en [0,1];
+S es un **ajuste contextual firmado** en [-1,1], no un tercer voto de utilidad positiva.
+Para cada propuesta elegible, primero se aplican puertas físicas y emergencias; después:
+
+- `A = wI + wD` (peso conjunto de las dos valoraciones activas).
+- `base = (wI*I + wD*D) / A` si `A > 0`; si `A = 0`, `base = 0`.
+- `modificador = wS*S`.
+- `Score = clamp01(base + modificador)`.
+
+El peso del subconsciente sigue siendo .15 en C=0 y .30 en C=1, incluso cuando S=0.
+Si no hay aprendizaje contextual pertinente (`S=0`), el subconsciente se **abstiene**
+sin deprimir las valoraciones activas. Cuando `I=D`, entonces `Score=I` en cualquier C
+con `A>0`; cuando `I != D`, C puede cambiar la selección al alterar su equilibrio relativo.
+Una memoria positiva o negativa puede alterar la utilidad proporcionalmente a `wS`, con
+saturación dentro de [0,1]; una emergencia física crítica sigue prevaleciendo.
+
+No se combinan medidas físicas brutas con scores. La curva por defecto conserva los
+pesos canónicos del perfil y se puede inyectar una curva lineal por extremos normalizados,
+pero **no** la antigua fórmula `clamp01(wI*I + wD*D + wS*S)`, que penalizaba una
+propuesta sin recuerdo únicamente por reservar peso al subconsciente. Los umbrales de acción,
+la fisiología y las tolerancias de tests no se modificarán para compensar este cambio.
+Ejemplo: I=D=.80, S=0: antes C=0 daba .68 y C=1 daba .56;
+ahora ambos dan .80.
 
 ActionExecution evita doble pulso/terminalidad dentro de su instancia; no promete una
 transacción distribuida de mundo/guardado. Pagos discretos, compensación, NBT y evidencia

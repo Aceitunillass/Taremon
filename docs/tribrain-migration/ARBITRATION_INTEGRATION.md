@@ -28,8 +28,14 @@ explícitamente heredada para consumidores externos/tests. No es el fallback de 
   se traduce a diferencia de valor de acción y se aplica una vez aquí, sin volver a
   penalizar el valor deliberativo. No se crea otro almacén ni otra recompensa.
 - El árbitro aplica los pesos canónicos del perfil y la histéresis genética original.
-  C=0 conserva aprendizaje; C=1 duplica su peso. No se compensan los cambios de elección
+  **Decisión canónica confirmada el 2026-10-27:** S es un ajuste firmado, no una tercera
+  valoración de base. La base se normaliza sobre `wI+wD` antes de añadir `wS*S`.
+  El caso `S=0` no disminuye la motivación por tener más Consciousness; si I=D,
+  el score de base permanece invariante respecto a C. Cuando I y D difieren,
+  Consciousness sí desplaza su influencia relativa. C=0 conserva aprendizaje y
+  C=1 duplica el peso subconsciente. No se compensan los cambios de elección
   alterando umbrales, fisiología, reservas o tolerancias de tests.
+  Ver `AI_ARCHITECTURE.md` y los tests de `ActionArbiter`/`PopulationDecision`.
 
 Los MemoryCue de este contexto son predicciones capturadas de alternativas ya propuestas,
 con confianza1 en la captura; no afirman certeza zoológica ni son recuerdos nuevos.

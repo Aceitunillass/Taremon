@@ -4,7 +4,7 @@ This document is a **source-only checkpoint**, not a successful validation recei
 
 ## Current source edits in this collaboration
 
-- `8699b638`: `ActionArbiter` neutral-absent-memory normalization and cross-`Consciousness` unit assertions. **Important design decision:** `AI_ARCHITECTURE.md` states the original literal formula `clamp(wI*I + wD*D + wS*S)`, while this fix treats S as a signed delta and normalizes the active I/D base. Review the math against the user's canonical intent before final approval; do not quietly assert that the two formulations are identical.
+- `8699b638`: `ActionArbiter` neutral-absent-memory normalization and cross-`Consciousness` unit assertions. **Canonical user decision confirmed 2026-10-27:** the signed-delta subconscious with normalized active instinct/deliberation base is preferred. `AI_ARCHITECTURE.md` and `ARBITRATION_INTEGRATION.md` now adopt it as authoritative. The old direct weighted sum is superseded, not numerically equivalent. Validate the corresponding tests and any impact on behavior thresholds before release.
 - `334c889c`: reef symbiont host contact runs only inside `AnimalBehavior.pulse` and its existing `ActionExecution` lifecycle; actual host-link completion; six-neighbor loaded reef routes chosen by the shared minimal arbiter instead of an independent local best-value algorithm.
 - `bdbc766a`: symbiont proposal acceptance uses `IntentRegistry.execute` with exact-host and same-Anchor preflight, retaining alternate permitted choices.
 
