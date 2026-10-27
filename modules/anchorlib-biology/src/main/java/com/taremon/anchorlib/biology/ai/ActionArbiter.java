@@ -70,8 +70,14 @@ public final class ActionArbiter {
           action.handling(), action.switching(), action.profile(), viable,
           !responds ? "Does not address the critical physical hazard" : action.gate(),
           viable && emergency.isPresent());
-      double base = weights.instinctive() * proposal.instinctiveValue()
-          + weights.deliberative() * proposal.deliberativeValue();
+      // The subconscious supplies a signed modifier, not a third action-value vote.
+      // A zero modifier is neutral: do not shrink ordinary action values merely because
+      // the consciousness profile reserves more influence for memories.
+      double active = weights.instinctive() + weights.deliberative();
+      double base = active > 0
+          ? (weights.instinctive() * proposal.instinctiveValue()
+              + weights.deliberative() * proposal.deliberativeValue()) / active
+          : 0;
       double modifier = weights.subconscious() * proposal.subconsciousValue();
       double score = UtilityEngine.unit(base + modifier);
       boolean incumbent = commitment.matches(prepared);
