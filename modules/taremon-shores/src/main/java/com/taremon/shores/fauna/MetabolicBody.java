@@ -1006,8 +1006,17 @@ public abstract class MetabolicBody extends PathfinderMob
     return c;
   }
 
+  protected List<NormalizedUtility.Candidate> continuationCandidates(EcosystemData.Anchor a) {
+    return List.of();
+  }
+
   protected void choose(EcosystemData.Anchor a) {
-    decision = intents.decide(this, a);
+    var continuing = continuationCandidates(a);
+    if (continuing.isEmpty()) decision = intents.decide(this, a);
+    else {
+      var inputs = decisionInputs();
+      decision = IntentRegistry.select(inputs, ShoreBrainContext.scope(this, inputs), pipeline, continuing);
+    }
     var picked =
         intents.execute(
             this,
@@ -1968,7 +1977,7 @@ public abstract class MetabolicBody extends PathfinderMob
         if (a != null) {
           sensePhysicalRoutes((ServerLevel) level(), a);
           choose(a);
-          execute(a, 0);
+          runBehavior(a, 0);
           if (source.getEntity() != null && Set.of("REST", "RECOVER", "INSPECT").contains(action))
             reactToAttack(a);
         } else if (source.getEntity() != null) reactToAttack(a);

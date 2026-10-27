@@ -352,30 +352,15 @@ public final class ForagingBody extends MetabolicBody implements ColonialHost {
   }
 
   @Override
-  protected void choose(EcosystemData.Anchor a) {
-    if (hag() && (burrow == 1 || burrow == 3) && undergroundGoal != null && healthScore() > .05) {
-      destination = null;
-      setAction(
-          burrow == 1 ? "BURROW_ENTER" : "EMERGE",
-          "",
-          "Complete the active physical sediment transition");
-      visual(burrow == 1 ? "burrow_enter" : "emerge");
-      return;
-    }
-    if (morph.zooid()
-        && metaStart >= 0
-        && metamorphosis() < 1
-        && threatScore() < .95
-        && healthScore() > .2) {
-      destination = null;
-      setAction(
-          "METAMORPHOSIS",
-          "",
-          "Same individual, finite paid tissue, continuous native metamorphosis");
-      visual("baby_metamorphosis");
-      return;
-    }
-    super.choose(a);
+  protected List<NormalizedUtility.Candidate> continuationCandidates(EcosystemData.Anchor a) {
+    String continuation = null;
+    if (hag() && (burrow == 1 || burrow == 3) && undergroundGoal != null && healthScore() > .05)
+      continuation = burrow == 1 ? "BURROW_ENTER" : "EMERGE";
+    else if (morph.zooid() && metaStart >= 0 && metamorphosis() < 1
+        && threatScore() < .95 && healthScore() > .2) continuation = "METAMORPHOSIS";
+    if (continuation == null) return List.of();
+    return List.of(new NormalizedUtility.Candidate(continuation, "", Genome17.Primary.SAFETY,
+        1, 1, 0, 0, 0, 0, 0, true, "Continue the active finite physical body transition"));
   }
 
   @Override
@@ -707,7 +692,6 @@ public final class ForagingBody extends MetabolicBody implements ColonialHost {
         visual("threat_slime");
         pipeline.accept(null, age);
         choose(a);
-        execute(a, 0);
         return true;
       }
       case "TAIL_DEFEND" -> {
@@ -1604,13 +1588,6 @@ public final class ForagingBody extends MetabolicBody implements ColonialHost {
     return morph != null && hag()
         ? BodyClearance.suffocating(this, p -> burrow > 0 && granular(p))
         : super.isInWall();
-  }
-
-  @Override
-  protected void uncachedBody(EcosystemData.Anchor a, double dt) {
-    if (!hag() || burrow == 1 || burrow == 3 || burrow == 0 && age >= lastHitUntil) return;
-    choose(a);
-    execute(a, dt);
   }
 
   private Vec3 findBurrowSite() {

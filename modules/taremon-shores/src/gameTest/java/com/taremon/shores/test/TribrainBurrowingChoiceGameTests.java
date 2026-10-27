@@ -85,4 +85,20 @@ public final class TribrainBurrowingChoiceGameTests {
     h.assertTrue(f.cell().detritus == 0, "An unavailable local meal cannot be fabricated");
     Reef327GameTests.done(h, f.anchor());
   }
+  @GameTest(template = "empty", templateNamespace = "taremon_save6_qa", timeoutTicks = 40)
+  public static void activeBurrowTransitionUsesTheScopedArbiterWithoutPayingDuringSelection(GameTestHelper h) {
+    var f = fixture(h);
+    Reef327GameTests.field(f.animal(), "burrow", 1);
+    Reef327GameTests.field(f.animal(), "undergroundGoal", f.animal().position().add(0, -.2, 0));
+    double reserve = f.animal().metabolism.reserve, mass = f.cell().mass();
+    Feeding019GameTests.choose(h, f.anchor(), f.animal());
+    var chosen = f.animal().biologicalDecision().chosen();
+    h.assertTrue(chosen != null && chosen.candidate().action().equals("BURROW_ENTER"),
+        "Active finite physical transition is proposed rather than assigned outside selection");
+    h.assertTrue(chosen.trace().get("selectionAuthority").getAsString().equals("BrainPipeline/ActionArbiter"),
+        "Physical continuation shares the common arbitration authority");
+    h.assertTrue(reserve == f.animal().metabolism.reserve && mass == f.cell().mass(),
+        "Planning a continuation does not execute a second physical effect");
+    Reef327GameTests.done(h, f.anchor());
+  }
 }
