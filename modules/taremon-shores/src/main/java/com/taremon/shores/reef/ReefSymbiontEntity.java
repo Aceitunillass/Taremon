@@ -202,6 +202,8 @@ public final class ReefSymbiontEntity extends com.taremon.shores.entity.Interpol
     if (dt == 0) return;
     ReefEchinodermEntity reef = null;
     if (host != null) {
+      // A hosted cohort never resumes an old free-swimming destination on release.
+      destination = null;
       var e = l.getEntity(host);
       if (e == null) {
         lastPass = clock.now();
@@ -219,6 +221,7 @@ public final class ReefSymbiontEntity extends com.taremon.shores.entity.Interpol
               this,
               a.environment(l),
               destination == null || !state.behavior.mayMove()
+                  || decisions.commitment.action().equals("SYMBIOSIS")
                   ? Vec3.ZERO
                   : destination
                       .subtract(position())
@@ -313,18 +316,23 @@ public final class ReefSymbiontEntity extends com.taremon.shores.entity.Interpol
     // Acceptance now shares the physical preflight and bounded fallback of other hosts.
     // A SYMBIOSIS proposal is not permission to attach until its particular observed
     // host is still loaded, eligible and within the original local contact radius.
-    IntentRegistry.execute(decisions, getUUID(), clock.now(), decision, candidate -> {
+    var accepted = IntentRegistry.execute(decisions, getUUID(), clock.now(), decision, candidate -> {
       if (!candidate.allowed()) return "DISALLOWED";
       if (!candidate.action().equals("SYMBIOSIS")) return "READY";
       if (contact == null || host != null
           || !contact.getUUID().toString().equals(candidate.target())
+          || !contact.isAlive() || !contact.settled()
           || contact.isRemoved() || contact.symbiontId != null
           || !Objects.equals(ecosystemId, contact.anchorId())
           || !getBoundingBox().inflate(.6).intersects(contact.getBoundingBox()))
         return "TARGET_LOST";
       return "READY";
     }, candidate -> true);
+    // Inspector and downstream observers report the *executed/preflighted* winner,
+    // not a candidate that was rejected after the initial arbitration.
+    decision = new NormalizedUtility.Decision(accepted, decision.evaluations(), decision.emergency());
     activity = decisions.commitment.action();
+    if (activity.equals("SYMBIOSIS")) destination = null;
     state.advance(
         c,
         light,
@@ -345,20 +353,31 @@ public final class ReefSymbiontEntity extends com.taremon.shores.entity.Interpol
         5600,
         () -> true);
     if (reef != null) reef.receivePhotosynthate(this);
-    // A chosen physical contact must advance through the same action lifecycle as all
-    // individual agents, rather than acquiring a host directly from the decision loop.
-    if (activity.equals("SYMBIOSIS") && contact != null) {
-      AnimalBehavior.pulse(this, this, contact.position(), .6, () -> {
-        if (host == null && contact.isAlive()
-            && Objects.equals(ecosystemId, contact.anchorId())
-            && getBoundingBox().inflate(.6).intersects(contact.getBoundingBox()))
-          contact.acquire(this);
-      }, why -> {
-        decisions.accept(null, clock.now());
-        activity = "RESPIRATORY_REST";
-      });
+    // Every accepted activity now has one shared execution lifecycle. Continuous
+    // photosynthesis/respiration remain *measured physiological flux* in state.advance,
+    // not fabricated success events from an empty executor callback.
+    // Only SYMBIOSIS has a discrete physical motor: verified host acquisition.
+    if (!activity.isEmpty()) {
+      var physicalContact = activity.equals("SYMBIOSIS") ? contact : null;
+      AnimalBehavior.pulse(this, this,
+          physicalContact == null ? null : physicalContact.position(), .6,
+          () -> {
+            if (physicalContact != null
+                && host == null && physicalContact.isAlive() && physicalContact.settled()
+                && physicalContact.symbiontId == null
+                && Objects.equals(ecosystemId, physicalContact.anchorId())
+                && getBoundingBox().inflate(.6).intersects(physicalContact.getBoundingBox()))
+              physicalContact.acquire(this);
+          },
+          why -> {
+            decisions.accept(null, clock.now());
+            activity = "RESPIRATORY_REST";
+          });
     }
-    if (host == null && state.behavior.mayMove()) seekLocal(l, a, c, key);
+    // Route exploration is a subordinate motor only when no host-contact action owns
+    // the body. Passive environmental drift is still applied by FlowLocomotion.
+    if (host == null && !activity.equals("SYMBIOSIS") && state.behavior.mayMove())
+      seekLocal(l, a, c, key);
     if (state.mass < .00001 || state.health <= 0) {
       discard();
       return;
