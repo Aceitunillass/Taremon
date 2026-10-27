@@ -3049,18 +3049,22 @@ public final class ArticulatedBody extends PathfinderMob
       manipulationFailure = "PROP_CLEARANCE";
       return false;
     }
+    ArticulatedBody carried = occupant instanceof ArticulatedBody animal && animal != this ? animal : null;
+    Vec3 carriedTarget = carried == null ? null
+        : point.add(0, -MorphFit.of(carried.morph()).shellAttachY(), 0);
+    if (carried != null && !level().noCollision(carried,
+        carried.getBoundingBox().move(carriedTarget.subtract(carried.position())))) {
+      manipulationFailure = "OCCUPANT_CLEARANCE";
+      return false;
+    }
+    // Both physical preflights precede either mutation: a rejected occupant move
+    // must not relocate its shell for free or split the attached pair.
     shell.sceneManipulator(getId());
     shell.setPos(point);
     shell.setYRot(getYRot() + (float) (p * 720));
-    if (occupant instanceof ArticulatedBody animal && animal != this) {
-      var target = point.add(0, -MorphFit.of(animal.morph()).shellAttachY(), 0);
-      if (!level()
-          .noCollision(animal, animal.getBoundingBox().move(target.subtract(animal.position())))) {
-        manipulationFailure = "OCCUPANT_CLEARANCE";
-        return false;
-      }
-      animal.setPos(target);
-      animal.setDeltaMovement(Vec3.ZERO);
+    if (carried != null) {
+      carried.setPos(carriedTarget);
+      carried.setDeltaMovement(Vec3.ZERO);
     }
     manipulationFailure = "";
     energy = Math.max(0, energy - 1);

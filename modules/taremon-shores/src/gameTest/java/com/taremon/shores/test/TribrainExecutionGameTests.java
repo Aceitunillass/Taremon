@@ -196,4 +196,24 @@ public final class TribrainExecutionGameTests {
     h.assertTrue(observed.equals(expected), "Runtime registry and coverage catalogue agree in both directions");
     h.succeed();
   }
+  @GameTest(template="empty", templateNamespace="taremon_coordinated019_qa", timeoutTicks=40)
+  public static void rejectedShellManipulationHasNoPartialPhysicalOrEnergyEffects(GameTestHelper h) {
+    var a = Movement019GameTests.arena(h);
+    var at = Coordinated019GameTests.center(a);
+    var shrimp = Coordinated019GameTests.creature(h, a, ShoreMorph.CHONKY_SHRIMP, at);
+    var owner = Coordinated019GameTests.creature(h, a, ShoreMorph.TURBAN_SNAIL, at.add(0, 0, 1));
+    var shell = Coordinated019GameTests.shell(h, a, owner.position()); shell.attach(owner);
+    shrimp.energy = 900;
+    a.simulationRate(0);
+    var target = shrimp.position().add(SceneMotion.shellOffset(.5, net.minecraft.world.phys.Vec3.ZERO, 0));
+    h.getLevel().setBlock(net.minecraft.core.BlockPos.containing(target),
+        net.minecraft.world.level.block.Blocks.STONE.defaultBlockState(), 2);
+    var shellBefore = shell.position(); var ownerBefore = owner.position();
+    h.assertTrue(!shrimp.sceneManipulate(shell, owner, .5, net.minecraft.world.phys.Vec3.ZERO, 0),
+        "A genuinely obstructed prop/occupant pair rejects manipulation");
+    h.assertTrue(shell.position().equals(shellBefore) && owner.position().equals(ownerBefore)
+        && shrimp.energy == 900 && owner.getUUID().equals(shell.owner),
+        "Rejected manipulation neither moves one half of the pair, spends energy nor changes ownership");
+    Movement019GameTests.done(h, a);
+  }
 }
