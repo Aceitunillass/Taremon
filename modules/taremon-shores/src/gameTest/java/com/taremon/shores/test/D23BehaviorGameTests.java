@@ -271,6 +271,13 @@ public final class D23BehaviorGameTests {
   public static void maximumHungerDealsStarvationDamageAndCanKill(GameTestHelper h) {
     var a = arena(h);
     var animals = new ArrayList<ArticulatedBody>();
+    var fresh = new ArrayList<ArticulatedBody>();
+    // The first scan supplies real initial detritus. An empty-food test must remove
+    // that stock explicitly, after initialization, rather than accidentally feeding.
+    for (long key : new long[] {0, CellKey3D.neighbor(0, 0, 1)}) {
+      a.biology.cell(key).phyto = 0;
+      a.biology.cell(key).detritus = 0;
+    }
     for (var morph : List.of(ShoreMorph.TURBAN_SNAIL, ShoreMorph.MUSSEL, ShoreMorph.RAZOR_LIMPET)) {
       var c = creature(h, a, morph, true);
       c.hunger = 1000;
@@ -280,7 +287,19 @@ public final class D23BehaviorGameTests {
               .with(
                   com.taremon.anchorlib.biology.genetics.Genome17.Locus.DEPRIVATION_RESILIENCE, 9));
       c.setHealth(1);
+      c.metabolism.reserve = 0;
+      // Start with accrued deprivation just before the existing physiological day
+      // boundary. The measurement window is not a replacement for days of exposure.
+      c.starvationTicks = Math.max(0, (int) Math.ceil(AnimalPhysiology.day(a)
+          * AnimalPhysiology.of(morph.name()).depletedDays()
+          * c.genetics.profile().resilience()) - 1);
       animals.add(c);
+      var control = creature(h, a, morph, true);
+      control.genetics.set(c.genetics.genome());
+      control.hunger = 1000;
+      control.metabolism.reserve = 0;
+      control.setHealth(1);
+      fresh.add(control);
     }
     h.runAfterDelay(
         260,
@@ -291,6 +310,9 @@ public final class D23BehaviorGameTests {
                 c.inspectionHistory().stream().anyMatch(s -> s.contains("DIED starve")),
                 "Death must be real starvation, not emersion or predator damage");
           }
+          for (var control : fresh)
+            h.assertTrue(control.isAlive() && control.starvationTicks > 0,
+                "Fresh deprivation is not instantly lethal before the authored day boundary: " + control.morph());
           done(h, a);
         });
   }
@@ -368,7 +390,9 @@ public final class D23BehaviorGameTests {
         () -> {
           h.assertTrue(
               a.spatial(h.getLevel()).migrationTransfers == 0,
-              "Both resting aggregates refuse migration despite a better habitat");
+              "Both resting aggregates refuse migration despite a better habitat: sourcePhyto="
+                  + c.phytoBehavior.save() + " sourceZoo=" + c.zooBehavior.save()
+                  + " transfers=" + a.spatial(h.getLevel()).transfersAfter(0, 0));
           h.assertTrue(
               c.phytoBehavior.energy > .1 && c.zooBehavior.energy > .1,
               "Rest actually replenishes reserves");
@@ -395,6 +419,7 @@ public final class D23BehaviorGameTests {
             == CellResources.normalize(c.zoo),
         "Bar and density share actual local mass");
     c.phyto = 0;
+    c.detritus = 0; // Empty both real zoo food pools after the initial-water grant.
     double total = c.mass();
     c.advance(100, true, 1, .5);
     h.assertTrue(
@@ -438,3 +463,4 @@ public final class D23BehaviorGameTests {
         });
   }
 }
+

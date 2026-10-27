@@ -29,11 +29,21 @@ public final class CnidarianShellGrowth {
   }
 
   public static ShellCnidarianSurface.Surface first(ServerLevel l, ShellEntity s, ModularBody e) {
+    return first(l, s, e, e.mobile());
+  }
+
+  /** Manual introduction chooses a valid socket before the new body exists there.
+   * Natural mobile settlement still requires actual contact through first(...). */
+  static ShellCnidarianSurface.Surface introduction(ServerLevel l, ShellEntity s, ModularBody e) {
+    return first(l, s, e, false);
+  }
+
+  private static ShellCnidarianSurface.Surface first(
+      ServerLevel l, ShellEntity s, ModularBody e, boolean contact) {
     if (s.mineralFragments() <= 0
         || occupied(l, s, e)
         || BiologySpawnItem.anchor(l, s.blockPosition()) == null) return null;
     var surfaces = new java.util.ArrayList<>(ShellCnidarianSurface.exposed(s));
-    boolean contact = e.mobile();
     if (contact)
       surfaces.sort(
           java.util.Comparator.comparingDouble(
@@ -224,3 +234,4 @@ public final class CnidarianShellGrowth {
     return true;
   }
 }
+

@@ -146,7 +146,7 @@ public final class CnidarianSpawnItem extends Item {
     if (e == null) return false;
     e.setPos(shell.position());
     e.setMorph(morph);
-    var socket = CnidarianShellGrowth.first(l, shell, e);
+    var socket = CnidarianShellGrowth.introduction(l, shell, e);
     if (socket == null) return false;
     e.initialize(a, morph, false);
     if (!CnidarianShellGrowth.attach(e, l, shell, socket)) {
@@ -205,3 +205,4 @@ public final class CnidarianSpawnItem extends Item {
         : InteractionResult.FAIL;
   }
 }
+
