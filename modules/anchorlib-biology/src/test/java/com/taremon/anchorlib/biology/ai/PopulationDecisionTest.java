@@ -31,7 +31,12 @@ class PopulationDecisionTest {
       threshold += cohort.fraction() * cohort.profile().startThreshold();
     }
     var e = d.evaluations().getFirst();
-    assertEquals(.425 * instinct + .35 * deliberate, e.score(), 1e-12);
+    var influence = scope(o, InstinctSignals.NONE).profile().weights();
+    double active = influence.instinctive() + influence.deliberative();
+    double expected = (influence.instinctive() * instinct
+        + influence.deliberative() * deliberate) / active;
+    assertEquals(expected, e.score(), 1e-12,
+        "Absent contextual memory must not dilute the population's real cohort utility");
     assertEquals(threshold, e.threshold(), 1e-12);
     assertFalse(e.diagnostics().materialized());
     assertEquals("BrainPipeline/ActionArbiter", e.trace().get("selectionAuthority").getAsString());
