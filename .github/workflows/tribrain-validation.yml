@@ -6,6 +6,9 @@ on:
     paths-ignore:
       - 'docs/**'
   workflow_dispatch:
+concurrency:
+  group: tribrain-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
@@ -58,7 +61,7 @@ jobs:
       - name: Ejecutar GameTests aislados
         run: |
           set -o pipefail
-          ./gradlew --no-daemon --stacktrace -PwithPsychology -PreleaseRevision="$GITHUB_SHA" -PgameTests -PgameTestDirectory="$RUNNER_TEMP/taremon-qa" -PgameTestIsolated=true -PqaTickRate=20 :taremon-shores:runGameTestServer 2>&1 | tee gametest.log
+          ./gradlew --no-daemon --stacktrace -PwithPsychology -PreleaseRevision="$GITHUB_SHA" -PgameTests -PgameTestDirectory="$RUNNER_TEMP/taremon-qa" -PgameTestIsolated=true -PqaTickRate=100 :taremon-shores:runGameTestServer 2>&1 | tee gametest.log
       - name: Guardar resultados de integración
         if: always()
         uses: actions/upload-artifact@v4
@@ -70,6 +73,39 @@ jobs:
             gametest.log
             ${{ runner.temp }}/taremon-qa/logs/*.log
             ${{ runner.temp }}/taremon-qa/modular-ai*.json
+  focused-real-time:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.12'
+          cache-read-only: false
+      - name: Preparar controles QA de cadencia
+        run: |
+          mkdir -p "$RUNNER_TEMP/taremon-realtime"
+          printf 'eula=true\n' > "$RUNNER_TEMP/taremon-realtime/eula.txt"
+          printf 'max-tick-time=0\nonline-mode=false\n' > "$RUNNER_TEMP/taremon-realtime/server.properties"
+          chmod +x ./gradlew
+      - name: Repetir controles con cadencia medida de 20 TPS
+        run: |
+          set -o pipefail
+          ./gradlew --no-daemon --stacktrace -PwithPsychology -PreleaseRevision="$GITHUB_SHA" -PgameTests -PgameTestDirectory="$RUNNER_TEMP/taremon-realtime" -PgameTestIsolated=true -PqaTickRate=20 -PgameTestCases=manualspawnoutsideanchorcanreacttorealdamage,everynewanimalescapesarealattackwithoutanchor,actualattackstartsescapebeforeenvironmentalsampleexists,emergedanimalsfallontodrygroundthroughordinaryticks,tailtouchingwatercannotsuspendanemergedshrimp,whaleexploresatsurfaceduringordinaryserverticks,builtmantisrefugestilloffersdefensewithoutaclutch,fishinvestigationhabituatesthecontactedindividualandsurvivesreload,actualhypoxiatickinterruptsthefaunavisibly,actualstarvationtickinterruptsthefaunavisibly,paidslimehandsburialtothefollowingmotorperiodwithoutdoubleexecution,shellsnatchusessameshellandplayingcostsenergy,shellattachmentpreserveshostandreload,d22magmaiceandblockchangeinvalidation :taremon-shores:runGameTestServer 2>&1 | tee gametest-realtime.log
+      - name: Guardar controles de cadencia
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tribrain-realtime-reports-${{ github.sha }}
+          if-no-files-found: warn
+          retention-days: 14
+          path: |
+            gametest-realtime.log
+            ${{ runner.temp }}/taremon-realtime/logs/*.log
   graphics:
     needs: validation
     runs-on: ubuntu-24.04
