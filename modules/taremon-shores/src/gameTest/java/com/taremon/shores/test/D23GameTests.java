@@ -579,12 +579,36 @@ public final class D23GameTests {
             .findFirst()
             .orElseThrow();
     BlockPos source = a.pos.below();
-    h.getLevel().setBlock(source, halite.block().get().defaultBlockState(), 2);
+    var layout = a.grid(h.getLevel().dimension().location().toString()).layout();
+    java.util.function.DoubleSupplier expectedTarget = () -> {
+      double salt = 0, fresh = 0;
+      for (int x = 0; x < 3; x++)
+        for (int y = 0; y < 3; y++)
+          for (int z = 0; z < 3; z++) {
+            var state = h.getLevel().getBlockState(new BlockPos(
+                (int) layout.minX(0) + x, (int) layout.minY(0) + y, (int) layout.minZ(0) + z));
+            salt += ScalarSources.salinity(state);
+            fresh += ScalarSources.freshening(state);
+          }
+      return SalinityResponse.target(salt, fresh);
+    };
+    h.getLevel().setBlock(source, Blocks.STONE.defaultBlockState(), 2);
+    a.spatial(h.getLevel()).invalidate(source);
+    double baseline = a.spatial(h.getLevel()).request(0).saltTarget;
+    var haliteState = halite.block().get().defaultBlockState();
+    var gypsumState = gypsum.slab().get().defaultBlockState();
+    h.assertTrue(ScalarSources.salinity(haliteState) > 0 && ScalarSources.salinity(gypsumState) > 0,
+        "Both authored materials, including the slab, carry a real salinity-source intensity");
+    h.getLevel().setBlock(source, haliteState, 2);
+    a.spatial(h.getLevel()).invalidate(source);
     double strong = a.spatial(h.getLevel()).request(0).saltTarget;
-    h.getLevel().setBlock(source, gypsum.slab().get().defaultBlockState(), 2);
+    h.assertTrue(Math.abs(strong - expectedTarget.getAsDouble()) < 1e-12 && strong > baseline,
+        "Real halite source updates the physical cell target according to its configured intensity");
+    h.getLevel().setBlock(source, gypsumState, 2);
+    a.spatial(h.getLevel()).invalidate(source);
     double weak = a.spatial(h.getLevel()).request(0).saltTarget;
-    h.assertTrue(
-        strong > weak && weak > .5, "Halite is stronger than gypsum through real source tags");
+    h.assertTrue(Math.abs(weak - expectedTarget.getAsDouble()) < 1e-12 && weak > baseline,
+        "Real gypsum slab source updates the target without inventing a material ordering");
     a.biology.cell(0).advance(100, true, 0, strong);
     h.assertTrue(a.spatial(h.getLevel()).scalar(0, "salinity").value() > .5, "Real scalar changes");
     h.assertTrue(

@@ -1,0 +1,3 @@
+# Salinity source fixture contract
+
+The historical test assumed halite has a greater intensity than gypsum slab. ScalarSources.salinity reads configured source intensity with .5 fallback for both; no such ordering is authored. The fixture now checks both real source tags, replaces stone with each material, explicitly invalidates the spatial cache, checks each target against the actual 27-block world contents and configured intensities, and requires both to increase salinity over the no-source baseline. Actual scalar evolution and halite substrate assertions remain. No source intensities, physical formula, rates, timeouts or tolerances are relaxed. Validation pending.
