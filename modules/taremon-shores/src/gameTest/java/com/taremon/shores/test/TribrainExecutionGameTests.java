@@ -216,4 +216,37 @@ public final class TribrainExecutionGameTests {
         "Rejected manipulation neither moves one half of the pair, spends energy nor changes ownership");
     Movement019GameTests.done(h, a);
   }
+  @GameTest(template="empty", templateNamespace="taremon_coordinated019_qa", timeoutTicks=40)
+  public static void physiologicalDamageDoesNotConsumeTheFollowingRealMotorPulse(GameTestHelper h) {
+    var a = Reef327GameTests.arena(h);
+    var body = ShoreContent.FAUNA.get(FaunaMorph.SEA_CUCUMBER).get().create(h.getLevel());
+    body.ecosystemId = a.id;
+    body.geneticState().set(com.taremon.anchorlib.biology.genetics.Genome17.baseline());
+    body.setNoAi(true);
+    body.setPos(Coordinated019GameTests.center(a).add(0, .1, 0));
+    for (int n = 0; n < 200; n++) {
+      var id = new UUID(12345, n);
+      if (com.taremon.anchorlib.time.SimulationWorkGate.maintenance(h.getLevel().getGameTime(), id, 20)) {
+        body.setUUID(id); break;
+      }
+    }
+    h.getLevel().addFreshEntity(body); a.participants.register(body);
+    Feeding019GameTests.warm(h, a, body);
+    Reef327GameTests.field(body, "energy", .05);
+    Reef327GameTests.field(body, "hunger", .2);
+    body.metabolism.reserve = 0;
+    double interval = AnimalPhysiology.day(a) * AnimalPhysiology.of(FaunaMorph.SEA_CUCUMBER.name()).depletedDays()
+        * body.geneticState().profile().resilience();
+    Reef327GameTests.field(body, "starvationTicks", interval - .5);
+    float health = body.getHealth();
+    a.clock.restore(2, 0); a.clock.advance(h.getLevel().getGameTime() + 1, true);
+    body.tick();
+    h.assertTrue(body.isAlive() && body.getHealth() < health, "The existing physiological damage actually occurred");
+    h.assertTrue(body.biologicalAction().equals("REST") && body.energyScore() > .05,
+        "Damage does not consume the zero-duration pulse and starve the actual recovery motor: "
+            + body.inspectFields());
+    h.assertTrue(body.decisionState().brain.pulses == 1,
+        "One real timed motor pulse follows this physiology update");
+    Reef327GameTests.done(h, a);
+  }
 }

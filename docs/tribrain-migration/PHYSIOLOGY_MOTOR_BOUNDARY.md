@@ -1,0 +1,3 @@
+# Physiology/motor boundary — candidate fix
+
+MetabolicBody now marks its existing continuous biology update with try/finally. Actual hurt, tissue accounting, observations and hazard state still happen immediately, but a hurt callback inside that update does not recursively select/run a zero-delta motor. The outer update already selects and runs the real elapsed-delta action immediately afterward. Previously the nested zero-delta pulse could consume that action's once-per-time lifecycle slot and prevent its actual timed recovery. External attacks retain immediate dispatch. No damage rate, resource rate or cadence changes. A focused GameTest requires real starvation damage followed by exactly one paid recovery pulse in that same maintenance. Validation pending.

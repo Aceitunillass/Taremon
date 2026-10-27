@@ -452,7 +452,12 @@ public abstract class MetabolicBody extends PathfinderMob
       } else if (cell != null) {
         if (action.equals("STRANDED"))
           setAction("INSPECT", "", "Reimmersed; observe and select a new aquatic action");
-        advanceBiology(a, elapsed);
+        updatingBiology = true;
+        try {
+          advanceBiology(a, elapsed);
+        } finally {
+          updatingBiology = false;
+        }
         if (isAlive() && !coordinatedScene.active()) {
           choose(a);
           runBehavior(a, elapsed);
@@ -478,6 +483,8 @@ public abstract class MetabolicBody extends PathfinderMob
       physicalSupport(physicalDt);
     }
   }
+
+  private boolean updatingBiology;
 
   protected void uncachedBody(EcosystemData.Anchor a, double dt) {}
 
@@ -1972,7 +1979,7 @@ public abstract class MetabolicBody extends PathfinderMob
       hurtPoseUntil = tickCount + 8;
       if (level() instanceof ServerLevel l) l.broadcastEntityEvent(this, (byte) 78);
       var a = anchor();
-      if (isAlive() && !level().isClientSide && (a == null || !a.paused())) {
+      if (isAlive() && !level().isClientSide && !updatingBiology && (a == null || !a.paused())) {
         if (source.getEntity() != null && stationaryDefense()) return ok;
         if (a != null) {
           sensePhysicalRoutes((ServerLevel) level(), a);
