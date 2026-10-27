@@ -1,6 +1,9 @@
 package com.taremon.shores.biology;
 
 import net.minecraft.nbt.CompoundTag;
+import com.taremon.anchorlib.biology.ai.*;
+import com.taremon.anchorlib.biology.genetics.PopulationGenetics;
+import java.util.*;
 import net.minecraft.nbt.Tag;
 
 /** One behavioral state per aggregate, never an AI or entity per visible particle. */
@@ -51,6 +54,51 @@ public final class PlanktonBehavior implements com.taremon.anchorlib.biology.org
   public boolean resting;
   public Activity activity = Activity.IDLE;
   public long migrationTarget;
+
+  // Lazy: only aggregates reaching spatial migration allocate a decision state.
+  private BiologicalDecisionState migrationBrain;
+  private CompoundTag restoredBrain;
+  private UUID aggregateId;
+
+  /** One real Anchor/dimension/cell/morph mass pool, never an agent per visible particle. */
+  public NormalizedUtility.Decision decideMigration(UUID anchor, String dimension, long cell,
+      long revision, long now, PopulationGenetics genes, double habitat,
+      List<NormalizedUtility.Candidate> candidates) {
+    UUID identity = UUID.nameUUIDFromBytes((anchor + "/" + dimension + "/" + cell + "/" + morph().id())
+        .getBytes(java.nio.charset.StandardCharsets.UTF_8));
+    if (aggregateId != null && !aggregateId.equals(identity)) {
+      migrationBrain = null; restoredBrain = null;
+    }
+    aggregateId = identity;
+    if (migrationBrain == null) {
+      migrationBrain = new BiologicalDecisionState();
+      if (restoredBrain != null) {
+        migrationBrain.load(restoredBrain, "", "", now);
+        restoredBrain = null;
+      }
+    }
+    var current = migrationBrain.commitment;
+    habitat = CellResources.clamp(habitat);
+    // Snapshot metadata uses an actual cohort. All genetic scoring and plasticity
+    // are evaluated over the actual fractions by PopulationDecision, never this proxy.
+    var snapshot = new BiologicalSnapshot(identity, now, hunger, energy, happiness, 1,
+        pressure, habitat, "AGGREGATE", 0, genes.cohorts().getFirst().profile(), current.action(),
+        current.target(), Math.max(0, now - current.started()), "AQUATIC", "", "");
+    var learning = new com.taremon.anchorlib.biology.extension.BiologyExtensions.LearningFrame(
+        current.action(), hunger, energy, 1, happiness, pressure, habitat, false, "", now,
+        false, 0, 0, 0);
+    var inputs = new DecisionContext.BiologicalInputs(snapshot, capabilities(),
+        new DecisionContext.Habitat(habitat, true, "", Map.of()), learning, "", false,
+        OptionalDouble.empty());
+    var signals = pressure > 0 ? new InstinctSignals(List.of(new InstinctSignals.Signal(
+        InstinctSignals.Hazard.DAMAGE, InstinctSignals.Urgency.ELEVATED, pressure,
+        Double.POSITIVE_INFINITY, Set.of("MIGRATE"), "Observed aggregate consumption pressure")))
+        : InstinctSignals.NONE;
+    var scope = new DecisionScope(anchor, dimension, revision, BrainProfiles.of(morph()), signals);
+    var decision = genes.choose(inputs, scope, migrationBrain, candidates);
+    migrationBrain.accept(decision.chosen(), now);
+    return decision;
+  }
 
   public void consumed(double mass, double before) {
     if (mass > 0 && before > 0) pressure = 1 - (1 - pressure) * Math.exp(-4 * mass / before);
@@ -142,6 +190,7 @@ public final class PlanktonBehavior implements com.taremon.anchorlib.biology.org
   }
 
   public void blend(PlanktonBehavior from, double weight) {
+    if (weight > 0 && migrationBrain != null) migrationBrain.adaptation.discardObservation();
     hunger += (from.hunger - hunger) * weight;
     energy += (from.energy - energy) * weight;
     happiness += (from.happiness - happiness) * weight;
@@ -192,10 +241,17 @@ public final class PlanktonBehavior implements com.taremon.anchorlib.biology.org
     t.putBoolean("Resting", resting);
     t.putString("Activity", activity.name());
     t.putLong("MigrationTarget", migrationTarget);
+    if (aggregateId != null) t.putUUID("AggregateDecisionId", aggregateId);
+    if (migrationBrain != null) migrationBrain.save(t);
+    else if (restoredBrain != null && restoredBrain.contains("DecisionPipeline"))
+      t.put("DecisionPipeline", restoredBrain.getCompound("DecisionPipeline").copy());
     return t;
   }
 
   public void load(CompoundTag t) {
+    migrationBrain = null;
+    aggregateId = t.hasUUID("AggregateDecisionId") ? t.getUUID("AggregateDecisionId") : null;
+    restoredBrain = t.contains("DecisionPipeline") ? t.copy() : null;
     hunger = read(t, "Hunger", .3);
     energy = read(t, "Energy", .9);
     happiness = read(t, "Happiness", .8);
@@ -210,6 +266,7 @@ public final class PlanktonBehavior implements com.taremon.anchorlib.biology.org
   }
 
   public void reset() {
+    migrationBrain = null; restoredBrain = null; aggregateId = null;
     hunger = .3;
     energy = .9;
     happiness = .8;

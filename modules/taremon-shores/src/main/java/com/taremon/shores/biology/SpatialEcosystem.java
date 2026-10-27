@@ -566,7 +566,7 @@ public final class SpatialEcosystem {
     candidates.add(
         new com.taremon.anchorlib.biology.ai.NormalizedUtility.Candidate(
             "STAY",
-            Long.toString(key),
+            "cell:" + key,
             need,
             stay,
             urgency,
@@ -619,7 +619,7 @@ public final class SpatialEcosystem {
       candidates.add(
           new com.taremon.anchorlib.biology.ai.NormalizedUtility.Candidate(
               "MIGRATE",
-              Long.toString(other),
+              "cell:" + other,
               need,
               benefit,
               urgency,
@@ -631,9 +631,12 @@ public final class SpatialEcosystem {
               allowed,
               "loaded connected water, valid cell, favorable destination, energy/rest gate"));
     }
-    var decision = genes.choose(candidates, "MIGRATE", Long.toString(behavior.migrationTarget));
-    long result =
-        decision.chosen() == null ? key : Long.parseLong(decision.chosen().candidate().target());
+    var decision = behavior.decideMigration(anchor.id, level.dimension().location().toString(), key,
+        anchor.environment(level).revision(), anchor.clock.units() / 2, genes,
+        PlanktonBehavior.score(source, zoo, currentLight), candidates);
+    long result = decision.chosen() == null ? key
+        : ((com.taremon.anchorlib.ai.TargetKey.CellTarget)
+            com.taremon.anchorlib.ai.TargetKey.parse(decision.chosen().candidate().target())).id();
     behavior.migrationTarget = result;
     return result;
   }
