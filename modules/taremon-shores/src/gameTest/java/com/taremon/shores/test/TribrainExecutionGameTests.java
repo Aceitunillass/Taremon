@@ -142,4 +142,26 @@ public final class TribrainExecutionGameTests {
     h.assertTrue(body.cycle.detritusConsumed > paid, "A later valid cycle still pays the ordinary real diet");
     body.discard(); Reef327GameTests.done(h, a);
   }
+  @GameTest(template="empty", templateNamespace="taremon_coordinated019_qa", timeoutTicks=40)
+  public static void outsideAnchorPhysicalRecoveryUsesOneArbiterAndOnePaidPulse(GameTestHelper h) {
+    var a = Movement019GameTests.arena(h);
+    var body = Movement019GameTests.fauna(h, a, FaunaMorph.SEA_CUCUMBER,
+        net.minecraft.world.phys.Vec3.atBottomCenterOf(a.pos).add(0, .05, 0));
+    body.ecosystemId = null;
+    Reef327GameTests.field(body, "energy", .1);
+    try {
+      var method = MetabolicBody.class.getDeclaredMethod("localBehavior", EcosystemData.Anchor.class, double.class);
+      method.setAccessible(true);
+      method.invoke(body, null, 40.);
+      method.invoke(body, null, 40.);
+    } catch (ReflectiveOperationException e) { throw new RuntimeException(e); }
+    h.assertTrue(Math.abs(body.energyScore() - .12) < 1e-10,
+        "Two dispatches in one physical cycle cannot pay recovery twice");
+    h.assertTrue(body.biologicalDecision().chosen() != null
+        && body.biologicalDecision().chosen().trace().get("selectionAuthority").getAsString()
+            .equals("BrainPipeline/ActionArbiter"), "Outside fallback has the common selection authority");
+    h.assertTrue(body.decisionState().brain.pulses == 1,
+        "Outside fallback uses the common one-pulse execution lifecycle");
+    Movement019GameTests.done(h, a);
+  }
 }

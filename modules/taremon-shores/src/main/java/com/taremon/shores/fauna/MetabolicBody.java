@@ -513,20 +513,49 @@ public abstract class MetabolicBody extends PathfinderMob
       visual("idle");
       return;
     }
-    if (energy < .2) {
-      setAction("REST", "", "Physical recovery while environmental sample is unavailable");
-      energy = unit(energy + .02);
-      visual("rest");
-      return;
-    }
-    if (destination == null) {
-      setAction("EXPLORE", "", "Loaded local geometry; ecological resources remain unavailable");
+    Vec3 route = destination;
+    if (energy >= .2 && route == null) {
       var points = travelPoints();
-      if (!points.isEmpty()) destination = points.get(getRandom().nextInt(points.size()));
-      if (destination == null) {
-        setAction("INSPECT", "", "No collision-free local route");
-        visual("idle");
-      } else visual(walkClip());
+      if (!points.isEmpty()) route = points.get(getRandom().nextInt(points.size()));
+    }
+    var nextRoute = route;
+    String localAction = energy < .2 ? "REST" : route == null ? "INSPECT"
+        : destination != null && Set.of("EXPLORE", "FLEE", "HABITAT").contains(action)
+            ? action : "EXPLORE";
+    selectLocalPhysical(localAction, nextRoute, () -> {
+      if (localAction.equals("REST")) {
+        energy = unit(energy + .02);
+        visual("rest");
+      } else visual(nextRoute == null ? "idle" : walkClip());
+    });
+  }
+
+  /** No ecological resource is invented outside an Anchor. The shared arbiter still owns
+   * feasible physical fallback actions and their one-per-cycle execution. */
+  private void selectLocalPhysical(String offeredAction, Vec3 route, Runnable effect) {
+    var inputs = decisionInputs();
+    var scope = ShoreBrainContext.scope(this, inputs);
+    var candidate = new NormalizedUtility.Candidate(offeredAction, "",
+        offeredAction.equals("FLEE") ? Genome17.Primary.SAFETY : Genome17.Primary.ENERGY,
+        1, 1, 0, 0, 0, 0, 0, !offeredAction.equals("FLEE") || route != null,
+        "Measured local body and loaded physical geometry; locomotion needs a route");
+    decision = IntentRegistry.select(inputs, scope, pipeline, List.of(candidate));
+    var picked = intents.execute(this, decision, c -> "READY", c -> {
+      setAction(c.action(), c.target(), "Physical fallback without cached ecological resources");
+      destination = route;
+      pipeline.brain.pulse(getUUID(), simulation.now(), 0, () -> isAlive() ? "READY" : "DEAD",
+          effect, () -> false, why -> {
+            destination = null;
+            pipeline.accept(null, simulation.now());
+            setAction("INSPECT", "", why);
+          });
+      return true;
+    });
+    if (picked == null) {
+      pipeline.accept(null, simulation.now());
+      destination = null;
+      setAction("INSPECT", "", "No feasible local response to the measured state");
+      visual("idle");
     }
   }
 
@@ -538,20 +567,17 @@ public abstract class MetabolicBody extends PathfinderMob
     if (!isAlive() || a != null && a.paused()) return;
     if (stationaryDefense()) return;
     if (requiresImmersion() && !aquaticContact()) return;
-    if (!action.equals("FLEE")) {
-      pipeline.accept(null, simulation.now());
-      setAction("FLEE", "", "Immediate physical escape from a recent attack");
-    }
-    if (destination == null) destination = escapePoint(a);
-    if (destination == null && level() instanceof ServerLevel l) {
+    Vec3 escape = destination;
+    if (escape == null) escape = escapePoint(a);
+    if (escape == null && level() instanceof ServerLevel l) {
       sensePhysicalRoutes(l, a);
-      destination =
+      escape =
           travelPoints().stream()
               .filter(p -> heading == null || p.subtract(position()).dot(heading) > 0)
               .max(Comparator.comparingDouble(p -> p.distanceToSqr(position())))
               .orElse(null);
     }
-    visual("flee");
+    selectLocalPhysical("FLEE", escape, () -> visual("flee"));
   }
 
   protected void sense(ServerLevel l, EcosystemData.Anchor a) {
