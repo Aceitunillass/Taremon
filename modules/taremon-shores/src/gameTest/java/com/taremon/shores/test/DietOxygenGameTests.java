@@ -407,6 +407,11 @@ public final class DietOxygenGameTests {
       c.metabolism.reserve = 4;
       c.age = 1000;
       c.setNoGravity(true);
+      // This case measures established adult courtship, not the independently paid
+      // construction of a missing shell (which takes longer than this observation).
+      c.debugCreateShell();
+      h.assertTrue(c.shell() != null, "Established adult fixture has its native shell");
+      c.shell().step(c.shell().total());
       c.forceDecision();
     }
     long key =

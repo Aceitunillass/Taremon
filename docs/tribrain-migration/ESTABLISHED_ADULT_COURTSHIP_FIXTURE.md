@@ -1,0 +1,3 @@
+# Established adult courtship fixture — candidate
+
+pairedUtilityCannotLeaveBothAdultsWaitingInReceptive creates fully provisioned adult clams but omitted their native shells. The failure history shows paid shell construction (e.g. 13/296 steps) rather than a receptive-contact deadlock; construction cannot finish in its 500-tick observation without changing biological rates. Establish native complete shells in the initial adult fixture, then retain all actual utility/contact/fertilization assertions and its existing time window. This seeds an initial condition, does not accelerate construction or give free resources during the measured behavior. Validation pending.
