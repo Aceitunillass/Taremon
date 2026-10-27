@@ -1,6 +1,7 @@
 package com.taremon.shores.test;
 
 import com.taremon.anchorlib.environment.MarineCellGrid;
+import com.taremon.anchorlib.biology.genetics.Genome17;
 import com.taremon.anchorlib.biology.lifecycle.AnimalLifeHistory;
 import com.taremon.shores.*;
 import com.taremon.shores.biology.*;

@@ -477,6 +477,10 @@ public final class Prerelease01GameTests {
     a.clock.advance(h.getLevel().getGameTime() + 1, true);
     var attacker = net.minecraft.world.entity.EntityType.ZOMBIE.create(h.getLevel());
     attacker.setPos(e.position().add(0, 0, 1));
+    // This case measures burial, not a preceding paid slime emission. Slime hands
+    // off to a new commitment which runs in the next scheduled motor period;
+    // repeatedly calling tick() at one frozen world tick cannot supply that period.
+    set(e, "slimeUntil", 1000L);
     e.hurt(e.damageSources().mobAttack(attacker), .5f);
     h.assertTrue(
         e.biologicalAction().equals("BURROW_ENTER"),
