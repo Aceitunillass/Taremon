@@ -88,6 +88,32 @@ class ActionArbiterTest {
         .selection().chosen().proposal().action());
     assertEquals(.25,c.profile().consciousness());
   }
+  @Test void neutralSubconsciousDoesNotDepressTheSameObjectiveValueAsConsciousnessChanges() {
+    for (double consciousness : new double[]{0, .25, .5, .75, 1}) {
+      var decision = arbiter.resolve(context(consciousness), InstinctSignals.NONE,
+          List.of(proposal("FORAGE", .8, 0)), POLICY);
+      assertNotNull(decision.selection().chosen());
+      assertEquals(.8, decision.selection().chosen().score(), 1e-12,
+          "Absent learning is neutral, not a loss of baseline motivation at C=" + consciousness);
+    }
+  }
+
+  @Test void memoryStillModulatesBothSignsAndIncreasesWithConsciousness() {
+    double previousPositive = Double.NEGATIVE_INFINITY;
+    double previousNegative = Double.POSITIVE_INFINITY;
+    for (double consciousness : new double[]{0, .5, 1}) {
+      double positive = arbiter.resolve(context(consciousness), InstinctSignals.NONE,
+          List.of(proposal("FORAGE", .5, .4)), POLICY).selection().chosen().score();
+      double negative = arbiter.resolve(context(consciousness), InstinctSignals.NONE,
+          List.of(proposal("FORAGE", .5, -.4)), POLICY).selection().chosen().score();
+      assertTrue(positive >= previousPositive);
+      assertTrue(negative <= previousNegative);
+      assertTrue(positive > .5 && negative < .5);
+      previousPositive = positive;
+      previousNegative = negative;
+    }
+  }
+
   @Test void elementaryAssociationsCanChangeNegotiableChoicesAtZeroConsciousness() {
     assertEquals("FAMILIAR_FOOD",arbiter.resolve(context(0),InstinctSignals.NONE,
         List.of(proposal("UNKNOWN_FOOD",.5,-1),proposal("FAMILIAR_FOOD",.5,1)),POLICY)
