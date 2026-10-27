@@ -9,7 +9,7 @@
   "production_changes": true,
   "migration_complete": false,
   "baseline_build": "PASSED: five modules, 1693 normal +36 EGL",
-  "next_action": "Validate exact head 6f453cdc and check CI at 1a3c2d50; triage 632-case full suite by exact name and same fixture/TPS; verify symbiont link, reload, barnacle reproduction and coordinated scenes. No global completion or FPS claim.",
+  "next_action": "Repair exact-name test and GameTest failures from current HEAD. Validate canonical shell introduction/attachment, completed scene phases, biological day-boundary fixtures, actual entity ticking and passive plankton transport. Do not count unreachable destination code as runtime coverage.",
   "audit_complete": false,
   "source_restored_after_reset": true,
   "source_archive_library_id": "libfile_4e2af782943081918aa6cf1c2de7c9bc",
@@ -368,5 +368,51 @@
       "integration": "FAILED"
     },
     "interpretation": "Names vary; no regression attribution or migration completion claim. See CP04_2026_10_27_CI_COMPARISON.md."
+  },
+  "work_failure_repair": {
+    "based_on_external_head": "6f453cdcd536317f24387db46f626caacf109080",
+    "preserved_external_docs": "62a1f244f4b973017e5e925dd9090837336a1513",
+    "observations": [
+      {
+        "sha": "6f453cdcd536317f24387db46f626caacf109080",
+        "run": 40542030000,
+        "total": 632,
+        "passed": 596,
+        "failed": 36,
+        "normal": "SUCCESS",
+        "graphics": "SUCCESS"
+      },
+      {
+        "sha": "da2cbe074e7db0a5ca310fde335bd513ac949c48",
+        "run": 40550078563,
+        "total": 633,
+        "passed": 597,
+        "failed": 36,
+        "normal": "SUCCESS",
+        "graphics": "SEE_EXACT_RUN",
+        "focused_pass": [
+          "attachingShellEstablishesCanonicalPoseBeforeTheFirstEntityTick",
+          "rejectedShellManipulationHasNoPartialPhysicalOrEnergyEffects"
+        ],
+        "shell_scene": "Moves and pays; fixture counted one activation with manipulation budget"
+      },
+      {
+        "sha": "4e181dcc52332588fef3e7ebfe27484aaf3e9d3e",
+        "run": 40550700620,
+        "total": 633,
+        "passed": 600,
+        "failed": 33,
+        "normal": "SUCCESS",
+        "graphics": "PENDING_AT_INSPECTION",
+        "focused_pass": [
+          "shellAttachmentPreservesHostAndReload",
+          "threeStatsAndBiomassProgressUsePaidLocalMassAndPersist"
+        ],
+        "negative_control": "Fresh-starvation control needs diagnosis; original depleted death assertions passed."
+      }
+    ],
+    "plankton_runtime_correction": "Main baseline 6b8b5e1 and current SpatialEcosystem.tick do not call migrate(); migrationQueue has no producer. Destination helper is unreachable. Actual runtime uses ShoreCurrentTransport conservative passive transfers plus PlanktonBehavior physical regimes. Prior destination-connected claim is superseded.",
+    "remaining_external_input": "suppliedWorldPauseThenX3PreservesGullAndKeepsServerRunning requires an absent supplied world with Anchor (13,3,-4). Never fabricate that save or open user worlds.",
+    "complete": false
   }
 }

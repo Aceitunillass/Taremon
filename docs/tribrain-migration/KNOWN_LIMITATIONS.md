@@ -71,3 +71,8 @@ Commits `0f896ecc` and `42c29e61` separate destructive symbiont unlink from biom
 ## CP04 barnacle reproductive acceptance
 
 Commits `1a3c2d50` and `6f453cdc` retain the same paid biological costs while rechecking physical bud feasibility and donor identity at execution. Initial source checks are not equivalent to a GameTest proving mass/genetics or concurrency safety; the multi-host settlement lambda and world/UUID/NBT atomicity still require audit. See `CP04_2026_10_27_CI_COMPARISON.md` for older matched-name integration observations and uncertainty.
+
+
+## Runtime correction, Work failure repair 2026-10-27
+
+The contextual plankton destination adapter added earlier is unreachable from the actual world tick, as is the legacy active migrate method in the unchanged main baseline. Earlier notes calling it a connected production destination route are superseded. Only the minimal physical regime adapter and passive conservative transport currently execute in that route. This finding remains a coverage/documentation task; no active locomotion is added to restore obsolete tests. STATUS.json records the latest exact case counts and pending repairs. The supplied-world test has a genuinely absent external input and remains an unmet gate.

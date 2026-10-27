@@ -78,7 +78,7 @@ public final class Beta39GameTests {
     a.spatial(l).request(0);
     var c = a.biology.cell(0);
     h.assertTrue(
-        c.aquatic && c.oxygenKnown && c.oxygen == .65,
+        c.aquatic && c.oxygenKnown && c.oxygen == BiologyRates.get("initial_oxygen"),
         "Real new Anchor scan preserves initial water oxygen");
     for (var morph : CnidarianMorph.values()) {
       var e = ShoreContent.CNIDARIAN.get().create(l);
@@ -87,10 +87,19 @@ public final class Beta39GameTests {
       e.initialize(a, morph, true);
       if (morph == CnidarianMorph.ANEMONE) e.attachment().substrate(p.below().asLong());
       l.addFreshEntity(e);
-      c.oxygen = .15;
+      var physiology = AnimalPhysiology.of(morph.name());
+      double day = AnimalPhysiology.day(a), resilience = e.genetics.profile().resilience();
+      c.oxygen = physiology.criticalOxygen() * .5 / e.genetics.profile().oxygenTolerance();
       c.zoo = 100;
       e.cycle.metabolism.reserve = 1;
-      double condition = e.cycle.condition;
+      double condition = e.cycle.condition, energy = e.cycle.energy;
+      e.cycle.tick(e, l, a, 200);
+      h.assertTrue(e.cycle.stress > 0 && e.cycle.condition == condition
+              && e.cycle.energy < energy && e.isAlive(),
+          "Fresh partial hypoxia has a real effect without skipping the authored grace period: " + morph);
+      // Continue an already exposed animal at the actual species/day boundary.
+      // Neither production rates nor wall-clock GameTest timeout are shortened.
+      e.cycle.stress = day * physiology.anoxiaGraceDays() * resilience;
       e.cycle.tick(e, l, a, 200);
       h.assertTrue(
           e.cycle.condition < condition && e.cycle.stress > 0 && e.isAlive(),
@@ -106,7 +115,8 @@ public final class Beta39GameTests {
       h.assertTrue(frozen == e.cycle.stress, "Pause cannot progress damage");
       c.oxygen = 0;
       double before = c.mass() + e.cycle.mass();
-      for (int i = 0; i < 30 && !e.isRemoved(); i++) e.cycle.tick(e, l, a, 200);
+      int depletionSteps = (int) Math.ceil(day * physiology.depletedDays() * resilience / 200) + 1;
+      for (int i = 0; i < depletionSteps && !e.isRemoved(); i++) e.cycle.tick(e, l, a, 200);
       h.assertTrue(e.isRemoved(), "Prolonged anoxia kills " + morph);
       double remains =
           l
@@ -127,3 +137,4 @@ public final class Beta39GameTests {
     h.succeed();
   }
 }
+

@@ -466,7 +466,16 @@ public final class D23GameTests {
     var parent = ShoreContent.BORING_SPONGE.get().create(h.getLevel());
     parent.setPos(a.pos.getX() + .5, a.pos.getY(), a.pos.getZ() + .5);
     parent.initializeManual(a);
+    parent.genetics.set(Genome17.baseline());
     parent.cycleStats(950, 900, 600);
+    // Test an already deprived colony approaching its real physiological boundary.
+    // Initial-water detritus and a funded reserve would invalidate severe deprivation.
+    a.biology.cell(0).phyto = 0;
+    a.biology.cell(0).detritus = 0;
+    parent.cycle.metabolism.reserve = 0;
+    parent.cycle.stress = Math.max(0, AnimalPhysiology.day(a)
+        * AnimalPhysiology.SPONGE.anoxiaGraceDays()
+        * parent.genetics.profile().resilience() - 400);
     double original = parent.cycle.mass();
     h.getLevel().addFreshEntity(parent);
     EcosystemData.get(h.getLevel()).register(parent);
@@ -764,3 +773,4 @@ public final class D23GameTests {
     done(h, a);
   }
 }
+

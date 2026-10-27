@@ -146,6 +146,10 @@ public final class D23PendingGameTests {
     a.participants.register(chick);
     mother.nestId = father.nestId = nest.getUUID();
     mother.carriedFood = father.carriedFood = .1;
+    // The chick serializes two full physical feeding scenes and its authored
+    // cooldown. Exercise that complete timeline at the supported x3 Anchor rate,
+    // within the unchanged framework timeout, rather than requiring concurrent meals.
+    a.simulationRate(6);
     h.runAfterDelay(
         140,
         () -> {
@@ -524,3 +528,4 @@ public final class D23PendingGameTests {
     done(h, a);
   }
 }
+

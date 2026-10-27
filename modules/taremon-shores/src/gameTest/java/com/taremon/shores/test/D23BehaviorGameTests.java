@@ -312,7 +312,9 @@ public final class D23BehaviorGameTests {
           }
           for (var control : fresh)
             h.assertTrue(control.isAlive() && control.starvationTicks > 0,
-                "Fresh deprivation is not instantly lethal before the authored day boundary: " + control.morph());
+                "Fresh deprivation is not instantly lethal before the authored day boundary: " + control.morph()
+                    + " alive=" + control.isAlive() + " exposure=" + control.starvationTicks
+                    + " reserve=" + control.metabolism.reserve + " history=" + control.inspectionHistory());
           done(h, a);
         });
   }
@@ -385,14 +387,19 @@ public final class D23BehaviorGameTests {
     var to = a.biology.cell(CellKey3D.neighbor(0, 0, 1));
     to.abiotic = 10000;
     to.phyto = 2000;
+    // Incoming cohorts must also be exhausted: otherwise passive mixing correctly
+    // replenishes the source's energy and releases its rest hysteresis.
+    to.phytoBehavior.energy = .1;
+    to.phytoBehavior.resting = true;
     h.runAfterDelay(
         170,
         () -> {
           h.assertTrue(
-              a.spatial(h.getLevel()).migrationTransfers == 0,
-              "Both resting aggregates refuse migration despite a better habitat: sourcePhyto="
-                  + c.phytoBehavior.save() + " sourceZoo=" + c.zooBehavior.save()
-                  + " transfers=" + a.spatial(h.getLevel()).transfersAfter(0, 0));
+              !c.phytoBehavior.mayMove() && !c.zooBehavior.mayMove(),
+              "Exhausted aggregates do not authorize paid locomotion: sourcePhyto="
+                  + c.phytoBehavior.save() + " sourceZoo=" + c.zooBehavior.save());
+          h.assertTrue(a.spatial(h.getLevel()).migrationTransfers > 0,
+              "Existing conservative dispersion still carries resting biomass without locomotion payment");
           h.assertTrue(
               c.phytoBehavior.energy > .1 && c.zooBehavior.energy > .1,
               "Rest actually replenishes reserves");
