@@ -164,4 +164,36 @@ public final class TribrainExecutionGameTests {
         "Outside fallback uses the common one-pulse execution lifecycle");
     Movement019GameTests.done(h, a);
   }
+  @GameTest(template="empty", templateNamespace="taremon_coordinated019_qa", timeoutTicks=40)
+  public static void everyRegisteredEntityHasAnExplicitDecisionOrPassiveLifecycleOwner(GameTestHelper h) {
+    var agents = new HashSet<net.minecraft.world.entity.EntityType<?>>();
+    for (var entry : ShoreContent.CREATURES.values()) agents.add(entry.get());
+    for (var entry : ShoreContent.FAUNA.values()) agents.add(entry.get());
+    agents.addAll(Set.of(ShoreContent.CNIDARIAN.get(), ShoreContent.BORING_SPONGE.get(),
+        ShoreContent.GULL.get(), ShoreContent.REEF_SYMBIONT.get()));
+    var passive = Set.<net.minecraft.world.entity.EntityType<?>>of(
+        ShoreContent.SHELL.get(), ShoreContent.CARCASS.get(), ShoreContent.GULL_NEST.get(),
+        ShoreContent.GASTROPOD_EGG_MASS.get(), ShoreContent.HERMIT_EGG_CLUTCH.get(),
+        ShoreContent.CHONKY_EGG_CLUTCH.get(), ShoreContent.FAUNA_LARVA.get());
+    var observed = new HashSet<net.minecraft.world.entity.EntityType<?>>();
+    for (var type : net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE) {
+      var id = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(type);
+      if (!id.getNamespace().equals("taremon_shores")) continue;
+      h.assertTrue(agents.contains(type) || passive.contains(type),
+          "New runtime type requires an explicit AI or passive lifecycle coverage entry: " + id);
+      Entity body = type.create(h.getLevel());
+      h.assertTrue(body != null, "Registered body can be instantiated: " + id);
+      h.assertTrue(agents.contains(type) == (body instanceof DecisionAgent),
+          "Runtime decision ownership matches the registered family: " + id);
+      if (body instanceof BiologicalOrganism organism)
+        h.assertTrue(BrainProfiles.of(organism.morph()).morphId().equals(organism.morph().id()),
+            "Actual organism resolves its canonical profile: " + id);
+      System.out.println("TRIBRAIN_RUNTIME_COVERAGE " + id + " "
+          + (agents.contains(type) ? "COMMON_DECISION_OWNER" : "PASSIVE_LIFECYCLE_NO_SELECTOR"));
+      observed.add(type);
+    }
+    var expected = new HashSet<>(agents); expected.addAll(passive);
+    h.assertTrue(observed.equals(expected), "Runtime registry and coverage catalogue agree in both directions");
+    h.succeed();
+  }
 }

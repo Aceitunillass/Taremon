@@ -1,0 +1,5 @@
+# Runtime ownership catalogue control
+
+A GameTest now walks the actual taremon_shores EntityType registry, instantiates each type and requires exact agreement with the technical decision families or explicit passive lifecycle types. Every decision body must implement DecisionAgent and each BiologicalOrganism must resolve its actual canonical BrainProfile. Newly registered non-enum bodies cannot silently bypass coverage. This complements the existing real registry/33-body execution matrix, plankton regime/destination tests and all-morph profile inventory; it does not by itself certify every possible state.
+
+Passive physical representations are shell, carcass, nest, the three egg-clutch registrations and fauna_larva (the same EggClutchEntity class). They do not implement a separate decision agent; their organism hosts/parents own actions. Adding artificial choices to those physical supports would duplicate the owners. Sessile producer activity remains a read-only interpretation of paid flux/support, not a competing actor selector. Do not label unresolved state paths verified solely from this inventory. Validation pending.
