@@ -167,6 +167,7 @@ public final class BehaviorHotfixGameTests {
   @GameTest(template = "empty", templateNamespace = "taremon_ai_focus", timeoutTicks = 20)
   public static void femaleGullUtilityChoosesAmongMaleOffersAndFinishesCourt(GameTestHelper h) {
     var a = arena(h, false);
+    TerrainFixture.resume(h.getLevel(), a, 2);
     var female = bird(h, a, true, 1);
     var males = new ArrayList<FlightBody>();
     for (int i = 0; i < 3; i++) {
@@ -175,6 +176,12 @@ public final class BehaviorHotfixGameTests {
       male.partnerId = female.getUUID();
       males.add(male);
     }
+    h.startSequence()
+        .thenWaitUntil(() -> h.assertTrue(h.getLevel().getEntity(female.getUUID()) == female
+                && males.stream().allMatch(male -> h.getLevel().getEntity(male.getUUID()) == male),
+            "The actual court participants are visible before sensing offers"))
+        .thenExecute(() -> {
+    for (var male : males) male.partnerId = female.getUUID();
     female.setYRot(0);
     female.yHeadRot = 0;
     invoke(
@@ -183,12 +190,19 @@ public final class BehaviorHotfixGameTests {
         new Class[] {net.minecraft.server.level.ServerLevel.class, EcosystemData.Anchor.class},
         h.getLevel(),
         a);
+    long beforeDecision = female.decisionState().brain.pulses;
     invoke(
         female,
         "decide",
         new Class[] {net.minecraft.server.level.ServerLevel.class, EcosystemData.Anchor.class},
         h.getLevel(),
         a);
+    h.assertTrue(female.decisionState().brain.pulses == beforeDecision,
+        "Accepting a court offer does not run a second physical motor during selection");
+    Reef327GameTests.field(female, "nextDecision", 20L);
+    a.clock.restore(2, 0);
+    a.clock.advance(h.getLevel().getGameTime() + 1, true);
+    female.tick();
     h.assertTrue(
         female.partnerId != null,
         "Female's real Utility selects one visible male offer: " + female.inspectionHistory());
@@ -221,6 +235,7 @@ public final class BehaviorHotfixGameTests {
         female.reproduction.fertilized && female.partnerId == null && chosen.partnerId == null,
         "Selected court finishes once and retains paid gestation");
     done(h, a);
+        });
   }
 
   @GameTest(template = "empty", templateNamespace = "taremon_ai_focus", timeoutTicks = 20)
@@ -277,3 +292,4 @@ public final class BehaviorHotfixGameTests {
     done(h, a);
   }
 }
+

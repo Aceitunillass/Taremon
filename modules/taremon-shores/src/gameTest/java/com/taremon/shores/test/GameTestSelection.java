@@ -41,8 +41,13 @@ public final class GameTestSelection {
     var batches = (List<GameTestBatch>) field.get(server);
     var isolated = new ArrayList<GameTestBatch>();
     for (var batch : batches) for (var test : batch.gameTestInfos()) {
+      long[] started = new long[2];
       isolated.add(new GameTestBatch(batch.name() + "/isolated-" + isolated.size(), List.of(test),
-          batch.beforeBatchFunction(), level -> {
+          level -> {
+            started[0] = System.nanoTime();
+            started[1] = level.getGameTime();
+            if (batch.beforeBatchFunction() != null) batch.beforeBatchFunction().accept(level);
+          }, level -> {
             try { if (batch.afterBatchFunction() != null) batch.afterBatchFunction().accept(level); }
             finally {
               var result = new com.google.gson.JsonObject();
@@ -50,6 +55,11 @@ public final class GameTestSelection {
               result.addProperty("passed", test.hasSucceeded());
               result.addProperty("required", test.isRequired());
               result.addProperty("runMillis", test.getRunTime());
+              long worldTicks = level.getGameTime() - started[1];
+              double wallSeconds = (System.nanoTime() - started[0]) / 1e9;
+              result.addProperty("worldTicks", worldTicks);
+              result.addProperty("batchWallSeconds", wallSeconds);
+              result.addProperty("observedWorldTicksPerSecond", wallSeconds > 0 ? worldTicks / wallSeconds : 0);
               if (test.getError() != null) result.addProperty("reason", test.getError().getMessage());
               System.out.println("AUDIT_CASE_RESULT " + result);
               cleanup(level);
@@ -74,3 +84,4 @@ public final class GameTestSelection {
   }
   private GameTestSelection() {}
 }
+
