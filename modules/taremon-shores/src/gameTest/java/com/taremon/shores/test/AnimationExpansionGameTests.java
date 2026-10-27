@@ -128,17 +128,29 @@ public final class AnimationExpansionGameTests {
     var a = arena(h);
     var c = creature(h, a, ShoreMorph.HERMIT_CRAB);
     var old = shell(h, c);
-    var other = shell(h, creature(h, a, ShoreMorph.HERMIT_CRAB));
-    other.detach();
+    var other = Coordinated019GameTests.shell(h, a, c.position().add(0, 0, 1));
     field(c, "pendingShell", other.getUUID());
     c.setState("SHELL_SWITCH", "shell_exchange", "accepted switch");
     invoke(c, "tickActions", new Class[] {long.class}, c.simulationNow() + 8);
+    h.assertTrue(c.scene().active() && c.shellId.equals(old.getUUID())
+            && c.getUUID().equals(old.owner) && other.owner == null,
+        "Dispatch starts the physical scene without transferring either shell early");
+    Coordinated019GameTests.run(c, 600);
     h.assertTrue(
         c.shellId.equals(other.getUUID())
             && old.owner == null
-            && other.owner.equals(c.getUUID())
-            && c.state().equals("EMERGING"),
-        "Real transaction changes shell once then emerges");
+            && c.getUUID().equals(other.owner)
+            && !c.scene().active() && c.state().equals("IDLE"),
+        "Contact completes exactly one exchange and releases the scene motor");
+    var saved = c.saveWithoutId(new net.minecraft.nbt.CompoundTag());
+    var copy = ShoreContent.CREATURES.get(ShoreMorph.HERMIT_CRAB).get().create(h.getLevel());
+    copy.load(saved);
+    h.assertTrue(other.getUUID().equals(copy.shellId) && !copy.scene().active(),
+        "Reload retains the accepted shell without replaying the exchange");
+    Coordinated019GameTests.run(c, 600);
+    h.assertTrue(old.owner == null && c.getUUID().equals(other.owner)
+            && other.getUUID().equals(c.shellId),
+        "An ended scene cannot repeat or reverse the ownership transaction");
     done(h, a);
   }
 
