@@ -395,6 +395,13 @@ public final class ShoreGameTests {
     var id = shell.getUUID();
     shrimp.setNoAi(true);
     victim.setNoAi(true);
+    h.startSequence()
+        .thenWaitUntil(() -> h.assertTrue(
+            h.getLevel().getEntity(victim.getUUID()) == victim
+                && h.getLevel().getEntity(shrimp.getUUID()) == shrimp
+                && h.getLevel().getEntity(id) == shell,
+            "The authored scene actors and prop must be visible to real server entity lookup"))
+        .thenExecute(() -> {
     shrimp.energy = 900;
     var initialShellPosition = shell.position();
     float health = victim.getHealth();
@@ -417,7 +424,8 @@ public final class ShoreGameTests {
           "Manipulation preserves shell identity, quality, original owner and occupant health");
     }
     h.assertTrue(moved && paid > 0 && paid <= 161 && shrimp.energy == initialEnergy - paid,
-        "Finite scene physically manipulates the same shell and pays its real bounded action cost");
+        "Finite scene physically manipulates the same shell and pays its real bounded action cost: moved="
+            + moved + " paid=" + paid + " energy=" + shrimp.energy);
     h.assertTrue(!shrimp.scene().active() && !victim.scene().active(),
         "Both actors release the finite interaction");
     shrimp.scene().tick(shrimp, 1);
@@ -428,6 +436,7 @@ public final class ShoreGameTests {
     h.assertTrue(id.equals(restored.shellId) && !restored.scene().active(),
         "Ownership persists on reload without replaying choreography");
     done(h, a);
+        });
   }
 
   @GameTest(template = "empty", timeoutTicks = 40)

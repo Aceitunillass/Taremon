@@ -58,7 +58,7 @@ jobs:
       - name: Ejecutar GameTests aislados
         run: |
           set -o pipefail
-          ./gradlew --no-daemon --stacktrace -PwithPsychology -PreleaseRevision="$GITHUB_SHA" -PgameTests -PgameTestDirectory="$RUNNER_TEMP/taremon-qa" -PgameTestIsolated=true -PqaTickRate=100 :taremon-shores:runGameTestServer 2>&1 | tee gametest.log
+          ./gradlew --no-daemon --stacktrace -PwithPsychology -PreleaseRevision="$GITHUB_SHA" -PgameTests -PgameTestDirectory="$RUNNER_TEMP/taremon-qa" -PgameTestIsolated=true -PqaTickRate=20 :taremon-shores:runGameTestServer 2>&1 | tee gametest.log
       - name: Guardar resultados de integración
         if: always()
         uses: actions/upload-artifact@v4
