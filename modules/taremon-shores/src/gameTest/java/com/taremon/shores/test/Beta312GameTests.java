@@ -77,6 +77,26 @@ public final class Beta312GameTests {
     if (algae != null) algae.biomass = 10;
   }
 
+  /** Author initial scalar buffers in the current Celsius/ppt niche units. The real
+   * environment provider, biological evaluator and inspector codec still do the work. */
+  private static void canonicalClimate(GameTestHelper h, EcosystemData.Anchor a, Vec3 at, String morph) {
+    var niche = EnvironmentalNiche.of(morph);
+    double celsius = (niche.temperatureC().preferredLow() + niche.temperatureC().preferredHigh()) * .5;
+    double temperature = (celsius + 2) / 42.;
+    long key = a.grid(h.getLevel().dimension().location().toString()).cellAt(at.x, at.y, at.z);
+    var cell = a.environment(h.getLevel()).cell(key);
+    try {
+      var valuesField = cell.getClass().getDeclaredField("values");
+      valuesField.setAccessible(true);
+      double[] values = (double[]) valuesField.get(cell);
+      values[1] = values[9] = temperature;
+    } catch (ReflectiveOperationException e) { throw new AssertionError(e); }
+    a.biology.cell(key).salinity = (niche.salinity().preferredLow() + niche.salinity().preferredHigh())
+        / (2 * com.taremon.anchorlib.environmentmodule.ocean.Seawater.SALINITY_SCALE);
+    h.assertTrue(Math.abs(cell.temperature().value() - temperature) < 1e-12,
+        "Canonical Celsius fixture reaches the actual cached thermal provider: " + morph);
+  }
+
   private static void done(GameTestHelper h, EcosystemData.Anchor a) {
     for (var p : List.copyOf(a.participants.values()))
       if (p instanceof net.minecraft.world.entity.Entity e) e.discard();
@@ -123,6 +143,7 @@ public final class Beta312GameTests {
       l.addFreshEntity(e);
       a.participants.register(e);
       resources(h, a, e.position());
+      canonicalClimate(h, a, e.position(), m.name());
       var prey = ShoreContent.CREATURES.get(ShoreMorph.CLAM).get().create(l);
       prey.ecosystemId = a.id;
       prey.setNoAi(true);
@@ -150,14 +171,23 @@ public final class Beta312GameTests {
     prey.setPos(a.pos.getX() + .5, a.pos.getY(), a.pos.getZ() + 1.5);
     l.addFreshEntity(prey);
     a.participants.register(prey);
+    // Deep ecotypes need a real deep column; the shared shallow pond is outside
+    // their current depth niche even when its oxygen and food are healthy.
+    var deep = a.pos.east(12);
+    for (int x = -2; x <= 2; x++) for (int z = -2; z <= 2; z++) {
+      l.setBlock(deep.offset(x, -1, z), Blocks.SAND.defaultBlockState(), 2);
+      for (int y = 0; y < 64; y++) l.setBlock(deep.offset(x, y, z), Blocks.WATER.defaultBlockState(), 2);
+    }
     for (var m : FaunaMorph.values()) {
       var e = ShoreContent.FAUNA.get(m).get().create(l);
       e.ecosystemId = a.id;
       e.genetics.set(Genome17.baseline());
-      e.setPos(a.pos.getX() + .5, a.pos.getY(), a.pos.getZ() + .5);
+      var point = m.deep() ? deep : a.pos;
+      e.setPos(point.getX() + .5, point.getY(), point.getZ() + .5);
       l.addFreshEntity(e);
       a.participants.register(e);
       resources(h, a, e.position());
+      canonicalClimate(h, a, e.position(), m.name());
       call(
           e,
           MetabolicBody.class,

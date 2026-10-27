@@ -1,0 +1,14 @@
+# Failure repair contracts — 2026-10-27
+
+The exact-source receipts are in CP04_LATEST_FAILURE_EVIDENCE.json. Integration remains failing and migration is not complete. Runs 65896188, fbf298a0 and 25688d32 progressed from 604/634 to 609/634, with variable case sets.
+
+- Shell attachment and native rotation preflight are production fixes; ownership, material, geometry and energy rates are unchanged. The complete scene, manual shell introduction/reload and atomic rejection controls pass.
+- Plankton destination code is unreachable in current and main source. The runtime conservative transport remains passive. The revised rest case retains paid-locomotion refusal, reserve recovery below the existing respiratory saturation and actual passive transport. No active migration is enabled.
+- Physiological fixtures use the authored day/species/resilience boundaries. The cnidarian case additionally proves no early condition damage. The animal fresh controls may be rescued by real meals released after the deprived animals die; deposit reserve and reduced hunger are valid evidence of that rescue, including bivalve filter meals which do not use the LOCAL_MEAL log label.
+- The sponge's current specialized diet includes minerals. Removing only phyto/detritus left real abiotic food and a 0.04 reserve; the depleted fixture now empties that existing food stock as well. No diet or stress threshold changes.
+- Beta312 habitat/inspector fixtures seed the underlying cached thermal buffers and salinity in the actual EnvironmentalNiche/Seawater Celsius/ppt ranges. The old generic 19 C pond is outside the urchin's cold niche and outside deep-fauna thermal/depth ranges. A real 64-block water column now supplies the deep habitat; the biological evaluator and inspector wire are unchanged.
+- Female gull offer acceptance is followed by its common motor period after actual entity lookup publication. The 200-tick contact, exact paid brood and loser-cannot-cancel assertions remain intact.
+- The larval body fixture verifies current soft mobile contact flags plus actual movement blocked by a solid wall, native-size bounds and unchanged tissue. It does not reintroduce obsolete rigid animal pushing.
+- Terrain preparation is bounded by each unchanged enclosing GameTest timeout, rather than an additional 40-tick fixture-only cut-off. No case timeout was raised. The emergent platform is built while editing is allowed, then scanned and provided with a real local stock.
+
+Remaining diagnostics include unpublised far-chunk entities (not removed, zero entity ticks despite loaded blocks), source-specific habitat cases, direct court/social timing, local thermal field evolution and oscillation dumps. Cadence is now measured because setting the requested rate alone does not certify real wall-clock scheduling. New integration reports retain modular-ai JSON dumps. These are pending checks, not successful validation claims.

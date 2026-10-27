@@ -312,8 +312,7 @@ public final class D23BehaviorGameTests {
           }
           for (var control : fresh)
             h.assertTrue(control.isAlive() && (control.starvationTicks > 0
-                    || control.metabolism.reserve > 0 && control.inspectionHistory().stream()
-                        .anyMatch(line -> line.contains("LOCAL_MEAL"))),
+                    || control.metabolism.reserve > 0 && control.hunger < 1000),
                 "Fresh deprivation is not instantly lethal before the authored day boundary: " + control.morph()
                     + " alive=" + control.isAlive() + " exposure=" + control.starvationTicks
                     + " reserve=" + control.metabolism.reserve + " history=" + control.inspectionHistory());

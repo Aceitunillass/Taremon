@@ -473,6 +473,8 @@ public final class D23GameTests {
     // Initial-water detritus and a funded reserve would invalidate severe deprivation.
     a.biology.cell(0).phyto = 0;
     a.biology.cell(0).detritus = 0;
+    a.biology.cell(0).abiotic = 0; // This specialized sponge can also assimilate real minerals.
+
     parent.cycle.metabolism.reserve = 0;
     parent.cycle.stress = Math.max(0, AnimalPhysiology.day(a)
         * AnimalPhysiology.SPONGE.anoxiaGraceDays()
