@@ -425,7 +425,9 @@ public final class ShoreGameTests {
     }
     h.assertTrue(moved && paid > 0 && paid <= 161 && shrimp.energy == initialEnergy - paid,
         "Finite scene physically manipulates the same shell and pays its real bounded action cost: moved="
-            + moved + " paid=" + paid + " energy=" + shrimp.energy);
+            + moved + " paid=" + paid + " energy=" + shrimp.energy
+            + " failure=" + shrimp.sceneManipulationFailure() + " shell=" + shell.getBoundingBox()
+            + " occupant=" + victim.getBoundingBox());
     h.assertTrue(!shrimp.scene().active() && !victim.scene().active(),
         "Both actors release the finite interaction");
     shrimp.scene().tick(shrimp, 1);

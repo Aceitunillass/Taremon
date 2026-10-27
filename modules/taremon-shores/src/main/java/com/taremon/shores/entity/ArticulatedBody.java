@@ -3031,25 +3031,38 @@ public final class ArticulatedBody extends PathfinderMob
     }
   }
 
+  private String manipulationFailure = "";
+
+  public String sceneManipulationFailure() { return manipulationFailure; }
+
   public boolean sceneManipulate(
       ShellEntity shell, Entity occupant, double p, Vec3 originalOffset, float sceneYaw) {
-    if (shell == null || energy < 200 || morph == ShoreMorph.PRAWN) return false;
+    if (shell == null || energy < 200 || morph == ShoreMorph.PRAWN) {
+      manipulationFailure = "INVALID_PROP_OR_ENERGY";
+      return false;
+    }
     var point =
         position()
             .add(com.taremon.shores.biology.SceneMotion.shellOffset(p, originalOffset, sceneYaw));
     var delta = point.subtract(shell.position());
-    if (!level().noCollision(shell, shell.getBoundingBox().move(delta))) return false;
+    if (!level().noCollision(shell, shell.getBoundingBox().move(delta))) {
+      manipulationFailure = "PROP_CLEARANCE";
+      return false;
+    }
     shell.sceneManipulator(getId());
     shell.setPos(point);
     shell.setYRot(getYRot() + (float) (p * 720));
     if (occupant instanceof ArticulatedBody animal && animal != this) {
       var target = point.add(0, -MorphFit.of(animal.morph()).shellAttachY(), 0);
       if (!level()
-          .noCollision(animal, animal.getBoundingBox().move(target.subtract(animal.position()))))
+          .noCollision(animal, animal.getBoundingBox().move(target.subtract(animal.position())))) {
+        manipulationFailure = "OCCUPANT_CLEARANCE";
         return false;
+      }
       animal.setPos(target);
       animal.setDeltaMovement(Vec3.ZERO);
     }
+    manipulationFailure = "";
     energy = Math.max(0, energy - 1);
     return true;
   }
