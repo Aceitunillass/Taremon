@@ -3,13 +3,13 @@
   "branch": "work/tribrain-global-ai",
   "baseline_commit": "6b8b5e1edc0b83c379a19cf1098916472872f1cd",
   "baseline_tree": "4515dc3983c6c3a291490868873a42d0a874dd09",
-  "checkpoint": "CP05-population-arbitration-candidate",
-  "validation": "NORMAL_BUILD_PASSED;GRAPHICS_AND_CURRENT_GAMETESTS_PENDING",
+  "checkpoint": "CP04-horizontal-route-closure-IN_PROGRESS",
+  "validation": "1802_NORMAL_AND_36_NATIVE_GRAPHICS_PASSED;629_GAMETESTS_589_PASS_40_FAIL;NEWER_GULL_AND_FIXTURE_CHANGES_PENDING",
   "verified_source_blobs": 11118,
   "production_changes": true,
   "migration_complete": false,
   "baseline_build": "PASSED: five modules, 1693 normal +36 EGL",
-  "next_action": "Restore source at current branch head; rerun graphics and focused reef tests, migrate plankton and remaining direct routes, investigate current GameTest failures, and rerun integration.",
+  "next_action": "Inspect b9b78df CI at normal 20 TPS and fix actual failures without weakening assertions; complete coverage and remaining lifecycle routes.",
   "audit_complete": false,
   "source_restored_after_reset": true,
   "source_archive_library_id": "libfile_4e2af782943081918aa6cf1c2de7c9bc",
@@ -20,10 +20,10 @@
   "behavior_migration_started": true,
   "baseline_checkpoint_commit": "ae0083036bca0fee1a6256286aad5fe2cc21882d",
   "baseline_evidence_library_id": "libfile_9afb9883facc819195cf1f382c7dac41",
-  "validated_code_commit": "df3e053cd7d968a4238cda244a5171bed442fb28",
+  "validated_code_commit": "9ce854778398378ed33fc9f7c2a998cce211a0dc",
   "profile_contracts": 44,
   "runtime_registry_inventory": "PASSED:44",
-  "normal_tests_accumulated": 1799,
+  "normal_tests_accumulated": 1802,
   "normal_tests_executed_last_build": 1799,
   "normal_tests_reused_last_build": 0,
   "graphics_tests_baseline": 36,
@@ -128,7 +128,7 @@
   "biological_capture_connected": true,
   "common_capture_route_identities": 32,
   "cp03a_new_tests": 7,
-  "candidate_code_commit": "df3e053cd7d968a4238cda244a5171bed442fb28",
+  "candidate_code_commit": "b9b78df4c045b471b789d7a218ff968e2cc24e8d",
   "previous_observed_normal_passes": 1737,
   "previous_observed_focused": {
     "requested_names": 15,
@@ -300,5 +300,14 @@
     "full_gametests_gradle_exit": 1,
     "full_gametests_library_id": "libfile_49e42176ad008191a070ea7aebbf1cd7",
     "note": "The full GameTest run preceded the reef population change; its outcome cannot validate the current production revision. A staged plankton draft was lost to workspace maintenance and was not committed."
-  }
+  },
+  "current_work": [
+    "Plankton destination and minimal activity regimes connected",
+    "Local physical fallback and attack arbitration connected",
+    "Finite burial/metamorphosis continuations connected",
+    "Duplicate uncached/nested motors removed",
+    "Gull initial dispatch candidate awaiting integration",
+    "Integration fixture and actual behavior failures remain",
+    "Global coverage, conditional resumption, saves and performance still open"
+  ]
 }
