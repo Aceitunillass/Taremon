@@ -63,10 +63,17 @@ public final class AdaptiveExperience {
   }
 
   public void observe(BiologicalSnapshot s, UtilityEngine.Commitment action) {
+    observe(s, action, s.genome().plasticity());
+  }
+
+  /** Population adapters supply the fraction-weighted real plasticity, not a proxy genome. */
+  void observe(BiologicalSnapshot s, UtilityEngine.Commitment action, double observedPlasticity) {
+    if (!Double.isFinite(observedPlasticity) || observedPlasticity < 0)
+      throw new IllegalArgumentException("Invalid measured plasticity");
     // A repeated/rolled-back simulation clock must not replace the physiological baseline.
     if (previous != null && s.simulationTime() <= previous.simulationTime()) return;
     owner = s.organismId();
-    plasticity = s.genome().plasticity();
+    plasticity = observedPlasticity;
     if (previous != null && previousAction != null) {
       long dt = s.simulationTime() - previous.simulationTime();
       if (dt <= 1200

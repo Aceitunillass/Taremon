@@ -253,6 +253,16 @@ public final class PopulationGenetics {
     return lastDecision = new NormalizedUtility.Decision(best, List.copyOf(evaluations));
   }
 
+  /** Host supplies the real scoped sample; values and thresholds use every actual cohort. */
+  public NormalizedUtility.Decision choose(
+      com.taremon.anchorlib.biology.ai.DecisionContext.BiologicalInputs inputs,
+      com.taremon.anchorlib.biology.ai.DecisionScope scope,
+      com.taremon.anchorlib.biology.ai.BiologicalDecisionState state,
+      List<NormalizedUtility.Candidate> candidates) {
+    return lastDecision = com.taremon.anchorlib.biology.ai.PopulationDecision.decide(
+        inputs, scope, state, cohorts(), candidates);
+  }
+
   public double metabolicEfficiency() {
     initialize();
     return cohorts.stream().mapToDouble(c -> c.fraction * c.profile.metabolism()).sum();

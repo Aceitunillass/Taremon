@@ -306,7 +306,9 @@ public final class ReefSymbiontEntity extends com.taremon.shores.entity.Interpol
             0,
             contact != null,
             "optional local contact with a compatible unoccupied host; independent life remains viable"));
-    decision = populationGenetics().choose(candidates, activity, Objects.toString(host, ""));
+    var inputs = decisionInputs();
+    decision = populationGenetics().choose(inputs,
+        com.taremon.shores.biology.ShoreBrainContext.scope(this, inputs), decisions, candidates);
     decisions.accept(decision.chosen(), clock.now());
     activity = decisions.commitment.action();
     state.advance(

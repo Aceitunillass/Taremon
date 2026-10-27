@@ -11,8 +11,17 @@ final class TribrainDecision {
 
   static NormalizedUtility.Decision decide(DecisionContext.BiologicalInputs inputs,
       DecisionScope scope, BiologicalDecisionState state, List<NormalizedUtility.Candidate> candidates) {
+    return decide(inputs, scope, state, candidates, null);
+  }
+
+  static NormalizedUtility.Decision decide(DecisionContext.BiologicalInputs inputs,
+      DecisionScope scope, BiologicalDecisionState state, List<NormalizedUtility.Candidate> candidates,
+      CohortDecisionValues population) {
     var snapshot = inputs.biology();
     var g = snapshot.genome();
+    var policy = population == null
+        ? new UtilityEngine.Policy(g.startThreshold(), g.abortThreshold(),
+            g.minimumCommitTicks(), g.switchMargin(), g.targetSwitchMargin()) : population.policy;
     var current = state.commitment;
     long now = snapshot.simulationTime();
     long captureRevision = state.decisions;
@@ -34,9 +43,11 @@ final class TribrainDecision {
       if (!current.action().isEmpty() && !same) c = c.switching(Math.max(c.switching(), 1));
       // The genetic/cost model is reused as a value calculation, never as a selector.
       // id=null deliberately excludes learned risk, utility and jitter from these two values.
-      var deliberative = NormalizedUtility.evaluate(c, g, same, crisis, null, now,
-          same ? Math.max(0, now - current.started()) : 0);
-      double i = NormalizedUtility.preview(c, g);
+      long age = same ? Math.max(0, now - current.started()) : 0;
+      var deliberative = population == null
+          ? NormalizedUtility.evaluate(c, g, same, crisis, null, now, age)
+          : population.evaluate(c, same, crisis, now, age);
+      double i = population == null ? NormalizedUtility.preview(c, g) : population.preview(c);
       double unattended = 1;
       boolean urgentRelief = false;
       for (var signal : actionableUrgencies) {
@@ -64,8 +75,10 @@ final class TribrainDecision {
         adaptive = state.adaptation.modifier(c.action(), key, snapshot, c.urgency());
         if (c.action().equals("INVESTIGATE") && key instanceof TargetKey.EntityTarget entity) {
           double retained = state.habituation.novelty(entity.id(), now);
-          novelty = NormalizedUtility.evaluate(c.urgency(c.urgency() * retained), g, same,
-              crisis, null, now, 0).score() - deliberative.score();
+          var habituated = c.urgency(c.urgency() * retained);
+          novelty = (population == null
+              ? NormalizedUtility.evaluate(habituated, g, same, crisis, null, now, 0)
+              : population.evaluate(habituated, same, crisis, now, 0)).score() - deliberative.score();
         }
         if (c.ambient()) jitter = UtilityEngine.ambientJitter(snapshot.organismId(), now, c.action(), key);
       }
@@ -73,7 +86,8 @@ final class TribrainDecision {
       var riskAdjusted = new UtilityEngine.ActionProposal(action.action(), key, action.category(),
           action.expectedBenefit(), action.perceivedCost(), predictedRisk, action.distance(),
           action.handling(), action.switching(), action.profile(), action.allowed(), action.gate(), false);
-      double riskDelta = UtilityEngine.score(riskAdjusted) - deliberative.score();
+      double riskDelta = population == null ? UtilityEngine.score(riskAdjusted) - deliberative.score()
+          : population.learnedRiskDelta(c, learnedRisk, same, crisis, now, age);
       double modulation = signed(psych + adaptive + novelty + jitter + riskDelta);
       // This is a captured prediction for an already-proposed action, not a new persistent memory.
       memories.add(new DecisionContext.MemoryCue(c.action(), key, modulation, 1, now));
@@ -99,8 +113,6 @@ final class TribrainDecision {
     var pipeline = new BrainPipeline(BrainPipeline.InstinctController.PHYSIOLOGICAL,
         (sample, signals) -> List.copyOf(proposals),
         (sample, signals, p) -> sample.observations().memories().get(byProposal.get(p)).predictedValue());
-    var policy = new UtilityEngine.Policy(g.startThreshold(), g.abortThreshold(),
-        g.minimumCommitTicks(), g.switchMargin(), g.targetSwitchMargin());
     var resolution = pipeline.decide(context, policy);
     var result = new ArrayList<NormalizedUtility.Evaluation>();
     NormalizedUtility.Evaluation chosen = null;
@@ -113,7 +125,7 @@ final class TribrainDecision {
       var trace = previous.diagnostics();
       var proposal = proposals.get(n);
       var memory = memories.get(n);
-      double threshold = current.matches(scored.proposal()) ? g.abortThreshold() : g.startThreshold();
+      double threshold = current.matches(scored.proposal()) ? policy.abortThreshold() : policy.startThreshold();
       trace.decorate(json -> {
 
         json.addProperty("selectionAuthority", "BrainPipeline/ActionArbiter");
@@ -141,7 +153,7 @@ final class TribrainDecision {
       });
       var evaluation = new NormalizedUtility.Evaluation(candidate, scored.score(), threshold,
           scored.eligible(), scored.rejection(), previous.expectedBenefit(), previous.perceivedCost(),
-          previous.perceivedRisk(), g.startThreshold(), g.abortThreshold(), trace,
+          previous.perceivedRisk(), policy.startThreshold(), policy.abortThreshold(), trace,
           new NormalizedUtility.ScoreDetails(scored.baseScore(), scored.score() - scored.baseScore(), 0));
       result.add(evaluation);
       if (scored == resolution.selection().chosen()) {
