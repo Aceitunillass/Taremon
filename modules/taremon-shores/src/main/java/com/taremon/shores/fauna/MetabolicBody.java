@@ -1984,9 +1984,12 @@ public abstract class MetabolicBody extends PathfinderMob
         if (a != null) {
           sensePhysicalRoutes((ServerLevel) level(), a);
           choose(a);
-          runBehavior(a, 0);
+          // A damage callback may request an immediate physical refuge if the regular
+          // decision only offers passive recovery. Choose that authority *before* pulsing
+          // the motor: otherwise the old task and the fallback can both execute here.
           if (source.getEntity() != null && Set.of("REST", "RECOVER", "INSPECT").contains(action))
             reactToAttack(a);
+          else runBehavior(a, 0);
         } else if (source.getEntity() != null) reactToAttack(a);
       }
     }
