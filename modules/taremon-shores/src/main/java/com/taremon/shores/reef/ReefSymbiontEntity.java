@@ -502,19 +502,22 @@ public final class ReefSymbiontEntity extends com.taremon.shores.entity.Interpol
   @Override
   public void remove(RemovalReason reason) {
     unindex();
-    if (reason.shouldDestroy() && !credited && level() instanceof ServerLevel l) {
+    if (reason.shouldDestroy() && level() instanceof ServerLevel l) {
       var a = EcosystemData.get(l).anchors.get(ecosystemId);
-      if (a != null && a.contains(getX(), getY(), getZ())) {
+      // Detritus is paid exactly once, only while physically inside the Anchor.
+      // Host ownership and participant removal must not depend on that payment:
+      // an already credited or out-of-bounds symbiont is still being destroyed.
+      if (!credited && a != null && a.contains(getX(), getY(), getZ())) {
         a.biology
             .cell(a.grid(l.dimension().location().toString()).cellAt(getX(), getY(), getZ()))
             .add(CellResources.Resource.DETRITUS, state.mass);
         state.mass = 0;
         credited = true;
-        a.participants.remove(getUUID());
-        if (host != null
-            && l.getEntity(host) instanceof ReefEchinodermEntity r
-            && getUUID().equals(r.symbiontId)) r.symbiontId = null;
       }
+      if (a != null) a.participants.remove(getUUID());
+      if (host != null
+          && l.getEntity(host) instanceof ReefEchinodermEntity r
+          && getUUID().equals(r.symbiontId)) r.symbiontId = null;
     }
     super.remove(reason);
   }
