@@ -67,3 +67,7 @@ No se declara mejora de FPS ni cierre de los37 fallos del baselineCP03b.
 ## CP04 — reef-host checkpoints of 2026-10-27
 
 Commits `0f896ecc` and `42c29e61` separate destructive symbiont unlink from biomass accounting and reject contradictory **loaded** reverse-host IDs. They remain source candidates pending their exact CI and live GameTests; they do not prove atomic host transfer across chunks or safe resolution of an unloaded host that never reloads. No worldwide scan, extra per-particle AI, physiology parameter or Consciousness weighting change was introduced. Historical AI_COVERAGE rows remain unverified until case-by-case runtime testing.
+
+## CP04 barnacle reproductive acceptance
+
+Commits `1a3c2d50` and `6f453cdc` retain the same paid biological costs while rechecking physical bud feasibility and donor identity at execution. Initial source checks are not equivalent to a GameTest proving mass/genetics or concurrency safety; the multi-host settlement lambda and world/UUID/NBT atomicity still require audit. See `CP04_2026_10_27_CI_COMPARISON.md` for older matched-name integration observations and uncertainty.

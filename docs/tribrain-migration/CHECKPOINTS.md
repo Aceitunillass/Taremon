@@ -176,3 +176,9 @@ Following `784971143f3eb8df4d99972f72bdaec8c83ed8fd`, two small reef-host correc
 Source inspection verifies the intended branches, **not** live physics or the full migration. At the last CI inspection, both new source revisions had in-progress runs (40540448424, 40540761487). Earlier run [40538286564](https://github.com/Aceitunillass/Taremon/actions/runs/40538286564) at `78497114` had successful normal and graphics jobs, failing integration. No comparison by specific GameTest name has yet been made for these new commits. See `CP04_SYMBIONT_HOST_UNLINK_2026_10_27.md` and `CP04_SYMBIONT_HOST_IDENTITY_2026_10_27.md`.
 
 Remaining: GameTests for loaded/unloaded/changed host, death/coalescence and biomatter conservation; direct action/scenes/expiry audit; multi-actor transactions; save/restore safety; matched historical integration failures; benchmarks; eventual coverage ledger refresh. Do not mark COMPLETE or VALIDATED based on these source fixes.
+
+## CP04 — reproductive motor preflight and CI evidence (2026-10-27)
+
+Following reef-host checkpoints, `1a3c2d50021cf055338b2b797ddd9c17e787d16a` revalidates chosen barnacle bud sites and the donor before the physical reproductive payment; `6f453cdcd536317f24387db46f626caacf109080` refines the donor check to a single exact-partner physical predicate (avoiding repeated local entity discovery). Both source commits have dedicated CP04 notes; exact-source validation still required.
+
+Run-log comparison for `78497114`, `0f896ecc`, `42c29e61` shows 632 GameTests in each, with 34, 34, and 39 required failures, respectively; normal validation succeeded on all three and native graphics succeeded on the first two (third pending at inspection). Differences by exact name and caveats are documented in `CP04_2026_10_27_CI_COMPARISON.md`. Do not infer five migration-caused regressions or five harmless flakes from counts alone.

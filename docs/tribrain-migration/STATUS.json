@@ -9,7 +9,7 @@
   "production_changes": true,
   "migration_complete": false,
   "baseline_build": "PASSED: five modules, 1693 normal +36 EGL",
-  "next_action": "Validate exact CP04 heads 0f896ecc and 42c29e6 against normal, graphics and matched GameTests; test reef host unlink and symmetric reload associations; audit remaining scene/event/controller authority and refresh coverage only with evidence.",
+  "next_action": "Validate exact head 6f453cdc and check CI at 1a3c2d50; triage 632-case full suite by exact name and same fixture/TPS; verify symbiont link, reload, barnacle reproduction and coordinated scenes. No global completion or FPS claim.",
   "audit_complete": false,
   "source_restored_after_reset": true,
   "source_archive_library_id": "libfile_4e2af782943081918aa6cf1c2de7c9bc",
@@ -128,7 +128,7 @@
   "biological_capture_connected": true,
   "common_capture_route_identities": 32,
   "cp03a_new_tests": 7,
-  "candidate_code_commit": "42c29e617c97385099d9cec43a7c1c024f501ec0",
+  "candidate_code_commit": "6f453cdcd536317f24387db46f626caacf109080",
   "previous_observed_normal_passes": 1737,
   "previous_observed_focused": {
     "requested_names": 15,
@@ -329,5 +329,44 @@
     "graphics": "SUCCESS",
     "integration": "FAILURE",
     "gametest_case_attribution": "NOT_RECONCILED"
+  },
+  "cp04_barnacle_source_checkpoints": [
+    {
+      "commit": "1a3c2d50021cf055338b2b797ddd9c17e787d16a",
+      "scope": "physical bud viability and original mate before expenditure",
+      "status": "CODE_COMMITTED_CI_PENDING"
+    },
+    {
+      "commit": "6f453cdcd536317f24387db46f626caacf109080",
+      "scope": "partner-specific same-gate eligibility check without additional entity search",
+      "status": "CODE_COMMITTED_CI_PENDING"
+    }
+  ],
+  "cp04_matched_full_gametest_observations": {
+    "784971143f3eb8df4d99972f72bdaec8c83ed8fd": {
+      "run_id": 40538286564,
+      "total": 632,
+      "required_failed": 34,
+      "normal": "PASSED",
+      "graphics": "PASSED",
+      "integration": "FAILED"
+    },
+    "0f896eccb0972cb9abe5c61cd173560b9e019f67": {
+      "run_id": 40540448424,
+      "total": 632,
+      "required_failed": 34,
+      "normal": "PASSED",
+      "graphics": "PASSED",
+      "integration": "FAILED"
+    },
+    "42c29e617c97385099d9cec43a7c1c024f501ec0": {
+      "run_id": 40540761487,
+      "total": 632,
+      "required_failed": 39,
+      "normal": "PASSED",
+      "graphics": "IN_PROGRESS_AT_INSPECTION",
+      "integration": "FAILED"
+    },
+    "interpretation": "Names vary; no regression attribution or migration completion claim. See CP04_2026_10_27_CI_COMPARISON.md."
   }
 }
