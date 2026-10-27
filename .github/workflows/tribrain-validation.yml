@@ -69,6 +69,7 @@ jobs:
           path: |
             gametest.log
             ${{ runner.temp }}/taremon-qa/logs/*.log
+            ${{ runner.temp }}/taremon-qa/modular-ai*.json
   graphics:
     needs: validation
     runs-on: ubuntu-24.04

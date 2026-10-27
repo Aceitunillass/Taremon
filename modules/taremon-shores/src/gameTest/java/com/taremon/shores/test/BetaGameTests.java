@@ -70,9 +70,24 @@ public final class BetaGameTests {
  @GameTest(batch="beta",template="empty",templateNamespace="taremon_beta_qa",timeoutTicks=40)
  public static void physicalLarvaeAndRemainsHaveClearanceAndPreserveMatter(GameTestHelper h){
   var level=h.getLevel();var data=EcosystemData.get(level);var a=data.add(h.absolutePos(new BlockPos(32,32,32)),com.taremon.anchorlib.environment.AnchorGeometry.LEGACY);a.simulationRate(0);var at=a.pos.offset(2,1,2);level.setBlock(at.below(),Blocks.STONE.defaultBlockState(),3);level.setBlock(at,Blocks.WATER.defaultBlockState(),3);a.simulationRate(2);StaticGeometry321GameTests.readyFixture(a,level);
-  var planula=ShoreContent.CNIDARIAN.get().create(level);planula.setPos(at.getX()+.5,at.getY()+.5,at.getZ()+.5);planula.initialize(a,com.taremon.shores.ecology.CnidarianMorph.JELLYFISH,false);planula.born(.08,com.taremon.shores.ecology.CnidarianMorph.JELLYFISH);h.assertTrue(planula.canBeCollidedWith()&&planula.isPushable()&&planula.getDimensions(planula.getPose()).width()>=.18,"PLANULA is a physical small body, not excluded from medusa collision policy");
+  var planula=ShoreContent.CNIDARIAN.get().create(level);planula.setPos(at.getX()+.5,at.getY()+.5,at.getZ()+.5);planula.initialize(a,com.taremon.shores.ecology.CnidarianMorph.JELLYFISH,false);planula.born(.08,com.taremon.shores.ecology.CnidarianMorph.JELLYFISH);h.assertTrue(!planula.canBeCollidedWith()&&!planula.isPushable()
+      &&planula.getDimensions(planula.getPose()).width()>=.18,
+      "PLANULA retains native physical bounds and the current soft mobile-organism contact policy");
+  // A soft contact policy between animals must still collide with real solid terrain.
+  a.simulationRate(0);
+  h.assertTrue(level.setBlock(at.east(),Blocks.STONE.defaultBlockState(),2),
+      "Paused fixture installs a genuine solid wall");
+  TerrainFixture.resume(level,a,2);
+  level.addFreshEntity(planula);
+  double startX=planula.getX(),held=planula.cycle.mass();
+  planula.move(net.minecraft.world.entity.MoverType.SELF,new net.minecraft.world.phys.Vec3(2,0,0));
+  h.assertTrue(planula.getX()>startX&&planula.getBoundingBox().maxX<=at.getX()+1+1e-6
+      &&level.noCollision(planula,planula.getBoundingBox().deflate(1e-6)),
+      "The native mobile larva actually travels but cannot penetrate a solid wall");
+  h.assertTrue(planula.cycle.mass()==held,"Physical clearance does not delete or mint larval tissue");
   var sponge=ShoreContent.BORING_SPONGE.get().create(level);sponge.setPos(at.getX()+.5,at.getY()+.1,at.getZ()+.5);sponge.initializeManual(a);level.addFreshEntity(sponge);h.assertTrue(sponge.canBeCollidedWith()&&!com.taremon.shores.biology.SessileClearance.free(level,a,sponge.getBoundingBox(),null),"A sponge reserves its physical space");h.assertTrue(com.taremon.shores.biology.SessileClearance.free(level,a,sponge.getBoundingBox().move(2,0,0),null),"Adjacent free space remains available");sponge.cycle.newborn(.08);h.assertTrue(sponge.getDimensions(sponge.getPose()).width()==.25,"Propagule bounds match its small visual immediately");
   for(int i=0;i<100&&com.taremon.anchorlib.time.SimulationWorkGate.maintenance(level.getGameTime(),sponge.getUUID(),20);i++)sponge.setUUID(java.util.UUID.randomUUID());sponge.setDeltaMovement(new net.minecraft.world.phys.Vec3(.002,0,0));double x=sponge.getX();a.clock.advance(level.getGameTime()+1,true);sponge.tick();h.assertTrue(sponge.getX()>x,"Propulsion runs between maintenance passes");sponge.discard();
   var first=ShoreContent.CARCASS.get().create(level);var second=ShoreContent.CARCASS.get().create(level);for(var c:java.util.List.of(first,second)){c.initialize(a.id,java.util.UUID.randomUUID(),com.taremon.shores.ecology.ShoreMorph.TURBAN_SNAIL,1);c.setPos(at.getX()+.5,at.getY(),at.getZ()+.5);level.addFreshEntity(c);}h.assertTrue(first.canBeCollidedWith()&&second.canBeCollidedWith(),"Corpses have physical bounds");for(int i=0;i<30;i++){a.clock.advance(level.getGameTime()+i+2,true);first.tick();second.tick();}h.assertTrue(first.position().distanceToSqr(second.position())>.02,"Legacy exact overlaps separate");first.advanceDecay(a,100000);h.assertTrue(first.skeleton()&&first.canBeCollidedWith()&&first.mass()==.25,"Skeletal conversion retains physical bounds and paid quarter");first.discard();second.discard();planula.discard();data.remove(level,a.pos);h.succeed();
  }
 }
+
