@@ -489,12 +489,20 @@ public final class Prerelease01GameTests {
             + " candidates="
             + e.biologicalDecision().debug());
     var start = e.position();
-    for (int n = 0; n < 60; n++) e.tick();
+    var transitions = new java.util.ArrayList<String>();
+    transitions.add("after damage pos=" + e.position() + " phase=" + get(e, "burrow")
+        + " goal=" + get(e, "undergroundGoal") + " lifecycle=" + e.decisionState().brain.execution());
+    for (int n = 0; n < 60; n++) {
+      e.tick();
+      if (n < 4 || n % 10 == 9) transitions.add(n + " pos=" + e.position()
+          + " phase=" + get(e, "burrow") + " goal=" + get(e, "undergroundGoal")
+          + " action=" + e.biologicalAction() + " lifecycle=" + e.decisionState().brain.execution());
+    }
     h.assertTrue(
         e.fullyBuried() && e.getY() < start.y - .4,
         "Real ticks finish descending into substrate rather than visually shrinking or rising: phase="
             + get(e, "burrow") + " goal=" + get(e, "undergroundGoal") + " action="
-            + e.biologicalAction() + " fields=" + e.inspectFields()
+            + e.biologicalAction() + " transitions=" + transitions + " fields=" + e.inspectFields()
             + " lifecycle=" + e.decisionState().brain.execution()
             + " decision=" + e.biologicalDecision().debug());
     h.assertTrue(
@@ -651,3 +659,4 @@ public final class Prerelease01GameTests {
     Reef327GameTests.done(h, a);
   }
 }
+

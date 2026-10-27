@@ -81,15 +81,18 @@ public final class SurvivalMovementGameTests {
     e.setPos(Vec3.atBottomCenterOf(p).add(0, 1, 0));
     l.addFreshEntity(e);
     var before = new Vec3[] {e.position()};
-    h.runAfterDelay(
-        40,
-        () -> {
+    int[] attackedAt = {0};
+    h.startSequence()
+        .thenWaitUntil(() -> h.assertTrue(e.tickCount > 0 && l.getEntity(e.getUUID()) == e,
+            "Outside body is published and receives real entity ticks before measuring escape"))
+        .thenExecute(() -> {
           before[0] = e.position();
+          attackedAt[0] = e.tickCount;
           attack(h, e);
-        });
-    h.runAfterDelay(
-        50,
-        () -> {
+        })
+        .thenWaitUntil(() -> h.assertTrue(e.tickCount - attackedAt[0] >= 10,
+            "Measure ten actual body updates after damage, rather than asynchronous chunk preparation"))
+        .thenExecute(() -> {
           h.assertTrue(
               e.position().distanceTo(before[0]) > .1,
               "manual aquatic spawn outside simulation reacts without invented cell resources: "
@@ -337,3 +340,4 @@ public final class SurvivalMovementGameTests {
     Movement019GameTests.done(h, a);
   }
 }
+

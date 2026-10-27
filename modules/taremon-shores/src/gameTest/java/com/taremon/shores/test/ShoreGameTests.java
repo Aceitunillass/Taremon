@@ -405,10 +405,17 @@ public final class ShoreGameTests {
     shrimp.energy = 900;
     var initialShellPosition = shell.position();
     float health = victim.getHealth();
-    int initialEnergy = shrimp.energy;
+    int beforeActivation = shrimp.energy;
+    int activation = com.taremon.shores.ecology.ShelteredRest.activationCost(
+        shrimp.biologicalAction(), "SCENE_SHELL_PLAY");
     h.assertTrue(com.taremon.shores.biology.CoordinatedScene.begin(
         com.taremon.shores.biology.CoordinatedScene.Kind.SHELL_PLAY, shrimp, victim, shell),
         "Real Chonky manipulation scene accepts an occupied shell");
+    shrimp.scene().tick(shrimp, 1);
+    h.assertTrue(beforeActivation - shrimp.energy == activation
+            && shell.position().equals(initialShellPosition),
+        "Scene alignment pays only the authored activation cost before prop manipulation");
+    int initialEnergy = shrimp.energy;
     int paid = 0;
     boolean moved = false;
     for (int n = 0; n < 600 && shrimp.scene().active(); n++) {
@@ -1634,3 +1641,4 @@ public final class ShoreGameTests {
     h.succeed();
   }
 }
+
