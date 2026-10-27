@@ -427,6 +427,13 @@ public final class AnimationExpansionGameTests {
         new Class[] {net.minecraft.server.level.ServerLevel.class, EcosystemData.Anchor.class},
         h.getLevel(),
         a);
+    // Reproduce the scheduler boundary: acceptance is not physical execution.
+    h.assertTrue(bird.decisionState().brain.pulses == 0,
+        "Selecting a gull proposal does not run its body motor");
+    field(bird, "nextDecision", 20L);
+    a.clock.restore(2, 0);
+    a.clock.advance(h.getLevel().getGameTime() + 1, true);
+    bird.tick();
     h.assertTrue(
         bird.biologicalIntent().equals("IMPROVE_HABITAT")
             && !bird.action().equals("IDLE")

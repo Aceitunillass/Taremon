@@ -1,0 +1,3 @@
+# Gull dispatch fixture scheduler boundary
+
+The habitat-route and family-reunion fixtures call decide directly and previously expected physical side effects immediately. They now assert no motor pulse during acceptance, reproduce the ordinary 20-tick decision scheduling boundary, advance the actual Anchor/body clock and tick the body once before retaining all physical route, energy and mass assertions. The scheduler deadline only prevents the manually invoked decision from being immediately replaced by a second decision in that same fixture tick. No action effect is called directly and no physiological rate or test deadline changes. Validation pending.
