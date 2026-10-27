@@ -209,7 +209,11 @@ public final class ReefSymbiontEntity extends com.taremon.shores.entity.Interpol
         lastPass = clock.now();
         return;
       }
-      if (e instanceof ReefEchinodermEntity r && r.isAlive()) {
+      if (e instanceof ReefEchinodermEntity r && r.isAlive()
+          && getUUID().equals(r.symbiontId)
+          && Objects.equals(ecosystemId, r.anchorId())) {
+        // Both sides must still identify the same hosted cohort. A live reef that
+        // has transferred its slot must not tow or feed an obsolete population.
         reef = r;
         setPos(r.position().add(0, .1, 0));
       } else host = null;
