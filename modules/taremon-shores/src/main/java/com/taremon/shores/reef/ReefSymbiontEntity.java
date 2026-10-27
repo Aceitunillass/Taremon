@@ -332,7 +332,19 @@ public final class ReefSymbiontEntity extends com.taremon.shores.entity.Interpol
         5600,
         () -> true);
     if (reef != null) reef.receivePhotosynthate(this);
-    if (activity.equals("SYMBIOSIS") && contact != null) contact.acquire(this);
+    // A chosen physical contact must advance through the same action lifecycle as all
+    // individual agents, rather than acquiring a host directly from the decision loop.
+    if (activity.equals("SYMBIOSIS") && contact != null) {
+      AnimalBehavior.pulse(this, this, contact.position(), .6, () -> {
+        if (host == null && contact.isAlive()
+            && Objects.equals(ecosystemId, contact.anchorId())
+            && getBoundingBox().inflate(.6).intersects(contact.getBoundingBox()))
+          contact.acquire(this);
+      }, why -> {
+        decisions.accept(null, clock.now());
+        activity = "RESPIRATORY_REST";
+      });
+    }
     if (host == null && state.behavior.mayMove()) seekLocal(l, a, c, key);
     if (state.mass < .00001 || state.health <= 0) {
       discard();
@@ -351,36 +363,53 @@ public final class ReefSymbiontEntity extends com.taremon.shores.entity.Interpol
     EcosystemData.get(l).setDirty();
   }
 
+  /** The physical candidate inventory stays bounded to six visible, loaded neighbors.
+   * The existing light/food threshold and obstruction check remain physical gates; among
+   * viable opportunities the common arbiter, not a local best-score loop, chooses a route.
+   * The route only steers the free population: photosynthesis and biomass accounting stay
+   * in the original physiological owner. No extra agent or per-particle memory is created. */
   private void seekLocal(ServerLevel l, EcosystemData.Anchor a, CellResources current, long key) {
-    double best = PlanktonBehavior.score(current, false, light);
-    Vec3 selected = null;
+    double baseline = PlanktonBehavior.score(current, false, light);
+    var routes = new ArrayList<ActionArbiter.Proposal>(6);
+    var locations = new HashMap<com.taremon.anchorlib.ai.TargetKey, Vec3>(6);
     for (var dir : net.minecraft.core.Direction.values()) {
       var at = position().add(dir.getStepX() * 3, dir.getStepY() * 3, dir.getStepZ() * 3);
       var pos = net.minecraft.core.BlockPos.containing(at);
       if (!a.contains(at.x, at.y, at.z)
           || !l.hasChunkAt(pos)
           || !l.getFluidState(pos).is(net.minecraft.tags.FluidTags.WATER)) continue;
-      long k = a.grid(l.dimension().location().toString()).cellAt(at.x, at.y, at.z);
-      var candidate = a.biology.cached(k);
-      var sample = a.environment(l).cachedLight(k);
+      long destinationCell = a.grid(l.dimension().location().toString())
+          .cellAt(at.x, at.y, at.z);
+      var candidate = a.biology.cached(destinationCell);
+      var sample = a.environment(l).cachedLight(destinationCell);
       if (candidate == null || !candidate.known || !candidate.aquatic || !sample.available())
         continue;
       double value = PlanktonBehavior.score(candidate, false, sample.value());
-      if (value > best + .035
-          && l.clip(
-                      new net.minecraft.world.level.ClipContext(
-                          position(),
-                          at,
-                          net.minecraft.world.level.ClipContext.Block.COLLIDER,
-                          net.minecraft.world.level.ClipContext.Fluid.NONE,
-                          this))
-                  .getType()
-              == net.minecraft.world.phys.HitResult.Type.MISS) {
-        best = value;
-        selected = at;
-      }
+      if (!(value > baseline + .035)
+          || l.clip(new net.minecraft.world.level.ClipContext(
+                  position(), at,
+                  net.minecraft.world.level.ClipContext.Block.COLLIDER,
+                  net.minecraft.world.level.ClipContext.Fluid.NONE, this))
+              .getType() != net.minecraft.world.phys.HitResult.Type.MISS) continue;
+      var target = new com.taremon.anchorlib.ai.TargetKey.BlockTarget(pos.asLong());
+      // The biology score lies within [-.6,1.25]. Affine normalization preserves ranking
+      // without allowing raw light, oxygen or risk to escape the arbiter's score domain.
+      double normalized = Math.max(0, Math.min(1, (value + .6) / 1.85));
+      var offer = new com.taremon.anchorlib.ai.UtilityEngine.ActionProposal(
+          "MIGRATE", target, "LOCAL_ROUTE", normalized, 0, 0, 0, 0, 0,
+          com.taremon.anchorlib.ai.UtilityEngine.Profile.LOCOMOTION, true, "", false);
+      routes.add(new ActionArbiter.Proposal(offer, normalized, normalized, 0));
+      locations.put(target, at);
     }
-    if (selected != null) destination = selected;
+    if (routes.isEmpty()) return;
+    var resolution = BrainPipeline.minimal(
+        BrainProfiles.of(morph()), InstinctSignals.NONE, routes,
+        com.taremon.anchorlib.ai.UtilityEngine.Commitment.empty(), clock.now());
+    if (resolution.selection().chosen() != null) {
+      var target = resolution.selection().chosen().proposal().target();
+      Vec3 selected = locations.get(target);
+      if (selected != null) destination = selected;
+    }
   }
 
   public ReefSymbiontEntity split(
@@ -620,6 +649,17 @@ public final class ReefSymbiontEntity extends com.taremon.shores.entity.Interpol
   public String biologicalAction() {
     return activity;
   }
+
+  @Override
+  public boolean biologicalActionComplete() {
+    // Contact completion is observed from the real host link, never from proposal acceptance.
+    if (decisions.commitment.action().equals("SYMBIOSIS"))
+      return decisions.commitment.target()
+          instanceof com.taremon.anchorlib.ai.TargetKey.EntityTarget target
+          && target.id().equals(host);
+    return BiologicalOrganism.super.biologicalActionComplete();
+  }
+
 
   public String biologicalTarget() {
     return Objects.toString(host, "");
