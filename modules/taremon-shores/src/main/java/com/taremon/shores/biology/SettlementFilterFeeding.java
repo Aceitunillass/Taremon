@@ -210,7 +210,7 @@ public final class SettlementFilterFeeding {
             }
             case "BROADCAST_SPAWN" -> {
               if (mate != null && !larva && !c.reproduction.fertilized
-                  && c.metabolism.reserve >= .08 && mate(e, l) == mate) {
+                  && c.metabolism.reserve >= .08 && eligibleMate(e, mate)) {
                 // A donor is not authoritative merely because it existed at choice
                 // time; preserve its exact identity and current mating eligibility.
                 c.metabolism.reserve -= .08;
@@ -511,16 +511,23 @@ public final class SettlementFilterFeeding {
     return null;
   }
 
+  /** Shared offer/motor gate for the same exact reproductive partner. No second scan. */
+  private static boolean eligibleMate(ModularBody e, ModularBody mate) {
+    return mate != null && mate != e
+        && e.isAlive() && mate.isAlive() && !e.isRemoved() && !mate.isRemoved()
+        && e.level() == mate.level()
+        && e.life.stage() == AnimalLifeHistory.AgeStage.ADULT
+        && mate.life.stage() == AnimalLifeHistory.AgeStage.ADULT
+        && mate.morph() == e.morph()
+        && e.getUUID().compareTo(mate.getUUID()) < 0
+        && e.getBoundingBox().inflate(1.5).intersects(mate.getBoundingBox())
+        && PsychologyAwareness.visible(e, mate);
+  }
+
   private static ModularBody mate(ModularBody e, ServerLevel l) {
     if (e.life.stage() != AnimalLifeHistory.AgeStage.ADULT) return null;
     return l.getEntitiesOfClass(ModularBody.class, e.getBoundingBox().inflate(1.5)).stream()
-        .filter(
-            v ->
-                v != e
-                    && v.morph() == e.morph()
-                    && v.life.stage() == AnimalLifeHistory.AgeStage.ADULT
-                    && e.getUUID().compareTo(v.getUUID()) < 0
-                    && PsychologyAwareness.visible(e, v))
+        .filter(v -> eligibleMate(e, v))
         .findFirst()
         .orElse(null);
   }
