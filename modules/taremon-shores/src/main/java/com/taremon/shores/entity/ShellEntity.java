@@ -115,6 +115,11 @@ public final class ShellEntity extends com.taremon.shores.entity.InterpolatedEnt
   @Override
   protected net.minecraft.world.phys.AABB makeBoundingBox() {
     if (voxels == null || entityData == null) return super.makeBoundingBox();
+    return boundsAt(position(), getYRot());
+  }
+
+  /** Native geometry at a proposed pose; does not mutate the prop during preflight. */
+  public net.minecraft.world.phys.AABB boundsAt(net.minecraft.world.phys.Vec3 point, float yaw) {
     var host = level().getEntity(ownerId());
     String visualKind =
         com.taremon.shores.ecology.ShellBodyBounds.visualKind(
@@ -128,7 +133,7 @@ public final class ShellEntity extends com.taremon.shores.entity.InterpolatedEnt
           com.taremon.shores.ecology.ShellBodyBounds.local(visualKind, phenotype(), step(), voxels);
     }
     return com.taremon.shores.ecology.ShellBodyBounds.world(
-        nativeBounds, getX(), getY(), getZ(), getYRot());
+        nativeBounds, point.x, point.y, point.z, yaw);
   }
 
   @Override
@@ -443,6 +448,11 @@ public final class ShellEntity extends com.taremon.shores.entity.InterpolatedEnt
     entityData.set(OWNER, c.getId());
     c.shellId = getUUID();
     setNoGravity(true);
+    // The target object is already authoritative here, even before UUID lookup is
+    // published by the server. Establish the same canonical pose as follow(), now.
+    setPos(c.getX() + attachment.dx(), c.getY() + attachment.dy(), c.getZ() + attachment.dz());
+    setYRot(c.getYRot());
+    setDeltaMovement(0, 0, 0);
   }
 
   public void detach() {
@@ -625,3 +635,4 @@ public final class ShellEntity extends com.taremon.shores.entity.InterpolatedEnt
     setNoGravity(owner != null);
   }
 }
+

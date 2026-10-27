@@ -3044,8 +3044,8 @@ public final class ArticulatedBody extends PathfinderMob
     var point =
         position()
             .add(com.taremon.shores.biology.SceneMotion.shellOffset(p, originalOffset, sceneYaw));
-    var delta = point.subtract(shell.position());
-    if (!level().noCollision(shell, shell.getBoundingBox().move(delta))) {
+    float shellYaw = getYRot() + (float) (p * 720);
+    if (!level().noCollision(shell, shell.boundsAt(point, shellYaw))) {
       manipulationFailure = "PROP_CLEARANCE";
       return false;
     }
@@ -3061,7 +3061,7 @@ public final class ArticulatedBody extends PathfinderMob
     // must not relocate its shell for free or split the attached pair.
     shell.sceneManipulator(getId());
     shell.setPos(point);
-    shell.setYRot(getYRot() + (float) (p * 720));
+    shell.setYRot(shellYaw);
     if (carried != null) {
       carried.setPos(carriedTarget);
       carried.setDeltaMovement(Vec3.ZERO);

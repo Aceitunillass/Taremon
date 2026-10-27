@@ -197,6 +197,26 @@ public final class TribrainExecutionGameTests {
     h.succeed();
   }
   @GameTest(template="empty", templateNamespace="taremon_coordinated019_qa", timeoutTicks=40)
+  public static void attachingShellEstablishesCanonicalPoseBeforeTheFirstEntityTick(GameTestHelper h) {
+    var a = Movement019GameTests.arena(h);
+    var owner = Coordinated019GameTests.creature(h, a, ShoreMorph.TURBAN_SNAIL,
+        Coordinated019GameTests.center(a));
+    owner.setYRot(37);
+    var shell = Coordinated019GameTests.shell(h, a, owner.position().add(2, 1, 0));
+    shell.setDeltaMovement(.1, -.2, .3);
+    shell.attach(owner);
+    var expected = owner.position().add(0,
+        com.taremon.shores.ecology.MorphFit.of(owner.morph()).shellAttachY(), 0);
+    h.assertTrue(shell.position().distanceToSqr(expected) < 1e-18
+        && shell.getYRot() == owner.getYRot() && shell.getDeltaMovement().lengthSqr() == 0,
+        "An accepted attachment immediately has the canonical follow pose, even before entity lookup is published");
+    h.assertTrue(shell.getBoundingBox().equals(shell.boundsAt(expected, owner.getYRot()))
+        && owner.getUUID().equals(shell.owner) && shell.getUUID().equals(owner.shellId),
+        "Native bounds and both ownership identities agree at the attachment boundary");
+    Movement019GameTests.done(h, a);
+  }
+
+  @GameTest(template="empty", templateNamespace="taremon_coordinated019_qa", timeoutTicks=40)
   public static void rejectedShellManipulationHasNoPartialPhysicalOrEnergyEffects(GameTestHelper h) {
     var a = Movement019GameTests.arena(h);
     var at = Coordinated019GameTests.center(a);
@@ -250,3 +270,4 @@ public final class TribrainExecutionGameTests {
     Reef327GameTests.done(h, a);
   }
 }
+
