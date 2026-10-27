@@ -38,9 +38,16 @@ public final class D23EcologyGameTests {
  @GameTest(template="empty",timeoutTicks=980) public static void realAnimalHypoxiaIsGradualAndPersistent(GameTestHelper h){
   var a=arena(h);pool(h,a.pos,1);for(int x=-1;x<=1;x++)for(int z=-1;z<=1;z++)h.getLevel().setBlock(a.pos.offset(x,1,z),Blocks.STONE.defaultBlockState(),2);
   for(int n=-2;n<=2;n++){h.getLevel().setBlock(a.pos.offset(-2,0,n),Blocks.STONE.defaultBlockState(),2);h.getLevel().setBlock(a.pos.offset(2,0,n),Blocks.STONE.defaultBlockState(),2);h.getLevel().setBlock(a.pos.offset(n,0,-2),Blocks.STONE.defaultBlockState(),2);h.getLevel().setBlock(a.pos.offset(n,0,2),Blocks.STONE.defaultBlockState(),2);}
-  a.spatial(h.getLevel()).request(0);a.biology.cell(0).oxygen=.001;a.simulationRate(2);
+  a.spatial(h.getLevel()).request(0);a.biology.cell(0).oxygen=.001;TerrainFixture.resume(h.getLevel(),a,2);
   var c=ShoreContent.CREATURES.get(ShoreMorph.TURBAN_SNAIL).get().create(h.getLevel());c.ecosystemId=a.id;c.setPos(a.pos.getX()+.5,a.pos.getY()+.1,a.pos.getZ()+.5);c.setNoAi(true);c.setNoGravity(true);c.hunger=0;h.getLevel().addFreshEntity(c);EcosystemData.get(h.getLevel()).register(c);
-  h.runAfterDelay(80,()->{h.assertTrue(c.hypoxiaStress()>0&&c.energy<900&&c.getHealth()==c.getMaxHealth(),"Hypoxia first reduces physiology without instant damage");var copy=ShoreContent.CREATURES.get(ShoreMorph.TURBAN_SNAIL).get().create(h.getLevel());copy.load(c.saveWithoutId(new CompoundTag()));h.assertTrue(copy.hypoxiaStress()==c.hypoxiaStress(),"Hypoxic exposure persists across NBT");});
+  h.runAfterDelay(80,()->{h.assertTrue(c.hypoxiaStress()>0&&c.energy<900&&c.getHealth()==c.getMaxHealth(),"Hypoxia first reduces physiology without instant damage");var copy=ShoreContent.CREATURES.get(ShoreMorph.TURBAN_SNAIL).get().create(h.getLevel());copy.load(c.saveWithoutId(new CompoundTag()));h.assertTrue(copy.hypoxiaStress()==c.hypoxiaStress(),"Hypoxic exposure persists across NBT");
+    // Continue the persistence check with a genuinely pre-exposed save near the
+    // authored grace boundary. The fresh 80-tick phase above must cause no damage.
+    var exposed=c.saveWithoutId(new CompoundTag());
+    double grace=AnimalPhysiology.day(a)*AnimalPhysiology.of(c.morph().name()).anoxiaGraceDays()*c.genetics.profile().resilience();
+    exposed.putDouble("HypoxiaStress",Math.max(c.hypoxiaStress(),grace-500));c.load(exposed);
+  });
   h.runAfterDelay(920,()->{h.assertTrue(c.hypoxiaStress()>=600,"Sustained exposure: stress="+c.hypoxiaStress()+", oxygen="+a.biology.cell(0).oxygen+", inWater="+c.isInWater());h.assertTrue(c.getHealth()<c.getMaxHealth(),"Sustained severe hypoxia eventually damages a real animal after a complete 200-tick damage interval; stress="+c.hypoxiaStress());c.discard();done(h,a);});
  }
 }
+

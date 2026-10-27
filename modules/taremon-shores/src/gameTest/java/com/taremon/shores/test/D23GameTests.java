@@ -492,7 +492,11 @@ public final class D23GameTests {
         () -> {
           h.assertTrue(
               parent.cycle.emitted && parent.isRemoved(),
-              "Sustained severe hunger causes terminal parent collapse");
+              "Sustained severe hunger causes terminal parent collapse: removed=" + parent.isRemoved()
+                  + " reason=" + parent.getRemovalReason() + " ticks=" + parent.tickCount
+                  + " age=" + parent.ecologicalAge() + " mode=" + parent.cycle.mode
+                  + " stress=" + parent.cycle.stress + " reserve=" + parent.cycle.metabolism.reserve
+                  + " emitted=" + parent.cycle.emitted + " cell=" + a.biology.cell(0).save());
           var children = new java.util.ArrayList<PorousBody>();
           for (var id : a.spongeColonies)
             if (h.getLevel().getEntity(id) instanceof PorousBody child

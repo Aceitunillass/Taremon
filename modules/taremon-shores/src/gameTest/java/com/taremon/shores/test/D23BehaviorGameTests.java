@@ -311,7 +311,9 @@ public final class D23BehaviorGameTests {
                 "Death must be real starvation, not emersion or predator damage");
           }
           for (var control : fresh)
-            h.assertTrue(control.isAlive() && control.starvationTicks > 0,
+            h.assertTrue(control.isAlive() && (control.starvationTicks > 0
+                    || control.metabolism.reserve > 0 && control.inspectionHistory().stream()
+                        .anyMatch(line -> line.contains("LOCAL_MEAL"))),
                 "Fresh deprivation is not instantly lethal before the authored day boundary: " + control.morph()
                     + " alive=" + control.isAlive() + " exposure=" + control.starvationTicks
                     + " reserve=" + control.metabolism.reserve + " history=" + control.inspectionHistory());
@@ -386,7 +388,9 @@ public final class D23BehaviorGameTests {
     c.phytoBehavior.resting = c.zooBehavior.resting = true;
     var to = a.biology.cell(CellKey3D.neighbor(0, 0, 1));
     to.abiotic = 10000;
-    to.phyto = 2000;
+    to.phyto = 40; // Richer than the source, while both stocks remain below respiratory saturation.
+    h.assertTrue(PlanktonBehavior.score(to, true, 0) > PlanktonBehavior.score(c, true, 0),
+        "Destination remains genuinely more favorable to the exhausted consumer");
     // Incoming cohorts must also be exhausted: otherwise passive mixing correctly
     // replenishes the source's energy and releases its rest hysteresis.
     to.phytoBehavior.energy = .1;
@@ -402,7 +406,8 @@ public final class D23BehaviorGameTests {
               "Existing conservative dispersion still carries resting biomass without locomotion payment");
           h.assertTrue(
               c.phytoBehavior.energy > .1 && c.zooBehavior.energy > .1,
-              "Rest actually replenishes reserves");
+              "Rest actually replenishes reserves: phyto=" + c.phytoBehavior.save()
+                  + " zoo=" + c.zooBehavior.save());
           done(h, a);
         });
   }

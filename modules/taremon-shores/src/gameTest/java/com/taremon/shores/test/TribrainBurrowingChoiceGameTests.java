@@ -97,8 +97,8 @@ public final class TribrainBurrowingChoiceGameTests {
     animal.genetics.set(Genome17.baseline());
     Feeding019GameTests.warm(h, a, animal);
     var cell = (CellResources) Prerelease01GameTests.get(animal, "cell");
+    TerrainFixture.resumeWhenReady(h, a, 2, () -> {
     double reserve = animal.metabolism.reserve, detritus = cell.detritus;
-    TerrainFixture.resume(h.getLevel(), a, 2);
     a.clock.restore(2, 0);
     a.clock.advance(h.getLevel().getGameTime() + 1, true);
     var attacker = net.minecraft.world.entity.EntityType.ZOMBIE.create(h.getLevel());
@@ -123,6 +123,7 @@ public final class TribrainBurrowingChoiceGameTests {
             && Math.abs(cell.detritus - (detritus + .03)) < 1e-12,
         "A duplicate period cannot replay either motor or slime payment");
     Reef327GameTests.done(h, a);
+    });
   }
 
   @GameTest(template = "empty", templateNamespace = "taremon_save6_qa", timeoutTicks = 40)

@@ -132,7 +132,7 @@ public final class Beta312GameTests {
       e.setYRot(0);
       call(e, ArticulatedBody.class, "sampleHabitat", new Class[] {EcosystemData.Anchor.class}, a);
       double s = e.biologicalSuitability().get("score").getAsDouble();
-      h.assertTrue(s > 0, "Healthy loaded habitat is not universally zero: " + m);
+      h.assertTrue(s > 0, "Healthy loaded habitat is not universally zero: " + m + " " + e.biologicalSuitability());
       wire(h, a, e, s);
       prey.discard();
       e.discard();
@@ -166,7 +166,7 @@ public final class Beta312GameTests {
           l,
           a);
       double s = e.biologicalSuitability().get("score").getAsDouble();
-      h.assertTrue(s > 0, "Real new fauna habitat " + m);
+      h.assertTrue(s > 0, "Real new fauna habitat " + m + " " + e.biologicalSuitability());
       wire(h, a, e, s);
       e.discard();
     }
@@ -484,3 +484,4 @@ public final class Beta312GameTests {
     });
   }
 }
+
