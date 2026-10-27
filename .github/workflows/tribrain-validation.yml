@@ -102,3 +102,56 @@ jobs:
           path: |
             modules/*/build/test-results/nativeGraphicsTest/*.xml
             modules/*/build/reports/tests/nativeGraphicsTest/**
+  kernel-comparison:
+    needs: validation
+    if: contains(github.event.head_commit.message, '[perf]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 6b8b5e1edc0b83c379a19cf1098916472872f1cd
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.12'
+          cache-read-only: false
+      - name: Medir baseline en este runner
+        run: |
+          chmod +x ./gradlew
+          ./gradlew --no-daemon -PwithPsychology -PreleaseRevision=6b8b5e1edc0b83c379a19cf1098916472872f1cd -PweekDays=1 -PweekCase=regular :taremon-shores:planktonWeek
+          mkdir -p "$RUNNER_TEMP/kernel-evidence"
+          kernel_report=$(find . -path '*/build/validation/week/regular_1.json' -print -quit)
+          cp "$kernel_report" "$RUNNER_TEMP/kernel-evidence/baseline.json"
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - name: Medir revisión y contrastar biología
+        run: |
+          chmod +x ./gradlew
+          ./gradlew --no-daemon -PwithPsychology -PreleaseRevision="$GITHUB_SHA" -PweekDays=1 -PweekCase=regular :taremon-shores:planktonWeek
+          kernel_report=$(find . -path '*/build/validation/week/regular_1.json' -print -quit)
+          cp "$kernel_report" "$RUNNER_TEMP/kernel-evidence/current.json"
+          python3 - <<'PY'
+          import json, math, os, pathlib
+          p = pathlib.Path(os.environ["RUNNER_TEMP"]) / "kernel-evidence"
+          a = json.loads((p / "baseline.json").read_text())
+          b = json.loads((p / "current.json").read_text())
+          fields = ["phyto", "zoo", "detritus", "abiotic", "oxygenMean", "phytoCoverage", "zooCoverage", "bothCoverage"]
+          matches = {k: math.isclose(a[k], b[k], rel_tol=1e-12, abs_tol=1e-8) for k in fields}
+          result = {"baseline": "6b8b5e1edc0b83c379a19cf1098916472872f1cd", "current": os.environ["GITHUB_SHA"], "biological_fields_match": matches, "baseline_wall_seconds": a["wallSeconds"], "current_wall_seconds": b["wallSeconds"], "note": "One aggregate kernel day on the same runner; no live server TPS or client FPS claim."}
+          (p / "comparison.json").write_text(json.dumps(result, indent=2))
+          print(json.dumps(result))
+          assert all(matches.values()), "Aggregate physiological differential failed"
+          PY
+      - name: Guardar mediciones
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tribrain-kernel-comparison-${{ github.sha }}
+          if-no-files-found: warn
+          retention-days: 14
+          path: ${{ runner.temp }}/kernel-evidence/*.json

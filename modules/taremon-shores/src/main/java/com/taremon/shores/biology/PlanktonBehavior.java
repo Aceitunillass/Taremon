@@ -35,6 +35,27 @@ public final class PlanktonBehavior implements com.taremon.anchorlib.biology.org
     FLEE
   }
 
+  private static final Activity[] ACTIVITIES = Activity.values();
+  private static final List<List<ActionArbiter.Proposal>> REGIME_OFFERS = regimeOffers();
+  private int lastRegimeMask = -1;
+  private boolean lastRegimeZoo;
+
+  private static List<List<ActionArbiter.Proposal>> regimeOffers() {
+    var variants = new ArrayList<List<ActionArbiter.Proposal>>(ACTIVITIES.length);
+    for (var active : ACTIVITIES) {
+      var offers = new ArrayList<ActionArbiter.Proposal>(ACTIVITIES.length);
+      for (var mode : ACTIVITIES) {
+        var action = new com.taremon.anchorlib.ai.UtilityEngine.ActionProposal(mode.name(),
+            new com.taremon.anchorlib.ai.TargetKey.NoTarget(), "PHYSIOLOGICAL_REGIME", 1, 0, 0, 0, 0, 0,
+            com.taremon.anchorlib.ai.UtilityEngine.Profile.GENERAL, mode == active,
+            mode == active ? "" : "Regime unavailable in the measured physical state", false);
+        offers.add(new ActionArbiter.Proposal(action, 1, 0, 0));
+      }
+      variants.add(List.copyOf(offers));
+    }
+    return List.copyOf(variants);
+  }
+
   public double hunger = .3, energy = .9, happiness = .8, pressure;
 
   /** Exposure of this update only; mass loss is paid by CellResources, never a second HP pool. */
@@ -168,8 +189,8 @@ public final class PlanktonBehavior implements com.taremon.anchorlib.biology.org
     boolean danger = wet && pressure >= .2;
     boolean active = wet && !danger && !resting;
     boolean dark = active && !zoo && light < .12;
-    var offers = new ArrayList<ActionArbiter.Proposal>(Activity.values().length);
-    for (var mode : Activity.values()) {
+    int mask = 0;
+    for (var mode : ACTIVITIES) {
       boolean allowed = switch (mode) {
         case IDLE -> !wet;
         case FLEE -> danger;
@@ -178,17 +199,20 @@ public final class PlanktonBehavior implements com.taremon.anchorlib.biology.org
         case FEED -> active && !dark && feeding;
         case SEEK_FOOD -> active && !dark && !feeding;
       };
-      var action = new com.taremon.anchorlib.ai.UtilityEngine.ActionProposal(mode.name(),
-          new com.taremon.anchorlib.ai.TargetKey.NoTarget(), "PHYSIOLOGICAL_REGIME",
-          1, 0, 0, 0, 0, 0, com.taremon.anchorlib.ai.UtilityEngine.Profile.GENERAL,
-          allowed, allowed ? "" : "Regime unavailable in the measured physical state", false);
-      offers.add(new ActionArbiter.Proposal(action, 1, 0, 0));
+      if (allowed) mask |= 1 << mode.ordinal();
     }
+    if (Integer.bitCount(mask) != 1)
+      throw new IllegalStateException("Plankton physical regimes must be an exclusive partition");
+    int modeIndex = Integer.numberOfTrailingZeros(mask);
+    if (mask == lastRegimeMask && zooplankton == lastRegimeZoo && activity.ordinal() == modeIndex) return;
+    var offers = REGIME_OFFERS.get(modeIndex);
     var resolved = BrainPipeline.minimal(BrainProfiles.of(morph()), InstinctSignals.NONE, offers,
         com.taremon.anchorlib.ai.UtilityEngine.Commitment.empty(), 0);
     if (resolved.selection().chosen() == null)
       throw new IllegalStateException("Plankton regime partition has no valid physical state");
     activity = Activity.valueOf(resolved.selection().chosen().proposal().action());
+    lastRegimeMask = mask;
+    lastRegimeZoo = zooplankton;
   }
 
   public boolean mayMove() {
