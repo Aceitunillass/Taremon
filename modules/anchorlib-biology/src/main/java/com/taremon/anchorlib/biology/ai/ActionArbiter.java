@@ -45,10 +45,19 @@ public final class ActionArbiter {
       DecisionContext context, InstinctSignals instincts, List<Proposal> proposals,
       UtilityEngine.Policy policy) {
     Objects.requireNonNull(context);
+    return resolve(context.profile(), instincts.retainCriticalFrom(context.observations().physiology()),
+        proposals, context.commitment(), context.biology().simulationTime(), policy);
+  }
+
+  /** Minimal adapters have no target memory/world sample; they still use this sole authority. */
+  public Resolution resolve(BrainProfile profile, InstinctSignals instincts, List<Proposal> proposals,
+      UtilityEngine.Commitment commitment, long now, UtilityEngine.Policy policy) {
+    Objects.requireNonNull(profile);
     Objects.requireNonNull(instincts);
+    Objects.requireNonNull(commitment);
     Objects.requireNonNull(policy);
-    var emergency = instincts.retainCriticalFrom(context.observations().physiology()).emergency();
-    var weights = context.profile().weights(curve);
+    var emergency = instincts.emergency();
+    var weights = profile.weights(curve);
     var scored = new ArrayList<UtilityEngine.Scored>(proposals.size());
     for (var proposal : proposals) {
       var action = proposal.action();
@@ -65,13 +74,13 @@ public final class ActionArbiter {
           + weights.deliberative() * proposal.deliberativeValue();
       double modifier = weights.subconscious() * proposal.subconsciousValue();
       double score = UtilityEngine.unit(base + modifier);
-      boolean incumbent = context.commitment().matches(prepared);
+      boolean incumbent = commitment.matches(prepared);
       boolean eligible = viable && (emergency.isPresent()
           || score >= (incumbent ? policy.abortThreshold() : policy.startThreshold()));
       scored.add(new UtilityEngine.Scored(prepared, base, modifier, 0, score, eligible,
           viable ? eligible ? "" : "below threshold" : prepared.gate()));
     }
-    var selection = UtilityEngine.select(scored, context.commitment(), policy, context.biology().simulationTime());
+    var selection = UtilityEngine.select(scored, commitment, policy, now);
     return new Resolution(selection.chosen() == null ? Status.NO_FEASIBLE_ACTION : Status.SELECTED,
         selection, emergency,
         selection.chosen() != null ? selection.reason()

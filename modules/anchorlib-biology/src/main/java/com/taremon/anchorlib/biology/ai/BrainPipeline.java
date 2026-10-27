@@ -48,4 +48,13 @@ public final class BrainPipeline {
       modulated.add(proposal.modulated(subconscious.modulate(context, signals, proposal)));
     return arbiter.resolve(context, signals, modulated, policy);
   }
+  /** Physiology-only adapters explicitly opt out of episodic memory and deliberative scoring.
+   * Their supplied gates describe physical regimes; no genome or world knowledge is invented. */
+  public static ActionArbiter.Resolution minimal(BrainProfile profile, InstinctSignals physical,
+      List<ActionArbiter.Proposal> proposals, UtilityEngine.Commitment current, long now) {
+    if (proposals.size() > com.taremon.anchorlib.ai.DecisionBudget.MAX_PROPOSALS)
+      throw new IllegalArgumentException("Minimal proposal budget exceeded");
+    return new ActionArbiter().resolve(profile, physical, proposals, current, now,
+        new UtilityEngine.Policy(0, 0, 0, 0, 0));
+  }
 }

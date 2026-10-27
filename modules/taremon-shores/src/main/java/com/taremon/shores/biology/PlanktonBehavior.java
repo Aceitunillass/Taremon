@@ -163,16 +163,32 @@ public final class PlanktonBehavior implements com.taremon.anchorlib.biology.org
   private void select(boolean zoo, boolean wet, double light, boolean feeding) {
     if (energy <= .18) resting = !(!zoo && wet && light >= .12 && feeding);
     else if (energy >= .8) resting = false;
-    activity =
-        !wet
-            ? Activity.IDLE
-            : pressure >= .2
-                ? Activity.FLEE
-                : resting
-                    ? Activity.REST
-                    : !zoo && light < .12
-                        ? Activity.SEEK_LIGHT
-                        : feeding ? Activity.FEED : Activity.SEEK_FOOD;
+    // Regime classification keeps the authored physiology contract. Selection authority
+    // is shared with other brains; no second score, simulated genome or particle memory.
+    boolean danger = wet && pressure >= .2;
+    boolean active = wet && !danger && !resting;
+    boolean dark = active && !zoo && light < .12;
+    var offers = new ArrayList<ActionArbiter.Proposal>(Activity.values().length);
+    for (var mode : Activity.values()) {
+      boolean allowed = switch (mode) {
+        case IDLE -> !wet;
+        case FLEE -> danger;
+        case REST -> wet && !danger && resting;
+        case SEEK_LIGHT -> dark;
+        case FEED -> active && !dark && feeding;
+        case SEEK_FOOD -> active && !dark && !feeding;
+      };
+      var action = new com.taremon.anchorlib.ai.UtilityEngine.ActionProposal(mode.name(),
+          new com.taremon.anchorlib.ai.TargetKey.NoTarget(), "PHYSIOLOGICAL_REGIME",
+          1, 0, 0, 0, 0, 0, com.taremon.anchorlib.ai.UtilityEngine.Profile.GENERAL,
+          allowed, allowed ? "" : "Regime unavailable in the measured physical state", false);
+      offers.add(new ActionArbiter.Proposal(action, 1, 0, 0));
+    }
+    var resolved = BrainPipeline.minimal(BrainProfiles.of(morph()), InstinctSignals.NONE, offers,
+        com.taremon.anchorlib.ai.UtilityEngine.Commitment.empty(), 0);
+    if (resolved.selection().chosen() == null)
+      throw new IllegalStateException("Plankton regime partition has no valid physical state");
+    activity = Activity.valueOf(resolved.selection().chosen().proposal().action());
   }
 
   public boolean mayMove() {
