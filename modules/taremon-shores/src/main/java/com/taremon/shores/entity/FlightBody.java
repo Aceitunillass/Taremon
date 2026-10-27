@@ -1045,6 +1045,23 @@ public final class FlightBody extends PathfinderMob
     com.taremon.shores.biology.AnimalBehavior.pulse(
         this, this, goal, .5,
         () -> {
+          if (pendingOpportunity != null) {
+            var pending = pendingOpportunity;
+            var selected = pendingOpportunityCommitment;
+            pendingOpportunity = null;
+            pendingOpportunityCommitment = null;
+            if (selected == pipelineState.commitment) {
+              if (pending.entity() != null && pending.entity().isRemoved()
+                  || pending.destination() != null
+                      && !level.hasChunkAt(BlockPos.containing(pending.destination()))) {
+                releaseBehavior("Accepted physical opportunity became unavailable before execution");
+                return;
+              }
+              if (baby()) executeChick(level, pending);
+              else executeGull(level, executionAnchor, pending);
+              return;
+            }
+          }
           if (!baby() && !action().equals("FLOAT_REST")
               && (isInWater() || com.taremon.shores.biology.EcosystemWater.wet(this))
               && (headSubmerged() || waterDepth() > .8 || action().equals("ESCAPE_WATER"))) return;
@@ -1080,6 +1097,8 @@ public final class FlightBody extends PathfinderMob
   }
 
   private void releaseBehavior(String why) {
+    pendingOpportunity = null;
+    pendingOpportunityCommitment = null;
     if (goal != null) failedDestinations.fail(BlockPos.containing(goal).asLong(), age, 1200);
     flightRoute.clear();
     aerial.clear();
@@ -1474,6 +1493,9 @@ public final class FlightBody extends PathfinderMob
   private List<Entity> localEntities = List.of();
   private long entitySenseAt;
   private final LinkedHashMap<String, GullOpportunity> gullOpportunities = new LinkedHashMap<>();
+  private GullOpportunity pendingOpportunity;
+  private com.taremon.anchorlib.ai.UtilityEngine.Commitment pendingOpportunityCommitment;
+
   private final ArrayDeque<Long> recentPerches = new ArrayDeque<>();
   private final Map<String, Long> actionCooldowns = new HashMap<>();
   private com.taremon.anchorlib.ai.DecisionBudget gullBudget =
@@ -2355,8 +2377,8 @@ public final class FlightBody extends PathfinderMob
               }
               if (intent.equals("NEST") && op.destination() != null)
                 nestSite = BlockPos.containing(op.destination());
-              if (baby()) executeChick(level, op);
-              else executeGull(level, a, op);
+              pendingOpportunity = op;
+              pendingOpportunityCommitment = pipelineState.commitment;
               return true;
             });
     if (selected == null) {
