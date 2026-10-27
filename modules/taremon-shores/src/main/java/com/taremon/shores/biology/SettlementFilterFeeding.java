@@ -195,15 +195,24 @@ public final class SettlementFilterFeeding {
               }
             }
             case "BUD" -> {
-              if (bud != null) {
-                bud.run();
-                c.metabolism.reserve -= .03;
-                c.body += .03;
-                e.refreshVisualState();
+              if (bud != null && !larva && c.metabolism.reserve >= .03) {
+                // The closure was discovered during proposal collection. Its socket,
+                // support or clearance may have changed before the motor is pulsed.
+                // Revalidate the bounded physical opportunity before paying biomass.
+                var viableBud = bud(e, l, a);
+                if (viableBud != null) {
+                  viableBud.run();
+                  c.metabolism.reserve -= .03;
+                  c.body += .03;
+                  e.refreshVisualState();
+                }
               }
             }
             case "BROADCAST_SPAWN" -> {
-              if (mate != null) {
+              if (mate != null && !larva && !c.reproduction.fertilized
+                  && c.metabolism.reserve >= .08 && mate(e, l) == mate) {
+                // A donor is not authoritative merely because it existed at choice
+                // time; preserve its exact identity and current mating eligibility.
                 c.metabolism.reserve -= .08;
                 c.reproduction.reservedMass = .08;
                 c.reproduction.fertilize(mate.genetics.genome(), mate.getUUID(), false);
