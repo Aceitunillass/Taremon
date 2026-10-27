@@ -3,6 +3,8 @@ on:
   push:
     branches:
       - work/tribrain-global-ai
+    paths-ignore:
+      - 'docs/**'
   workflow_dispatch:
 permissions:
   contents: read
@@ -19,6 +21,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.12'
+          cache-read-only: false
       - name: Compilar y ejecutar pruebas normales
         run: |
           chmod +x ./gradlew
@@ -45,6 +48,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.12'
+          cache-read-only: false
       - name: Preparar mundo QA desechable
         run: |
           mkdir -p "$RUNNER_TEMP/taremon-qa"
@@ -65,3 +69,36 @@ jobs:
           path: |
             gametest.log
             ${{ runner.temp }}/taremon-qa/logs/*.log
+  graphics:
+    needs: validation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      EGL_PLATFORM: surfaceless
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.12'
+          cache-read-only: false
+      - name: Preparar EGL
+        run: sudo apt-get update && sudo apt-get install -y libegl1 libgl1-mesa-dri
+      - name: Ejecutar pruebas gráficas nativas
+        run: |
+          chmod +x ./gradlew
+          ./gradlew --no-daemon --stacktrace -PwithPsychology -PreleaseRevision="$GITHUB_SHA" :taremon-shores:nativeGraphicsTest :anchorlib-environment:nativeGraphicsTest
+      - name: Guardar informes gráficos
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tribrain-graphics-reports-${{ github.sha }}
+          if-no-files-found: warn
+          retention-days: 14
+          path: |
+            modules/*/build/test-results/nativeGraphicsTest/*.xml
+            modules/*/build/reports/tests/nativeGraphicsTest/**
