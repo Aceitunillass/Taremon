@@ -63,3 +63,7 @@ La señal de respuesta de emergencia identifica acciones; el adaptador físico d
 el objetivo concreto y su recurso, sin asumir que dos destinos de una acción son iguales.
 Las revisiones de percepción/memoria identifican adquisiciones, no caches globales.
 No se declara mejora de FPS ni cierre de los37 fallos del baselineCP03b.
+
+## CP04 — reef-host checkpoints of 2026-10-27
+
+Commits `0f896ecc` and `42c29e61` separate destructive symbiont unlink from biomass accounting and reject contradictory **loaded** reverse-host IDs. They remain source candidates pending their exact CI and live GameTests; they do not prove atomic host transfer across chunks or safe resolution of an unloaded host that never reloads. No worldwide scan, extra per-particle AI, physiology parameter or Consciousness weighting change was introduced. Historical AI_COVERAGE rows remain unverified until case-by-case runtime testing.

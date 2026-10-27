@@ -165,3 +165,14 @@ comprobados; salida física completa al faltar alimento local. Caso histórico s
 modificar sigue fallando en la ronda3 de58fab902. No se declara aprobado ni se
 retoca la fisiología para cambiar ese resultado. Los33 registros reales usan árbitro;
 CP03d(memoria), CP04(rutas restantes) y CP05(diag/rendimiento) siguen pendientes.
+
+## CP04 post-damage-dispatch source checkpoint — 2026-10-27
+
+Following `784971143f3eb8df4d99972f72bdaec8c83ed8fd`, two small reef-host corrections were committed directly to `work/tribrain-global-ai`:
+
+- `0f896eccb0972cb9abe5c61cd173560b9e019f67`: detach host UUID and unregister the aggregate on destructive removal independently of conditional detritus payment; prevents host links surviving after a prior mass credit or outside Anchor. Does not detach on mere chunk unload.
+- `42c29e617c97385099d9cec43a7c1c024f501ec0`: only treat a loaded host as valid when the reverse host-slot UUID and Anchor match. Unloaded host continues to wait rather than detach speculatively.
+
+Source inspection verifies the intended branches, **not** live physics or the full migration. At the last CI inspection, both new source revisions had in-progress runs (40540448424, 40540761487). Earlier run [40538286564](https://github.com/Aceitunillass/Taremon/actions/runs/40538286564) at `78497114` had successful normal and graphics jobs, failing integration. No comparison by specific GameTest name has yet been made for these new commits. See `CP04_SYMBIONT_HOST_UNLINK_2026_10_27.md` and `CP04_SYMBIONT_HOST_IDENTITY_2026_10_27.md`.
+
+Remaining: GameTests for loaded/unloaded/changed host, death/coalescence and biomatter conservation; direct action/scenes/expiry audit; multi-actor transactions; save/restore safety; matched historical integration failures; benchmarks; eventual coverage ledger refresh. Do not mark COMPLETE or VALIDATED based on these source fixes.
