@@ -105,7 +105,10 @@ public class Ecological050GameTests {
         () -> {
           h.assertTrue(
               h.getLevel().getEntity(other.getUUID()) != null,
-              "Wait for actual loaded entity visibility");
+              "Wait for actual loaded entity visibility: removed=" + other.isRemoved()
+                  + " reason=" + other.getRemovalReason() + " ticks=" + other.tickCount
+                  + " loaded=" + h.getLevel().hasChunkAt(other.blockPosition())
+                  + " players=" + h.getLevel().players().size());
           Fauna19GameTests.field(e, "action", "INVESTIGATE");
           Fauna19GameTests.field(e, "target", other.getUUID().toString());
           e.decisionState().commitment =
@@ -219,3 +222,4 @@ public class Ecological050GameTests {
     Movement019GameTests.done(h, a);
   }
 }
+

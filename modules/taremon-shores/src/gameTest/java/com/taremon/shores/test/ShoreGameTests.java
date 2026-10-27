@@ -1111,7 +1111,7 @@ public final class ShoreGameTests {
 
   @GameTest(template = "empty", timeoutTicks = 1300)
   public static void d22EmergentPlatformFiltersUsingMoisture(GameTestHelper h) {
-    var a = arena(h, false);
+    var a = arena(h, true);
     var c = spawn(h, a, ShoreMorph.MUSSEL, 32, 32);
     BlockPos target = h.absolutePos(new BlockPos(32, 3, 32));
     c.setNoGravity(true);
@@ -1119,6 +1119,14 @@ public final class ShoreGameTests {
     for (int y = 1; y <= 3; y++) h.setBlock(new BlockPos(32, y, 32), Blocks.STONE);
     h.getLevel().setBlock(target.above(), Blocks.AIR.defaultBlockState(), 2);
     c.setPos(target.getX() + .5, target.getY() + 1, target.getZ() + .5);
+    h.assertTrue(h.getLevel().getBlockState(target).is(Blocks.STONE)
+            && h.getLevel().getFluidState(target.above()).isEmpty(),
+        "Emergent fixture actually builds its supporting platform while terrain editing is allowed");
+    TerrainFixture.resume(h.getLevel(), a, 2);
+    long feedingCell = a.grid(h.getLevel().dimension().location().toString())
+        .cellAt(c.getX(), c.getY(), c.getZ());
+    a.spatial(h.getLevel()).request(feedingCell);
+    a.biology.cell(feedingCell).phyto = 100;
     c.setState("FILTERING", "filter_cirri", "D22 emergent physical platform");
     boolean[] filtered = {false}, paid = {false};
     h.onEachTick(

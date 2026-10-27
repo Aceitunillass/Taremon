@@ -84,7 +84,9 @@ public final class SurvivalMovementGameTests {
     int[] attackedAt = {0};
     h.startSequence()
         .thenWaitUntil(() -> h.assertTrue(e.tickCount > 0 && l.getEntity(e.getUUID()) == e,
-            "Outside body is published and receives real entity ticks before measuring escape"))
+            "Outside body is published and receives real entity ticks before measuring escape: removed="
+                + e.isRemoved() + " reason=" + e.getRemovalReason() + " ticks=" + e.tickCount
+                + " loaded=" + l.hasChunkAt(e.blockPosition()) + " players=" + l.players().size()))
         .thenExecute(() -> {
           before[0] = e.position();
           attackedAt[0] = e.tickCount;

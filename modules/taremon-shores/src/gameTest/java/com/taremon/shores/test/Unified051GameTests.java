@@ -149,7 +149,9 @@ public class Unified051GameTests {
         () -> {
           h.assertTrue(
               h.getLevel().getEntity(intruder.getUUID()) != null,
-              "Wait for intruder to enter actual entity queries");
+              "Wait for intruder to enter actual entity queries: removed=" + intruder.isRemoved()
+                  + " reason=" + intruder.getRemovalReason() + " ticks=" + intruder.tickCount
+                  + " loaded=" + h.getLevel().hasChunkAt(intruder.blockPosition()));
           h.assertTrue(
               burrow.available(mantis, a, 0),
               "Visible non-family intrusion offers defense even without eggs: built="
@@ -187,3 +189,4 @@ public class Unified051GameTests {
         });
   }
 }
+

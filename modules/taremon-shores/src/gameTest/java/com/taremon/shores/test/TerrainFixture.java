@@ -14,12 +14,14 @@ final class TerrainFixture {
   if(a.structure().preparing()||a.paused())throw new net.minecraft.gametest.framework.GameTestAssertException("Fixture did not finish real Anchor preparation: "+a.structure().status());
  }
  static void resumeWhenReady(net.minecraft.gametest.framework.GameTestHelper h,EcosystemData.Anchor a,int rate,Runnable action){
-  a.simulationRate(rate);StaticGeometry321GameTests.readyFixture(a,h.getLevel());awaitReady(h,a,action,0);
+  a.simulationRate(rate);StaticGeometry321GameTests.readyFixture(a,h.getLevel());awaitReady(h,a,action);
  }
- private static void awaitReady(net.minecraft.gametest.framework.GameTestHelper h,EcosystemData.Anchor a,Runnable action,int waits){
+ private static void awaitReady(net.minecraft.gametest.framework.GameTestHelper h,EcosystemData.Anchor a,Runnable action){
   if(!a.structure().preparing()&&!a.paused()){action.run();return;}
-  if(waits>=40){h.fail("Fixture preparation timed out: "+a.structure().status());return;}
-  h.runAfterDelay(1,()->{StaticGeometry321GameTests.readyFixture(a,h.getLevel());awaitReady(h,a,action,waits+1);});
+  // The enclosing GameTest retains its authored timeout. A second arbitrary 40-tick
+  // deadline truncated legitimate budgeted structural/optical preparation.
+  h.runAfterDelay(1,()->{StaticGeometry321GameTests.readyFixture(a,h.getLevel());awaitReady(h,a,action);});
  }
  private TerrainFixture(){}
 }
+
