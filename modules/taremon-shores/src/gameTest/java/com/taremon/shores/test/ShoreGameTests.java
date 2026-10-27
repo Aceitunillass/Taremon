@@ -393,85 +393,41 @@ public final class ShoreGameTests {
     shell.step(shell.total());
     shell.quality(650);
     var id = shell.getUUID();
-    var nbt = shrimp.saveWithoutId(new CompoundTag());
-    nbt.putUUID("PendingShell", id);
-    nbt.putUUID("Target", victim.getUUID());
-    nbt.putString("State", "SHELL_SNATCH");
-    nbt.putString("Animation", "shell_snatch");
-    nbt.putLong("StateStart", shrimp.simulationNow());
-    nbt.putLong("NextDecision", shrimp.simulationNow() + 20);
-    nbt.putInt("Hunger", 200);
-    nbt.putInt("Energy", 900);
-    nbt.putInt("Happiness", 550);
-    shrimp.load(nbt);
-    long[] playAge = {0};
-    int[] playEnergy = {0}, playHappiness = {0}, playHunger = {0};
-    h.runAfterDelay(
-        4,
-        () ->
-            h.assertTrue(
-                victim.shellId != null && shrimp.shellId == null,
-                "Shell must not transfer before the grab keyframe"));
-    h.runAfterDelay(
-        12,
-        () ->
-            h.assertTrue(
-                id.equals(shrimp.shellId)
-                    && victim.shellId == null
-                    && victim.getHealth() == victim.getMaxHealth()
-                    && shell.quality() == 650,
-                "Grab must preserve shell UUID/quality without damaging its victim"));
-    h.runAfterDelay(
-        60,
-        () -> {
-          h.assertTrue(
-              shrimp.state().equals("SHELL_PLAY"),
-              "Sufficiently rested shrimp plays with the physically stolen shell: "
-                  + shrimp.state()
-                  + " "
-                  + shrimp.reason);
-          shrimp.setNoAi(true);
-          shrimp.setNoGravity(true);
-          shrimp.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
-          BlockPos settled = h.absolutePos(new BlockPos(35, 5, 35));
-          shrimp.setPos(settled.getX() + .5, settled.getY(), settled.getZ() + .5);
-          playAge[0] = shrimp.age;
-          playEnergy[0] = shrimp.energy;
-          playHappiness[0] = shrimp.happiness;
-          playHunger[0] = shrimp.hunger;
-        });
-    h.runAfterDelay(
-        310,
-        () -> {
-          h.assertTrue(
-              shrimp.state().equals("SHELL_PLAY"),
-              "Play persists while its needs remain within exit thresholds");
-          long windows = SimulationClock.intervals(playAge[0], shrimp.age, 100);
-          h.assertTrue(
-              windows >= 2, "The observation interval must include multiple active needs windows");
-          h.assertTrue(
-              shrimp.energy == playEnergy[0] - 3 * windows
-                  && shrimp.happiness >= playHappiness[0] + 3 * windows
-                  && shrimp.happiness <= playHappiness[0] + Math.ceil(3 * windows * 1.01) + 1,
-              "Each active SHELL_PLAY needs window costs 3 Energy and adds 3 Happiness plus the bounded wellbeing bonus; windows="
-                  + windows
-                  + " age="
-                  + playAge[0]
-                  + "->"
-                  + shrimp.age
-                  + " energy="
-                  + playEnergy[0]
-                  + "->"
-                  + shrimp.energy
-                  + " happiness="
-                  + playHappiness[0]
-                  + "->"
-                  + shrimp.happiness);
-          h.assertTrue(
-              shrimp.hunger == playHunger[0] + 3 * windows,
-              "Current Chonky metabolism adds 3 Hunger per active needs window");
-          done(h, a);
-        });
+    shrimp.setNoAi(true);
+    victim.setNoAi(true);
+    shrimp.energy = 900;
+    var initialShellPosition = shell.position();
+    float health = victim.getHealth();
+    int initialEnergy = shrimp.energy;
+    h.assertTrue(com.taremon.shores.biology.CoordinatedScene.begin(
+        com.taremon.shores.biology.CoordinatedScene.Kind.SHELL_PLAY, shrimp, victim, shell),
+        "Real Chonky manipulation scene accepts an occupied shell");
+    int paid = 0;
+    boolean moved = false;
+    for (int n = 0; n < 600 && shrimp.scene().active(); n++) {
+      int before = shrimp.energy;
+      shrimp.scene().tick(shrimp, 1);
+      int cost = before - shrimp.energy;
+      h.assertTrue(cost == 0 || cost == 1, "Each real manipulation step pays exactly one energy");
+      paid += cost;
+      moved |= shell.position().distanceToSqr(initialShellPosition) > 1e-6;
+      h.assertTrue(id.equals(victim.shellId) && shrimp.shellId == null
+          && victim.getUUID().equals(shell.owner) && shell.quality() == 650
+          && victim.getHealth() == health,
+          "Manipulation preserves shell identity, quality, original owner and occupant health");
+    }
+    h.assertTrue(moved && paid > 0 && paid <= 161 && shrimp.energy == initialEnergy - paid,
+        "Finite scene physically manipulates the same shell and pays its real bounded action cost");
+    h.assertTrue(!shrimp.scene().active() && !victim.scene().active(),
+        "Both actors release the finite interaction");
+    shrimp.scene().tick(shrimp, 1);
+    h.assertTrue(shrimp.energy == initialEnergy - paid,
+        "An ended scene cannot replay payment or movement");
+    var restored = ShoreContent.CREATURES.get(ShoreMorph.TURBAN_SNAIL).get().create(h.getLevel());
+    restored.load(victim.saveWithoutId(new CompoundTag()));
+    h.assertTrue(id.equals(restored.shellId) && !restored.scene().active(),
+        "Ownership persists on reload without replaying choreography");
+    done(h, a);
   }
 
   @GameTest(template = "empty", timeoutTicks = 40)
