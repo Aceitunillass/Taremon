@@ -56,9 +56,14 @@ class TribrainRegistryIntegrationTest {
       assertEquals(17, t.get("environmentRevision").getAsLong());
       assertEquals(c, t.get("consciousness").getAsDouble());
       var w = new BrainProfile(o.morph().id(), c, true).weights();
-      assertEquals(w.instinctive() * t.get("instinctiveValue").getAsDouble()
-          + w.deliberative() * t.get("deliberativeValue").getAsDouble()
-          + w.subconscious() * t.get("subconsciousValue").getAsDouble(), d.chosen().score(), 1e-12);
+      double active = w.instinctive() + w.deliberative();
+      double expectedBaseline = active > 0
+          ? (w.instinctive() * t.get("instinctiveValue").getAsDouble()
+              + w.deliberative() * t.get("deliberativeValue").getAsDouble()) / active
+          : 0;
+      double expected = UtilityEngine.unit(expectedBaseline
+          + w.subconscious() * t.get("subconsciousValue").getAsDouble());
+      assertEquals(expected, d.chosen().score(), 1e-12);
       assertEquals(1, o.state.decisions);
     }
   }
