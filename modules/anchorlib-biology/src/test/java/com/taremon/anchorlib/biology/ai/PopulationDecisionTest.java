@@ -66,4 +66,17 @@ class PopulationDecisionTest {
         o.state, cohorts, List.of(candidates.getFirst(), candidate("RESPIRATORY_REST", .8)));
     assertEquals("RESPIRATORY_REST", feasible.chosen().candidate().action());
   }
+  @Test void populationMixingDoesNotTeachAFalseRewardButLaterChangesStillLearn() {
+    var o = new DecisionCaptureIntegrationTest.Organism();
+    var action = new com.taremon.anchorlib.ai.UtilityEngine.Commitment(
+        "PHOTOSYNTHESIZE", com.taremon.anchorlib.ai.TargetKey.parse(""), 0, 1);
+    o.state.adaptation.observe(o.decisionInputs().biology(), action);
+    o.state.adaptation.discardObservation();
+    o.now += 20; o.hunger = .05;
+    o.state.adaptation.observe(o.decisionInputs().biology(), action);
+    assertEquals(0, o.state.adaptation.updates());
+    o.now += 20; o.hunger = 0;
+    o.state.adaptation.observe(o.decisionInputs().biology(), action);
+    assertEquals(1, o.state.adaptation.updates());
+  }
 }

@@ -46,6 +46,13 @@ public final class AdaptiveExperience {
     }
   }
 
+  /** Mixing incoming biomass is not a reward produced by the previous action. */
+  public void discardObservation() {
+    previous = null;
+    previousAction = null;
+    outcomeSinceObservation = false;
+  }
+
   private long updates, successes, failures;
 
   public static String context(BiologicalSnapshot s) {

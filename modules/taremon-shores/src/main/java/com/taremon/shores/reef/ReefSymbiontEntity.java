@@ -95,6 +95,7 @@ public final class ReefSymbiontEntity extends com.taremon.shores.entity.Interpol
       if (!Double.isFinite(total))
         throw new IllegalStateException("Non-finite symbiont population");
       double weight = total > 0 ? state.mass / total : 0;
+      if (weight > 0) existing.decisions.adaptation.discardObservation();
       existing.populationGenetics().mix(populationGenetics(), weight);
       existing.state.health += (state.health - existing.state.health) * weight;
       existing.state.pigment += (state.pigment - existing.state.pigment) * weight;
