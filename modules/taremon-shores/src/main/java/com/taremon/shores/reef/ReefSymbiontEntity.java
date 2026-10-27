@@ -310,7 +310,20 @@ public final class ReefSymbiontEntity extends com.taremon.shores.entity.Interpol
     var inputs = decisionInputs();
     decision = populationGenetics().choose(inputs,
         com.taremon.shores.biology.ShoreBrainContext.scope(this, inputs), decisions, candidates);
-    decisions.accept(decision.chosen(), clock.now());
+    // Acceptance now shares the physical preflight and bounded fallback of other hosts.
+    // A SYMBIOSIS proposal is not permission to attach until its particular observed
+    // host is still loaded, eligible and within the original local contact radius.
+    IntentRegistry.execute(decisions, getUUID(), clock.now(), decision, candidate -> {
+      if (!candidate.allowed()) return "DISALLOWED";
+      if (!candidate.action().equals("SYMBIOSIS")) return "READY";
+      if (contact == null || host != null
+          || !contact.getUUID().toString().equals(candidate.target())
+          || contact.isRemoved() || contact.symbiontId != null
+          || !Objects.equals(ecosystemId, contact.anchorId())
+          || !getBoundingBox().inflate(.6).intersects(contact.getBoundingBox()))
+        return "TARGET_LOST";
+      return "READY";
+    }, candidate -> true);
     activity = decisions.commitment.action();
     state.advance(
         c,
