@@ -1,6 +1,6 @@
 # Current route audit and recovery — 28 October 2026
 
-This is an acceptance queue, not a completion certificate. Latest measured source: 066d9036ffbc97dd47e2745eacf56275bfa01d07, run 40785259004. Ordinary build/tests and native graphics jobs passed; focused repair passed 13/21, original real-time controls 12/14. Full integration was still running when this checkpoint was prepared. Previous exact 3c589b7 full run passed 622/635. Preserve variable failures rather than counting totals as repaired bugs.
+This is an acceptance queue, not a completion certificate. Latest measured source: 066d9036ffbc97dd47e2745eacf56275bfa01d07, run 40785259004. Ordinary build/tests and native graphics jobs passed; focused repair passed 13/21, original real-time controls 12/14. Full integration completed: 626/637 passed, eleven failed. Previous exact 3c589b7 full run passed 622/635. Preserve variable failures rather than counting totals as repaired bugs.
 
 ## Proven repairs and current candidate
 
@@ -26,3 +26,5 @@ The supplied-world case requires an absent external QA copy with Anchor (13,3,-4
 ## Environment loss and exact recovery
 
 The local execution environment became unavailable during follow-up. The previous exact source is already on GitHub. Candidate edits were reconstructed byte-for-byte from exact 066d9036 file content and the recorded, uniquely matched replacements, then Git blob hashes are verified before branch movement. This does not substitute for compilation/runtime validation; CI must run on the new exact source. No original save, assets, physiology/genetics or canonical signed neutral subconscious formula was modified. Continue on work/tribrain-global-ai; main stays unchanged. No final JAR delivery.
+
+The original knownHundredthImprovementPersistsAcrossWorseCellsAndRepeats fixture wrote private HabitatMemory with simulationNow instead of the production age domain and supplied future method arguments without advancing the body's captured clock. Its exact .62->.63->.64 and worse-transit assertions are retained; only the fixture timestamp domain and actual clock advancement are reconciled. This is a new candidate, not a relaxed tolerance. Candidate 5467c986 is superseded during CI for this fixture correction; use only the replacement exact-source run as validation.

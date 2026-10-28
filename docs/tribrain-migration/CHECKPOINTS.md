@@ -205,3 +205,7 @@ Run 40782778326 completed on exact source 3c589b7: ordinary build/tests, native 
 ## CP04 — 066d9036 measured; world-height/recipient/frame candidate
 
 Exact run 40785259004 ordinary and native graphics jobs passed; focused 13/21, original real-time 12/14. Bounded-survey, late-spawn/reload, competing-threat and gull court/nest focused cases pass. Thermal diagnostic proves repeated unscannable world-height cells; source also exposes RECEPTIVE cancelling its own accepted action. Candidate corrections and three regressions are not yet validated. Local environment became unavailable; edits reconstructed from exact GitHub source plus uniquely matched recorded replacements, with Git blob verification before update. Global authority/resumption/old-NBT/stress and external QA input remain open. No final JAR.
+
+## CP04 — exact 066d9036 full result and strict memory-fixture reconciliation
+
+Run 40785259004 completed:626/637 full,13/21 focused,12/14 real-time; ordinary and graphics jobs passed. Eleven exact failures remain in CLOSURE_QUEUE.csv. The following source candidate supersedes 5467c986 during CI solely to reconcile the original hundredth-improvement fixture's recorded age domain and real captured clock; no .01 comparison, continuation assert or timeout is relaxed. Do not cite the cancelled/superseded run as source validation.

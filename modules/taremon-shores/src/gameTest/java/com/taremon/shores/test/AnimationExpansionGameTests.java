@@ -335,7 +335,7 @@ public final class AnimationExpansionGameTests {
     var first = c.position().add(3, 0, 0);
     long key =
         a.grid(h.getLevel().dimension().location().toString()).cellAt(first.x, first.y, first.z);
-    memory.observe(key, .63, 0, c.simulationNow(), first);
+    memory.observe(key, .63, 0, c.age, first);
     invoke(
         c,
         "utilityAct",
@@ -348,12 +348,15 @@ public final class AnimationExpansionGameTests {
             && target.equals("block:" + BlockPos.containing(first).asLong()),
         "0.62 seeks personally observed 0.63");
     field(c, "habitat", new HabitatProfiles.Result(.4, "test", "worse transit cell", Map.of()));
+    c.age += 20;
+    ((com.taremon.anchorlib.time.SimulationTime) get(c, "simulationTime"))
+        .restore((c.simulationNow() + 20) * 2);
     invoke(
         c,
         "utilityAct",
         new Class[] {EcosystemData.Anchor.class, long.class},
         a,
-        c.simulationNow() + 20);
+        c.simulationNow());
     h.assertTrue(
         target.equals(c.biologicalTarget()),
         "Worse intermediate cell does not reset the committed destination");
@@ -362,13 +365,16 @@ public final class AnimationExpansionGameTests {
     var second = first.add(0, 0, 3);
     long next =
         a.grid(h.getLevel().dimension().location().toString()).cellAt(second.x, second.y, second.z);
-    memory.observe(next, .64, 0, c.simulationNow() + 40, second);
+    c.age += 20;
+    ((com.taremon.anchorlib.time.SimulationTime) get(c, "simulationTime"))
+        .restore((c.simulationNow() + 20) * 2);
+    memory.observe(next, .64, 0, c.age, second);
     invoke(
         c,
         "utilityAct",
         new Class[] {EcosystemData.Anchor.class, long.class},
         a,
-        c.simulationNow() + 40);
+        c.simulationNow());
     h.assertTrue(
         c.biologicalIntent().equals("HABITAT")
             && c.biologicalTarget().equals("block:" + BlockPos.containing(second).asLong()),
