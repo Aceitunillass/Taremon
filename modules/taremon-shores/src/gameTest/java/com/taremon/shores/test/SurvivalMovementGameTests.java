@@ -128,9 +128,16 @@ public final class SurvivalMovementGameTests {
       }
       starts.put(e, e.position());
     }
-    h.runAfterDelay(
-        40,
-        () -> {
+    var attackedAt = new java.util.HashMap<MetabolicBody, Integer>();
+    h.startSequence()
+        .thenWaitUntil(() -> {
+          for (var e : starts.keySet())
+            h.assertTrue(e.tickCount > 0 && h.getLevel().getEntity(e.getUUID()) == e,
+                "Every actual animal is published before measuring attack travel: " + e.morph());
+          if (assigned) for (var a : arenas)
+            h.assertTrue(!a.paused(), "Assigned animals have finished structural preparation");
+        })
+        .thenExecute(() -> {
           for (var e : starts.keySet()) {
             if (e.morph() == FaunaMorph.SEAHORSE) {
               var support =
@@ -140,20 +147,25 @@ public final class SurvivalMovementGameTests {
               e.attachment().substrate(BlockPos.containing(support.get().add(0, -.05, 0)).asLong());
             }
             starts.put(e, e.position());
+            attackedAt.put(e, e.tickCount);
             attack(h, e);
           }
-        });
-    h.runAfterDelay(
-        44,
-        () -> {
+        })
+        .thenWaitUntil(() -> {
+          for (var e : starts.keySet()) h.assertTrue(e.tickCount - attackedAt.get(e) >= 4,
+              "Measure four actual physical updates after damage: " + e.morph());
+        })
+        .thenExecute(() -> {
           for (var e : starts.keySet())
             h.assertTrue(
                 e.clip().equals("hurt") || e.getX() < starts.get(e).x - .035,
                 "Attack has a visible physical response: " + e.morph() + " " + e.clip());
-        });
-    h.runAfterDelay(
-        48,
-        () -> {
+        })
+        .thenWaitUntil(() -> {
+          for (var e : starts.keySet()) h.assertTrue(e.tickCount - attackedAt.get(e) >= 8,
+              "Measure eight actual physical updates after damage: " + e.morph());
+        })
+        .thenExecute(() -> {
           for (var entry : starts.entrySet()) {
             var e = entry.getKey();
             h.assertTrue(

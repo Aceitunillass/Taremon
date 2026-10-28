@@ -20,6 +20,35 @@ import net.neoforged.neoforge.gametest.*;
 @PrefixGameTestTemplate(false)
 public final class TribrainExecutionGameTests {
   @GameTest(template="empty", templateNamespace="taremon_coordinated019_qa", timeoutTicks=40)
+  public static void structuralPreparationSkipsCellsOutsideTheWorldBuildHeight(GameTestHelper h) {
+    var level = h.getLevel();
+    var fixture = h.absolutePos(new net.minecraft.core.BlockPos(32, 20, 32));
+    var position = new net.minecraft.core.BlockPos(fixture.getX(), level.getMinBuildHeight() + 2, fixture.getZ());
+    var a = EcosystemData.get(level).add(position, com.taremon.anchorlib.environment.AnchorGeometry.LEGACY);
+    h.assertTrue(a != null, "Real Anchor crosses the native lower world boundary");
+    a.simulationRate(0);
+    for (int x : new int[] {-2, 2}) for (int z : new int[] {-2, 2})
+      level.getChunkAt(position.offset(x, 0, z));
+    var grid = a.grid(level.dimension().location().toString());
+    long outside = grid.cellAt(position.getX(), level.getMinBuildHeight() - 4, position.getZ());
+    long inside = grid.cellAt(position.getX(), level.getMinBuildHeight() + 5, position.getZ());
+    h.assertTrue(grid.containsCell(outside), "The out-of-world cell is inside the actual Anchor geometry");
+    var spatial = a.spatial(level);
+    var unavailable = spatial.request(outside);
+    h.assertTrue(unavailable != null && !unavailable.loaded && unavailable.dirty,
+        "Existing horizontal chunks cannot make an out-of-world resource cell available");
+    var environment = a.environment(level);
+    environment.cell(inside);
+    spatial.request(inside);
+    TerrainFixture.resume(level, a, 2);
+    h.assertTrue(!a.paused() && !a.structure().preparing()
+        && spatial.cached(inside).loaded && !spatial.cached(inside).dirty
+        && environment.cell(inside).temperature().available(),
+        "An unscannable cell cannot starve real loaded cells or hold Resume forever");
+    Reef327GameTests.done(h, a);
+  }
+
+  @GameTest(template="empty", templateNamespace="taremon_coordinated019_qa", timeoutTicks=40)
   public static void structuralPreparationDoesNotExtendTheBackgroundEcologicalSurvey(GameTestHelper h) {
     var a = Reef327GameTests.arena(h);
     var spatial = a.spatial(h.getLevel());

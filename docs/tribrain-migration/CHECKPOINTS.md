@@ -201,3 +201,7 @@ Source `77083d2b6ea3e3b1a839202af77843ad34ab5027`; CI run `40780031679`. Native 
 ## CP04 — measured 3c589b7 and preparation/memory candidate
 
 Run 40782778326 completed on exact source 3c589b7: ordinary build/tests, native graphics and kernel comparison jobs passed; full 622/635, focused 9/15 at requested 20 TPS, existing real-time 13/14. New competing-threat regression and complete larva/remains case pass in focused run. Full variable failures and global runtime acceptance remain open. Receipt CP04_3C589B7_VALIDATION.json. Next candidate adds actual regressions for structural preparation materialization and late-spawn HabitatMemory timestamps plus bounded fixtures. Not a completion certificate.
+
+## CP04 — 066d9036 measured; world-height/recipient/frame candidate
+
+Exact run 40785259004 ordinary and native graphics jobs passed; focused 13/21, original real-time 12/14. Bounded-survey, late-spawn/reload, competing-threat and gull court/nest focused cases pass. Thermal diagnostic proves repeated unscannable world-height cells; source also exposes RECEPTIVE cancelling its own accepted action. Candidate corrections and three regressions are not yet validated. Local environment became unavailable; edits reconstructed from exact GitHub source plus uniquely matched recorded replacements, with Git blob verification before update. Global authority/resumption/old-NBT/stress and external QA input remain open. No final JAR.

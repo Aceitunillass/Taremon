@@ -48,9 +48,20 @@ public final class AbyssalR3GameTests {
               h, a, m, Vec3.atBottomCenterOf(a.pos.offset(-6 + 4 * i++, 4, 4))));
     }
     Movement019GameTests.resume(h, a);
-    h.runAfterDelay(
-        60,
-        () -> {
+    var publishedAt = new HashMap<net.minecraft.world.entity.Entity, Integer>();
+    h.startSequence()
+        .thenWaitUntil(() -> {
+          for (var e : animals) h.assertTrue(e.tickCount > 0,
+              "Every falling body receives actual entity updates before measuring gravity");
+        })
+        .thenExecute(() -> {
+          for (var e : animals) publishedAt.put(e, e.tickCount);
+        })
+        .thenWaitUntil(() -> {
+          for (var e : animals) h.assertTrue(e.tickCount - publishedAt.get(e) >= 60,
+              "Measure the original sixty physical updates, within the original test deadline");
+        })
+        .thenExecute(() -> {
           for (var e : animals)
             h.assertTrue(
                 e.isAlive() && e.getY() < a.pos.getY() + .15 && e.getY() >= a.pos.getY() - .02,

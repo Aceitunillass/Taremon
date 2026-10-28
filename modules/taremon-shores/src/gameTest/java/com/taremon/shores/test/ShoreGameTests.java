@@ -237,16 +237,24 @@ public final class ShoreGameTests {
     drill.hunger = 800;
     drill.targetId = oyster.getUUID();
     drill.setState("DRILLING", "drill", "Resource guard test");
+    // This half measures response to the explicit hit at tick 30; the separate
+    // mussel half still measures ordinary physical drilling without intervention.
+    drill.debugPaused = true;
     var guard = spawn(h, a, ShoreMorph.CHONKY_SHRIMP, 36, 35);
     guard.resourceId = oyster.getUUID();
     guard.resourceCenter = oyster.blockPosition();
     guard.happiness = 900;
+    guard.hunger = 100;
     boolean[] breached = {false};
     h.runAfterDelay(
         20,
-        () ->
+        () -> {
+            h.assertTrue(oyster.getHealth() == oyster.getMaxHealth(),
+                "The guarded resource has not suffered damage before the explicit attack");
             h.assertTrue(
-                guard.targetId == null, "Approach/drilling alone must not activate Oyster guard"));
+                guard.targetId == null, "Approach/drilling alone must not activate Oyster guard: "
+                    + guard.state() + " " + guard.inspectionHistory());
+        });
     h.runAfterDelay(
         30,
         () -> {

@@ -17,6 +17,54 @@ import net.neoforged.neoforge.gametest.*;
 @PrefixGameTestTemplate(false)
 public final class TribrainArbitrationGameTests {
   @GameTest(template="empty", templateNamespace="taremon_coordinated019_qa", timeoutTicks=40)
+  public static void currentVisibleDangerDoesNotDecayBeforeItsSensorFrameExpires(GameTestHelper h) {
+    var a = Reef327GameTests.arena(h);
+    var at = Coordinated019GameTests.center(a);
+    var actor = Coordinated019GameTests.creature(h, a, ShoreMorph.CLAM, at);
+    var danger = Coordinated019GameTests.creature(h, a, ShoreMorph.MUREX, at.add(0, 0, 1));
+    actor.setYRot(0);
+    h.assertTrue(AnimalPerception.sees(actor, danger, 8), "Actual danger is currently visible");
+    long now = actor.simulationNow();
+    Reef327GameTests.field(actor, "entitySenseAt", now + 40);
+    Reef327GameTests.field(actor, "sensorPeriods", 1.0);
+    Reef327GameTests.field(actor, "threatLevel", .201);
+    Reef327GameTests.field(actor, "perceivedThreats", List.of(new PsychologyAwareness.PerceivedThreat(danger, .201)));
+    Reef327GameTests.call(actor, "tickThreatMemory", new Class<?>[0]);
+    h.assertTrue(actor.threatScore() >= com.taremon.shores.ecology.TestBalance.THREAT_EXIT,
+        "A fresh continuous observation cannot disappear across the unchanged refuge exit threshold");
+    ((com.taremon.anchorlib.time.SimulationTime) Prerelease01GameTests.get(actor, "simulationTime"))
+        .restore((now + 41) * 2);
+    Reef327GameTests.call(actor, "tickThreatMemory", new Class<?>[0]);
+    h.assertTrue(actor.threatScore() < com.taremon.shores.ecology.TestBalance.THREAT_EXIT,
+        "An expired frame still permits the original genetic memory decay");
+    Reef327GameTests.done(h, a);
+  }
+
+  @GameTest(template="empty", templateNamespace="taremon_coordinated019_qa", timeoutTicks=40)
+  public static void publishingTheReceptivePosePreservesTheAcceptedRecipientCommitment(GameTestHelper h) {
+    var a = Reef327GameTests.arena(h);
+    var at = Coordinated019GameTests.center(a);
+    var recipient = Coordinated019GameTests.creature(h, a, ShoreMorph.TURBAN_SNAIL, at);
+    var suitor = Coordinated019GameTests.creature(h, a, ShoreMorph.TURBAN_SNAIL, at.add(0, 0, .2));
+    var proposals = List.of(new NormalizedUtility.Candidate("RECEPTIVE", suitor.getUUID().toString(),
+        Genome17.Primary.REPRODUCTION, 1, 1, 0, 0, 0, 0, 0, true, "consenting physical partner"));
+    var registry = TribrainArbitrationGameTests.<List<NormalizedUtility.Candidate>>registry(recipient, "intentRegistry");
+    var decision = registry.decide(recipient, proposals);
+    double reserve = recipient.metabolism.reserve;
+    var accepted = registry.execute(recipient, decision, c -> "READY", c -> {
+      Reef327GameTests.field(recipient, "utilityIntent", c.action());
+      recipient.setState("RECEPTIVE", "courtship", "Publish the selected recipient's actual pose");
+      return true;
+    });
+    h.assertTrue(accepted != null && recipient.biologicalIntent().equals("RECEPTIVE")
+        && recipient.decisionState().commitment.target().encoded().equals(suitor.getUUID().toString()),
+        "Publishing a physical pose cannot cancel or relabel the arbiter's accepted recipient action");
+    h.assertTrue(recipient.metabolism.reserve == reserve && !recipient.reproduction.fertilized,
+        "Acceptance alone cannot pay or complete physical fertilization");
+    Reef327GameTests.done(h, a);
+  }
+
+  @GameTest(template="empty", templateNamespace="taremon_coordinated019_qa", timeoutTicks=40)
   public static void lateSpawnedAnimalQueriesItsPersistedHabitatMemoryInTheRecordedAgeDomain(GameTestHelper h) {
     var a = Reef327GameTests.arena(h);
     var at = Coordinated019GameTests.center(a);

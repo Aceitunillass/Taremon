@@ -1,0 +1,122 @@
+{
+  "source": "066d9036ffbc97dd47e2745eacf56275bfa01d07",
+  "run": 40785259004,
+  "normalJob": "success",
+  "graphicsJob": "success",
+  "focused": {
+    "total": 21,
+    "passed": 13,
+    "failed": [
+      {
+        "name": "paidspongepropagulereplaceshostvoxelspreservingidentity",
+        "passed": false,
+        "required": true,
+        "runMillis": 30109,
+        "worldTicks": 622,
+        "batchWallSeconds": 31.178157291,
+        "observedWorldTicksPerSecond": 19.949864072933803,
+        "reason": "Propagule reaches physical contact with an occupied gastropod shell"
+      },
+      {
+        "name": "gastropodcontactfertilizationpaysandpersistsclutch",
+        "passed": false,
+        "required": true,
+        "runMillis": 17547,
+        "worldTicks": 395,
+        "batchWallSeconds": 19.760299911,
+        "observedWorldTicksPerSecond": 19.9895751470915,
+        "reason": "Real adults contact, court and fertilize: male=COURTSHIP / [742 | STATE COURTSHIP_APPROACH / courtship | Display to recipient; await her selected partner, 823 | SHELL_CREATED b4e5ab9d-8c70-4af6-be42-fcb29fe9cf9c, 962 | STATE COURTSHIP / courtship | Physical courtship; continuous utility determines continuation] female=RECEPTIVE / [738 | STATE EXPLORE_HABITAT / crawl | Local survey waypoint, including equal/worse transit cells; seek habitat >= 1.0, 823 | SHELL_CREATED 046789f0-8426-4e86-9922-b3557c2246e1, 939 | STATE ASSESS_HABITAT / sensory_orient | Action released: APPROACH_STALLED, 959 | STATE RECEPTIVE / courtship | Continue selected consenting contact courtship, 959 | STATE ASSESS_HABITAT / sensory_orient | Physical proposals failed; observe and retry local goal search, 961 | STATE RECEPTIVE / courtship | Accepting contact courtship while adult and physiologically available, 999 | STATE ASSESS_HABITAT / sensory_orient | Physical proposals failed; observe and retry local goal search, 1001 | STATE RECEPTIVE / courtship | Accepting contact courtship while adult and physiologically available, 1039 | STATE ASSESS_HABITAT / sensory_orient | Physical proposals failed; observe and retry local goal search, 1041 | STATE RECEPTIVE / courtship | Accepting contact courtship while adult and physiologically available] habitat=Result[score=0.9969227369503707, limiting=food, hardGate=, factors={temperature=1.0, moisture=1.0, oxygen=1.0, salinity=1.0, depth=1.0, food=0.9969227369503707}]"
+      },
+      {
+        "name": "realhabitatandwireforfaunacnidariansandgull",
+        "passed": false,
+        "required": true,
+        "runMillis": 5204,
+        "worldTicks": 126,
+        "batchWallSeconds": 6.410617955,
+        "observedWorldTicksPerSecond": 19.654891444860716,
+        "reason": "Actual budgeted environmental sample is ready for DEEP_HAGFISH"
+      },
+      {
+        "name": "d22magmaiceandblockchangeinvalidation",
+        "passed": false,
+        "required": true,
+        "runMillis": 112186,
+        "worldTicks": 2276,
+        "batchWallSeconds": 113.945010432,
+        "observedWorldTicksPerSecond": 19.97454729584907,
+        "reason": "Blue ice cools the same evolving 3D cell; hot=0.5950000000000001 current=0.5950000000000001 source=Block{minecraft:blue_ice} sample=CellSources[moisture=1.0, heat=0.0, cold=0.6666666666666666, waterFraction=0.6296296296296297, rainExposed=false, solidFraction=0.37037037037037035, snowSupport=-9223372036854775808, waterMask=130022912] thermal={\"trend\":0.0050000000000000044,\"solarHeating\":0.0,\"cooling\":-0.0051400000000000005,\"waterDepth\":2.5,\"coastalMoistureBonus\":0.0,\"thermalYComponent\":0.0,\"windXTarget\":0.0,\"windZTarget\":0.0,\"tidalVelocityTarget\":0.0,\"tidalCurrentMaximum\":0.0,\"backgroundX\":0.0} paused=true clock=1601 requestedRate=2 preparing=true terrain=Static terrain ready dirty=false optics=1.0 environmentWork={\"shape\":\"LEGACY_CYLINDER\",\"capacity\":7497,\"active\":7,\"known\":7,\"pending\":0,\"lastTickMs\":0.001076,\"averageTickMs\":0.0014124629464285713,\"oldestSampleWorldTicks\":719} spatialWork={\"refillRunning\":false,\"refillCompletedCells\":0,\"refillSkippedUnloaded\":0,\"cells\":7497,\"materialized\":163,\"known\":41,\"pending\":110,\"scansPerTick\":8,\"updatesPerTick\":64,\"lastTickMs\":0.020191,\"averageTickMs\":0.02138253080357143,\"oldestSampleSimulationTicks\":0}"
+      },
+      {
+        "name": "realparentalfooddeliveryupgradesconfidenceafteranordinaryexchange",
+        "passed": false,
+        "required": true,
+        "runMillis": 5352,
+        "worldTicks": 126,
+        "batchWallSeconds": 6.61043912,
+        "observedWorldTicksPerSecond": 19.060760974075805,
+        "reason": "The real scene must first deliver finite food: []"
+      },
+      {
+        "name": "localizeddrillingandreactiveoysterguard",
+        "passed": false,
+        "required": true,
+        "runMillis": 1074,
+        "worldTicks": 44,
+        "batchWallSeconds": 2.273790101,
+        "observedWorldTicksPerSecond": 19.350950635526583,
+        "reason": "Approach/drilling alone must not activate Oyster guard"
+      },
+      {
+        "name": "twentysimulatedminuteswithsixtysixrealanimals",
+        "passed": false,
+        "required": true,
+        "runMillis": 6791,
+        "worldTicks": 179,
+        "batchWallSeconds": 9.29639906,
+        "observedWorldTicksPerSecond": 19.25476723242128,
+        "reason": "Target ping-pong: taremon_shores:clam SEDIMENT_FILTER [block:3828062465256521687, cell:9223358842717339645, block:3828062465256521687, cell:9223358842717339645] [6179, 6209, 6269, 6329]"
+      },
+      {
+        "name": "fiftyanimalperformancemeasurement",
+        "passed": false,
+        "required": true,
+        "runMillis": 3444,
+        "worldTicks": 121,
+        "batchWallSeconds": 6.050356916,
+        "observedWorldTicksPerSecond": 19.998820181999324,
+        "reason": "Target ping-pong: taremon_shores:clam REFUGE_HOLD [cell:9223358842717339645, block:3828100398407679959, cell:9223358842717339645, block:3828100398407679959] [6162, 6204, 6234, 6354]"
+      }
+    ]
+  },
+  "realtime": {
+    "total": 14,
+    "passed": 12,
+    "failed": [
+      {
+        "name": "d22magmaiceandblockchangeinvalidation",
+        "passed": false,
+        "required": true,
+        "runMillis": 112202,
+        "worldTicks": 2270,
+        "batchWallSeconds": 114.49669306,
+        "observedWorldTicksPerSecond": 19.82590011407968,
+        "reason": "Blue ice cools the same evolving 3D cell; hot=0.5950000000000001 current=0.5950000000000001 source=Block{minecraft:blue_ice} sample=CellSources[moisture=1.0, heat=0.0, cold=0.6666666666666666, waterFraction=0.6296296296296297, rainExposed=false, solidFraction=0.37037037037037035, snowSupport=-9223372036854775808, waterMask=130022912] thermal={\"trend\":0.0050000000000000044,\"solarHeating\":0.0,\"cooling\":-0.0051400000000000005,\"waterDepth\":2.5,\"coastalMoistureBonus\":0.0,\"thermalYComponent\":0.0,\"windXTarget\":0.0,\"windZTarget\":0.0,\"tidalVelocityTarget\":0.0,\"tidalCurrentMaximum\":0.0,\"backgroundX\":0.0} paused=true clock=1601 requestedRate=2 preparing=true terrain=Static terrain ready dirty=false optics=1.0 environmentWork={\"shape\":\"LEGACY_CYLINDER\",\"capacity\":7497,\"active\":7,\"known\":7,\"pending\":0,\"lastTickMs\":3.31E-4,\"averageTickMs\":0.0020421607142857142,\"oldestSampleWorldTicks\":719} spatialWork={\"refillRunning\":false,\"refillCompletedCells\":0,\"refillSkippedUnloaded\":0,\"cells\":7497,\"materialized\":163,\"known\":41,\"pending\":110,\"scansPerTick\":8,\"updatesPerTick\":64,\"lastTickMs\":0.01294,\"averageTickMs\":0.026647434821428572,\"oldestSampleSimulationTicks\":0}"
+      },
+      {
+        "name": "emergedanimalsfallontodrygroundthroughordinaryticks",
+        "passed": false,
+        "required": true,
+        "runMillis": 3283,
+        "worldTicks": 102,
+        "batchWallSeconds": 5.341884263,
+        "observedWorldTicksPerSecond": 19.094385984079118,
+        "reason": "gravity in air must land entity.taremon_shores.sea_cucumber pos=(89530.5, 101.83999999999989, 88004.5) velocity=(0.0, -0.32, 0.0)"
+      }
+    ]
+  },
+  "full": {
+    "status": "in_progress_at_checkpoint_creation"
+  },
+  "migration_complete": false
+}

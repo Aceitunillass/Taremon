@@ -26,8 +26,10 @@ public final class Movement019GameTests {
     h.assertTrue(a != null, "isolated real Anchor");
     a.simulationRate(0);
     for (int cx = (p.getX() - 10) >> 4; cx <= (p.getX() + 10) >> 4; cx++)
-      for (int cz = (p.getZ() - 10) >> 4; cz <= (p.getZ() + 10) >> 4; cz++)
+      for (int cz = (p.getZ() - 10) >> 4; cz <= (p.getZ() + 10) >> 4; cz++) {
         l.setChunkForced(cx, cz, true);
+        l.getChunk(cx, cz);
+      }
     for (int x = -8; x <= 8; x++)
       for (int z = -8; z <= 8; z++) {
         l.setBlock(p.offset(x, -1, z), Blocks.STONE.defaultBlockState(), 2);

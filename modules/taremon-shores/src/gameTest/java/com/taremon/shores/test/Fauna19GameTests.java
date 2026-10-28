@@ -192,21 +192,27 @@ public class Fauna19GameTests {
       a.participants.register(e);
       all.add(e);
     }
-    h.runAfterDelay(
-        5,
-        () -> {
+    h.startSequence().thenWaitUntil(() -> {
+          for (var e : all) h.assertTrue(e.tickCount > 0,
+              "Each retracted body is published before removing its floor");
+        }).thenExecute(() -> {
           a.simulationRate(0);
           for (int x = -4; x <= 4; x++)
             for (int z = -4; z <= 4; z++)
               h.getLevel().setBlock(a.pos.offset(x, -1, z), Blocks.WATER.defaultBlockState(), 2);
           TerrainFixture.resumeWhenReady(h, a, 1, () -> {
             var heights = new java.util.HashMap<ArticulatedBody, Double>();
+            var measuredAt = new java.util.HashMap<ArticulatedBody, Integer>();
             for (var e : all) {
               e.setState("RETRACTED", "retract", "QA supported resting shell loses floor");
               e.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
               heights.put(e, e.getY());
+              measuredAt.put(e, e.tickCount);
             }
-            h.runAfterDelay(35, () -> {
+            h.startSequence().thenWaitUntil(() -> {
+              for (var e : all) h.assertTrue(e.tickCount - measuredAt.get(e) >= 35,
+                  "Measure thirty-five real sinking updates, within the original deadline");
+            }).thenExecute(() -> {
               for (var e : all) h.assertTrue(e.getY() < heights.get(e) - .1,
                   "Retracted legacy body sinks by actual travel physics " + e.morph());
               done(h, a);

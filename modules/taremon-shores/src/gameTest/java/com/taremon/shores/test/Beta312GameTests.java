@@ -45,6 +45,11 @@ public final class Beta312GameTests {
   }
 
   private static EcosystemData.Anchor scene(GameTestHelper h, int height) {
+    return scene(h, height, com.taremon.anchorlib.environment.AnchorGeometry.LEGACY);
+  }
+
+  private static EcosystemData.Anchor scene(GameTestHelper h, int height,
+      com.taremon.anchorlib.environment.AnchorGeometry geometry) {
     var p = h.absolutePos(new BlockPos(32, height, 32));
     for (int x = -5; x <= 5; x++)
       for (int z = -5; z <= 5; z++)
@@ -57,7 +62,7 @@ public final class Beta312GameTests {
                   2);
     var a =
         EcosystemData.get(h.getLevel())
-            .add(p, com.taremon.anchorlib.environment.AnchorGeometry.LEGACY);
+            .add(p, geometry);
     a.simulationRate(0);
     return a;
   }
@@ -167,7 +172,8 @@ public final class Beta312GameTests {
 
   @GameTest(template = "empty", templateNamespace = "taremon_beta_qa", timeoutTicks = 100)
   public static void realHabitatAndWireForFaunaCnidariansAndGull(GameTestHelper h) {
-    var a = scene(h, 80);
+    // The real 64-block water column cannot fit in the 63-block legacy stack.
+    var a = scene(h, 80, com.taremon.anchorlib.environment.AnchorGeometry.CUBE_93);
     var l = h.getLevel();
     var prey = ShoreContent.CREATURES.get(ShoreMorph.CLAM).get().create(l);
     prey.ecosystemId = a.id;
@@ -200,7 +206,12 @@ public final class Beta312GameTests {
         h.assertTrue(cell != null && cell.known && cell.oxygenKnown
                 && env.cell(key).temperature().available()
                 && env.cell(key).moisture().available() && env.habitatDepth(key, true).available(),
-            "Actual budgeted environmental sample is ready for " + m);
+            "Actual budgeted environmental sample is ready for " + m + " position=" + e.position()
+                + " known=" + (cell != null && cell.known)
+                + " oxygenKnown=" + (cell != null && cell.oxygenKnown)
+                + " temperature=" + env.cell(key).temperature()
+                + " moisture=" + env.cell(key).moisture()
+                + " depth=" + env.habitatDepth(key, true));
       }).thenExecute(() -> {
         canonicalClimate(h, a, e.position(), m.name());
         call(e, MetabolicBody.class, "sense",

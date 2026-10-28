@@ -104,6 +104,7 @@ public final class Beta314GameTests {
   }
 
   private static void done(GameTestHelper h, EcosystemData.Anchor a) {
+    GullFeedingFixture.cleanup(h, a);
     for (var p : List.copyOf(a.participants.values()))
       if (p instanceof net.minecraft.world.entity.Entity e) e.discard();
     EcosystemData.get(h.getLevel()).remove(h.getLevel(), a.pos);

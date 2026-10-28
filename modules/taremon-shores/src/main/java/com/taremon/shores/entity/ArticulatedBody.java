@@ -1571,11 +1571,15 @@ public final class ArticulatedBody extends PathfinderMob
 
   public void setState(String state, String anim, String why) {
     if (java.util.Set.of("COURTSHIP", "RECEPTIVE", "COURTSHIP_APPROACH").contains(state)) {
-      if (!utilityIntent.equals("COURT")) pipelineState.accept(null, simulationNow());
-      utilityIntent = "COURT";
+      // Publishing the recipient's physical pose must preserve the arbiter's
+      // already accepted RECEPTIVE commitment, just as it preserves COURT.
+      if (!java.util.Set.of("COURT", "RECEPTIVE").contains(utilityIntent)) {
+        pipelineState.accept(null, simulationNow());
+        utilityIntent = "COURT";
+      }
       if (!state.equals("COURTSHIP_APPROACH")) stop();
       else if (!navigation.isDone() || directPursuitActive()) anim = locomotion();
-    } else if (utilityIntent.equals("COURT")
+    } else if (java.util.Set.of("COURT", "RECEPTIVE").contains(utilityIntent)
         && java.util.Set.of("IDLE", "INSEMINATED", "GESTATING").contains(state)) {
       utilityIntent = "";
       pipelineState.accept(null, simulationNow());
@@ -2239,6 +2243,14 @@ public final class ArticulatedBody extends PathfinderMob
 
   private void tickThreatMemory() {
     threatLevel *= Math.pow(threatDecay(), sensorPeriods);
+    // Decay remembered danger, not a still-valid observation of the same visible
+    // animal. Otherwise a fear sample just above THREAT_EXIT flickers below it
+    // between captures, invalidating refuge despite uninterrupted perception.
+    if (simulationNow() < entitySenseAt)
+      for (var perceived : perceivedThreats)
+        if (perceived.animal().isAlive() && perceived.animal().level() == level()
+            && com.taremon.shores.biology.AnimalPerception.sees(this, perceived.animal(), 8))
+          threatLevel = Math.max(threatLevel, perceived.fear());
     if (threatLevel < .01) {
       threatLevel = 0;
       rememberedThreat = null;

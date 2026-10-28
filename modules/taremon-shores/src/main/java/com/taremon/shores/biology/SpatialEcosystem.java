@@ -77,6 +77,11 @@ public final class SpatialEcosystem {
 
   public boolean loaded(long key) {
     var layout = grid.layout();
+    double y = layout.minY(key);
+    // The horizontal chunk can exist while the cell lies outside the world's
+    // build height. scan() cannot resolve such a cell and must not be retried
+    // forever ahead of valid cells during structural preparation.
+    if (y < level.getMinBuildHeight() || y + 2 >= level.getMaxBuildHeight()) return false;
     int x = (int) layout.minX(key), z = (int) layout.minZ(key);
     for (int cx = Math.floorDiv(x, 16); cx <= Math.floorDiv(x + 2, 16); cx++)
       for (int cz = Math.floorDiv(z, 16); cz <= Math.floorDiv(z + 2, 16); cz++)
@@ -320,7 +325,7 @@ public final class SpatialEcosystem {
             dirty.stream().limit(4L * BiologyRates.scanBudget(anchor.geometry)).toList()) {
           if (scansThisTick >= BiologyRates.scanBudget(anchor.geometry)) break;
           var in = request(key);
-          if (in != null && !in.dirty) dirty.remove(key);
+          if (in == null || !in.loaded || !in.dirty) dirty.remove(key);
         }
       // Resume validates the already materialized structural consumers. Background surveys
       // must not keep extending that set while the owning clock is held for preparation.
