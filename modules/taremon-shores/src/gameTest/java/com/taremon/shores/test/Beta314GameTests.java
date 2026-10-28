@@ -265,7 +265,9 @@ public final class Beta314GameTests {
     parent.carriedFood = .05;
     chick.hunger = 800;
     h.assertTrue(parent.deliverToChick(chick), "A real finite parental meal is delivered");
-    h.runAfterDelay(60, () -> {
+    h.startSequence().thenWaitUntil(() -> h.assertTrue(parent.carriedFood < .05,
+        "The real scene must first deliver finite food: " + parent.inspectionHistory()))
+        .thenExecute(() -> {
     double after =
         chick
             .saveWithoutId(new CompoundTag())

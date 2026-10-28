@@ -2,7 +2,7 @@
 
 Branch `work/tribrain-global-ai` is authoritative; do not work from or merge `main`. Latest source checkpoint `77083d2b6ea3e3b1a839202af77843ad34ab5027` follows `d24dfdc18ab2604c480c5902b47adab84ec6240b`.
 
-Exact CI run 40780031679: 1,804 ordinary cases executed successfully, 36 graphics cases skipped there and all 36 executed successfully in the separate native EGL job. Focused repair at requested 20 TPS: 7/12 passed. Existing real-time controls: 13/14 passed. Full integration remains running at this checkpoint. Baseline exact d24dfdc run 40557169930 was 620/634 passed. Counts are observations, not numbers of fixed bugs.
+Exact CI run 40780031679: 1,804 ordinary cases executed successfully, 36 graphics cases skipped there and all 36 executed successfully in the separate native EGL job. Focused repair at requested 20 TPS: 7/12 passed. Existing real-time controls: 13/14 passed. Full integration completed: 625/634 passed, nine failed; exact failure receipt is CP04_77083D2_VALIDATION.json. Baseline exact d24dfdc run 40557169930 was 620/634 passed. Counts are observations, not numbers of fixed bugs.
 
 Read AGENTS.md, STATUS.json, CP04_RECOVERY_2026_10_28.md, latest exact reports and the original nine-page architecture PDF. The canonical neutral subconscious formula is unchanged. Migration, coverage and performance acceptance remain open. No final JAR delivery until completion.
 

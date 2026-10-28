@@ -991,7 +991,10 @@ public final class ShoreGameTests {
           a.simulationRate(0);
           h.assertTrue(h.getLevel().setBlock(source, Blocks.BLUE_ICE.defaultBlockState(), 2),
               "Paused fixture replaces magma with actual blue ice");
-          TerrainFixture.resumeWhenReady(h, a, 2, () -> {});
+          TerrainFixture.resumeWhenReady(h, a, 2, () -> {
+            System.out.println("QA_ICE_RESUMED clock=" + a.clock.now()
+                + " rate=" + a.clock.rate() + " preparing=" + a.structure().preparing());
+          });
         });
     h.runAfterDelay(
         2240,
@@ -1003,7 +1006,12 @@ public final class ShoreGameTests {
                   + " source=" + h.getLevel().getBlockState(source)
                   + " sample=" + new WorldCellSampler(h.getLevel(), a).scan(key)
                   + " thermal=" + env.thermalDiagnostics(key)
-                  + " paused=" + a.paused() + " clock=" + a.clock.now());
+                  + " paused=" + a.paused() + " clock=" + a.clock.now()
+                  + " requestedRate=" + a.structure().savedRate()
+                  + " preparing=" + a.structure().preparing()
+                  + " terrain=" + a.structure().status()
+                  + " dirty=" + a.structure().snapshot().dirty()
+                  + " optics=" + env.visualOptics().progress());
           h.assertTrue(
               ScalarSources.heat(Blocks.LAVA.defaultBlockState())
                   > ScalarSources.heat(Blocks.MAGMA_BLOCK.defaultBlockState()),

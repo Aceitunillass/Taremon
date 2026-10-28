@@ -13,7 +13,12 @@ import com.taremon.shores.fauna.MetabolicBody;
 public final class PsychologyAwareness {
   private PsychologyAwareness() {}
 
-  public record Alarm(Entity animal, double fear) {}
+  public record PerceivedThreat(Entity animal, double fear) {}
+
+  public record Alarm(Entity animal, double fear, java.util.List<PerceivedThreat> threats) {
+    public Alarm { threats = java.util.List.copyOf(threats); }
+    public Alarm(Entity animal, double fear) { this(animal, fear, java.util.List.of()); }
+  }
 
   public static double visualSize(Entity e) {
     var b = e.getBoundingBox();
@@ -51,6 +56,7 @@ public final class PsychologyAwareness {
     long now = (long) b.ecologicalTime();
     Entity danger = null;
     double fear = 0;
+    var threats = new java.util.ArrayList<PerceivedThreat>();
     var contexts = new java.util.LinkedHashSet<String>();
     for (var other : local) {
       if (other == e || !visible(e, other)) continue;
@@ -74,6 +80,8 @@ public final class PsychologyAwareness {
           && other.distanceToSqr(e) < 16
           && b.morph() != luminous.morph()) baseline = Math.max(baseline, .8);
       double f = BiologyExtensions.fear(b.ecologicalId(), id, baseline, now);
+      if (f > .08 && threats.size() < com.taremon.anchorlib.ai.DecisionBudget.MAX_SENSOR_ENTITIES)
+        threats.add(new PerceivedThreat(other, f));
       boolean hit =
           e instanceof LivingEntity l
               && l.getLastHurtByMob() == other
@@ -113,7 +121,7 @@ public final class PsychologyAwareness {
     }
     BiologyExtensions.learningContext(
         b.ecologicalId(), String.join("+", contexts.stream().limit(2).toList()), now);
-    return new Alarm(danger, fear);
+    return new Alarm(danger, fear, threats);
   }
 
   private static java.util.List<String> entityCues(Entity e) {

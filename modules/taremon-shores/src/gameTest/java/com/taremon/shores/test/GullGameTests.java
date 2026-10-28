@@ -164,6 +164,15 @@ public final class GullGameTests {
     GullCourtFixture.food(h, a);
     var mother = gull(h, a, "FEMALE");
     var father = gull(h, a, "MALE");
+    a.simulationRate(0);
+    h.startSequence().thenWaitUntil(() -> h.assertTrue(
+        h.getLevel().getEntity(mother.getUUID()) == mother
+            && h.getLevel().getEntity(father.getUUID()) == father,
+        "Court participants are published before the initial habitat capture"))
+        .thenExecute(() -> {
+          GullCourtFixture.observe(h, a, father, mother);
+          TerrainFixture.resume(h.getLevel(), a, 2);
+        });
     h.runAfterDelay(
         1000,
         () -> {

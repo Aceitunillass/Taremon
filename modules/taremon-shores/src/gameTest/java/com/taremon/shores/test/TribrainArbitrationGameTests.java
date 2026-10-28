@@ -16,6 +16,46 @@ import net.neoforged.neoforge.gametest.*;
 @GameTestHolder("taremon_tribrain_qa")
 @PrefixGameTestTemplate(false)
 public final class TribrainArbitrationGameTests {
+  @GameTest(template="empty", templateNamespace="taremon_coordinated019_qa", timeoutTicks=40)
+  public static void competingVisibleThreatsRetainTheIncumbentUntilARealChallengerExceedsItsMargin(GameTestHelper h) {
+    var a = Reef327GameTests.arena(h);
+    var at = Coordinated019GameTests.center(a);
+    var actor = Coordinated019GameTests.creature(h, a, ShoreMorph.HERMIT_CRAB, at);
+    var first = Coordinated019GameTests.creature(h, a, ShoreMorph.MUREX, at.add(1, 0, 0));
+    var second = Coordinated019GameTests.creature(h, a, ShoreMorph.MUREX, at.add(-1, 0, 0));
+    actor.hunger = 100; actor.energy = 900; actor.happiness = 1000;
+    // Supply one captured sensor frame; exercise the real providers, arbiter and executor.
+    Reef327GameTests.field(actor, "entitySenseAt", Long.MAX_VALUE);
+    Reef327GameTests.field(actor, "threatLevel", .55);
+    Reef327GameTests.field(actor, "perceivedThreats", List.of(
+        new PsychologyAwareness.PerceivedThreat(first, .55),
+        new PsychologyAwareness.PerceivedThreat(second, .54)));
+    long now = (long) actor.ecologicalTime();
+    Reef327GameTests.call(actor, "utilityAct", new Class<?>[] {EcosystemData.Anchor.class, long.class}, a, now);
+    h.assertTrue(actor.biologicalIntent().equals("SAFE")
+        && actor.biologicalTarget().equals(first.getUUID().toString()), "Initial threat is selected by the shared arbiter");
+    Reef327GameTests.field(actor, "perceivedThreats", List.of(
+        new PsychologyAwareness.PerceivedThreat(second, .55),
+        new PsychologyAwareness.PerceivedThreat(first, .54)));
+    ((com.taremon.anchorlib.time.SimulationTime) Prerelease01GameTests.get(actor, "simulationTime"))
+        .restore((now + 40) * 2);
+    Reef327GameTests.call(actor, "utilityAct", new Class<?>[] {EcosystemData.Anchor.class, long.class}, a, now + 40);
+    h.assertTrue(actor.biologicalTarget().equals(first.getUUID().toString()),
+        "Both visible alternatives survive sensing; a small reordered fear delta cannot replace the incumbent");
+    Reef327GameTests.field(actor, "perceivedThreats", List.of(
+        new PsychologyAwareness.PerceivedThreat(first, .20),
+        new PsychologyAwareness.PerceivedThreat(second, .95)));
+    ((com.taremon.anchorlib.time.SimulationTime) Prerelease01GameTests.get(actor, "simulationTime"))
+        .restore((now + 80) * 2);
+    Reef327GameTests.call(actor, "utilityAct", new Class<?>[] {EcosystemData.Anchor.class, long.class}, a, now + 80);
+    h.assertTrue(actor.biologicalTarget().equals(second.getUUID().toString()),
+        "A materially stronger perceived danger can still replace the incumbent without changing genetic margins");
+    actor.load(actor.saveWithoutId(new net.minecraft.nbt.CompoundTag()));
+    h.assertTrue(((List<?>) Prerelease01GameTests.get(actor, "perceivedThreats")).isEmpty(),
+        "Reload retains persistent threat memory but invalidates entity-reference sensor frames");
+    Reef327GameTests.done(h, a);
+  }
+
   @SuppressWarnings("unchecked")
   private static <T> IntentRegistry<T> registry(Object owner, String field) {
     return (IntentRegistry<T>) Prerelease01GameTests.get(owner, field);
@@ -130,6 +170,10 @@ public final class TribrainArbitrationGameTests {
     h.assertTrue(hermit.biologicalDecision().evaluations().stream()
         .anyMatch(e -> e.candidate().action().equals("SAFE") && e.candidate().allowed()),
         "Real cover permits a stationary safety response without an escape vector");
+    h.assertTrue(hermit.biologicalDecision().evaluations().stream()
+        .filter(e -> e.candidate().action().equals("SAFE"))
+        .allMatch(e -> e.candidate().target().equals(cover.getUUID().toString())),
+        "A stationary cover response targets its real shell, independently of threat identity");
     hermit.discard(); cover.discard();
     var cn = ShoreContent.CNIDARIAN.get().create(h.getLevel());
     cn.setPos(Coordinated019GameTests.center(a)); cn.initialize(a, CnidarianMorph.JELLYFISH, true);

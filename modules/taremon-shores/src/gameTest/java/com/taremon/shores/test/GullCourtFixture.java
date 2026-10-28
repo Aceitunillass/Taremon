@@ -17,5 +17,17 @@ final class GullCourtFixture {
     }
   }
 
+  static void observe(GameTestHelper h, EcosystemData.Anchor a,
+      com.taremon.shores.entity.FlightBody... birds) {
+    for (var bird : birds) {
+      Reef327GameTests.call(bird, "senseGull",
+          new Class<?>[] {net.minecraft.server.level.ServerLevel.class, EcosystemData.Anchor.class},
+          h.getLevel(), a);
+      Reef327GameTests.call(bird, "sampleHabitat",
+          new Class<?>[] {net.minecraft.server.level.ServerLevel.class, EcosystemData.Anchor.class},
+          h.getLevel(), a);
+    }
+  }
+
   private GullCourtFixture() {}
 }

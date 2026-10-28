@@ -4,7 +4,7 @@
   "baseline_commit": "6b8b5e1edc0b83c379a19cf1098916472872f1cd",
   "baseline_tree": "4515dc3983c6c3a291490868873a42d0a874dd09",
   "checkpoint": "CP04-horizontal-route-closure-IN_PROGRESS",
-  "validation": "77083d2:1804_NORMAL_AND_36_NATIVE_GRAPHICS_PASS;FOCUSED_REPAIR_7_PASS_5_FAIL;REALTIME_13_PASS_1_FAIL;FULL_PENDING",
+  "validation": "77083d2:1804_NORMAL_AND_36_NATIVE_GRAPHICS_PASS;FULL_625_OF_634_PASS;NEXT_CANDIDATE_PENDING",
   "verified_source_blobs": 11118,
   "production_changes": true,
   "migration_complete": false,
@@ -447,7 +447,11 @@
       "failed": 1,
       "tps_requested": 20
     },
-    "full_integration": "RUNNING_AT_CHECKPOINT",
+    "full_integration": {
+      "total": 634,
+      "passed": 625,
+      "failed": 9
+    },
     "external_prerequisite": "suppliedWorldPauseThenX3PreservesGullAndKeepsServerRunning needs an absent supplied world; no user world opened or fabricated"
   }
 }

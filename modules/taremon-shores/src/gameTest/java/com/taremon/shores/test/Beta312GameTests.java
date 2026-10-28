@@ -178,6 +178,7 @@ public final class Beta312GameTests {
       l.setBlock(deep.offset(x, -1, z), Blocks.SAND.defaultBlockState(), 2);
       for (int y = 0; y < 64; y++) l.setBlock(deep.offset(x, y, z), Blocks.WATER.defaultBlockState(), 2);
     }
+    var sequence = h.startSequence();
     for (var m : FaunaMorph.values()) {
       var e = ShoreContent.FAUNA.get(m).get().create(l);
       e.ecosystemId = a.id;
@@ -186,20 +187,27 @@ public final class Beta312GameTests {
       e.setPos(point.getX() + .5, point.getY(), point.getZ() + .5);
       l.addFreshEntity(e);
       a.participants.register(e);
-      resources(h, a, e.position());
-      canonicalClimate(h, a, e.position(), m.name());
-      call(
-          e,
-          MetabolicBody.class,
-          "sense",
-          new Class[] {net.minecraft.server.level.ServerLevel.class, EcosystemData.Anchor.class},
-          l,
-          a);
-      double s = e.biologicalSuitability().get("score").getAsDouble();
-      h.assertTrue(s > 0, "Real new fauna habitat " + m + " " + e.biologicalSuitability());
-      wire(h, a, e, s);
-      e.discard();
+      sequence.thenWaitUntil(() -> {
+        resources(h, a, e.position());
+        var grid = a.grid(l.dimension().location().toString());
+        long key = grid.cellAt(e.getX(), e.getY(), e.getZ());
+        var cell = a.biology.cached(key);
+        var env = a.environment(l);
+        h.assertTrue(cell != null && cell.known && cell.oxygenKnown
+                && env.cell(key).temperature().available()
+                && env.cell(key).moisture().available() && env.habitatDepth(key, true).available(),
+            "Actual budgeted environmental sample is ready for " + m);
+      }).thenExecute(() -> {
+        canonicalClimate(h, a, e.position(), m.name());
+        call(e, MetabolicBody.class, "sense",
+            new Class[] {net.minecraft.server.level.ServerLevel.class, EcosystemData.Anchor.class}, l, a);
+        double score = e.biologicalSuitability().get("score").getAsDouble();
+        h.assertTrue(score > 0, "Real new fauna habitat " + m + " " + e.biologicalSuitability());
+        wire(h, a, e, score);
+        e.discard();
+      });
     }
+    sequence.thenExecute(() -> {
     var animals = new ArrayList<ModularBody>();
     for (var m : CnidarianMorph.values()) {
       var e = ShoreContent.CNIDARIAN.get().create(l);
@@ -250,6 +258,7 @@ public final class Beta312GameTests {
           wire(h, a, g, s);
           done(h, a);
         });
+    });
   }
 
   @GameTest(template = "empty", templateNamespace = "taremon_beta_qa", timeoutTicks = 180)

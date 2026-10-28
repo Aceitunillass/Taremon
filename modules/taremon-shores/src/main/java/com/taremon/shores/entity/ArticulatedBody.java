@@ -1068,6 +1068,8 @@ public final class ArticulatedBody extends PathfinderMob
   private long substrateSearchAt, lastEscapeProgressTick;
   private Vec3 lastEscapePosition;
   private UUID inspectedShell, pendingShell, rememberedThreat;
+  private java.util.List<com.taremon.shores.biology.PsychologyAwareness.PerceivedThreat>
+      perceivedThreats = java.util.List.of();
   private Vec3 lastThreatPosition;
   public final com.taremon.shores.biology.SeaSlugPhysiology slugPhysiology =
       new com.taremon.shores.biology.SeaSlugPhysiology();
@@ -3780,10 +3782,13 @@ public final class ArticulatedBody extends PathfinderMob
             System.nanoTime() - queryStart, localEntities.size());
       }
       var alarm = com.taremon.shores.biology.PsychologyAwareness.observe(this, this, localEntities);
+      perceivedThreats = alarm.threats();
       if (alarm.animal() != null && alarm.fear() > .08) {
-        rememberedThreat = alarm.animal().getUUID();
-        lastThreatPosition = alarm.animal().position();
         threatLevel = Math.max(threatLevel, alarm.fear());
+        if (shell() != null || canBurrow()) {
+          rememberedThreat = alarm.animal().getUUID();
+          lastThreatPosition = alarm.animal().position();
+        }
       }
     }
     if (morph.bivalve() && !baby && (!substrateValid || !surfaceSupported())) {
@@ -3800,9 +3805,16 @@ public final class ArticulatedBody extends PathfinderMob
               && shell() != null
               && shell().complete()) finalAttachment = true;
     }
-    opportunity(
+    var safetyShell = shell();
+    boolean safetyBurrow = canBurrow();
+    if (safetyShell != null || safetyBurrow || perceivedThreats.isEmpty()
+        || rememberedThreat != null && perceivedThreats.stream()
+            .noneMatch(t -> t.animal().getUUID().equals(rememberedThreat)))
+      opportunity(
         "SAFE",
-        rememberedThreat == null ? "" : rememberedThreat.toString(),
+        safetyShell != null ? safetyShell.getUUID().toString()
+            : safetyBurrow ? "block:" + blockPosition().below().asLong()
+            : rememberedThreat == null ? "" : rememberedThreat.toString(),
         com.taremon.anchorlib.biology.genetics.Genome17.Primary.SAFETY,
         1,
         com.taremon.anchorlib.biology.ai.NeedCurves.safety(threatLevel, g.riskTolerance()),
@@ -3817,6 +3829,25 @@ public final class ArticulatedBody extends PathfinderMob
         null,
         null,
         null);
+    if (safetyShell == null && !safetyBurrow)
+      for (var perceived : perceivedThreats) {
+        var danger = perceived.animal();
+        if (!danger.isAlive() || danger.isRemoved()) continue;
+        boolean pursuing = danger instanceof ArticulatedBody other
+            && getUUID().equals(other.targetId)
+            && Set.of("DRILLING", "APPROACH_PREY", "FEED", "REGULATORY_HUNT",
+                "FEEDING_HUNT", "DEFEND_OYSTER", "ATTACK").contains(other.state())
+            && distanceToSqr(other) < TestBalance.THREAT_DISTANCE_SQUARED;
+        double fear = pursuing ? Math.max(perceived.fear(), TestBalance.THREAT_PREDATOR)
+            : perceived.fear();
+        opportunity("SAFE", danger.getUUID().toString(),
+            com.taremon.anchorlib.biology.genetics.Genome17.Primary.SAFETY, 1,
+            com.taremon.anchorlib.biology.ai.NeedCurves.safety(fear, g.riskTolerance()),
+            .1, 0, 0, 0, fear > .08,
+            "perceived concrete threat with physical escape direction", false,
+            getLastHurtByMob() == danger && tickCount - getLastHurtByMobTimestamp() < 40,
+            null, danger, null);
+      }
     opportunity(
         "BURROW_MAINTENANCE",
         "",
@@ -5101,6 +5132,10 @@ public final class ArticulatedBody extends PathfinderMob
                   return shrimpBurrow.decide(this, a, now);
                 }
                 case "SAFE" -> {
+                  if (op.entity() != null) {
+                    rememberedThreat = op.entity().getUUID();
+                    lastThreatPosition = op.entity().position();
+                  }
                   if (morph.bivalve()) bivalve(a, now);
                   else if (canBurrow()) {
                     stop();
@@ -6760,6 +6795,9 @@ public final class ArticulatedBody extends PathfinderMob
   @Override
   public void readAdditionalSaveData(CompoundTag t) {
     super.readAdditionalSaveData(t);
+    perceivedThreats = java.util.List.of();
+    localEntities = java.util.List.of();
+    entitySenseAt = 0;
     coordinatedScene.load(t);
     shrimpBurrow.load(t);
     familyColony.load(t);
