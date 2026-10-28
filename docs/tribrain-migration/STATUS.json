@@ -4,12 +4,12 @@
   "baseline_commit": "6b8b5e1edc0b83c379a19cf1098916472872f1cd",
   "baseline_tree": "4515dc3983c6c3a291490868873a42d0a874dd09",
   "checkpoint": "CP04-horizontal-route-closure-IN_PROGRESS",
-  "validation": "1802_NORMAL_AND_36_NATIVE_GRAPHICS_PASSED;629_GAMETESTS_589_PASS_40_FAIL;NEWER_GULL_AND_FIXTURE_CHANGES_PENDING",
+  "validation": "77083d2:1804_NORMAL_AND_36_NATIVE_GRAPHICS_PASS;FOCUSED_REPAIR_7_PASS_5_FAIL;REALTIME_13_PASS_1_FAIL;FULL_PENDING",
   "verified_source_blobs": 11118,
   "production_changes": true,
   "migration_complete": false,
   "baseline_build": "PASSED: five modules, 1693 normal +36 EGL",
-  "next_action": "Repair exact-name test and GameTest failures from current HEAD. Validate canonical shell introduction/attachment, completed scene phases, biological day-boundary fixtures, actual entity ticking and passive plankton transport. Do not count unreachable destination code as runtime coverage.",
+  "next_action": "Finish exact-source full integration run 40780031679; repair measured Anchor pause after ice edit, budgeted habitat readiness, actual court scene, far-world parental transfer, soft-remains fixture and target stability. Do not merge main or deliver final JARs.",
   "audit_complete": false,
   "source_restored_after_reset": true,
   "source_archive_library_id": "libfile_4e2af782943081918aa6cf1c2de7c9bc",
@@ -128,7 +128,7 @@
   "biological_capture_connected": true,
   "common_capture_route_identities": 32,
   "cp03a_new_tests": 7,
-  "candidate_code_commit": "6f453cdcd536317f24387db46f626caacf109080",
+  "candidate_code_commit": "77083d2b6ea3e3b1a839202af77843ad34ab5027",
   "previous_observed_normal_passes": 1737,
   "previous_observed_focused": {
     "requested_names": 15,
@@ -414,5 +414,40 @@
     "plankton_runtime_correction": "Main baseline 6b8b5e1 and current SpatialEcosystem.tick do not call migrate(); migrationQueue has no producer. Destination helper is unreachable. Actual runtime uses ShoreCurrentTransport conservative passive transfers plus PlanktonBehavior physical regimes. Prior destination-connected claim is superseded.",
     "remaining_external_input": "suppliedWorldPauseThenX3PreservesGullAndKeepsServerRunning requires an absent supplied world with Anchor (13,3,-4). Never fabricate that save or open user worlds.",
     "complete": false
+  },
+  "recovery_2026_10_28": {
+    "source": "77083d2b6ea3e3b1a839202af77843ad34ab5027",
+    "baseline": "d24dfdc18ab2604c480c5902b47adab84ec6240b",
+    "baseline_full": {
+      "run_id": 40557169930,
+      "passed": 620,
+      "failed": 14,
+      "total": 634
+    },
+    "run_id": 40780031679,
+    "normal": {
+      "executed_passed": 1804,
+      "graphics_skipped_and_separately_executed": 36,
+      "failed": 0
+    },
+    "native_graphics": {
+      "executed_passed": 36,
+      "skipped": 0,
+      "failed": 0
+    },
+    "focused_repair": {
+      "total": 12,
+      "passed": 7,
+      "failed": 5,
+      "tps_requested": 20
+    },
+    "focused_realtime": {
+      "total": 14,
+      "passed": 13,
+      "failed": 1,
+      "tps_requested": 20
+    },
+    "full_integration": "RUNNING_AT_CHECKPOINT",
+    "external_prerequisite": "suppliedWorldPauseThenX3PreservesGullAndKeepsServerRunning needs an absent supplied world; no user world opened or fabricated"
   }
 }

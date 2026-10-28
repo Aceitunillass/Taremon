@@ -1,3 +1,5 @@
+> Current recovery pointer (2026-10-28): read RECOVERY_CURRENT.md and STATUS.json first. Source checkpoint 77083d2b6ea3e3b1a839202af77843ad34ab5027; exact run 40780031679. Historical instructions and counts below retain their original scope. Migration is not complete.
+
 # Recuperación
 
 1. Consultar la rama `work/tribrain-global-ai` en GitHub y leer STATUS.json y CHECKPOINTS.md.

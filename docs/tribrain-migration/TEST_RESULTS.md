@@ -214,3 +214,7 @@ comprobados; salida física completa al faltar alimento local. Caso histórico s
 modificar sigue fallando en la ronda3 de58fab902. No se declara aprobado ni se
 retoca la fisiología para cambiar ese resultado. Los33 registros reales usan árbitro;
 CP03d(memoria), CP04(rutas restantes) y CP05(diag/rendimiento) siguen pendientes.
+
+## Exact checkpoint 77083d2 — 28 October 2026
+
+CI run 40780031679: normal job 123139071820 passes, 1,840 XML cases total, 1,804 executed passed, 36 graphics skipped; native graphics job 123140571907 executes all 36 successfully, no skips. Focused repair job 123139072378 executes 12 cases at requested/measured pacing of 20 TPS: 7 passed, 5 failed. Real-time control job 123139072210: 13/14 passed, thermal invalidation remains failed. Full integration job 123139072205 is running at this checkpoint. No global acceptance or performance claim.
