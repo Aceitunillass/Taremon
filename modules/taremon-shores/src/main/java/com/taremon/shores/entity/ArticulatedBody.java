@@ -3791,6 +3791,13 @@ public final class ArticulatedBody extends PathfinderMob
         }
       }
     }
+    if (previousOpportunity != null
+        && Set.of("SEEK_MATE", "EXPLORE", "FORAGE", "HABITAT")
+            .contains(previousOpportunity.candidate().action())
+        && previousOpportunity.destination() != null
+        && position().distanceToSqr(previousOpportunity.destination()) < .81
+        && (fullSwimmer() || surfaceSupported()))
+      sampleHabitat(a);
     if (morph.bivalve() && !baby && (!substrateValid || !surfaceSupported())) {
       attachmentSince = 0;
       // Byssal attachment needs continuous residence; oysters retain their cemented rule.
@@ -4065,7 +4072,7 @@ public final class ArticulatedBody extends PathfinderMob
             null,
             null);
     }
-    if (morph.bivalve() && state().equals("BURIED"))
+    if (morph.bivalve() && Set.of("BURIED", "BURIED_FILTERING", "BURIED_REST").contains(state()))
       opportunity(
           "REFUGE_HOLD",
           "block:" + blockPosition().below().asLong(),
@@ -4808,7 +4815,7 @@ public final class ArticulatedBody extends PathfinderMob
             || distanceToSqr(at) <= .81) continue;
         long ck = a.grid(level().dimension().location().toString()).cellAt(at.x, at.y, at.z);
         double d = position().distanceTo(at);
-        var memory = habitatMemory.recall(ck, now);
+        var memory = habitatMemory.recall(ck, age);
         double food = memory == null ? 0 : memory.food();
         double observed =
             com.taremon.shores.biology.PsychologyAwareness.seesPoint(this, at)
@@ -4904,7 +4911,7 @@ public final class ArticulatedBody extends PathfinderMob
             null);
     }
     if (surveyMobile())
-      for (var memory : habitatMemory.better(habitat.score(), now)) {
+      for (var memory : habitatMemory.better(habitat.score(), age)) {
         var at = memory.position();
         var bp = BlockPos.containing(at);
         if (!a.contains(at.x, at.y, at.z)

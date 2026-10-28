@@ -17,6 +17,32 @@ import net.neoforged.neoforge.gametest.*;
 @PrefixGameTestTemplate(false)
 public final class TribrainArbitrationGameTests {
   @GameTest(template="empty", templateNamespace="taremon_coordinated019_qa", timeoutTicks=40)
+  public static void lateSpawnedAnimalQueriesItsPersistedHabitatMemoryInTheRecordedAgeDomain(GameTestHelper h) {
+    var a = Reef327GameTests.arena(h);
+    var at = Coordinated019GameTests.center(a);
+    var remembered = at.add(2, 0, 0);
+    var actor = Coordinated019GameTests.creature(h, a, ShoreMorph.MUREX, remembered);
+    actor.energy = 900;
+    ((com.taremon.anchorlib.time.SimulationTime) Prerelease01GameTests.get(actor, "simulationTime"))
+        .restore(20000);
+    var memory = (HabitatMemory) Prerelease01GameTests.get(actor, "habitatMemory");
+    long key = a.grid(h.getLevel().dimension().location().toString())
+        .cellAt(remembered.x, remembered.y, remembered.z);
+    memory.observe(key, .95, 1, actor.age, actor.position());
+    actor.setPos(at);
+    String target = "block:" + net.minecraft.core.BlockPos.containing(remembered).asLong();
+    for (int reload = 0; reload < 2; reload++) {
+      var candidates = (List<?>) Reef327GameTests.call(actor, "senseOpportunities",
+          new Class<?>[] {EcosystemData.Anchor.class, long.class}, a, actor.simulationNow());
+      h.assertTrue(candidates.stream().map(NormalizedUtility.Candidate.class::cast)
+              .anyMatch(c -> c.action().equals("HABITAT") && c.target().equals(target) && c.allowed()),
+          "A recently occupied place remains actionable after a late world spawn and NBT reload");
+      actor.load(actor.saveWithoutId(new net.minecraft.nbt.CompoundTag()));
+    }
+    Reef327GameTests.done(h, a);
+  }
+
+  @GameTest(template="empty", templateNamespace="taremon_coordinated019_qa", timeoutTicks=40)
   public static void competingVisibleThreatsRetainTheIncumbentUntilARealChallengerExceedsItsMargin(GameTestHelper h) {
     var a = Reef327GameTests.arena(h);
     var at = Coordinated019GameTests.center(a);

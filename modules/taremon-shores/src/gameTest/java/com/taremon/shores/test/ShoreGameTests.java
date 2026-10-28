@@ -1011,7 +1011,9 @@ public final class ShoreGameTests {
                   + " preparing=" + a.structure().preparing()
                   + " terrain=" + a.structure().status()
                   + " dirty=" + a.structure().snapshot().dirty()
-                  + " optics=" + env.visualOptics().progress());
+                  + " optics=" + env.visualOptics().progress()
+                  + " environmentWork=" + env.workDiagnostics()
+                  + " spatialWork=" + a.spatial(h.getLevel()).workDiagnostics());
           h.assertTrue(
               ScalarSources.heat(Blocks.LAVA.defaultBlockState())
                   > ScalarSources.heat(Blocks.MAGMA_BLOCK.defaultBlockState()),

@@ -197,3 +197,7 @@ New pending fixture checks use the real initial oxygen configuration and species
 ## 2026-10-28 — recovery and exact integration repair
 
 Source `77083d2b6ea3e3b1a839202af77843ad34ab5027`; CI run `40780031679`. Native larval physical bounds are published immediately at birth; fixture corrections and independent focused repair job are described in CP04_RECOVERY_2026_10_28.md. Exact normal XML: 1,804 executed passed, 36 skipped graphics; separate native XML: 36/36 passed, zero skipped. Focused repair 7/12; real-time controls 13/14. Full integration was running when recorded. Source hashes were checked before the leased branch update. Main and user worlds unchanged. Migration NOT COMPLETE. Continue from RECOVERY_CURRENT.md and STATUS.json.
+
+## CP04 — measured 3c589b7 and preparation/memory candidate
+
+Run 40782778326 completed on exact source 3c589b7: ordinary build/tests, native graphics and kernel comparison jobs passed; full 622/635, focused 9/15 at requested 20 TPS, existing real-time 13/14. New competing-threat regression and complete larva/remains case pass in focused run. Full variable failures and global runtime acceptance remain open. Receipt CP04_3C589B7_VALIDATION.json. Next candidate adds actual regressions for structural preparation materialization and late-spawn HabitatMemory timestamps plus bounded fixtures. Not a completion certificate.

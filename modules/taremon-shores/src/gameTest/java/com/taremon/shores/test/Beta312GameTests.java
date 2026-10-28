@@ -41,7 +41,11 @@ public final class Beta312GameTests {
   }
 
   private static EcosystemData.Anchor scene(GameTestHelper h) {
-    var p = h.absolutePos(new BlockPos(32, 20, 32));
+    return scene(h, 20);
+  }
+
+  private static EcosystemData.Anchor scene(GameTestHelper h, int height) {
+    var p = h.absolutePos(new BlockPos(32, height, 32));
     for (int x = -5; x <= 5; x++)
       for (int z = -5; z <= 5; z++)
         for (int y = -2; y <= 5; y++)
@@ -163,7 +167,7 @@ public final class Beta312GameTests {
 
   @GameTest(template = "empty", templateNamespace = "taremon_beta_qa", timeoutTicks = 100)
   public static void realHabitatAndWireForFaunaCnidariansAndGull(GameTestHelper h) {
-    var a = scene(h);
+    var a = scene(h, 80);
     var l = h.getLevel();
     var prey = ShoreContent.CREATURES.get(ShoreMorph.CLAM).get().create(l);
     prey.ecosystemId = a.id;
@@ -173,7 +177,7 @@ public final class Beta312GameTests {
     a.participants.register(prey);
     // Deep ecotypes need a real deep column; the shared shallow pond is outside
     // their current depth niche even when its oxygen and food are healthy.
-    var deep = a.pos.east(12);
+    var deep = a.pos.east(12).below(28);
     for (int x = -2; x <= 2; x++) for (int z = -2; z <= 2; z++) {
       l.setBlock(deep.offset(x, -1, z), Blocks.SAND.defaultBlockState(), 2);
       for (int y = 0; y < 64; y++) l.setBlock(deep.offset(x, y, z), Blocks.WATER.defaultBlockState(), 2);

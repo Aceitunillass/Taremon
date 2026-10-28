@@ -19,6 +19,24 @@ import net.neoforged.neoforge.gametest.*;
 @GameTestHolder("taremon_tribrain_qa")
 @PrefixGameTestTemplate(false)
 public final class TribrainExecutionGameTests {
+  @GameTest(template="empty", templateNamespace="taremon_coordinated019_qa", timeoutTicks=40)
+  public static void structuralPreparationDoesNotExtendTheBackgroundEcologicalSurvey(GameTestHelper h) {
+    var a = Reef327GameTests.arena(h);
+    var spatial = a.spatial(h.getLevel());
+    spatial.request(0);
+    a.simulationRate(2);
+    h.assertTrue(a.structure().preparing() && a.paused(), "Real structural preparation holds the existing clock");
+    int before = spatial.workDiagnostics().get("materialized").getAsInt();
+    int environmentBefore = a.environment(h.getLevel()).activeCount();
+    long units = a.clock.units();
+    spatial.tick();
+    h.assertTrue(spatial.workDiagnostics().get("materialized").getAsInt() == before
+        && a.environment(h.getLevel()).activeCount() == environmentBefore,
+        "Preparation can drain existing dirty cells but cannot create a moving background work frontier");
+    h.assertTrue(a.clock.units() == units, "Preparation never advances biological time");
+    Reef327GameTests.done(h, a);
+  }
+
   private static ActionExecution.State lifecycle(DecisionAgent animal) {
     return animal.decisionState().brain.execution().orElseThrow().state();
   }

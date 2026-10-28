@@ -4,12 +4,12 @@
   "baseline_commit": "6b8b5e1edc0b83c379a19cf1098916472872f1cd",
   "baseline_tree": "4515dc3983c6c3a291490868873a42d0a874dd09",
   "checkpoint": "CP04-horizontal-route-closure-IN_PROGRESS",
-  "validation": "77083d2:1804_NORMAL_AND_36_NATIVE_GRAPHICS_PASS;FULL_625_OF_634_PASS;NEXT_CANDIDATE_PENDING",
+  "validation": "3c589b7:BUILD_AND_NATIVE_GRAPHICS_PASS;FULL_622_OF_635_PASS;NEXT_CANDIDATE_PENDING",
   "verified_source_blobs": 11118,
   "production_changes": true,
   "migration_complete": false,
   "baseline_build": "PASSED: five modules, 1693 normal +36 EGL",
-  "next_action": "Finish exact-source full integration run 40780031679; repair measured Anchor pause after ice edit, budgeted habitat readiness, actual court scene, far-world parental transfer, soft-remains fixture and target stability. Do not merge main or deliver final JARs.",
+  "next_action": "Validate new local preparation/memory/refuge fixes, complete global runtime audit and all strict integration cases; external supplied-world prerequisite remains absent. No main merge or final JAR.",
   "audit_complete": false,
   "source_restored_after_reset": true,
   "source_archive_library_id": "libfile_4e2af782943081918aa6cf1c2de7c9bc",
@@ -28,44 +28,22 @@
   "normal_tests_reused_last_build": 0,
   "graphics_tests_baseline": 36,
   "gametests_current": {
-    "code_revision": "f3354595f75e812773abe154645141a13cbece5c",
-    "focused": {
-      "total": 6,
-      "passed": 5,
-      "failed": 1,
-      "gradle_exit": 1,
-      "new_cp03c_cases_passed": 3,
-      "two_defensive_regression_cases_passed": 2,
-      "remaining_failed_name": "aburiedhagfishcanemergeforknownlivefoodaswellascarrion"
-    },
+    "code_revision": "3c589b7af77caf4b0dbe6492cd703f5ecfef257b",
     "last_full": {
-      "code_revision": "17ebd004d9e96285608549d9390c5f63b061fbbb",
-      "total": 624,
-      "passed": 587,
-      "failed": 37,
-      "gradle_exit": 1,
-      "qa_tick_rate": 100,
-      "isolated": true,
-      "duration": "14.13 min",
-      "baseline_code_revision": "67727b60d8cf910710dd477af9f34fa3005bba73",
-      "baseline_failed_rows": 37,
-      "new_failed_names": [
-        "aburiedhagfishcanemergeforknownlivefoodaswellascarrion",
-        "attackedhagfishchoosesrefugeandcompletesburialduringrealentityticks",
-        "emergedanimalsfallontodrygroundthroughordinaryticks",
-        "fishinvestigationhabituatesthecontactedindividualandsurvivesreload",
-        "hagfishemergencyrefugedoesnotwaitforenvironmentcache"
-      ],
-      "baseline_names_not_failing": [
-        "builtmantisrefugestilloffersdefensewithoutaclutch",
-        "capturesmovingshelledpreywithouthovering",
-        "crayfishexploreswithordinarynavigation",
-        "gastropodcontactfertilizationpaysandpersistsclutch",
-        "movingshellcapture"
-      ],
-      "note": "Counts are not fixed-bug counts. Old unarchived observations are not evidence for this revision. No historical fixture/assert/timeout/tolerance changes. No FPS claim."
+      "total": 635,
+      "passed": 622,
+      "failed": 13
     },
-    "full_rerun_on_f335459": false
+    "focused": {
+      "total": 15,
+      "passed": 9,
+      "failed": 6
+    },
+    "real_time": {
+      "total": 14,
+      "passed": 13,
+      "failed": 1
+    }
   },
   "focused_gametests": {
     "code_revision": "67727b60d8cf910710dd477af9f34fa3005bba73",
@@ -128,7 +106,7 @@
   "biological_capture_connected": true,
   "common_capture_route_identities": 32,
   "cp03a_new_tests": 7,
-  "candidate_code_commit": "77083d2b6ea3e3b1a839202af77843ad34ab5027",
+  "candidate_code_commit": "3c589b7af77caf4b0dbe6492cd703f5ecfef257b",
   "previous_observed_normal_passes": 1737,
   "previous_observed_focused": {
     "requested_names": 15,
@@ -453,5 +431,34 @@
       "failed": 9
     },
     "external_prerequisite": "suppliedWorldPauseThenX3PreservesGullAndKeepsServerRunning needs an absent supplied world; no user world opened or fabricated"
+  },
+  "cp04_latest_measured": {
+    "source": "3c589b7af77caf4b0dbe6492cd703f5ecfef257b",
+    "run": 40782778326,
+    "full": {
+      "total": 635,
+      "passed": 622,
+      "failed": 13
+    },
+    "focused": {
+      "total": 15,
+      "passed": 9,
+      "failed": 6
+    },
+    "realtime": {
+      "total": 14,
+      "passed": 13,
+      "failed": 1
+    },
+    "normal": "validation job success; XML count pending exact artifact inspection",
+    "graphics": "native EGL job success; XML count pending exact artifact inspection",
+    "kernel": {
+      "fieldsCompared": 8,
+      "allFieldsEqual": true,
+      "baselineWallSeconds": 7.461033265,
+      "candidateWallSeconds": 8.32540308,
+      "speedupClaim": false
+    },
+    "migration_complete": false
   }
 }

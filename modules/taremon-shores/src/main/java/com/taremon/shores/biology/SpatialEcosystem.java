@@ -322,6 +322,9 @@ public final class SpatialEcosystem {
           var in = request(key);
           if (in != null && !in.dirty) dirty.remove(key);
         }
+      // Resume validates the already materialized structural consumers. Background surveys
+      // must not keep extending that set while the owning clock is held for preparation.
+      if (anchor.structure().preparing()) return;
       if (!anchor.structure().editsAllowed())
         for (int n = 0;
             n < BiologyRates.scanBudget(anchor.geometry)
@@ -509,6 +512,7 @@ public final class SpatialEcosystem {
     out.addProperty("refillCompletedCells", refillDone);
     out.addProperty("refillSkippedUnloaded", refillSkipped);
     out.addProperty("cells", grid.count());
+    out.addProperty("materialized", inputs.size());
     out.addProperty("known", inputs.values().stream().filter(v -> v.loaded && !v.dirty).count());
     out.addProperty("pending", dirty.size());
     out.addProperty("scansPerTick", BiologyRates.scanBudget(anchor.geometry));
