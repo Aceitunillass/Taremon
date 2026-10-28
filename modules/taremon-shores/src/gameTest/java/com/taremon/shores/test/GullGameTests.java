@@ -161,6 +161,7 @@ public final class GullGameTests {
   @GameTest(template = "empty", timeoutTicks = 1100)
   public static void realContactCourtshipPaysOneOrTwoPersistentEggs(GameTestHelper h) {
     var a = arena(h);
+    GullCourtFixture.food(h, a);
     var mother = gull(h, a, "FEMALE");
     var father = gull(h, a, "MALE");
     h.runAfterDelay(
@@ -169,7 +170,7 @@ public final class GullGameTests {
           h.assertTrue(
               mother.nestId != null,
               "Physical courtship and internal gestation produce nest: "
-                  + mother.inspectionHistory());
+                  + mother.inspectionHistory() + " decision=" + mother.biologicalDecision().debug());
           var entity = h.getLevel().getEntity(mother.nestId);
           h.assertTrue(entity instanceof GullNestEntity, "One persistent nest object");
           var nest = (GullNestEntity) entity;

@@ -976,7 +976,8 @@ public final class ShoreGameTests {
           h.assertTrue(
               env.cell(key).temperature().value() == .5, "Neutral before placing one magma");
           a.simulationRate(0);
-          h.getLevel().setBlock(source, Blocks.MAGMA_BLOCK.defaultBlockState(), 2);
+          h.assertTrue(h.getLevel().setBlock(source, Blocks.MAGMA_BLOCK.defaultBlockState(), 2),
+              "Paused fixture installs the actual magma source");
           TerrainFixture.resumeWhenReady(h, a, 2, () -> {});
           h.assertTrue(
               env.cell(key).temperature().value() == .5,
@@ -988,7 +989,8 @@ public final class ShoreGameTests {
           hot[0] = env.cell(key).temperature().value();
           h.assertTrue(hot[0] > .55, "One magma makes visible local warming without moving query");
           a.simulationRate(0);
-          h.getLevel().setBlock(source, Blocks.BLUE_ICE.defaultBlockState(), 2);
+          h.assertTrue(h.getLevel().setBlock(source, Blocks.BLUE_ICE.defaultBlockState(), 2),
+              "Paused fixture replaces magma with actual blue ice");
           TerrainFixture.resumeWhenReady(h, a, 2, () -> {});
         });
     h.runAfterDelay(
@@ -996,7 +998,12 @@ public final class ShoreGameTests {
         () -> {
           h.assertTrue(
               env.cell(key).temperature().value() < hot[0],
-              "Blue ice cools the same evolving 3D cell");
+              "Blue ice cools the same evolving 3D cell; hot=" + hot[0]
+                  + " current=" + env.cell(key).temperature().value()
+                  + " source=" + h.getLevel().getBlockState(source)
+                  + " sample=" + new WorldCellSampler(h.getLevel(), a).scan(key)
+                  + " thermal=" + env.thermalDiagnostics(key)
+                  + " paused=" + a.paused() + " clock=" + a.clock.now());
           h.assertTrue(
               ScalarSources.heat(Blocks.LAVA.defaultBlockState())
                   > ScalarSources.heat(Blocks.MAGMA_BLOCK.defaultBlockState()),

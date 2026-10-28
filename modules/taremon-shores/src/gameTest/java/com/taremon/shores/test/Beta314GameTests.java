@@ -77,7 +77,9 @@ public final class Beta314GameTests {
     var c = a.biology.cell(key);
     c.oxygen = .9;
     c.oxygenKnown = true;
-    c.salinity = .65;
+    var niche = EnvironmentalNiche.of(FaunaMorph.SHORE_CRAB.name());
+    c.salinity = (niche.salinity().preferredLow() + niche.salinity().preferredHigh())
+        / (2 * com.taremon.anchorlib.environmentmodule.ocean.Seawater.SALINITY_SCALE);
     field(e, "cell", c);
     field(e, "cellKey", key);
     return c;
@@ -292,7 +294,9 @@ public final class Beta314GameTests {
     var food = a.biology.cell(k);
     food.known = food.aquatic = food.oxygenKnown = true;
     food.oxygen = .9;
-    food.salinity = .65;
+    var niche = EnvironmentalNiche.of(FaunaMorph.SHORE_CRAB.name());
+    food.salinity = (niche.salinity().preferredLow() + niche.salinity().preferredHigh())
+        / (2 * com.taremon.anchorlib.environmentmodule.ocean.Seawater.SALINITY_SCALE);
     try {
       var f = c.getClass().getDeclaredField("values");
       f.setAccessible(true);

@@ -204,7 +204,7 @@ public final class ModularBody extends InterpolatedEntity
     life.newborn();
     cycle.newborn(paid, source);
     sync();
-    if (source == CnidarianMorph.BARNACLE_COLONY) updateBounds();
+    updateBounds();
   }
 
   public CnidarianMorph morph() {

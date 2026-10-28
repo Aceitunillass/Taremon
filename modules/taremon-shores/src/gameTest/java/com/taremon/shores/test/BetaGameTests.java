@@ -80,6 +80,8 @@ public final class BetaGameTests {
   TerrainFixture.resume(level,a,2);
   level.addFreshEntity(planula);
   double startX=planula.getX(),held=planula.cycle.mass();
+  h.assertTrue(Math.abs(planula.getBoundingBox().getXsize()-.25)<1e-6,
+      "Birth publishes native larval bounds before the first entity tick");
   planula.move(net.minecraft.world.entity.MoverType.SELF,new net.minecraft.world.phys.Vec3(2,0,0));
   h.assertTrue(planula.getX()>startX&&planula.getBoundingBox().maxX<=at.getX()+1+1e-6
       &&level.noCollision(planula,planula.getBoundingBox().deflate(1e-6)),

@@ -64,7 +64,7 @@ public final class Beta312GameTests {
     a.spatial(h.getLevel()).request(key);
     a.environment(h.getLevel()).debugBudget();
     a.environment(h.getLevel()).cell(key);
-    a.environment(h.getLevel()).depth(key, false);
+    a.environment(h.getLevel()).depth(key, true);
     var c = a.biology.cell(key);
     c.oxygen = .9;
     c.salinity = .65;

@@ -167,6 +167,7 @@ public final class BehaviorHotfixGameTests {
   @GameTest(template = "empty", templateNamespace = "taremon_ai_focus", timeoutTicks = 20)
   public static void femaleGullUtilityChoosesAmongMaleOffersAndFinishesCourt(GameTestHelper h) {
     var a = arena(h, false);
+    GullCourtFixture.food(h, a);
     TerrainFixture.resume(h.getLevel(), a, 2);
     var female = bird(h, a, true, 1);
     var males = new ArrayList<FlightBody>();
@@ -184,6 +185,12 @@ public final class BehaviorHotfixGameTests {
     for (var male : males) male.partnerId = female.getUUID();
     female.setYRot(0);
     female.yHeadRot = 0;
+    // This focused case calls the decision boundary directly after publication.
+    // Capture current offers instead of reusing the first-tick empty entity sample.
+    female.age += 40;
+    invoke(female, "senseGull",
+        new Class[] {net.minecraft.server.level.ServerLevel.class, EcosystemData.Anchor.class},
+        h.getLevel(), a);
     invoke(
         female,
         "sampleHabitat",
@@ -205,7 +212,8 @@ public final class BehaviorHotfixGameTests {
     female.tick();
     h.assertTrue(
         female.partnerId != null,
-        "Female's real Utility selects one visible male offer: " + female.inspectionHistory());
+        "Female's real Utility selects one visible male offer: " + female.inspectionHistory()
+            + " decision=" + female.biologicalDecision().debug());
     var chosen =
         males.stream().filter(v -> v.getUUID().equals(female.partnerId)).findFirst().orElseThrow();
     var loser = males.stream().filter(v -> v != chosen).findFirst().orElseThrow();

@@ -418,6 +418,7 @@ public final class D23GameTests {
     child.setPos(shell.position());
     child.initializeManual(a);
     child.cycle.newborn(.1);
+    child.syncLifeMode();
     child.genetics.set(com.taremon.anchorlib.biology.genetics.Genome17.baseline());
     h.getLevel().addFreshEntity(child);
     EcosystemData.get(h.getLevel()).register(child);
