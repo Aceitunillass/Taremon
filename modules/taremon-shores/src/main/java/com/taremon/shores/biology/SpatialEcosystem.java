@@ -21,7 +21,7 @@ public final class SpatialEcosystem {
   public record Support(long block, long target, int face, double x, double y, double z) {}
 
   public static final class Inputs {
-    public boolean dirty = true, loaded, aquatic, solid;
+    public boolean dirty = true, loaded, aquatic, solid, scanned;
     public double saltTarget = .5, mineralUnits, mineralContact, poreCapacity;
     public int waterMask, travelMask, mineralMask;
     public List<Support> supports = List.of();
@@ -191,6 +191,7 @@ public final class SpatialEcosystem {
     in.mineralContact = internalContact(mineralMask, water);
     in.poreCapacity = pore;
     in.supports = List.copyOf(supports);
+    in.scanned = true;
     in.dirty = false;
     var c = store.cell(key);
     if (anchor.oceanEnabled() && !c.hydrology.initialized && !c.restoredSalinity)
@@ -308,7 +309,9 @@ public final class SpatialEcosystem {
   public boolean prepareStructure() {
     budget();
     for (var e : inputs.entrySet())
-      if (e.getValue().dirty && loaded(e.getKey())) {
+      // A newly materialized cell has no previously observed state to reconcile.
+      // Its first scan remains queued for the normal bounded survey after Resume.
+      if (e.getValue().scanned && e.getValue().dirty && loaded(e.getKey())) {
         if (scansThisTick >= BiologyRates.scanBudget(anchor.geometry)) return false;
         scan(e.getKey(), e.getValue());
         dirty.remove(e.getKey());

@@ -382,7 +382,9 @@ public final class MarineEnvironment {
     boolean surfacesReady = surfaces.prepare();
     for (int i = 0; i < keys.size(); i++) {
       var c = store.get(keys.getLong(i));
-      if (c.sourceDirty && sampler.loaded(keys.getLong(i))) return false;
+      // Never-sampled cells contain no stale observation; keep their normal
+      // bounded survey queued rather than extending structural preparation.
+      if (c.known && c.sourceDirty && sampler.loaded(keys.getLong(i))) return false;
     }
     return surfacesReady;
   }

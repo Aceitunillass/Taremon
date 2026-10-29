@@ -19,6 +19,36 @@ import net.neoforged.neoforge.gametest.*;
 @GameTestHolder("taremon_tribrain_qa")
 @PrefixGameTestTemplate(false)
 public final class TribrainExecutionGameTests {
+  @GameTest(template="empty", templateNamespace="taremon_coordinated019_qa", timeoutTicks=60)
+  public static void neverObservedSpatialCellsDoNotHoldResumeButEditedObservedCellsStillMustValidate(GameTestHelper h) {
+    var a = Reef327GameTests.arena(h);
+    var level = h.getLevel();
+    var spatial = a.spatial(level);
+    var grid = a.grid(level.dimension().location().toString());
+    var observed = new ArrayList<Long>();
+    var unobserved = new ArrayList<Long>();
+    for (int i = 0; i < grid.count() && (observed.size() < 4 || unobserved.size() < 20); i++) {
+      long key = grid.cellKey(i);
+      if (!spatial.loaded(key)) continue;
+      var input = spatial.request(key);
+      if (input.scanned) observed.add(key);
+      else if (input.dirty) unobserved.add(key);
+    }
+    h.assertTrue(!observed.isEmpty() && unobserved.size() >= 8,
+        "The real scan budget leaves some loaded cells materialized but never observed");
+    h.assertTrue(spatial.prepareStructure(),
+        "Unobserved cells remain queued for bounded scans, not structural revalidation");
+    long key = observed.get(0);
+    var layout = grid.layout();
+    spatial.invalidate(new net.minecraft.core.BlockPos(
+        (int) layout.minX(key) + 1, (int) layout.minY(key) + 1, (int) layout.minZ(key) + 1));
+    h.assertTrue(spatial.cached(key).dirty && spatial.cached(key).scanned,
+        "An actually observed cell becomes stale when its terrain changes");
+    h.assertTrue(!spatial.prepareStructure(),
+        "The exhausted scan budget cannot release a stale previously observed cell");
+    Reef327GameTests.done(h, a);
+  }
+
   @GameTest(template="empty", templateNamespace="taremon_coordinated019_qa", timeoutTicks=40)
   public static void structuralPreparationSkipsCellsOutsideTheWorldBuildHeight(GameTestHelper h) {
     var level = h.getLevel();
