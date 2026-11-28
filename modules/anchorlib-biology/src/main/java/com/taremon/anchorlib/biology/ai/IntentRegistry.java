@@ -130,6 +130,13 @@ public final class IntentRegistry<C> {
                 c.circadianMultiplier()));
       }
     }
+    // Exact duplicate offers must not occupy multiple family/global budget slots.
+    // Preserve distinct scores, gates and metadata for the same target/action.
+    var unique = new LinkedHashSet<>(supplied);
+    if (unique.size() != supplied.size()) {
+      supplied.clear();
+      supplied.addAll(unique);
+    }
     if (scope != null) state.adaptation.memoryMode(scope.profile().memoryMode());
     state.adaptation.observe(snapshot, state.commitment);
     var preview = new java.util.IdentityHashMap<NormalizedUtility.Candidate, Double>();
@@ -226,7 +233,11 @@ public final class IntentRegistry<C> {
                     Comparator.comparingDouble(NormalizedUtility.Evaluation::score).reversed()))
         .forEach(ordered::add);
     int attempts = 0;
+    var attempted = new HashSet<NormalizedUtility.Candidate>();
     for (var e : ordered) {
+      // Compatibility callers may supply an externally assembled decision.
+      // Never spend a second physical attempt on an identical rejected offer.
+      if (!e.eligible() || !e.candidate().allowed() || !attempted.add(e.candidate())) continue;
       if (state.failures.blocked(TargetKey.parse(e.candidate().target()), now)) {
         e.diagnostics().addProperty("preflight", "target failure cooldown");
         continue;

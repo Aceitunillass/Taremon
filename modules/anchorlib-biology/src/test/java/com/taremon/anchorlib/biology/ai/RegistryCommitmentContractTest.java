@@ -31,5 +31,38 @@ class RegistryCommitmentContractTest {
   var selected=registry.execute(o,decision,c->{attempted.add(c.target());return c.target().equals("cell:1")?"NO_ROUTE":"READY";},c->true);
   assertNotNull(selected);assertEquals("cell:2",selected.candidate().target());assertEquals(List.of("cell:1","cell:2"),attempted);
  }
+ @Test void identicalOffersDoNotConsumeFamilyOrGlobalBudget(){
+  var o=new Organism();
+  var registry=new IntentRegistry<List<NormalizedUtility.Candidate>>().register("fixture",(a,c)->c);
+  var supplied=new ArrayList<NormalizedUtility.Candidate>();
+  var duplicate=proposal("cell:1",1);
+  for(int i=0;i<30;i++) supplied.add(duplicate);
+  supplied.add(proposal("cell:2",.9));
+  supplied.add(proposal("cell:3",.8));
+  var d=registry.decide(o,supplied);
+  assertEquals(Set.of("cell:1","cell:2","cell:3"),
+      d.evaluations().stream().map(e->e.candidate().target()).collect(java.util.stream.Collectors.toSet()));
+  assertEquals(3,d.evaluations().size());
+ }
+ @Test void distinctOffersForSameTargetRetainTheirOwnMetadata(){
+  var o=new Organism();
+  var registry=new IntentRegistry<List<NormalizedUtility.Candidate>>().register("fixture",(a,c)->c);
+  var d=registry.decide(o,List.of(proposal("cell:1",1),proposal("cell:1",.8),proposal("cell:2",.7)));
+  assertEquals(3,d.evaluations().size());
+ }
+ @Test void identicalRejectedExecutionCannotExhaustPhysicalFallbackBudget(){
+  var o=new Organism();
+  var g=GeneticProfile.of(Genome17.baseline());
+  var first=NormalizedUtility.evaluate(proposal("cell:1",1),g,false);
+  var duplicate=NormalizedUtility.evaluate(proposal("cell:1",1),g,false);
+  var other=NormalizedUtility.evaluate(proposal("cell:2",.9),g,false);
+  var decision=new NormalizedUtility.Decision(first,List.of(first,duplicate,other));
+  var visited=new ArrayList<String>();
+  var selected=IntentRegistry.execute(o.state,o.id,1000,decision,c->"READY",c->{
+    visited.add(c.target());return c.target().equals("cell:2");
+  });
+  assertSame(other,selected);
+  assertEquals(List.of("cell:1","cell:2"),visited);
+ }
  @Test void loadingLegacyDecisionReplacesFailuresFromPreviousState(){var state=new BiologicalDecisionState();var target=TargetKey.parse("block:123");state.failures.fail(target,100,"old route");state.load(new net.minecraft.nbt.CompoundTag(),"REST","",200);assertTrue(state.failures.entries().isEmpty());}
 }
