@@ -109,7 +109,8 @@ public final class UtilityEngine {
     Scored best = null, current = null, interrupt = null;
     for (var e : ranked) {
       if (!e.proposal().allowed() || !e.eligible() || !Double.isFinite(e.score())) continue;
-      if (incumbent.matches(e.proposal()) && e.score() >= policy.abortThreshold()) current = e;
+      // Ranking is descending: retain the first (strongest) feasible incumbent proposal.
+      if (current == null && incumbent.matches(e.proposal()) && e.score() >= policy.abortThreshold()) current = e;
       if (e.proposal().hardInterrupt()) {
         if (interrupt == null) interrupt = e;
       }

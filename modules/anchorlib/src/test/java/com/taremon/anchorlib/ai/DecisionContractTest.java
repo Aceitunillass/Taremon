@@ -6,6 +6,14 @@ class DecisionContractTest {
  private UtilityEngine.Scored row(String action,String target,double score,boolean allowed,boolean interrupt){var p=new UtilityEngine.ActionProposal(action,TargetKey.parse(target),"TEST",score,0,0,0,0,0,UtilityEngine.Profile.GENERAL,allowed,"",interrupt);return new UtilityEngine.Scored(p,score,0,0,score,allowed,"");}
  private final UtilityEngine.Policy policy=new UtilityEngine.Policy(.26,.1365,36,.075,.045);
  @Test void actionMarginAndTargetMarginAreDistinct(){var current=row("MOVE","cell:1",.5,true,false);var same=row("MOVE","cell:2",.55,true,false);var other=row("WAIT","cell:2",.55,true,false);var commit=new UtilityEngine.Commitment("MOVE",TargetKey.parse("cell:1"),0,1);assertSame(same,UtilityEngine.select(List.of(current,same),commit,policy,40).chosen());assertSame(current,UtilityEngine.select(List.of(current,other),commit,policy,40).chosen());}
+ @Test void duplicateIncumbentKeepsHighestEligibleScore(){
+  var weak=row("MOVE","cell:1",.40,true,false);
+  var strong=row("MOVE","cell:1",.80,true,false);
+  var challenger=row("MOVE","cell:2",.82,true,false);
+  var commit=new UtilityEngine.Commitment("MOVE",TargetKey.parse("cell:1"),0,1);
+  assertSame(strong,UtilityEngine.select(List.of(weak,challenger,strong),commit,policy,1).chosen());
+  assertSame(strong,UtilityEngine.select(List.of(weak,challenger,strong),commit,policy,40).chosen());
+ }
  @Test void minimumCommitCannotRetainInvalidTarget(){var current=row("MOVE","cell:1",.8,false,false);var other=row("WAIT","",.3,true,false);assertSame(other,UtilityEngine.select(List.of(current,other),new UtilityEngine.Commitment("MOVE",TargetKey.parse("cell:1"),0,1),policy,1).chosen());}
  @Test void minimumCommitHoldsAgainstOrdinaryChallenger(){var current=row("MOVE","cell:1",.4,true,false);var challenger=row("WAIT","",1,true,false);assertSame(current,UtilityEngine.select(List.of(current,challenger),new UtilityEngine.Commitment("MOVE",TargetKey.parse("cell:1"),0,1),policy,35).chosen());}
  @Test void physicalEmergencyInterruptsCommitmentButCannotOverrideGate(){var current=row("MOVE","cell:1",.9,true,false);var blocked=row("ESCAPE","cell:3",1,false,true);var emergency=row("ESCAPE","cell:2",.1,true,true);var commit=new UtilityEngine.Commitment("MOVE",TargetKey.parse("cell:1"),0,1);assertSame(current,UtilityEngine.select(List.of(current,blocked),commit,policy,1).chosen());assertSame(emergency,UtilityEngine.select(List.of(current,emergency),commit,policy,1).chosen());}

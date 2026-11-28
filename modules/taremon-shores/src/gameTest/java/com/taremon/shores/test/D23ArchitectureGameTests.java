@@ -459,10 +459,15 @@ public final class D23ArchitectureGameTests {
     h.runAfterDelay(
         60,
         () -> {
-          h.assertTrue(
-              bird.flying() && bird.inspection().get("waypointsRemaining").getAsInt() > 0,
-              "Cooldown cannot replace the flight with REST after one or two seconds: "
-                  + bird.inspection());
+          var inspection = bird.inspection();
+          boolean persists = bird.flying() && inspection.get("waypointsRemaining").getAsInt() > 0;
+          if (!persists) {
+            // Full Inspector JSON exceeds the vanilla GameTest failure-book page limit.
+            System.err.println("SURVEY_PERSIST_QA " + inspection);
+          }
+          h.assertTrue(persists,
+              "Cooldown cannot replace the flight with REST after one or two seconds; "
+                  + "see SURVEY_PERSIST_QA in server log");
         });
     h.runAfterDelay(
         140,
