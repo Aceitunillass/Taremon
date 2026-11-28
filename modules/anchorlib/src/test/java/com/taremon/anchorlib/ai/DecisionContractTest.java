@@ -14,6 +14,15 @@ class DecisionContractTest {
   assertSame(strong,UtilityEngine.select(List.of(weak,challenger,strong),commit,policy,1).chosen());
   assertSame(strong,UtilityEngine.select(List.of(weak,challenger,strong),commit,policy,40).chosen());
  }
+ @Test void duplicateIncumbentCannotBypassFeasibilityOrEmergency(){
+  var invalid=row("MOVE","cell:1",.99,false,false);
+  var weak=row("MOVE","cell:1",.40,true,false);
+  var strong=row("MOVE","cell:1",.80,true,false);
+  var emergency=row("ESCAPE","cell:2",.10,true,true);
+  var commit=new UtilityEngine.Commitment("MOVE",TargetKey.parse("cell:1"),0,1);
+  assertSame(strong,UtilityEngine.select(List.of(invalid,weak,strong),commit,policy,1).chosen());
+  assertSame(emergency,UtilityEngine.select(List.of(invalid,weak,strong,emergency),commit,policy,1).chosen());
+ }
  @Test void minimumCommitCannotRetainInvalidTarget(){var current=row("MOVE","cell:1",.8,false,false);var other=row("WAIT","",.3,true,false);assertSame(other,UtilityEngine.select(List.of(current,other),new UtilityEngine.Commitment("MOVE",TargetKey.parse("cell:1"),0,1),policy,1).chosen());}
  @Test void minimumCommitHoldsAgainstOrdinaryChallenger(){var current=row("MOVE","cell:1",.4,true,false);var challenger=row("WAIT","",1,true,false);assertSame(current,UtilityEngine.select(List.of(current,challenger),new UtilityEngine.Commitment("MOVE",TargetKey.parse("cell:1"),0,1),policy,35).chosen());}
  @Test void physicalEmergencyInterruptsCommitmentButCannotOverrideGate(){var current=row("MOVE","cell:1",.9,true,false);var blocked=row("ESCAPE","cell:3",1,false,true);var emergency=row("ESCAPE","cell:2",.1,true,true);var commit=new UtilityEngine.Commitment("MOVE",TargetKey.parse("cell:1"),0,1);assertSame(current,UtilityEngine.select(List.of(current,blocked),commit,policy,1).chosen());assertSame(emergency,UtilityEngine.select(List.of(current,emergency),commit,policy,1).chosen());}

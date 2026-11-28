@@ -173,10 +173,16 @@ public final class GullGameTests {
           GullCourtFixture.observe(h, a, father, mother);
           TerrainFixture.resume(h.getLevel(), a, 2);
         });
+    // Keep the failure-book message bounded and emit the complete diagnostic once near timeout.
+    h.runAfterDelay(1090, () -> {
+      if (mother.nestId == null) {
+        System.err.println("COURTSHIP_NEST_QA " + mother.inspectionHistory()
+            + " decision=" + mother.biologicalDecision().debug());
+      }
+    });
     h.startSequence().thenWaitUntil(() -> h.assertTrue(
         mother.nestId != null,
-        "Physical courtship and internal gestation produce nest: "
-            + mother.inspectionHistory() + " decision=" + mother.biologicalDecision().debug()))
+        "Physical courtship and internal gestation produce nest; see COURTSHIP_NEST_QA in server log"))
         .thenExecute(() -> {
           var entity = h.getLevel().getEntity(mother.nestId);
           h.assertTrue(entity instanceof GullNestEntity, "One persistent nest object");

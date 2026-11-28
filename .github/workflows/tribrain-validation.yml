@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - work/tribrain-global-ai
+      - work/unified-stabilization
     paths-ignore:
       - 'docs/**'
   workflow_dispatch:
