@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
 concurrency:
   group: tribrain-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ !contains(github.event.head_commit.message, '[lab]') }}
 permissions:
   contents: read
 jobs:

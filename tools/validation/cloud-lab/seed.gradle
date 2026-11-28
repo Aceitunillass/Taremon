@@ -1,0 +1,7 @@
+allprojects { p -> p.afterEvaluate {
+ if (p.name == 'taremon-shores') {
+   p.neoForge.runs.server {
+     gameDirectory.set(p.file(p.providers.gradleProperty('labSeedDirectory').get()))
+   }
+ }
+} }
