@@ -376,6 +376,10 @@ public final class NormalizedUtility {
 
   public record Decision(Evaluation chosen, List<Evaluation> evaluations, InstinctSignals.Signal emergency) {
     public Decision(Evaluation chosen, List<Evaluation> evaluations) { this(chosen, evaluations, null); }
+    /** Publish the accepted fallback without losing the original physiological context. */
+    public Decision withChosen(Evaluation accepted) {
+      return accepted == chosen ? this : new Decision(accepted, evaluations, emergency);
+    }
     public JsonArray debug() {
       var out = new JsonArray();
       for (var e : evaluations) {

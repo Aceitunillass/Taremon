@@ -2397,7 +2397,7 @@ public final class FlightBody extends PathfinderMob
         actionReason = "Inspect local habitat after failed physical proposals; retry goal search";
       }
     } else if (selected != utility.chosen())
-      utility = new NormalizedUtility.Decision(selected, utility.evaluations());
+      utility = utility.withChosen(selected);
     com.taremon.anchorlib.biology.ai.IntentRegistry.TELEMETRY.fullDecision(
         System.nanoTime() - thinkStart);
   }

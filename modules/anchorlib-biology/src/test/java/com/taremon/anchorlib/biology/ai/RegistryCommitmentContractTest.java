@@ -64,5 +64,20 @@ class RegistryCommitmentContractTest {
   assertSame(other,selected);
   assertEquals(List.of("cell:1","cell:2"),visited);
  }
+ @Test void acceptedFallbackRetainsEmergencyAndEvaluationIdentity(){
+  var g=GeneticProfile.of(Genome17.baseline());
+  var first=NormalizedUtility.evaluate(proposal("cell:1",1),g,false);
+  var other=NormalizedUtility.evaluate(proposal("cell:2",.9),g,false);
+  var signal=new InstinctSignals.Signal(InstinctSignals.Hazard.RESPIRATION,
+      InstinctSignals.Urgency.CRITICAL,1,10,Set.of("MOVE"),"fixture oxygen");
+  var original=new NormalizedUtility.Decision(first,List.of(first,other),signal);
+  var actual=original.withChosen(other);
+  assertSame(other,actual.chosen());
+  assertSame(signal,actual.emergency());
+  assertEquals(original.evaluations(),actual.evaluations());
+  assertFalse(actual.debug().get(0).getAsJsonObject().get("selected").getAsBoolean());
+  assertTrue(actual.debug().get(1).getAsJsonObject().get("selected").getAsBoolean());
+  assertSame(original,original.withChosen(first));
+ }
  @Test void loadingLegacyDecisionReplacesFailuresFromPreviousState(){var state=new BiologicalDecisionState();var target=TargetKey.parse("block:123");state.failures.fail(target,100,"old route");state.load(new net.minecraft.nbt.CompoundTag(),"REST","",200);assertTrue(state.failures.entries().isEmpty());}
 }

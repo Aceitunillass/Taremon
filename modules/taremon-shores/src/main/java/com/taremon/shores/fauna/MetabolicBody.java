@@ -1041,6 +1041,8 @@ public abstract class MetabolicBody extends PathfinderMob
           "",
           "no feasible utility candidate; bounded local reassessment");
       visual(energy <= .2 ? "rest" : "idle");
+    } else if (picked != decision.chosen()) {
+      decision = decision.withChosen(picked);
     }
   }
 
